@@ -1,13 +1,13 @@
 # Prelude checkpoint evaluation – bounded source inspection
 
-Collected: 2026-11-25T09:16:14.306588+00:00 UTC.
+Collected: 2026-11-30T19:09:59.073142+00:00 UTC.
 
 Dataset: [openeurollm/prelude-base-eval-scores](https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores). Research question: [oellm-eval #163](https://github.com/OpenEuroLLM/oellm-eval/issues/163).
 Filter: prelude_anneal2t / coqa_gen / f1; source method: pinned_source_parquet.
 
 Scope: one model + task + metric; not a cross-benchmark comparison or independent evaluation rerun.
 
-Dataset revision: 858dcd045f224cc91f59559be9a8ea2c851c5da9; modified: 2026-11-24T11:57:56.000Z.
+Dataset revision: 4ed88631648f27e1d61bcadb5803adfe00b9e528; modified: 2026-11-30T10:40:58.000Z.
 Filtered rows: **107**; valid scored rows: **107**.
 Result: **comparable**.
 Scanned all matching rows within cap: **true**.
