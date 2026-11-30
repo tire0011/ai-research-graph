@@ -1,9 +1,9 @@
 {
-  "snapshot_utc": "2026-11-25T09:13:23.558637+00:00",
-  "evaluated_utc": "2026-11-25T09:15:48.260989+00:00",
-  "nodes": 1007,
-  "edges": 416,
-  "index_build_ms": 0.2356,
+  "snapshot_utc": "2026-11-30T19:06:28.284206+00:00",
+  "evaluated_utc": "2026-11-30T19:09:36.909204+00:00",
+  "nodes": 1018,
+  "edges": 426,
+  "index_build_ms": 0.3087,
   "repetitions": 31,
   "top_k": 10,
   "targets": 6,
@@ -38,8 +38,8 @@
         "hf:dataset:nvidia/Nemotron-Post-Training-Dataset-v2",
         "hf:dataset:openeurollm/smoltalk2-decontaminated"
       ],
-      "graph_median_ms": 0.006,
-      "text_median_ms": 1.5969
+      "graph_median_ms": 0.0072,
+      "text_median_ms": 2.0268
     },
     {
       "id": "tokenizer_v2",
@@ -67,10 +67,11 @@
         "hf:model:openeurollm/tokenizer-256k",
         "hf:model:openeurollm/tokenizer-256k-reason",
         "hf:model:openeurollm/tokenizer-256k-v2",
+        "hf:model:openeurollm/prelude-reward-models",
         "hf:model:openeurollm/oellm-9b-yarn-multilingual-v2-32k"
       ],
-      "graph_median_ms": 0.0062,
-      "text_median_ms": 0.3528
+      "graph_median_ms": 0.0076,
+      "text_median_ms": 0.5269
     },
     {
       "id": "openthoughts_shared_paper",
@@ -100,8 +101,8 @@
         "hf:dataset:nvidia/Nemotron-Terminal-Corpus",
         "hf:dataset:open-web-math/open-web-math"
       ],
-      "graph_median_ms": 0.0063,
-      "text_median_ms": 1.5673
+      "graph_median_ms": 0.0094,
+      "text_median_ms": 2.0178
     },
     {
       "id": "finemath_shared_paper",
@@ -122,8 +123,8 @@
       "text_top10": [
         "hf:dataset:HuggingFaceTB/finemath",
         "hf:dataset:allenai/tulu-3-sft-mixture",
-        "hf:dataset:openeurollm/OpenEuroLLM-Excellent-SFT",
-        "hf:dataset:openeurollm/OpenEuroLLM-Excellent-SFT-decontaminated-v0.1",
+        "hf:dataset:openeurollm/Propella-Excellent-SFT",
+        "hf:dataset:openeurollm/Propella-Excellent-SFT-decontaminated-v0.1",
         "hf:dataset:Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
         "hf:dataset:HPLT/HPLT2.0_cleaned",
         "hf:dataset:HPLT/HPLT3.0",
@@ -131,8 +132,8 @@
         "hf:dataset:HuggingFaceFW/finepdfs-edu",
         "hf:dataset:HuggingFaceFW/finephrase"
       ],
-      "graph_median_ms": 0.0093,
-      "text_median_ms": 1.5214
+      "graph_median_ms": 0.0106,
+      "text_median_ms": 1.9846
     },
     {
       "id": "olmo3_shared_paper",
@@ -161,12 +162,12 @@
         "hf:model:openeurollm/OLMo-3-7B-Instruct-SFT",
         "hf:model:openeurollm/OLMo-3-7B-Think-SFT",
         "hf:model:openeurollm/oellm-9b-yarn-multilingual-v2-32k",
+        "hf:model:openeurollm/prelude-reward-models",
         "hf:model:openeurollm/datamix-9b-Dolci-Translated-A-75EN",
-        "hf:model:openeurollm/oellm-9b-256k-sft",
-        "hf:model:Snowflake/snowflake-arctic-embed-l-v2.0"
+        "hf:model:openeurollm/oellm-9b-256k-sft"
       ],
-      "graph_median_ms": 0.0119,
-      "text_median_ms": 0.4382
+      "graph_median_ms": 0.015,
+      "text_median_ms": 0.6918
     },
     {
       "id": "hplt_unverified",
