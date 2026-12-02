@@ -1,6 +1,6 @@
 {
   "status": "read_only_human_review",
-  "generated_at_utc": "2026-11-24T17:58:01.403328+00:00",
+  "generated_at_utc": "2026-12-02T03:08:22.131250+00:00",
   "scope": "Bounded cross-project research-topic pilot; manually selected repos and keywords. Not a census or code-level duplicate detector.",
   "repositories_checked": 9,
   "pairs_checked": 6,
@@ -13,7 +13,7 @@
       "repository_b": "utter-project/eurollm-evaluation",
       "source_a": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
       "source_b": "https://github.com/utter-project/eurollm-evaluation/blob/main/README.md",
-      "repo_pushed_a": "2026-11-23T17:15:28Z",
+      "repo_pushed_a": "2026-11-27T19:00:04Z",
       "repo_pushed_b": "2025-03-17T20:49:57Z",
       "shared_terms": [
         {
@@ -21,7 +21,7 @@
           "a": {
             "term": "evaluation",
             "source_url": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
-            "sha256": "0484b970ff90acbafb73b4c134767684b96907e7a1448aa5beb6fe47dde3aeda",
+            "sha256": "c4ef1f153f9966aff9a10f88b6fd1c3a7663275eabd1306afd25ccfe4bfe8209",
             "excerpt": "# OpenEuroLLM Eval (oellm-eval) A lightweight CLI for scheduling LLM evaluations across multiple HPC clusters using SLURM job arrays and Singularity",
             "origin": "README"
           },
@@ -38,7 +38,7 @@
           "a": {
             "term": "lm-eval",
             "source_url": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
-            "sha256": "0484b970ff90acbafb73b4c134767684b96907e7a1448aa5beb6fe47dde3aeda",
+            "sha256": "c4ef1f153f9966aff9a10f88b6fd1c3a7663275eabd1306afd25ccfe4bfe8209",
             "excerpt": "# OpenEuroLLM Eval (oellm-eval) A lightweight CLI for scheduling LLM evaluations across multiple HP",
             "origin": "README"
           },
@@ -255,22 +255,22 @@
       "repository_b": "LAION-AI/CLIP_benchmark",
       "source_a": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
       "source_b": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-      "repo_pushed_a": "2026-11-23T17:15:28Z",
-      "repo_pushed_b": "2026-11-17T19:16:18Z",
+      "repo_pushed_a": "2026-11-27T19:00:04Z",
+      "repo_pushed_b": "2026-11-25T11:26:25Z",
       "shared_terms": [
         {
           "term": "benchmark",
           "a": {
             "term": "benchmark",
             "source_url": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
-            "sha256": "0484b970ff90acbafb73b4c134767684b96907e7a1448aa5beb6fe47dde3aeda",
+            "sha256": "c4ef1f153f9966aff9a10f88b6fd1c3a7663275eabd1306afd25ccfe4bfe8209",
             "excerpt": "gs. Available task groups: - `crows-pairs` - CrowS-Pairs social bias benchmark (English, 0-shot, `pct_stereotype`) - `bpb-corpus` - Bits-per-byte on",
             "origin": "README"
           },
           "b": {
             "term": "benchmark",
             "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-            "sha256": "394e04507e31111679a49e204d081289fc1321d6d87ef2cada310bfe0f175236",
+            "sha256": "38a453bb5af17c089e78e5eb96ff1d2e19d3f361e233bb204d0feedb217da4e6",
             "excerpt": "# CLIP Benchmark [![pypi](https://img.shields.io/pypi/v/clip_benchmark.svg)](https://p",
             "origin": "README"
           }
@@ -280,15 +280,15 @@
           "a": {
             "term": "evaluation",
             "source_url": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
-            "sha256": "0484b970ff90acbafb73b4c134767684b96907e7a1448aa5beb6fe47dde3aeda",
+            "sha256": "c4ef1f153f9966aff9a10f88b6fd1c3a7663275eabd1306afd25ccfe4bfe8209",
             "excerpt": "# OpenEuroLLM Eval (oellm-eval) A lightweight CLI for scheduling LLM evaluations across multiple HPC clusters using SLURM job arrays and Singularity",
             "origin": "README"
           },
           "b": {
             "term": "evaluation",
             "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-            "sha256": "394e04507e31111679a49e204d081289fc1321d6d87ef2cada310bfe0f175236",
-            "excerpt": "Support for audio-text models (CLAP) on [MAEB, MSEB and HEAR](#audio-evaluation) ## How to install? `pip install clip-benchmark` ## How to use? T",
+            "sha256": "38a453bb5af17c089e78e5eb96ff1d2e19d3f361e233bb204d0feedb217da4e6",
+            "excerpt": "Support for audio-text models (CLAP) on [MAEB, MSEB and HEAR](#audio-evaluation) ## How to install? `pip install clip-benchmark` CLIP Benchmark re",
             "origin": "README"
           }
         },
@@ -297,14 +297,14 @@
           "a": {
             "term": "model",
             "source_url": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
-            "sha256": "0484b970ff90acbafb73b4c134767684b96907e7a1448aa5beb6fe47dde3aeda",
+            "sha256": "c4ef1f153f9966aff9a10f88b6fd1c3a7663275eabd1306afd25ccfe4bfe8209",
             "excerpt": "rity containers. ## Features - **Schedule evaluations** on multiple models and tasks: `oellm-eval schedule` - **Collect results** and check for",
             "origin": "README"
           },
           "b": {
             "term": "model",
             "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-            "sha256": "394e04507e31111679a49e204d081289fc1321d6d87ef2cada310bfe0f175236",
+            "sha256": "38a453bb5af17c089e78e5eb96ff1d2e19d3f361e233bb204d0feedb217da4e6",
             "excerpt": "/pypi/clip_benchmark) The goal of this repo is to evaluate CLIP-like models on a standard set of datasets on different tasks such as zero-shot c",
             "origin": "README"
           }

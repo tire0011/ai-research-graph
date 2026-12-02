@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "status": "public_evidence_only",
-  "generated_at_utc": "2026-11-24T17:58:52.391034+00:00",
-  "source_matcher_run": "2026-11-24T17:58:01.456929+00:00",
-  "source_items_rechecked": 28,
-  "pairs_checked": 24,
-  "comments_read": 150,
+  "generated_at_utc": "2026-12-02T03:09:19.658156+00:00",
+  "source_matcher_run": "2026-12-02T03:08:22.197986+00:00",
+  "source_items_rechecked": 27,
+  "pairs_checked": 23,
+  "comments_read": 148,
   "counts": {
     "direct_task_link": 0,
     "shared_public_participants": 10,
     "same_repository_mentioned": 2,
-    "no_direct_public_link_observed": 12
+    "no_direct_public_link_observed": 11
   },
   "pairs": [
     {
@@ -19,8 +19,8 @@
       "target": "https://github.com/hplt-project/monotextor-slurm/issues/9",
       "technical_terms": [
         "warc",
-        "metadata",
-        "crawl"
+        "crawl",
+        "metadata"
       ],
       "public_coordination_signal": "shared_public_participants",
       "shared_people": [
@@ -589,7 +589,8 @@
             "https://github.com/OpenEuroLLM/web-data-processing/issues/8#issuecomment-7015231487",
             "https://github.com/OpenEuroLLM/web-data-processing/issues/8#issuecomment-7053303445",
             "https://github.com/OpenEuroLLM/web-data-processing/issues/8#issuecomment-7087107677",
-            "https://github.com/OpenEuroLLM/web-data-processing/issues/8#issuecomment-7111234224"
+            "https://github.com/OpenEuroLLM/web-data-processing/issues/8#issuecomment-7111234224",
+            "https://github.com/OpenEuroLLM/web-data-processing/issues/8#issuecomment-7321085036"
           ],
           "target_urls": [
             "https://github.com/hplt-project/warc2text-runner/issues/22",
@@ -629,7 +630,7 @@
         }
       ],
       "references": [],
-      "comments_source": 28,
+      "comments_source": 29,
       "comments_target": 1,
       "new_collaboration_confirmed": false,
       "requires_human_review": true
@@ -680,23 +681,8 @@
         }
       ],
       "references": [],
-      "comments_source": 28,
+      "comments_source": 29,
       "comments_target": 4,
-      "new_collaboration_confirmed": false,
-      "requires_human_review": true
-    },
-    {
-      "id": "match:github:OpenEuroLLM/Taskboard#119->github:LAION-AI/CLIP_benchmark#19",
-      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/119",
-      "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/19",
-      "technical_terms": [
-        "tokenizer"
-      ],
-      "public_coordination_signal": "no_direct_public_link_observed",
-      "shared_people": [],
-      "references": [],
-      "comments_source": 3,
-      "comments_target": 0,
       "new_collaboration_confirmed": false,
       "requires_human_review": true
     },

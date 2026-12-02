@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "review_only",
-  "generated_at_utc": "2026-11-24T17:58:01.456929+00:00",
+  "generated_at_utc": "2026-12-02T03:08:22.197986+00:00",
   "repositories": [
     "OpenEuroLLM/web-data-processing",
     "OpenEuroLLM/warc2text",
@@ -15,19 +15,19 @@
   "inventory_counts": {
     "OpenEuroLLM/web-data-processing": 8,
     "OpenEuroLLM/warc2text": 1,
-    "OpenEuroLLM/Taskboard": 448,
+    "OpenEuroLLM/Taskboard": 449,
     "hplt-project/HPLT-textpipes": 29,
     "hplt-project/warc2text-runner": 22,
     "hplt-project/monotextor-slurm": 16,
-    "LAION-AI/CLIP_benchmark": 154,
+    "LAION-AI/CLIP_benchmark": 160,
     "utter-project/eurollm-evaluation": 0
   },
-  "items_indexed": 678,
-  "source_candidates": 198,
-  "shortlisted_sources_rechecked": 28,
+  "items_indexed": 685,
+  "source_candidates": 193,
+  "shortlisted_sources_rechecked": 27,
   "matcher": "bounded technical-vocabulary gate with max four IDF/title-weighted terms (NOT an LLM)",
   "baseline": "unweighted IDF overlap on the exact same title+body snapshot; not a restricted title-only or one-hop control",
-  "baseline_top1_sources": 189,
+  "baseline_top1_sources": 183,
   "suggestions": [
     {
       "id": "match:github:OpenEuroLLM/warc2text#1->github:hplt-project/monotextor-slurm#9",
@@ -65,8 +65,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 32.689,
-      "fulltext_baseline_score": 34.435,
+      "score": 32.453,
+      "fulltext_baseline_score": 34.345,
       "matched_terms": [
         {
           "term": "warc",
@@ -78,19 +78,7 @@
             "field": "body",
             "excerpt": "2 does not include the crawl identifier. the specific WARC file name is there, but that may not be unique across"
           },
-          "idf": 5.729
-        },
-        {
-          "term": "metadata",
-          "source": {
-            "field": "title",
-            "excerpt": "extract additional WARC metadata"
-          },
-          "target": {
-            "field": "body",
-            "excerpt": "metadata after S1 and S2 does not include the crawl identifier."
-          },
-          "idf": 4.956
+          "idf": 5.739
         },
         {
           "term": "crawl",
@@ -102,7 +90,19 @@
             "field": "title",
             "excerpt": "pick up crawl identifier in repackaging"
           },
-          "idf": 4.882
+          "idf": 4.892
+        },
+        {
+          "term": "metadata",
+          "source": {
+            "field": "title",
+            "excerpt": "extract additional WARC metadata"
+          },
+          "target": {
+            "field": "body",
+            "excerpt": "metadata after S1 and S2 does not include the crawl identifier."
+          },
+          "idf": 4.823
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -151,8 +151,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 32.014,
-      "fulltext_baseline_score": 27.247,
+      "score": 32.079,
+      "fulltext_baseline_score": 27.251,
       "matched_terms": [
         {
           "term": "lumio",
@@ -164,7 +164,7 @@
             "field": "title",
             "excerpt": "downloading 2025 CC crawls to LUMI-O"
           },
-          "idf": 5.123
+          "idf": 5.133
         },
         {
           "term": "crawl",
@@ -176,7 +176,7 @@
             "field": "title",
             "excerpt": "downloading 2025 CC crawls to LUMI-O"
           },
-          "idf": 4.882
+          "idf": 4.892
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#9",
@@ -223,8 +223,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 27.319,
-      "fulltext_baseline_score": 58.116,
+      "score": 27.072,
+      "fulltext_baseline_score": 58.036,
       "matched_terms": [
         {
           "term": "warc",
@@ -236,7 +236,7 @@
             "field": "body",
             "excerpt": "ctories for different stages (S1 + S2 combined), e.g. `warc`, `html`, `pool`, `clean`, `noise` + `robots.txt` pl"
           },
-          "idf": 5.729
+          "idf": 5.739
         },
         {
           "term": "metadata",
@@ -248,7 +248,7 @@
             "field": "body",
             "excerpt": "Ls, if these were to occur~~ + output format: all `metadata.zst` in one file; XML, MD, and TEXT each in separate f"
           },
-          "idf": 4.956
+          "idf": 4.823
         },
         {
           "term": "crawl",
@@ -260,7 +260,7 @@
             "field": "body",
             "excerpt": "to decide whether to preserve or not) + eight 2025 CC crawls on LUMI-O: 800 tib, each a separate bucket + S1 comple"
           },
-          "idf": 4.882
+          "idf": 4.892
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -306,8 +306,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 26.644,
-      "fulltext_baseline_score": 18.095,
+      "score": 26.698,
+      "fulltext_baseline_score": 18.102,
       "matched_terms": [
         {
           "term": "lumio",
@@ -319,7 +319,7 @@
             "field": "title",
             "excerpt": "Stage 1 preprocessing for LUMI with streaming from/to LUMI-O"
           },
-          "idf": 5.123
+          "idf": 5.133
         },
         {
           "term": "crawl",
@@ -331,7 +331,7 @@
             "field": "body",
             "excerpt": "kept, including: * shuffling of WARCs within a single crawl before dividing them to batches, and shuffling batches"
           },
-          "idf": 4.882
+          "idf": 4.892
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#9",
@@ -378,8 +378,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 25.805,
-      "fulltext_baseline_score": 18.646,
+      "score": 25.59,
+      "fulltext_baseline_score": 18.54,
       "matched_terms": [
         {
           "term": "xml",
@@ -391,7 +391,7 @@
             "field": "title",
             "excerpt": "XML to markdown conversion"
           },
-          "idf": 5.323
+          "idf": 5.334
         },
         {
           "term": "markdown",
@@ -403,7 +403,7 @@
             "field": "title",
             "excerpt": "XML to markdown conversion"
           },
-          "idf": 4.43
+          "idf": 4.312
         },
         {
           "term": "trafilatura",
@@ -415,7 +415,7 @@
             "field": "body",
             "excerpt": "res: - jsonlines stdin->stdout processing - converts trafilatura's output XML to markdown, adding `md` field to *some*"
           },
-          "idf": 5.323
+          "idf": 5.334
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -462,8 +462,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 22.358,
-      "fulltext_baseline_score": 14.53,
+      "score": 22.401,
+      "fulltext_baseline_score": 14.561,
       "matched_terms": [
         {
           "term": "trafilatura",
@@ -475,7 +475,7 @@
             "field": "title",
             "excerpt": "Change trafilatura TEI/XML to text behaviour"
           },
-          "idf": 5.323
+          "idf": 5.334
         },
         {
           "term": "xml",
@@ -487,7 +487,7 @@
             "field": "title",
             "excerpt": "Change trafilatura TEI/XML to text behaviour"
           },
-          "idf": 5.323
+          "idf": 5.334
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -536,8 +536,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 17.839,
-      "fulltext_baseline_score": 12.583,
+      "score": 17.872,
+      "fulltext_baseline_score": 12.614,
       "matched_terms": [
         {
           "term": "robotstxt",
@@ -549,7 +549,7 @@
             "field": "title",
             "excerpt": "coordinate between uio and prompsit about robots.txt filtering"
           },
-          "idf": 5.575
+          "idf": 5.585
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -595,8 +595,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 17.839,
-      "fulltext_baseline_score": 5.575,
+      "score": 17.872,
+      "fulltext_baseline_score": 5.585,
       "matched_terms": [
         {
           "term": "robotstxt",
@@ -608,7 +608,7 @@
             "field": "title",
             "excerpt": "filtering by robots.txt for IA"
           },
-          "idf": 5.575
+          "idf": 5.585
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -656,8 +656,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 15.207,
-      "fulltext_baseline_score": 37.776,
+      "score": 15.096,
+      "fulltext_baseline_score": 37.665,
       "matched_terms": [
         {
           "term": "crawl",
@@ -669,7 +669,7 @@
             "field": "title",
             "excerpt": "pick up crawl identifier in repackaging"
           },
-          "idf": 4.882
+          "idf": 4.892
         },
         {
           "term": "metadata",
@@ -681,7 +681,7 @@
             "field": "body",
             "excerpt": "metadata after S1 and S2 does not include the crawl identifier."
           },
-          "idf": 4.956
+          "idf": 4.823
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/warc2text-runner#17",
@@ -728,8 +728,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 12.976,
-      "fulltext_baseline_score": 4.055,
+      "score": 13.008,
+      "fulltext_baseline_score": 4.065,
       "matched_terms": [
         {
           "term": "tokenizer",
@@ -741,7 +741,7 @@
             "field": "title",
             "excerpt": "use open_clip.get_tokenizer to support all tokenizers"
           },
-          "idf": 4.055
+          "idf": 4.065
         }
       ],
       "baseline_fulltext_top1_id": "github:LAION-AI/CLIP_benchmark#113",
@@ -788,8 +788,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 12.976,
-      "fulltext_baseline_score": 4.055,
+      "score": 13.008,
+      "fulltext_baseline_score": 4.065,
       "matched_terms": [
         {
           "term": "tokenizer",
@@ -801,7 +801,7 @@
             "field": "title",
             "excerpt": "use open_clip.get_tokenizer to support all tokenizers"
           },
-          "idf": 4.055
+          "idf": 4.065
         }
       ],
       "baseline_fulltext_top1_id": "github:LAION-AI/CLIP_benchmark#133",
@@ -848,8 +848,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 12.976,
-      "fulltext_baseline_score": 4.055,
+      "score": 13.008,
+      "fulltext_baseline_score": 4.065,
       "matched_terms": [
         {
           "term": "tokenizer",
@@ -861,7 +861,7 @@
             "field": "title",
             "excerpt": "use open_clip.get_tokenizer to support all tokenizers"
           },
-          "idf": 4.055
+          "idf": 4.065
         }
       ],
       "baseline_fulltext_top1_id": "github:LAION-AI/CLIP_benchmark#113",
@@ -908,8 +908,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 12.945,
-      "fulltext_baseline_score": 33.487,
+      "score": 12.849,
+      "fulltext_baseline_score": 33.158,
       "matched_terms": [
         {
           "term": "tokenizer",
@@ -921,7 +921,7 @@
             "field": "body",
             "excerpt": "ependencies - `open_clip` (for model architecture and tokenizer) - `librosa` (audio decoding) - `torchaudio` (mel spec"
           },
-          "idf": 4.055
+          "idf": 4.065
         },
         {
           "term": "markdown",
@@ -933,7 +933,7 @@
             "field": "body",
             "excerpt": "ty functions for audio data handling | | `AUDIO_README.md` | Documentation for audio benchmarks with usage examp"
           },
-          "idf": 4.43
+          "idf": 4.312
         }
       ],
       "baseline_fulltext_top1_id": "github:LAION-AI/CLIP_benchmark#133",
@@ -981,8 +981,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 10.758,
-      "fulltext_baseline_score": 14.611,
+      "score": 10.779,
+      "fulltext_baseline_score": 14.642,
       "matched_terms": [
         {
           "term": "lumio",
@@ -994,7 +994,7 @@
             "field": "title",
             "excerpt": "Adapting S1 to LUMI-O"
           },
-          "idf": 5.123
+          "idf": 5.133
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#29",
@@ -1043,8 +1043,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 10.758,
-      "fulltext_baseline_score": 23.698,
+      "score": 10.779,
+      "fulltext_baseline_score": 23.696,
       "matched_terms": [
         {
           "term": "lumio",
@@ -1056,7 +1056,7 @@
             "field": "title",
             "excerpt": "downloading 2025 CC crawls to LUMI-O"
           },
-          "idf": 5.123
+          "idf": 5.133
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#29",
@@ -1104,8 +1104,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 9.844,
-      "fulltext_baseline_score": 4.687,
+      "score": 9.865,
+      "fulltext_baseline_score": 4.698,
       "matched_terms": [
         {
           "term": "warc2text",
@@ -1117,7 +1117,7 @@
             "field": "title",
             "excerpt": "De-chunking in warc2text"
           },
-          "idf": 4.687
+          "idf": 4.698
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -1163,8 +1163,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 9.844,
-      "fulltext_baseline_score": 4.687,
+      "score": 9.865,
+      "fulltext_baseline_score": 4.698,
       "matched_terms": [
         {
           "term": "warc2text",
@@ -1176,7 +1176,7 @@
             "field": "title",
             "excerpt": "Add warc2text html parser output for tests"
           },
-          "idf": 4.687
+          "idf": 4.698
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -1198,7 +1198,7 @@
         "title": "audio and video extraction from WARCs",
         "url": "https://github.com/OpenEuroLLM/web-data-processing/issues/8",
         "created_at": "2026-10-15T13:52:58Z",
-        "updated_at": "2026-11-23T19:46:38Z",
+        "updated_at": "2026-12-01T18:31:33Z",
         "title_sha256": "e5632e66511924438a22fdf8f7e120bc67e973ecb8a7d53b5e3c3344994ed560",
         "body_sha256": "ed185fc6ff1ef2c3e059152801691ee71e85c64b7b221bdce9294745dd782e2e",
         "assignees": [
@@ -1226,8 +1226,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 9.844,
-      "fulltext_baseline_score": 18.536,
+      "score": 9.865,
+      "fulltext_baseline_score": 18.517,
       "matched_terms": [
         {
           "term": "warc2text",
@@ -1239,7 +1239,7 @@
             "field": "title",
             "excerpt": "De-chunking in warc2text"
           },
-          "idf": 4.687
+          "idf": 4.698
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
@@ -1261,7 +1261,7 @@
         "title": "audio and video extraction from WARCs",
         "url": "https://github.com/OpenEuroLLM/web-data-processing/issues/8",
         "created_at": "2026-10-15T13:52:58Z",
-        "updated_at": "2026-11-23T19:46:38Z",
+        "updated_at": "2026-12-01T18:31:33Z",
         "title_sha256": "e5632e66511924438a22fdf8f7e120bc67e973ecb8a7d53b5e3c3344994ed560",
         "body_sha256": "ed185fc6ff1ef2c3e059152801691ee71e85c64b7b221bdce9294745dd782e2e",
         "assignees": [
@@ -1290,8 +1290,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 9.844,
-      "fulltext_baseline_score": 13.788,
+      "score": 9.865,
+      "fulltext_baseline_score": 13.759,
       "matched_terms": [
         {
           "term": "warc2text",
@@ -1303,70 +1303,10 @@
             "field": "title",
             "excerpt": "Tag filters moved from warc2text"
           },
-          "idf": 4.687
+          "idf": 4.698
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/HPLT-textpipes#18",
-      "same_as_fulltext_baseline_top1": false,
-      "single_term_only": true,
-      "ranking_text_truncated": false,
-      "validation": "unreviewed_candidate_not_confirmed_reusable",
-      "outreach": "none"
-    },
-    {
-      "id": "match:github:OpenEuroLLM/Taskboard#119->github:LAION-AI/CLIP_benchmark#19",
-      "source_id": "github:OpenEuroLLM/Taskboard#119",
-      "source": {
-        "id": "github:OpenEuroLLM/Taskboard#119",
-        "repo": "OpenEuroLLM/Taskboard",
-        "number": 119,
-        "kind": "issue",
-        "state": "open",
-        "title": "Running MoE sanity check baseline",
-        "url": "https://github.com/OpenEuroLLM/Taskboard/issues/119",
-        "created_at": "2025-10-24T14:51:07Z",
-        "updated_at": "2026-09-21T09:39:20Z",
-        "title_sha256": "7ca7fffd5a5268f036330c1e797c20f44530083a2b38d6173db307c93513ef0a",
-        "body_sha256": "2e4058574a103fb794120eb430bbfc666060b21d8bccf87d9c9b880508e0d5fb",
-        "assignees": [
-          "JeniaJitsev",
-          "luukkonenr"
-        ]
-      },
-      "target_id": "github:LAION-AI/CLIP_benchmark#19",
-      "target": {
-        "id": "github:LAION-AI/CLIP_benchmark#19",
-        "repo": "LAION-AI/CLIP_benchmark",
-        "number": 19,
-        "kind": "pull_request",
-        "state": "closed",
-        "title": "use open_clip.get_tokenizer to support all tokenizers",
-        "url": "https://github.com/LAION-AI/CLIP_benchmark/pull/19",
-        "created_at": "2022-11-10T10:34:56Z",
-        "updated_at": "2022-11-10T15:05:36Z",
-        "title_sha256": "c6a833b633a0c20fdb1d0f8c85a95a9260a54a4b85fcf59e0620bcefd9bcf7ab",
-        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "assignees": []
-      },
-      "classification": "possible_prior_work",
-      "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 8.515,
-      "fulltext_baseline_score": 4.055,
-      "matched_terms": [
-        {
-          "term": "tokenizer",
-          "source": {
-            "field": "body",
-            "excerpt": "- Run on Jupiter and LUMI - Tokenizer: Gpt-neox 20B, 50k vocab - Nemotron-cc-HQ - 300BT -"
-          },
-          "target": {
-            "field": "title",
-            "excerpt": "use open_clip.get_tokenizer to support all tokenizers"
-          },
-          "idf": 4.055
-        }
-      ],
-      "baseline_fulltext_top1_id": "github:LAION-AI/CLIP_benchmark#114",
       "same_as_fulltext_baseline_top1": false,
       "single_term_only": true,
       "ranking_text_truncated": false,
@@ -1410,8 +1350,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 8.515,
-      "fulltext_baseline_score": 32.946,
+      "score": 8.537,
+      "fulltext_baseline_score": 32.909,
       "matched_terms": [
         {
           "term": "tokenizer",
@@ -1423,7 +1363,7 @@
             "field": "body",
             "excerpt": "nguage` method to set the target language for the NLLB tokenizer. 6. Enabled building CSV files from directories. @"
           },
-          "idf": 4.055
+          "idf": 4.065
         }
       ],
       "baseline_fulltext_top1_id": "github:LAION-AI/CLIP_benchmark#113",
@@ -1469,8 +1409,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 8.515,
-      "fulltext_baseline_score": 4.055,
+      "score": 8.537,
+      "fulltext_baseline_score": 4.065,
       "matched_terms": [
         {
           "term": "tokenizer",
@@ -1482,7 +1422,7 @@
             "field": "title",
             "excerpt": "use open_clip.get_tokenizer to support all tokenizers"
           },
-          "idf": 4.055
+          "idf": 4.065
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/warc2text-runner#17",
@@ -1528,8 +1468,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 8.515,
-      "fulltext_baseline_score": 4.055,
+      "score": 8.537,
+      "fulltext_baseline_score": 4.065,
       "matched_terms": [
         {
           "term": "tokenizer",
@@ -1541,7 +1481,7 @@
             "field": "title",
             "excerpt": "use open_clip.get_tokenizer to support all tokenizers"
           },
-          "idf": 4.055
+          "idf": 4.065
         }
       ],
       "baseline_fulltext_top1_id": "github:hplt-project/warc2text-runner#17",
@@ -1588,8 +1528,8 @@
       },
       "classification": "possible_prior_work",
       "prior_closed_work_not_proven_merged_or_solved": true,
-      "score": 8.515,
-      "fulltext_baseline_score": 20.571,
+      "score": 8.537,
+      "fulltext_baseline_score": 20.608,
       "matched_terms": [
         {
           "term": "tokenizer",
@@ -1601,7 +1541,7 @@
             "field": "body",
             "excerpt": "nguage` method to set the target language for the NLLB tokenizer. 6. Enabled building CSV files from directories. @"
           },
-          "idf": 4.055
+          "idf": 4.065
         }
       ],
       "baseline_fulltext_top1_id": "github:LAION-AI/CLIP_benchmark#113",
@@ -1612,7 +1552,7 @@
       "outreach": "none"
     }
   ],
-  "suggestions_count": 24,
+  "suggestions_count": 23,
   "suggestions_matching_same_input_baseline_top1": 4,
   "human_quality_labels_collected": 0,
   "evidence_levels": "Phrase overlap is a review candidate, not collaboration, identical code or verified prior solution.",
