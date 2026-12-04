@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import hashlib
 import re
 import sys
 import urllib.error
@@ -199,6 +200,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False):
                 "repository": repo, "area": source["area"], "issue_number": item["number"],
                 "issue_url": url, "title": item["title"], "updated_at": item["updated_at"],
                 "comment_count": item.get("comments"),
+                "body_sha256": hashlib.sha256((item.get("body") or "").encode("utf-8")).hexdigest(),
+                "evidence_terms": sorted({m.group(0).casefold() for m in EVIDENCE_TERMS.finditer(item["title"] + "\n" + (item.get("body") or ""))}),
+                "technical_terms": sorted({m.group(0).casefold() for m in TERMS.finditer(item["title"] + "\n" + (item.get("body") or ""))}),
                 "score": preliminary_score(item, now=now), "score_meaning": "rule_based_triage_not_impact",
                 "labels": labels, "assignees": [v.get("login") for v in item.get("assignees", [])
                                                  if isinstance(v, dict)],
