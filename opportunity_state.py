@@ -26,6 +26,15 @@ MAINTAINER_DECLINE = re.compile(
 )
 
 
+# Narrow first-person implementation offers; ambiguity means ask first,
+# not a claim that someone has actually started coding.
+IMPLEMENTATION_OFFER = re.compile(
+    r"\b(?:I\s+(?:can|will|plan\s+to|would\s+like\s+to|am\s+happy\s+to)|"
+    r"I['’](?:ll|d\s+be\s+happy\s+to)|(?:happy\s+to|can)\s+)"
+    r"\s*(?:put\s+up|open|submit|create|send|prepare|implement|work\s+on|fix)"
+    r"\b[^\n.!?]{0,80}\b(?:PR|pull\s+request|patch|this|it|fix)\b", re.I
+)
+
 
 def related_pull_requests(fetch, issue_url: str) -> list[dict]:
     """Read the bounded timeline and verify cross-referenced PRs live.
@@ -187,4 +196,12 @@ def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
                        [pr["url"] for pr in same_repo_prs])
     if assigned:
         return verdict("in_progress", "issue_assigned_activity_unconfirmed")
+    # Preserve open PR and assignment precedence.
+    offer_sources = [(issue.get("body"), url)]
+    for comment in comments:
+        offer_sources.append((comment.get("body"), comment.get("html_url")))
+    for statement, proof in offer_sources:
+        if isinstance(statement, str) and IMPLEMENTATION_OFFER.search(statement):
+            return verdict("needs_review", "implementation_offer_requires_coordination",
+                           [proof] if isinstance(proof, str) and proof.startswith("https://github.com/") else [url])
     return verdict("new", "open_unassigned_no_observed_actor_or_pr_activity")

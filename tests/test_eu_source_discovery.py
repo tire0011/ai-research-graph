@@ -131,3 +131,17 @@ class SourceDiscoveryTests(unittest.TestCase):
         again = discover(config, fetch=lambda _: [], now=self.now, previous=result, max_follow=0)
         self.assertEqual(again["new_reference_count"], 0)
         self.assertFalse(again["candidates"][0]["new"])
+
+
+class DiscoveryOwnerTests(unittest.TestCase):
+    def test_additional_owners_are_case_insensitive_and_bounded(self):
+        config = {"repositories": [{"repo": "Example/seed"}],
+                  "discovery_owners": ["example", "INRIA", "Limes-Labs"]}
+        result = discover(config, fetch=lambda _: [], max_owners=4, max_follow=0)
+        self.assertEqual({x.casefold() for x in result["owners"]}, {"example", "inria", "limes-labs"})
+        self.assertEqual(len(result["owners"]), 3)
+
+    def test_invalid_owner_rejected(self):
+        with self.assertRaises(ValueError):
+            discover({"repositories": [{"repo": "Example/seed"}],
+                      "discovery_owners": ["../invalid"]}, fetch=lambda _: [])

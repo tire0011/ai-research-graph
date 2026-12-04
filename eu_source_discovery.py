@@ -101,7 +101,13 @@ def discover(config, *, fetch=None, previous=None, now=None, max_owners=4, max_f
     instant = now or dt.datetime.now(dt.timezone.utc)
     stamp = instant.isoformat()
     known = {("repository", x["repo"].lower()) for x in config["repositories"]}
-    owners = sorted({x["repo"].split("/")[0] for x in config["repositories"]}, key=str.lower)
+    # Additional discovery-only owners are not curated repositories or affiliation proof.
+    owner_names = [x["repo"].split("/")[0] for x in config["repositories"]]
+    owner_names += config.get("discovery_owners", [])
+    if any(not isinstance(x, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", x)
+           for x in owner_names):
+        raise ValueError("Invalid discovery owner")
+    owners = sorted({x.casefold(): x for x in owner_names}.values(), key=str.lower)
     if not owners:
         raise ValueError("empty seed registry")
     if max_owners < 1 or max_follow < 0:
