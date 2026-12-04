@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-30T19:06:28.284206+00:00",
+  "timestamp_utc": "2026-12-04T20:55:19.846913+00:00",
   "nodes": [
     {
       "id": "github:OpenEuroLLM/Taskboard#463",
@@ -144,7 +144,7 @@
         "doi": []
       },
       "state": "open",
-      "updated_at": "2026-11-24T11:35:32Z",
+      "updated_at": "2026-12-01T09:43:11Z",
       "repository": "OpenEuroLLM/Taskboard"
     },
     {
@@ -172,7 +172,7 @@
         "doi": []
       },
       "state": "open",
-      "updated_at": "2026-11-30T10:34:00Z",
+      "updated_at": "2026-12-03T10:08:52Z",
       "repository": "OpenEuroLLM/Taskboard"
     },
     {
@@ -242,7 +242,7 @@
         "doi": []
       },
       "state": "open",
-      "updated_at": "2026-11-30T17:02:06Z",
+      "updated_at": "2026-12-02T15:27:52Z",
       "repository": "OpenEuroLLM/Taskboard"
     },
     {
@@ -6338,6 +6338,20 @@
       "repository": "OpenEuroLLM/Taskboard"
     },
     {
+      "id": "github:OpenEuroLLM/oellm-eval#179",
+      "type": "pull_request",
+      "title": "Add KommunalBench (German municipal administration)",
+      "url": "https://github.com/OpenEuroLLM/oellm-eval/pull/179",
+      "description": "Adds the task group `kommunalbench`: 1,403 four-way multiple-choice items built from council papers that eight German municipalities published under open licences since 1 July 2026.\n\nFour tasks, all in German:\n\n- `kommunalbench_gremium`: which specialist committee deliberates a paper\n- `kommunalbench_federfuehrung`: which department is in charge\n- `kommunalbench_rechtsgrundlage`: which statute a passage cites\n- `kommunalbench_paragraf`: which paragraph of a statute a passage cites\n\nLabels come from the publishers' own metadata. Scored by log-likelihood over the letters A to D, 3-shot, primary metric `acc`.\n\nResults on our side (overall = mean of the four tasks): Prelude 9B base 66.5 %, level with Qwen3-8B (68.6 %), Apertus-8B (66.6 %) and EuroLLM-22B (67.4 %); the differences are within the margin of error. Without the passage every model falls to chance. The paragraph task separates models most: the local models we ran, up to 22B, stay near chance there.\n\nDataset, method and controls: https://huggingface.co/datasets/GovoraLabs/KommunalBench\nCode to rebuild the items: https://github.com/Govora-Digital/kommunalbench\n\nThe group is not added to any super group. `tests/test_task_groups.py`, `tests/test_language_groups.py` and the dataset checks in `tests/test_datasets.py` pass locally.\n\nWe at Govora (AI software for German municipalities) are happy to maintain the tasks and to refresh the items from newer papers.",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "state": "open",
+      "updated_at": "2026-12-04T17:13:03Z",
+      "repository": "OpenEuroLLM/oellm-eval"
+    },
+    {
       "id": "github:OpenEuroLLM/oellm-eval#178",
       "type": "pull_request",
       "title": "Support model revisions in --models, the job manifest and collect (#132)",
@@ -6390,7 +6404,7 @@
         "doi": []
       },
       "state": "open",
-      "updated_at": "2026-11-30T12:54:54Z",
+      "updated_at": "2026-12-01T11:30:31Z",
       "repository": "OpenEuroLLM/oellm-eval"
     },
     {
@@ -9984,6 +9998,18 @@
       "repository": "OpenEuroLLM/oellm-autoexp"
     },
     {
+      "id": "hf:model:openeurollm/prelude-base",
+      "type": "model",
+      "title": "openeurollm/prelude-base",
+      "url": "https://huggingface.co/openeurollm/prelude-base",
+      "description": "{\"license\": \"apache-2.0\", \"language\": [\"en\", \"es\", \"fr\", \"de\", \"pt\", \"it\", \"pl\", \"el\", \"nl\", \"tr\", \"ro\", \"hu\", \"uk\", \"cs\", \"sv\", \"bg\", \"fi\", \"ca\", \"hr\", \"sk\", \"da\", \"lt\", \"bs\", \"sl\", \"nb\", \"sr\", \"sq\", \"lv\", \"lvs\", \"mk\", \"is\", \"mt\", \"gl\", \"eu\", \"ekk\", \"et\", \"ga\", \"als\", \"nn\", \"ltg\"]}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2026-12-04T13:38:33.000Z"
+    },
+    {
       "id": "hf:model:openeurollm/hplt2c-nemotron-cc_eurollm_500BT",
       "type": "model",
       "title": "openeurollm/hplt2c-nemotron-cc_eurollm_500BT",
@@ -10472,18 +10498,6 @@
         "doi": []
       },
       "updated_at": "2026-07-27T07:10:22.000Z"
-    },
-    {
-      "id": "hf:model:openeurollm/prelude-base",
-      "type": "model",
-      "title": "openeurollm/prelude-base",
-      "url": "https://huggingface.co/openeurollm/prelude-base",
-      "description": "{\"license\": \"apache-2.0\", \"language\": [\"en\", \"es\", \"fr\", \"de\", \"pt\", \"it\", \"pl\", \"el\", \"nl\", \"tr\", \"ro\", \"hu\", \"uk\", \"cs\", \"sv\", \"bg\", \"fi\", \"ca\", \"hr\", \"sk\", \"da\", \"lt\", \"bs\", \"sl\", \"nb\", \"sr\", \"sq\", \"lv\", \"lvs\", \"mk\", \"is\", \"mt\", \"gl\", \"eu\", \"ekk\", \"et\", \"ga\", \"als\", \"nn\", \"ltg\"]}",
-      "identifiers": {
-        "arxiv": [],
-        "doi": []
-      },
-      "updated_at": "2026-11-27T20:28:19.000Z"
     },
     {
       "id": "hf:model:openeurollm/oellm-9b-256k-sft",
@@ -11384,16 +11398,52 @@
       "updated_at": "2026-11-30T14:21:18.000Z"
     },
     {
-      "id": "hf:dataset:openeurollm/Dolci-Think-SFT-translated-decontaminated",
-      "type": "dataset",
-      "title": "openeurollm/Dolci-Think-SFT-translated-decontaminated",
-      "url": "https://huggingface.co/datasets/openeurollm/Dolci-Think-SFT-translated-decontaminated",
-      "description": "{\"license\": \"apache-2.0\", \"task_categories\": [\"text-generation\"], \"configs\": [{\"config_name\": \"cs\", \"data_files\": [{\"split\": \"train\", \"path\": \"cs/*.parquet\"}]}, {\"config_name\": \"de\", \"data_files\": [{\"split\": \"train\", \"path\": \"de/*.parquet\"}]}, {\"config_name\": \"el\", \"data_files\": [{\"split\": \"train\", \"path\": \"el/*.parquet\"}]}, {\"config_name\": \"es\", \"data_files\": [{\"split\": \"train\", \"path\": \"es/*.parquet\"}]}, {\"config_name\": \"fi\", \"data_files\": [{\"split\": \"train\", \"path\": \"fi/*.parquet\"}]}, {\"config_name\": \"fr\", \"data_files\": [{\"split\": \"train\", \"path\": \"fr/*.parquet\"}]}, {\"config_name\": \"it\", \"data_files\": [{\"split\": \"train\", \"path\": \"it/*.parquet\"}]}, {\"config_name\": \"nl\", \"data_files\": [{\"split\": \"train\", \"path\": \"nl/*.parquet\"}]}, {\"config_name\": \"pl\", \"data_files\": [{\"split\": \"train\", \"path\": \"pl/*.parquet\"}]}, {\"config_name\": \"ro\", \"data_files\": [{\"split\": \"train\", \"path\": \"ro/*.parquet\"}]}, {\"config_name\": \"sv\", \"data_files\": [{\"split\": \"train\", \"path\": \"sv/*.parquet\"}]}, {\"config_name\": \"uk\", \"data_files\": [{\"split\": \"train\", \"path\": \"uk/*.parquet\"}]}]}",
+      "id": "hf:model:openeurollm/prelude-dpo-ablation-all-data",
+      "type": "model",
+      "title": "openeurollm/prelude-dpo-ablation-all-data",
+      "url": "https://huggingface.co/openeurollm/prelude-dpo-ablation-all-data",
+      "description": "{\"license\": \"apache-2.0\", \"base_model\": \"openeurollm/prelude-sft-ablation-all-data\", \"base_model_relation\": \"finetune\", \"library_name\": \"transformers\", \"pipeline_tag\": \"text-generation\", \"tags\": [\"dpo\", \"ablation\", \"prelude\"]}",
       "identifiers": {
         "arxiv": [],
         "doi": []
       },
-      "updated_at": "2026-11-14T07:54:29.000Z"
+      "updated_at": "2026-12-01T09:31:23.000Z"
+    },
+    {
+      "id": "hf:model:openeurollm/prelude-dpo-ablation-minus-dolci-think",
+      "type": "model",
+      "title": "openeurollm/prelude-dpo-ablation-minus-dolci-think",
+      "url": "https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-think",
+      "description": "{\"license\": \"apache-2.0\", \"base_model\": \"openeurollm/prelude-sft-ablation-minus-dolci-think\", \"base_model_relation\": \"finetune\", \"library_name\": \"transformers\", \"pipeline_tag\": \"text-generation\", \"tags\": [\"dpo\", \"ablation\", \"prelude\"]}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2026-12-01T09:31:25.000Z"
+    },
+    {
+      "id": "hf:model:openeurollm/prelude-dpo-ablation-minus-dolci-instruct",
+      "type": "model",
+      "title": "openeurollm/prelude-dpo-ablation-minus-dolci-instruct",
+      "url": "https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-instruct",
+      "description": "{\"license\": \"apache-2.0\", \"base_model\": \"openeurollm/prelude-sft-ablation-minus-dolci-instruct\", \"base_model_relation\": \"finetune\", \"library_name\": \"transformers\", \"pipeline_tag\": \"text-generation\", \"tags\": [\"dpo\", \"ablation\", \"prelude\"]}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2026-12-01T09:31:27.000Z"
+    },
+    {
+      "id": "hf:model:openeurollm/prelude-dpo-ablation-minus-dolci-instruct-antidegen",
+      "type": "model",
+      "title": "openeurollm/prelude-dpo-ablation-minus-dolci-instruct-antidegen",
+      "url": "https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-instruct-antidegen",
+      "description": "{\"license\": \"apache-2.0\", \"base_model\": \"openeurollm/prelude-sft-ablation-minus-dolci-instruct\", \"base_model_relation\": \"finetune\", \"library_name\": \"transformers\", \"pipeline_tag\": \"text-generation\", \"tags\": [\"dpo\", \"ablation\", \"prelude\"]}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2026-12-01T09:31:29.000Z"
     },
     {
       "id": "hf:dataset:openeurollm/nemotron-cc-10K-sample-translated",
@@ -11736,7 +11786,7 @@
         "arxiv": [],
         "doi": []
       },
-      "updated_at": "2026-11-30T04:24:04.000Z"
+      "updated_at": "2026-12-04T02:49:19.000Z"
     },
     {
       "id": "hf:dataset:openeurollm/openeurollm-model-identity",
@@ -11836,7 +11886,7 @@
         "arxiv": [],
         "doi": []
       },
-      "updated_at": "2026-11-27T03:21:51.000Z"
+      "updated_at": "2026-12-04T04:01:20.000Z"
     },
     {
       "id": "hf:dataset:openeurollm/post-training-data-registry",
@@ -11896,7 +11946,7 @@
         "arxiv": [],
         "doi": []
       },
-      "updated_at": "2026-11-29T15:29:11.000Z"
+      "updated_at": "2026-12-04T17:25:08.000Z"
     },
     {
       "id": "hf:dataset:openeurollm/prelude-reward-modeling",
@@ -11921,6 +11971,18 @@
         "doi": []
       },
       "updated_at": "2026-11-14T07:54:28.000Z"
+    },
+    {
+      "id": "hf:dataset:openeurollm/Dolci-Think-SFT-translated-decontaminated",
+      "type": "dataset",
+      "title": "openeurollm/Dolci-Think-SFT-translated-decontaminated",
+      "url": "https://huggingface.co/datasets/openeurollm/Dolci-Think-SFT-translated-decontaminated",
+      "description": "{\"license\": \"apache-2.0\", \"task_categories\": [\"text-generation\"], \"configs\": [{\"config_name\": \"cs\", \"data_files\": [{\"split\": \"train\", \"path\": \"cs/*.parquet\"}]}, {\"config_name\": \"de\", \"data_files\": [{\"split\": \"train\", \"path\": \"de/*.parquet\"}]}, {\"config_name\": \"el\", \"data_files\": [{\"split\": \"train\", \"path\": \"el/*.parquet\"}]}, {\"config_name\": \"es\", \"data_files\": [{\"split\": \"train\", \"path\": \"es/*.parquet\"}]}, {\"config_name\": \"fi\", \"data_files\": [{\"split\": \"train\", \"path\": \"fi/*.parquet\"}]}, {\"config_name\": \"fr\", \"data_files\": [{\"split\": \"train\", \"path\": \"fr/*.parquet\"}]}, {\"config_name\": \"it\", \"data_files\": [{\"split\": \"train\", \"path\": \"it/*.parquet\"}]}, {\"config_name\": \"nl\", \"data_files\": [{\"split\": \"train\", \"path\": \"nl/*.parquet\"}]}, {\"config_name\": \"pl\", \"data_files\": [{\"split\": \"train\", \"path\": \"pl/*.parquet\"}]}, {\"config_name\": \"ro\", \"data_files\": [{\"split\": \"train\", \"path\": \"ro/*.parquet\"}]}, {\"config_name\": \"sv\", \"data_files\": [{\"split\": \"train\", \"path\": \"sv/*.parquet\"}]}, {\"config_name\": \"uk\", \"data_files\": [{\"split\": \"train\", \"path\": \"uk/*.parquet\"}]}]}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2026-11-14T07:54:29.000Z"
     },
     {
       "id": "hf:dataset:openeurollm/Dolci-Instruct-SFT-translated-decontaminated-v0.1",
@@ -11995,6 +12057,35 @@
       "updated_at": "2026-11-26T15:59:15.000Z"
     },
     {
+      "id": "hf:dataset:openeurollm/multilingual-lingsoft-fluency-benchmark",
+      "type": "dataset",
+      "title": "openeurollm/multilingual-lingsoft-fluency-benchmark",
+      "url": "https://huggingface.co/datasets/openeurollm/multilingual-lingsoft-fluency-benchmark",
+      "description": "{\"configs\": [{\"config_name\": \"broad_auto_bg\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/BG/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/BG/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_cs\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/CS/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/CS/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_da\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/DA/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/DA/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_de\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/DE/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/DE/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_el\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/EL/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/EL/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_es\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/ES/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/ES/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_et\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/ET/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/ET/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_fi\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/FI/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/FI/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_fr\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/FR/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/FR/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_ga\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/GA/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/GA/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_hr\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/HR/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/HR/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_hu\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/HU/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/HU/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_it\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/IT/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/IT/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_lt\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/LT/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/LT/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_lv\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/LV/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/LV/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_mt\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/MT/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/MT/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_nl\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/NL/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/NL/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_pl\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/PL/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/PL/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_pt\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/PT/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/PT/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_ro\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/RO/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/RO/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_sk\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/SK/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/SK/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_sl\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/SL/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/SL/fewshot.jsonl\"}]}, {\"config_name\": \"broad_auto_sv\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_broad_test_autolabel/languages/SV/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_broad_test_autolabel/languages/SV/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_bg\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/BG/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/BG/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_es\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/ES/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/ES/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_et\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/ET/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/ET/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_fr\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/FR/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/FR/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_ga\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/GA/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/GA/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_hr\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/HR/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/HR/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_hu\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/HU/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/HU/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_lt\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/LT/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/LT/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_lv\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/LV/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/LV/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_mt\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/MT/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/MT/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_nl\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/NL/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/NL/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_pl\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/PL/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/PL/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_pt\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/PT/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/PT/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_ro\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/RO/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/RO/fewshot.jsonl\"}]}, {\"config_name\": \"shared_auto_sl\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_autolabel/languages/SL/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_autolabel/languages/SL/fewshot.jsonl\"}]}, {\"config_name\": \"shared_manual_cs\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_manuallabel/languages/CS/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_manuallabel/languages/CS/fewshot.jsonl\"}]}, {\"config_name\": \"shared_manual_da\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_manuallabel/languages/DA/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_manuallabel/languages/DA/fewshot.jsonl\"}]}, {\"config_name\": \"shared_manual_de\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_manuallabel/languages/DE/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_manuallabel/languages/DE/fewshot.jsonl\"}]}, {\"config_name\": \"shared_manual_el\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_manuallabel/languages/EL/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_manuallabel/languages/EL/fewshot.jsonl\"}]}, {\"config_name\": \"shared_manual_fi\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_manuallabel/languages/FI/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_manuallabel/languages/FI/fewshot.jsonl\"}]}, {\"config_name\": \"shared_manual_it\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_manuallabel/languages/IT/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_manuallabel/languages/IT/fewshot.jsonl\"}]}, {\"config_name\": \"shared_manual_sk\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_manuallabel/languages/SK/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_manuallabel/languages/SK/fewshot.jsonl\"}]}, {\"config_name\": \"shared_manual_sv\", \"data_files\": [{\"split\": \"test\", \"path\": \"lfbx_shared_test_manuallabel/languages/SV/test.jsonl\"}, {\"split\": \"fewshot\", \"path\": \"lfbx_shared_test_manuallabel/languages/SV/fewshot.jsonl\"}]}], \"language\": [\"fi\", \"de\", \"ro\", \"es\", \"it\", \"cs\", \"sv\", \"sk\", \"bg\", \"et\", \"da\", \"el\", \"fr\", \"ga\", \"hr\", \"hu\", \"lt\", \"lv\", \"mt\", \"nl\", \"pl\", \"pt\", \"sl\"], \"pretty_name\": \"LFBx\", \"license\": \"apache-2.0\"}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2026-12-02T08:53:11.000Z"
+    },
+    {
+      "id": "hf:dataset:Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
+      "type": "dataset",
+      "title": "Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
+      "url": "https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
+      "description": "{\"license\": \"cc-by-4.0\", \"task_categories\": [\"text-generation\"], \"language\": [\"en\"], \"tags\": [\"code\", \"math\", \"scientific-qa\", \"instruction-following\", \"reasoning\", \"thinking\", \"gpt-oss-120b\", \"distill\"], \"size_categories\": [\"435K\"], \"configs\": [{\"config_name\": \"stage1\", \"data_files\": \"Superior-Reasoning-SFT-gpt-oss-120b-stage1-train-data.jsonl\", \"features\": [{\"name\": \"uuid\", \"dtype\": \"string\"}, {\"name\": \"input\", \"dtype\": \"string\"}, {\"name\": \"output\", \"dtype\": \"string\"}, {\"name\": \"domain\", \"dtype\": \"string\"}, {\"name\": \"meta\", \"dtype\": \"string\"}]}, {\"config_name\": \"stage2\", \"data_files\": \"Superior-Reasoning-SFT-gpt-oss-120b-stage2-train-data.jsonl\", \"features\": [{\"name\": \"uuid\", \"dtype\": \"string\"}, {\"name\": \"input\", \"dtype\": \"string\"}, {\"name\": \"output\", \"dtype\": \"string\"}, {\"name\": \"domain\", \"dtype\": \"string\"}, {\"name\": \"meta\", \"dtype\": \"string\"}]}]}",
+      "identifiers": {
+        "arxiv": [
+          "2512.20908",
+          "2601.09088"
+        ],
+        "doi": []
+      },
+      "updated_at": "2026-01-31T10:05:46.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
       "id": "hf:dataset:allenai/Dolci-Instruct-SFT",
       "type": "dataset",
       "title": "allenai/Dolci-Instruct-SFT",
@@ -12023,23 +12114,6 @@
         "doi": []
       },
       "updated_at": "2025-10-04T00:51:18.000Z",
-      "is_external": true,
-      "verification": "api_confirmed_public_metadata"
-    },
-    {
-      "id": "hf:dataset:Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
-      "type": "dataset",
-      "title": "Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
-      "url": "https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
-      "description": "{\"license\": \"cc-by-4.0\", \"task_categories\": [\"text-generation\"], \"language\": [\"en\"], \"tags\": [\"code\", \"math\", \"scientific-qa\", \"instruction-following\", \"reasoning\", \"thinking\", \"gpt-oss-120b\", \"distill\"], \"size_categories\": [\"435K\"], \"configs\": [{\"config_name\": \"stage1\", \"data_files\": \"Superior-Reasoning-SFT-gpt-oss-120b-stage1-train-data.jsonl\", \"features\": [{\"name\": \"uuid\", \"dtype\": \"string\"}, {\"name\": \"input\", \"dtype\": \"string\"}, {\"name\": \"output\", \"dtype\": \"string\"}, {\"name\": \"domain\", \"dtype\": \"string\"}, {\"name\": \"meta\", \"dtype\": \"string\"}]}, {\"config_name\": \"stage2\", \"data_files\": \"Superior-Reasoning-SFT-gpt-oss-120b-stage2-train-data.jsonl\", \"features\": [{\"name\": \"uuid\", \"dtype\": \"string\"}, {\"name\": \"input\", \"dtype\": \"string\"}, {\"name\": \"output\", \"dtype\": \"string\"}, {\"name\": \"domain\", \"dtype\": \"string\"}, {\"name\": \"meta\", \"dtype\": \"string\"}]}]}",
-      "identifiers": {
-        "arxiv": [
-          "2512.20908",
-          "2601.09088"
-        ],
-        "doi": []
-      },
-      "updated_at": "2026-01-31T10:05:46.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12106,6 +12180,36 @@
       "verification": "api_confirmed_public_metadata"
     },
     {
+      "id": "hf:dataset:allenai/olmo-mix-1124",
+      "type": "dataset",
+      "title": "allenai/olmo-mix-1124",
+      "url": "https://huggingface.co/datasets/allenai/olmo-mix-1124",
+      "description": "{\"license\": \"odc-by\", \"task_categories\": [\"text-generation\"], \"language\": [\"en\"], \"pretty_name\": \"OLMo 2 Mix (November 2024)\", \"size_categories\": [\"1B<n<10B\"], \"configs\": [{\"config_name\": \"default\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/**/*\"}], \"features\": [{\"name\": \"bff_contained_ngram_count_before_dedupe\", \"dtype\": \"int64\"}, {\"name\": \"language_id_whole_page_fasttext\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"previous_word_count\", \"dtype\": \"string\"}, {\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"url\", \"dtype\": \"string\"}, {\"name\": \"warcinfo\", \"dtype\": \"string\"}, {\"name\": \"fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"algebraic-stack\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/algebraic-stack/**/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"arxiv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arxiv/**/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"dclm\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dclm/**/*\"}], \"features\": [{\"name\": \"bff_contained_ngram_count_before_dedupe\", \"dtype\": \"int64\"}, {\"name\": \"language_id_whole_page_fasttext\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"previous_word_count\", \"dtype\": \"string\"}, {\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"url\", \"dtype\": \"string\"}, {\"name\": \"warcinfo\", \"dtype\": \"string\"}, {\"name\": \"fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"open-web-math\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/open-web-math/**/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"pes2o\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pes2o/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"starcoder\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/starcoder/**/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"wiki\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/wiki/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}]}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2025-08-19T18:45:37.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
+      "id": "hf:dataset:allenai/dolma3_dolmino_mix-100B-1125",
+      "type": "dataset",
+      "title": "allenai/dolma3_dolmino_mix-100B-1125",
+      "url": "https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1125",
+      "description": "{\"license\": \"odc-by\", \"language\": [\"en\"], \"configs\": [{\"config_name\": \"default\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/**/*\"}], \"features\": [{\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}]}]}",
+      "identifiers": {
+        "arxiv": [
+          "2512.13961"
+        ],
+        "doi": []
+      },
+      "updated_at": "2026-02-23T19:03:37.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
       "id": "hf:dataset:HPLT/HPLT3.0",
       "type": "dataset",
       "title": "HPLT/HPLT3.0",
@@ -12116,6 +12220,20 @@
         "doi": []
       },
       "updated_at": "2026-07-08T12:37:21.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
+      "id": "hf:dataset:HuggingFaceFW/finepdfs-edu",
+      "type": "dataset",
+      "title": "HuggingFaceFW/finepdfs-edu",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs-edu",
+      "description": "{\"license\": \"odc-by\", \"task_categories\": [\"text-generation\"], \"language\": [\"en\", \"de\", \"ja\", \"fr\", \"es\", \"it\", \"ru\", \"pt\", \"pl\", \"nl\", \"cs\", \"zh\", \"ro\", \"sv\", \"hu\", \"sk\", \"uk\", \"th\", \"da\", \"id\", \"el\", \"fi\", \"ca\", \"tr\", \"dag\", \"hr\", \"fa\", \"bg\", \"nb\", \"kiu\", \"ar\", \"vi\", \"sr\", \"ko\", \"sl\", \"lt\", \"hi\", \"he\", \"bs\", \"ms\", \"et\", \"lv\", \"bn\", \"frp\", \"is\", \"glk\", \"eu\", \"gl\", \"sq\", \"mk\", \"mr\", \"ne\", \"ka\", \"la\", \"pcm\", \"mt\", \"cy\", \"vec\", \"hy\", \"nrm\", \"wuu\", \"anp\", \"bcc\", \"ur\", \"af\", \"az\", \"ta\", \"kk\", \"nn\"], \"pretty_name\": \"FinePDFs-Edu\", \"size_categories\": [\"n>1T\"], \"configs\": [{\"config_name\": \"eng_Latn\", \"default\": true, \"data_files\": [{\"split\": \"train\", \"path\": \"data/eng_Latn/train/*\"}]}, {\"config_name\": \"deu_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/deu_Latn/train/*\"}]}, {\"config_name\": \"jpn_Jpan\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jpn_Jpan/train/*\"}]}, {\"config_name\": \"fra_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fra_Latn/train/*\"}]}, {\"config_name\": \"spa_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/spa_Latn/train/*\"}]}, {\"config_name\": \"ita_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ita_Latn/train/*\"}]}, {\"config_name\": \"rus_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/rus_Cyrl/train/*\"}]}, {\"config_name\": \"por_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/por_Latn/train/*\"}]}, {\"config_name\": \"pol_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pol_Latn/train/*\"}]}, {\"config_name\": \"nld_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nld_Latn/train/*\"}]}, {\"config_name\": \"ces_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ces_Latn/train/*\"}]}, {\"config_name\": \"cmn_Hani\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cmn_Hani/train/*\"}]}, {\"config_name\": \"ron_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ron_Latn/train/*\"}]}, {\"config_name\": \"swe_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/swe_Latn/train/*\"}]}, {\"config_name\": \"hun_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hun_Latn/train/*\"}]}, {\"config_name\": \"slk_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/slk_Latn/train/*\"}]}, {\"config_name\": \"ukr_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ukr_Cyrl/train/*\"}]}, {\"config_name\": \"tha_Thai\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/tha_Thai/train/*\"}]}, {\"config_name\": \"dan_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dan_Latn/train/*\"}]}, {\"config_name\": \"ind_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ind_Latn/train/*\"}]}, {\"config_name\": \"ell_Grek\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ell_Grek/train/*\"}]}, {\"config_name\": \"fin_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fin_Latn/train/*\"}]}, {\"config_name\": \"cat_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cat_Latn/train/*\"}]}, {\"config_name\": \"tur_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/tur_Latn/train/*\"}]}, {\"config_name\": \"dag_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dag_Latn/train/*\"}]}, {\"config_name\": \"hrv_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hrv_Latn/train/*\"}]}, {\"config_name\": \"fas_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fas_Arab/train/*\"}]}, {\"config_name\": \"bul_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bul_Cyrl/train/*\"}]}, {\"config_name\": \"nob_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nob_Latn/train/*\"}]}, {\"config_name\": \"kiu_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kiu_Latn/train/*\"}]}, {\"config_name\": \"arb_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arb_Arab/train/*\"}]}, {\"config_name\": \"vie_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/vie_Latn/train/*\"}]}, {\"config_name\": \"srp_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/srp_Cyrl/train/*\"}]}, {\"config_name\": \"kor_Hang\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kor_Hang/train/*\"}]}, {\"config_name\": \"slv_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/slv_Latn/train/*\"}]}, {\"config_name\": \"lit_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lit_Latn/train/*\"}]}, {\"config_name\": \"hin_Deva\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hin_Deva/train/*\"}]}, {\"config_name\": \"heb_Hebr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/heb_Hebr/train/*\"}]}, {\"config_name\": \"bos_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bos_Latn/train/*\"}]}, {\"config_name\": \"zsm_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/zsm_Latn/train/*\"}]}, {\"config_name\": \"ekk_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ekk_Latn/train/*\"}]}, {\"config_name\": \"lvs_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lvs_Latn/train/*\"}]}, {\"config_name\": \"ben_Beng\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ben_Beng/train/*\"}]}, {\"config_name\": \"frp_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/frp_Latn/train/*\"}]}, {\"config_name\": \"isl_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/isl_Latn/train/*\"}]}, {\"config_name\": \"glk_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/glk_Arab/train/*\"}]}, {\"config_name\": \"eus_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/eus_Latn/train/*\"}]}, {\"config_name\": \"glg_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/glg_Latn/train/*\"}]}, {\"config_name\": \"als_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/als_Latn/train/*\"}]}, {\"config_name\": \"mkd_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mkd_Cyrl/train/*\"}]}, {\"config_name\": \"mar_Deva\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mar_Deva/train/*\"}]}, {\"config_name\": \"npi_Deva\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/npi_Deva/train/*\"}]}, {\"config_name\": \"kat_Geor\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kat_Geor/train/*\"}]}, {\"config_name\": \"lat_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lat_Latn/train/*\"}]}, {\"config_name\": \"pcm_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pcm_Latn/train/*\"}]}, {\"config_name\": \"mlt_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mlt_Latn/train/*\"}]}, {\"config_name\": \"cym_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cym_Latn/train/*\"}]}, {\"config_name\": \"vec_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/vec_Latn/train/*\"}]}, {\"config_name\": \"hye_Armn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hye_Armn/train/*\"}]}, {\"config_name\": \"nrm_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nrm_Latn/train/*\"}]}, {\"config_name\": \"wuu_Hani\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/wuu_Hani/train/*\"}]}, {\"config_name\": \"anp_Deva\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/anp_Deva/train/*\"}]}, {\"config_name\": \"bcc_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bcc_Arab/train/*\"}]}, {\"config_name\": \"urd_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/urd_Arab/train/*\"}]}, {\"config_name\": \"afr_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/afr_Latn/train/*\"}]}, {\"config_name\": \"azj_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/azj_Latn/train/*\"}]}, {\"config_name\": \"tam_Taml\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/tam_Taml/train/*\"}]}, {\"config_name\": \"kaz_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kaz_Cyrl/train/*\"}]}, {\"config_name\": \"nno_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nno_Latn/train/*\"}]}]}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2025-11-11T18:49:02.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12136,20 +12254,6 @@
       "verification": "api_confirmed_public_metadata"
     },
     {
-      "id": "hf:dataset:allenai/olmo-mix-1124",
-      "type": "dataset",
-      "title": "allenai/olmo-mix-1124",
-      "url": "https://huggingface.co/datasets/allenai/olmo-mix-1124",
-      "description": "{\"license\": \"odc-by\", \"task_categories\": [\"text-generation\"], \"language\": [\"en\"], \"pretty_name\": \"OLMo 2 Mix (November 2024)\", \"size_categories\": [\"1B<n<10B\"], \"configs\": [{\"config_name\": \"default\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/**/*\"}], \"features\": [{\"name\": \"bff_contained_ngram_count_before_dedupe\", \"dtype\": \"int64\"}, {\"name\": \"language_id_whole_page_fasttext\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"previous_word_count\", \"dtype\": \"string\"}, {\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"url\", \"dtype\": \"string\"}, {\"name\": \"warcinfo\", \"dtype\": \"string\"}, {\"name\": \"fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"algebraic-stack\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/algebraic-stack/**/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"arxiv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arxiv/**/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"dclm\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dclm/**/*\"}], \"features\": [{\"name\": \"bff_contained_ngram_count_before_dedupe\", \"dtype\": \"int64\"}, {\"name\": \"language_id_whole_page_fasttext\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"previous_word_count\", \"dtype\": \"string\"}, {\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"url\", \"dtype\": \"string\"}, {\"name\": \"warcinfo\", \"dtype\": \"string\"}, {\"name\": \"fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"open-web-math\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/open-web-math/**/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"pes2o\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pes2o/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"starcoder\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/starcoder/**/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}, {\"config_name\": \"wiki\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/wiki/*\"}], \"features\": [{\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}]}]}",
-      "identifiers": {
-        "arxiv": [],
-        "doi": []
-      },
-      "updated_at": "2025-08-19T18:45:37.000Z",
-      "is_external": true,
-      "verification": "api_confirmed_public_metadata"
-    },
-    {
       "id": "hf:dataset:HuggingFaceFW/finepdfs",
       "type": "dataset",
       "title": "HuggingFaceFW/finepdfs",
@@ -12163,34 +12267,6 @@
         "doi": []
       },
       "updated_at": "2026-04-03T19:19:23.000Z",
-      "is_external": true,
-      "verification": "api_confirmed_public_metadata"
-    },
-    {
-      "id": "hf:dataset:HuggingFaceFW/finepdfs-edu",
-      "type": "dataset",
-      "title": "HuggingFaceFW/finepdfs-edu",
-      "url": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs-edu",
-      "description": "{\"license\": \"odc-by\", \"task_categories\": [\"text-generation\"], \"language\": [\"en\", \"de\", \"ja\", \"fr\", \"es\", \"it\", \"ru\", \"pt\", \"pl\", \"nl\", \"cs\", \"zh\", \"ro\", \"sv\", \"hu\", \"sk\", \"uk\", \"th\", \"da\", \"id\", \"el\", \"fi\", \"ca\", \"tr\", \"dag\", \"hr\", \"fa\", \"bg\", \"nb\", \"kiu\", \"ar\", \"vi\", \"sr\", \"ko\", \"sl\", \"lt\", \"hi\", \"he\", \"bs\", \"ms\", \"et\", \"lv\", \"bn\", \"frp\", \"is\", \"glk\", \"eu\", \"gl\", \"sq\", \"mk\", \"mr\", \"ne\", \"ka\", \"la\", \"pcm\", \"mt\", \"cy\", \"vec\", \"hy\", \"nrm\", \"wuu\", \"anp\", \"bcc\", \"ur\", \"af\", \"az\", \"ta\", \"kk\", \"nn\"], \"pretty_name\": \"FinePDFs-Edu\", \"size_categories\": [\"n>1T\"], \"configs\": [{\"config_name\": \"eng_Latn\", \"default\": true, \"data_files\": [{\"split\": \"train\", \"path\": \"data/eng_Latn/train/*\"}]}, {\"config_name\": \"deu_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/deu_Latn/train/*\"}]}, {\"config_name\": \"jpn_Jpan\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jpn_Jpan/train/*\"}]}, {\"config_name\": \"fra_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fra_Latn/train/*\"}]}, {\"config_name\": \"spa_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/spa_Latn/train/*\"}]}, {\"config_name\": \"ita_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ita_Latn/train/*\"}]}, {\"config_name\": \"rus_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/rus_Cyrl/train/*\"}]}, {\"config_name\": \"por_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/por_Latn/train/*\"}]}, {\"config_name\": \"pol_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pol_Latn/train/*\"}]}, {\"config_name\": \"nld_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nld_Latn/train/*\"}]}, {\"config_name\": \"ces_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ces_Latn/train/*\"}]}, {\"config_name\": \"cmn_Hani\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cmn_Hani/train/*\"}]}, {\"config_name\": \"ron_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ron_Latn/train/*\"}]}, {\"config_name\": \"swe_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/swe_Latn/train/*\"}]}, {\"config_name\": \"hun_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hun_Latn/train/*\"}]}, {\"config_name\": \"slk_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/slk_Latn/train/*\"}]}, {\"config_name\": \"ukr_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ukr_Cyrl/train/*\"}]}, {\"config_name\": \"tha_Thai\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/tha_Thai/train/*\"}]}, {\"config_name\": \"dan_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dan_Latn/train/*\"}]}, {\"config_name\": \"ind_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ind_Latn/train/*\"}]}, {\"config_name\": \"ell_Grek\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ell_Grek/train/*\"}]}, {\"config_name\": \"fin_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fin_Latn/train/*\"}]}, {\"config_name\": \"cat_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cat_Latn/train/*\"}]}, {\"config_name\": \"tur_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/tur_Latn/train/*\"}]}, {\"config_name\": \"dag_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dag_Latn/train/*\"}]}, {\"config_name\": \"hrv_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hrv_Latn/train/*\"}]}, {\"config_name\": \"fas_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fas_Arab/train/*\"}]}, {\"config_name\": \"bul_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bul_Cyrl/train/*\"}]}, {\"config_name\": \"nob_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nob_Latn/train/*\"}]}, {\"config_name\": \"kiu_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kiu_Latn/train/*\"}]}, {\"config_name\": \"arb_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arb_Arab/train/*\"}]}, {\"config_name\": \"vie_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/vie_Latn/train/*\"}]}, {\"config_name\": \"srp_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/srp_Cyrl/train/*\"}]}, {\"config_name\": \"kor_Hang\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kor_Hang/train/*\"}]}, {\"config_name\": \"slv_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/slv_Latn/train/*\"}]}, {\"config_name\": \"lit_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lit_Latn/train/*\"}]}, {\"config_name\": \"hin_Deva\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hin_Deva/train/*\"}]}, {\"config_name\": \"heb_Hebr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/heb_Hebr/train/*\"}]}, {\"config_name\": \"bos_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bos_Latn/train/*\"}]}, {\"config_name\": \"zsm_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/zsm_Latn/train/*\"}]}, {\"config_name\": \"ekk_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ekk_Latn/train/*\"}]}, {\"config_name\": \"lvs_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lvs_Latn/train/*\"}]}, {\"config_name\": \"ben_Beng\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ben_Beng/train/*\"}]}, {\"config_name\": \"frp_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/frp_Latn/train/*\"}]}, {\"config_name\": \"isl_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/isl_Latn/train/*\"}]}, {\"config_name\": \"glk_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/glk_Arab/train/*\"}]}, {\"config_name\": \"eus_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/eus_Latn/train/*\"}]}, {\"config_name\": \"glg_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/glg_Latn/train/*\"}]}, {\"config_name\": \"als_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/als_Latn/train/*\"}]}, {\"config_name\": \"mkd_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mkd_Cyrl/train/*\"}]}, {\"config_name\": \"mar_Deva\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mar_Deva/train/*\"}]}, {\"config_name\": \"npi_Deva\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/npi_Deva/train/*\"}]}, {\"config_name\": \"kat_Geor\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kat_Geor/train/*\"}]}, {\"config_name\": \"lat_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lat_Latn/train/*\"}]}, {\"config_name\": \"pcm_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pcm_Latn/train/*\"}]}, {\"config_name\": \"mlt_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mlt_Latn/train/*\"}]}, {\"config_name\": \"cym_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cym_Latn/train/*\"}]}, {\"config_name\": \"vec_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/vec_Latn/train/*\"}]}, {\"config_name\": \"hye_Armn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hye_Armn/train/*\"}]}, {\"config_name\": \"nrm_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nrm_Latn/train/*\"}]}, {\"config_name\": \"wuu_Hani\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/wuu_Hani/train/*\"}]}, {\"config_name\": \"anp_Deva\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/anp_Deva/train/*\"}]}, {\"config_name\": \"bcc_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bcc_Arab/train/*\"}]}, {\"config_name\": \"urd_Arab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/urd_Arab/train/*\"}]}, {\"config_name\": \"afr_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/afr_Latn/train/*\"}]}, {\"config_name\": \"azj_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/azj_Latn/train/*\"}]}, {\"config_name\": \"tam_Taml\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/tam_Taml/train/*\"}]}, {\"config_name\": \"kaz_Cyrl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kaz_Cyrl/train/*\"}]}, {\"config_name\": \"nno_Latn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nno_Latn/train/*\"}]}]}",
-      "identifiers": {
-        "arxiv": [],
-        "doi": []
-      },
-      "updated_at": "2025-11-11T18:49:02.000Z",
-      "is_external": true,
-      "verification": "api_confirmed_public_metadata"
-    },
-    {
-      "id": "hf:dataset:HuggingFaceFW/finewiki",
-      "type": "dataset",
-      "title": "HuggingFaceFW/finewiki",
-      "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki",
-      "description": "{\"license\": [\"cc-by-sa-4.0\", \"gfdl\"], \"task_categories\": [\"text-generation\"], \"pretty_name\": \"🌐 FineWiki\", \"configs\": [{\"config_name\": \"ab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/abwiki/*\"}]}, {\"config_name\": \"ace\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/acewiki/*\"}]}, {\"config_name\": \"ady\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/adywiki/*\"}]}, {\"config_name\": \"af\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/afwiki/*\"}]}, {\"config_name\": \"als\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/alswiki/*\"}]}, {\"config_name\": \"alt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/altwiki/*\"}]}, {\"config_name\": \"ami\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/amiwiki/*\"}]}, {\"config_name\": \"am\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/amwiki/*\"}]}, {\"config_name\": \"ang\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/angwiki/*\"}]}, {\"config_name\": \"anp\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/anpwiki/*\"}]}, {\"config_name\": \"an\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/anwiki/*\"}]}, {\"config_name\": \"arc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arcwiki/*\"}]}, {\"config_name\": \"ar\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arwiki/*\"}]}, {\"config_name\": \"ary\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arywiki/*\"}]}, {\"config_name\": \"arz\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arzwiki/*\"}]}, {\"config_name\": \"ast\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/astwiki/*\"}]}, {\"config_name\": \"as\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/aswiki/*\"}]}, {\"config_name\": \"atj\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/atjwiki/*\"}]}, {\"config_name\": \"avk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/avkwiki/*\"}]}, {\"config_name\": \"av\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/avwiki/*\"}]}, {\"config_name\": \"awa\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/awawiki/*\"}]}, {\"config_name\": \"ay\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/aywiki/*\"}]}, {\"config_name\": \"azb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/azbwiki/*\"}]}, {\"config_name\": \"az\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/azwiki/*\"}]}, {\"config_name\": \"ban\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/banwiki/*\"}]}, {\"config_name\": \"bar\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/barwiki/*\"}]}, {\"config_name\": \"bat_smg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bat_smgwiki/*\"}]}, {\"config_name\": \"ba\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bawiki/*\"}]}, {\"config_name\": \"bbc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bbcwiki/*\"}]}, {\"config_name\": \"bcl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bclwiki/*\"}]}, {\"config_name\": \"be\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bewiki/*\"}]}, {\"config_name\": \"bg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bgwiki/*\"}]}, {\"config_name\": \"bh\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bhwiki/*\"}]}, {\"config_name\": \"bi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/biwiki/*\"}]}, {\"config_name\": \"bjn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bjnwiki/*\"}]}, {\"config_name\": \"blk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/blkwiki/*\"}]}, {\"config_name\": \"bm\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bmwiki/*\"}]}, {\"config_name\": \"bn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bnwiki/*\"}]}, {\"config_name\": \"bo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bowiki/*\"}]}, {\"config_name\": \"bpy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bpywiki/*\"}]}, {\"config_name\": \"br\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/brwiki/*\"}]}, {\"config_name\": \"bs\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bswiki/*\"}]}, {\"config_name\": \"bug\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bugwiki/*\"}]}, {\"config_name\": \"bxr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bxrwiki/*\"}]}, {\"config_name\": \"ca\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cawiki/*\"}]}, {\"config_name\": \"cbk_zam\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cbk_zamwiki/*\"}]}, {\"config_name\": \"cdo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cdowiki/*\"}]}, {\"config_name\": \"ceb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cebwiki/*\"}]}, {\"config_name\": \"ce\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cewiki/*\"}]}, {\"config_name\": \"chr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/chrwiki/*\"}]}, {\"config_name\": \"ch\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/chwiki/*\"}]}, {\"config_name\": \"chy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/chywiki/*\"}]}, {\"config_name\": \"ckb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ckbwiki/*\"}]}, {\"config_name\": \"co\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cowiki/*\"}]}, {\"config_name\": \"crh\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/crhwiki/*\"}]}, {\"config_name\": \"cr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/crwiki/*\"}]}, {\"config_name\": \"csb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/csbwiki/*\"}]}, {\"config_name\": \"cs\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cswiki/*\"}]}, {\"config_name\": \"cu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cuwiki/*\"}]}, {\"config_name\": \"cv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cvwiki/*\"}]}, {\"config_name\": \"cy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cywiki/*\"}]}, {\"config_name\": \"dag\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dagwiki/*\"}]}, {\"config_name\": \"da\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dawiki/*\"}]}, {\"config_name\": \"de\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dewiki/*\"}]}, {\"config_name\": \"dga\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dgawiki/*\"}]}, {\"config_name\": \"din\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dinwiki/*\"}]}, {\"config_name\": \"diq\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/diqwiki/*\"}]}, {\"config_name\": \"dsb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dsbwiki/*\"}]}, {\"config_name\": \"dty\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dtywiki/*\"}]}, {\"config_name\": \"dv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dvwiki/*\"}]}, {\"config_name\": \"dz\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dzwiki/*\"}]}, {\"config_name\": \"ee\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/eewiki/*\"}]}, {\"config_name\": \"el\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/elwiki/*\"}]}, {\"config_name\": \"eml\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/emlwiki/*\"}]}, {\"config_name\": \"en\", \"default\": true, \"data_files\": [{\"split\": \"train\", \"path\": \"data/enwiki/*\"}]}, {\"config_name\": \"eo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/eowiki/*\"}]}, {\"config_name\": \"es\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/eswiki/*\"}]}, {\"config_name\": \"et\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/etwiki/*\"}]}, {\"config_name\": \"eu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/euwiki/*\"}]}, {\"config_name\": \"ext\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/extwiki/*\"}]}, {\"config_name\": \"fat\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fatwiki/*\"}]}, {\"config_name\": \"fa\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fawiki/*\"}]}, {\"config_name\": \"ff\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ffwiki/*\"}]}, {\"config_name\": \"fiu_vro\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fiu_vrowiki/*\"}]}, {\"config_name\": \"fi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fiwiki/*\"}]}, {\"config_name\": \"fj\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fjwiki/*\"}]}, {\"config_name\": \"fon\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fonwiki/*\"}]}, {\"config_name\": \"fo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fowiki/*\"}]}, {\"config_name\": \"frp\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/frpwiki/*\"}]}, {\"config_name\": \"frr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/frrwiki/*\"}]}, {\"config_name\": \"fr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/frwiki/*\"}]}, {\"config_name\": \"fur\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/furwiki/*\"}]}, {\"config_name\": \"fy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fywiki/*\"}]}, {\"config_name\": \"gag\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gagwiki/*\"}]}, {\"config_name\": \"gan\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ganwiki/*\"}]}, {\"config_name\": \"ga\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gawiki/*\"}]}, {\"config_name\": \"gcr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gcrwiki/*\"}]}, {\"config_name\": \"gd\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gdwiki/*\"}]}, {\"config_name\": \"glk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/glkwiki/*\"}]}, {\"config_name\": \"gl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/glwiki/*\"}]}, {\"config_name\": \"gn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gnwiki/*\"}]}, {\"config_name\": \"gom\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gomwiki/*\"}]}, {\"config_name\": \"gor\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gorwiki/*\"}]}, {\"config_name\": \"got\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gotwiki/*\"}]}, {\"config_name\": \"gpe\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gpewiki/*\"}]}, {\"config_name\": \"guc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gucwiki/*\"}]}, {\"config_name\": \"gur\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gurwiki/*\"}]}, {\"config_name\": \"gu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/guwiki/*\"}]}, {\"config_name\": \"guw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/guwwiki/*\"}]}, {\"config_name\": \"gv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gvwiki/*\"}]}, {\"config_name\": \"hak\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hakwiki/*\"}]}, {\"config_name\": \"ha\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hawiki/*\"}]}, {\"config_name\": \"haw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hawwiki/*\"}]}, {\"config_name\": \"he\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hewiki/*\"}]}, {\"config_name\": \"hif\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hifwiki/*\"}]}, {\"config_name\": \"hi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hiwiki/*\"}]}, {\"config_name\": \"hr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hrwiki/*\"}]}, {\"config_name\": \"hsb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hsbwiki/*\"}]}, {\"config_name\": \"ht\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/htwiki/*\"}]}, {\"config_name\": \"hu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/huwiki/*\"}]}, {\"config_name\": \"hy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hywiki/*\"}]}, {\"config_name\": \"hyw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hywwiki/*\"}]}, {\"config_name\": \"ia\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iawiki/*\"}]}, {\"config_name\": \"id\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/idwiki/*\"}]}, {\"config_name\": \"ie\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iewiki/*\"}]}, {\"config_name\": \"ig\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/igwiki/*\"}]}, {\"config_name\": \"ik\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ikwiki/*\"}]}, {\"config_name\": \"ilo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ilowiki/*\"}]}, {\"config_name\": \"inh\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/inhwiki/*\"}]}, {\"config_name\": \"io\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iowiki/*\"}]}, {\"config_name\": \"is\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iswiki/*\"}]}, {\"config_name\": \"it\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/itwiki/*\"}]}, {\"config_name\": \"iu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iuwiki/*\"}]}, {\"config_name\": \"jam\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jamwiki/*\"}]}, {\"config_name\": \"ja\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jawiki/*\"}]}, {\"config_name\": \"jbo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jbowiki/*\"}]}, {\"config_name\": \"jv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jvwiki/*\"}]}, {\"config_name\": \"kaa\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kaawiki/*\"}]}, {\"config_name\": \"kab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kabwiki/*\"}]}, {\"config_name\": \"ka\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kawiki/*\"}]}, {\"config_name\": \"kbd\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kbdwiki/*\"}]}, {\"config_name\": \"kbp\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kbpwiki/*\"}]}, {\"config_name\": \"kcg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kcgwiki/*\"}]}, {\"config_name\": \"kg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kgwiki/*\"}]}, {\"config_name\": \"ki\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kiwiki/*\"}]}, {\"config_name\": \"kk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kkwiki/*\"}]}, {\"config_name\": \"kl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/klwiki/*\"}]}, {\"config_name\": \"km\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kmwiki/*\"}]}, {\"config_name\": \"kn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/knwiki/*\"}]}, {\"config_name\": \"koi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/koiwiki/*\"}]}, {\"config_name\": \"ko\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kowiki/*\"}]}, {\"config_name\": \"krc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/krcwiki/*\"}]}, {\"config_name\": \"ksh\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kshwiki/*\"}]}, {\"config_name\": \"ks\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kswiki/*\"}]}, {\"config_name\": \"ku\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kuwiki/*\"}]}, {\"config_name\": \"kv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kvwiki/*\"}]}, {\"config_name\": \"kw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kwwiki/*\"}]}, {\"config_name\": \"ky\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kywiki/*\"}]}, {\"config_name\": \"lad\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ladwiki/*\"}]}, {\"config_name\": \"la\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lawiki/*\"}]}, {\"config_name\": \"lbe\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lbewiki/*\"}]}, {\"config_name\": \"lb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lbwiki/*\"}]}, {\"config_name\": \"lez\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lezwiki/*\"}]}, {\"config_name\": \"lfn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lfnwiki/*\"}]}, {\"config_name\": \"lg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lgwiki/*\"}]}, {\"config_name\": \"lij\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lijwiki/*\"}]}, {\"config_name\": \"li\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/liwiki/*\"}]}, {\"config_name\": \"lld\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lldwiki/*\"}]}, {\"config_name\": \"lmo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lmowiki/*\"}]}, {\"config_name\": \"ln\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lnwiki/*\"}]}, {\"config_name\": \"lo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lowiki/*\"}]}, {\"config_name\": \"ltg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ltgwiki/*\"}]}, {\"config_name\": \"lt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ltwiki/*\"}]}, {\"config_name\": \"lv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lvwiki/*\"}]}, {\"config_name\": \"mad\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/madwiki/*\"}]}, {\"config_name\": \"mai\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/maiwiki/*\"}]}, {\"config_name\": \"map_bms\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/map_bmswiki/*\"}]}, {\"config_name\": \"mdf\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mdfwiki/*\"}]}, {\"config_name\": \"mg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mgwiki/*\"}]}, {\"config_name\": \"mhr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mhrwiki/*\"}]}, {\"config_name\": \"min\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/minwiki/*\"}]}, {\"config_name\": \"mi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/miwiki/*\"}]}, {\"config_name\": \"mk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mkwiki/*\"}]}, {\"config_name\": \"ml\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mlwiki/*\"}]}, {\"config_name\": \"mni\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mniwiki/*\"}]}, {\"config_name\": \"mn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mnwiki/*\"}]}, {\"config_name\": \"mnw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mnwwiki/*\"}]}, {\"config_name\": \"mrj\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mrjwiki/*\"}]}, {\"config_name\": \"mr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mrwiki/*\"}]}, {\"config_name\": \"ms\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mswiki/*\"}]}, {\"config_name\": \"mt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mtwiki/*\"}]}, {\"config_name\": \"mwl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mwlwiki/*\"}]}, {\"config_name\": \"myv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/myvwiki/*\"}]}, {\"config_name\": \"my\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mywiki/*\"}]}, {\"config_name\": \"mzn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mznwiki/*\"}]}, {\"config_name\": \"nah\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nahwiki/*\"}]}, {\"config_name\": \"nap\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/napwiki/*\"}]}, {\"config_name\": \"nds_nl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nds_nlwiki/*\"}]}, {\"config_name\": \"nds\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ndswiki/*\"}]}, {\"config_name\": \"ne\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/newiki/*\"}]}, {\"config_name\": \"new\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/newwiki/*\"}]}, {\"config_name\": \"nia\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/niawiki/*\"}]}, {\"config_name\": \"nl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nlwiki/*\"}]}, {\"config_name\": \"nn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nnwiki/*\"}]}, {\"config_name\": \"nov\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/novwiki/*\"}]}, {\"config_name\": \"no\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nowiki/*\"}]}, {\"config_name\": \"nqo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nqowiki/*\"}]}, {\"config_name\": \"nrm\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nrmwiki/*\"}]}, {\"config_name\": \"nso\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nsowiki/*\"}]}, {\"config_name\": \"nv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nvwiki/*\"}]}, {\"config_name\": \"ny\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nywiki/*\"}]}, {\"config_name\": \"oc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ocwiki/*\"}]}, {\"config_name\": \"olo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/olowiki/*\"}]}, {\"config_name\": \"om\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/omwiki/*\"}]}, {\"config_name\": \"or\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/orwiki/*\"}]}, {\"config_name\": \"os\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/oswiki/*\"}]}, {\"config_name\": \"pag\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pagwiki/*\"}]}, {\"config_name\": \"pam\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pamwiki/*\"}]}, {\"config_name\": \"pap\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/papwiki/*\"}]}, {\"config_name\": \"pa\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pawiki/*\"}]}, {\"config_name\": \"pcd\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pcdwiki/*\"}]}, {\"config_name\": \"pcm\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pcmwiki/*\"}]}, {\"config_name\": \"pdc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pdcwiki/*\"}]}, {\"config_name\": \"pfl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pflwiki/*\"}]}, {\"config_name\": \"pih\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pihwiki/*\"}]}, {\"config_name\": \"pi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/piwiki/*\"}]}, {\"config_name\": \"pl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/plwiki/*\"}]}, {\"config_name\": \"pms\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pmswiki/*\"}]}, {\"config_name\": \"pnb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pnbwiki/*\"}]}, {\"config_name\": \"pnt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pntwiki/*\"}]}, {\"config_name\": \"ps\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pswiki/*\"}]}, {\"config_name\": \"pt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ptwiki/*\"}]}, {\"config_name\": \"pwn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pwnwiki/*\"}]}, {\"config_name\": \"q",
-      "identifiers": {
-        "arxiv": [],
-        "doi": []
-      },
-      "updated_at": "2025-10-22T11:02:22.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12213,6 +12289,20 @@
       "verification": "api_confirmed_public_metadata"
     },
     {
+      "id": "hf:dataset:HuggingFaceFW/finewiki",
+      "type": "dataset",
+      "title": "HuggingFaceFW/finewiki",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki",
+      "description": "{\"license\": [\"cc-by-sa-4.0\", \"gfdl\"], \"task_categories\": [\"text-generation\"], \"pretty_name\": \"🌐 FineWiki\", \"configs\": [{\"config_name\": \"ab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/abwiki/*\"}]}, {\"config_name\": \"ace\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/acewiki/*\"}]}, {\"config_name\": \"ady\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/adywiki/*\"}]}, {\"config_name\": \"af\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/afwiki/*\"}]}, {\"config_name\": \"als\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/alswiki/*\"}]}, {\"config_name\": \"alt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/altwiki/*\"}]}, {\"config_name\": \"ami\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/amiwiki/*\"}]}, {\"config_name\": \"am\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/amwiki/*\"}]}, {\"config_name\": \"ang\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/angwiki/*\"}]}, {\"config_name\": \"anp\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/anpwiki/*\"}]}, {\"config_name\": \"an\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/anwiki/*\"}]}, {\"config_name\": \"arc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arcwiki/*\"}]}, {\"config_name\": \"ar\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arwiki/*\"}]}, {\"config_name\": \"ary\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arywiki/*\"}]}, {\"config_name\": \"arz\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/arzwiki/*\"}]}, {\"config_name\": \"ast\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/astwiki/*\"}]}, {\"config_name\": \"as\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/aswiki/*\"}]}, {\"config_name\": \"atj\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/atjwiki/*\"}]}, {\"config_name\": \"avk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/avkwiki/*\"}]}, {\"config_name\": \"av\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/avwiki/*\"}]}, {\"config_name\": \"awa\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/awawiki/*\"}]}, {\"config_name\": \"ay\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/aywiki/*\"}]}, {\"config_name\": \"azb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/azbwiki/*\"}]}, {\"config_name\": \"az\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/azwiki/*\"}]}, {\"config_name\": \"ban\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/banwiki/*\"}]}, {\"config_name\": \"bar\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/barwiki/*\"}]}, {\"config_name\": \"bat_smg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bat_smgwiki/*\"}]}, {\"config_name\": \"ba\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bawiki/*\"}]}, {\"config_name\": \"bbc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bbcwiki/*\"}]}, {\"config_name\": \"bcl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bclwiki/*\"}]}, {\"config_name\": \"be\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bewiki/*\"}]}, {\"config_name\": \"bg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bgwiki/*\"}]}, {\"config_name\": \"bh\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bhwiki/*\"}]}, {\"config_name\": \"bi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/biwiki/*\"}]}, {\"config_name\": \"bjn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bjnwiki/*\"}]}, {\"config_name\": \"blk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/blkwiki/*\"}]}, {\"config_name\": \"bm\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bmwiki/*\"}]}, {\"config_name\": \"bn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bnwiki/*\"}]}, {\"config_name\": \"bo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bowiki/*\"}]}, {\"config_name\": \"bpy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bpywiki/*\"}]}, {\"config_name\": \"br\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/brwiki/*\"}]}, {\"config_name\": \"bs\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bswiki/*\"}]}, {\"config_name\": \"bug\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bugwiki/*\"}]}, {\"config_name\": \"bxr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/bxrwiki/*\"}]}, {\"config_name\": \"ca\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cawiki/*\"}]}, {\"config_name\": \"cbk_zam\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cbk_zamwiki/*\"}]}, {\"config_name\": \"cdo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cdowiki/*\"}]}, {\"config_name\": \"ceb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cebwiki/*\"}]}, {\"config_name\": \"ce\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cewiki/*\"}]}, {\"config_name\": \"chr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/chrwiki/*\"}]}, {\"config_name\": \"ch\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/chwiki/*\"}]}, {\"config_name\": \"chy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/chywiki/*\"}]}, {\"config_name\": \"ckb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ckbwiki/*\"}]}, {\"config_name\": \"co\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cowiki/*\"}]}, {\"config_name\": \"crh\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/crhwiki/*\"}]}, {\"config_name\": \"cr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/crwiki/*\"}]}, {\"config_name\": \"csb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/csbwiki/*\"}]}, {\"config_name\": \"cs\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cswiki/*\"}]}, {\"config_name\": \"cu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cuwiki/*\"}]}, {\"config_name\": \"cv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cvwiki/*\"}]}, {\"config_name\": \"cy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/cywiki/*\"}]}, {\"config_name\": \"dag\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dagwiki/*\"}]}, {\"config_name\": \"da\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dawiki/*\"}]}, {\"config_name\": \"de\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dewiki/*\"}]}, {\"config_name\": \"dga\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dgawiki/*\"}]}, {\"config_name\": \"din\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dinwiki/*\"}]}, {\"config_name\": \"diq\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/diqwiki/*\"}]}, {\"config_name\": \"dsb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dsbwiki/*\"}]}, {\"config_name\": \"dty\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dtywiki/*\"}]}, {\"config_name\": \"dv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dvwiki/*\"}]}, {\"config_name\": \"dz\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/dzwiki/*\"}]}, {\"config_name\": \"ee\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/eewiki/*\"}]}, {\"config_name\": \"el\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/elwiki/*\"}]}, {\"config_name\": \"eml\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/emlwiki/*\"}]}, {\"config_name\": \"en\", \"default\": true, \"data_files\": [{\"split\": \"train\", \"path\": \"data/enwiki/*\"}]}, {\"config_name\": \"eo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/eowiki/*\"}]}, {\"config_name\": \"es\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/eswiki/*\"}]}, {\"config_name\": \"et\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/etwiki/*\"}]}, {\"config_name\": \"eu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/euwiki/*\"}]}, {\"config_name\": \"ext\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/extwiki/*\"}]}, {\"config_name\": \"fat\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fatwiki/*\"}]}, {\"config_name\": \"fa\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fawiki/*\"}]}, {\"config_name\": \"ff\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ffwiki/*\"}]}, {\"config_name\": \"fiu_vro\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fiu_vrowiki/*\"}]}, {\"config_name\": \"fi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fiwiki/*\"}]}, {\"config_name\": \"fj\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fjwiki/*\"}]}, {\"config_name\": \"fon\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fonwiki/*\"}]}, {\"config_name\": \"fo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fowiki/*\"}]}, {\"config_name\": \"frp\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/frpwiki/*\"}]}, {\"config_name\": \"frr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/frrwiki/*\"}]}, {\"config_name\": \"fr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/frwiki/*\"}]}, {\"config_name\": \"fur\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/furwiki/*\"}]}, {\"config_name\": \"fy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/fywiki/*\"}]}, {\"config_name\": \"gag\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gagwiki/*\"}]}, {\"config_name\": \"gan\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ganwiki/*\"}]}, {\"config_name\": \"ga\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gawiki/*\"}]}, {\"config_name\": \"gcr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gcrwiki/*\"}]}, {\"config_name\": \"gd\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gdwiki/*\"}]}, {\"config_name\": \"glk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/glkwiki/*\"}]}, {\"config_name\": \"gl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/glwiki/*\"}]}, {\"config_name\": \"gn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gnwiki/*\"}]}, {\"config_name\": \"gom\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gomwiki/*\"}]}, {\"config_name\": \"gor\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gorwiki/*\"}]}, {\"config_name\": \"got\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gotwiki/*\"}]}, {\"config_name\": \"gpe\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gpewiki/*\"}]}, {\"config_name\": \"guc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gucwiki/*\"}]}, {\"config_name\": \"gur\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gurwiki/*\"}]}, {\"config_name\": \"gu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/guwiki/*\"}]}, {\"config_name\": \"guw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/guwwiki/*\"}]}, {\"config_name\": \"gv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/gvwiki/*\"}]}, {\"config_name\": \"hak\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hakwiki/*\"}]}, {\"config_name\": \"ha\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hawiki/*\"}]}, {\"config_name\": \"haw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hawwiki/*\"}]}, {\"config_name\": \"he\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hewiki/*\"}]}, {\"config_name\": \"hif\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hifwiki/*\"}]}, {\"config_name\": \"hi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hiwiki/*\"}]}, {\"config_name\": \"hr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hrwiki/*\"}]}, {\"config_name\": \"hsb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hsbwiki/*\"}]}, {\"config_name\": \"ht\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/htwiki/*\"}]}, {\"config_name\": \"hu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/huwiki/*\"}]}, {\"config_name\": \"hy\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hywiki/*\"}]}, {\"config_name\": \"hyw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/hywwiki/*\"}]}, {\"config_name\": \"ia\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iawiki/*\"}]}, {\"config_name\": \"id\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/idwiki/*\"}]}, {\"config_name\": \"ie\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iewiki/*\"}]}, {\"config_name\": \"ig\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/igwiki/*\"}]}, {\"config_name\": \"ik\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ikwiki/*\"}]}, {\"config_name\": \"ilo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ilowiki/*\"}]}, {\"config_name\": \"inh\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/inhwiki/*\"}]}, {\"config_name\": \"io\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iowiki/*\"}]}, {\"config_name\": \"is\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iswiki/*\"}]}, {\"config_name\": \"it\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/itwiki/*\"}]}, {\"config_name\": \"iu\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/iuwiki/*\"}]}, {\"config_name\": \"jam\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jamwiki/*\"}]}, {\"config_name\": \"ja\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jawiki/*\"}]}, {\"config_name\": \"jbo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jbowiki/*\"}]}, {\"config_name\": \"jv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/jvwiki/*\"}]}, {\"config_name\": \"kaa\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kaawiki/*\"}]}, {\"config_name\": \"kab\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kabwiki/*\"}]}, {\"config_name\": \"ka\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kawiki/*\"}]}, {\"config_name\": \"kbd\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kbdwiki/*\"}]}, {\"config_name\": \"kbp\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kbpwiki/*\"}]}, {\"config_name\": \"kcg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kcgwiki/*\"}]}, {\"config_name\": \"kg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kgwiki/*\"}]}, {\"config_name\": \"ki\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kiwiki/*\"}]}, {\"config_name\": \"kk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kkwiki/*\"}]}, {\"config_name\": \"kl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/klwiki/*\"}]}, {\"config_name\": \"km\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kmwiki/*\"}]}, {\"config_name\": \"kn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/knwiki/*\"}]}, {\"config_name\": \"koi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/koiwiki/*\"}]}, {\"config_name\": \"ko\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kowiki/*\"}]}, {\"config_name\": \"krc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/krcwiki/*\"}]}, {\"config_name\": \"ksh\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kshwiki/*\"}]}, {\"config_name\": \"ks\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kswiki/*\"}]}, {\"config_name\": \"ku\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kuwiki/*\"}]}, {\"config_name\": \"kv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kvwiki/*\"}]}, {\"config_name\": \"kw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kwwiki/*\"}]}, {\"config_name\": \"ky\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/kywiki/*\"}]}, {\"config_name\": \"lad\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ladwiki/*\"}]}, {\"config_name\": \"la\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lawiki/*\"}]}, {\"config_name\": \"lbe\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lbewiki/*\"}]}, {\"config_name\": \"lb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lbwiki/*\"}]}, {\"config_name\": \"lez\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lezwiki/*\"}]}, {\"config_name\": \"lfn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lfnwiki/*\"}]}, {\"config_name\": \"lg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lgwiki/*\"}]}, {\"config_name\": \"lij\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lijwiki/*\"}]}, {\"config_name\": \"li\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/liwiki/*\"}]}, {\"config_name\": \"lld\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lldwiki/*\"}]}, {\"config_name\": \"lmo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lmowiki/*\"}]}, {\"config_name\": \"ln\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lnwiki/*\"}]}, {\"config_name\": \"lo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lowiki/*\"}]}, {\"config_name\": \"ltg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ltgwiki/*\"}]}, {\"config_name\": \"lt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ltwiki/*\"}]}, {\"config_name\": \"lv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/lvwiki/*\"}]}, {\"config_name\": \"mad\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/madwiki/*\"}]}, {\"config_name\": \"mai\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/maiwiki/*\"}]}, {\"config_name\": \"map_bms\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/map_bmswiki/*\"}]}, {\"config_name\": \"mdf\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mdfwiki/*\"}]}, {\"config_name\": \"mg\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mgwiki/*\"}]}, {\"config_name\": \"mhr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mhrwiki/*\"}]}, {\"config_name\": \"min\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/minwiki/*\"}]}, {\"config_name\": \"mi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/miwiki/*\"}]}, {\"config_name\": \"mk\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mkwiki/*\"}]}, {\"config_name\": \"ml\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mlwiki/*\"}]}, {\"config_name\": \"mni\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mniwiki/*\"}]}, {\"config_name\": \"mn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mnwiki/*\"}]}, {\"config_name\": \"mnw\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mnwwiki/*\"}]}, {\"config_name\": \"mrj\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mrjwiki/*\"}]}, {\"config_name\": \"mr\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mrwiki/*\"}]}, {\"config_name\": \"ms\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mswiki/*\"}]}, {\"config_name\": \"mt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mtwiki/*\"}]}, {\"config_name\": \"mwl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mwlwiki/*\"}]}, {\"config_name\": \"myv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/myvwiki/*\"}]}, {\"config_name\": \"my\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mywiki/*\"}]}, {\"config_name\": \"mzn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/mznwiki/*\"}]}, {\"config_name\": \"nah\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nahwiki/*\"}]}, {\"config_name\": \"nap\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/napwiki/*\"}]}, {\"config_name\": \"nds_nl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nds_nlwiki/*\"}]}, {\"config_name\": \"nds\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ndswiki/*\"}]}, {\"config_name\": \"ne\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/newiki/*\"}]}, {\"config_name\": \"new\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/newwiki/*\"}]}, {\"config_name\": \"nia\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/niawiki/*\"}]}, {\"config_name\": \"nl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nlwiki/*\"}]}, {\"config_name\": \"nn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nnwiki/*\"}]}, {\"config_name\": \"nov\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/novwiki/*\"}]}, {\"config_name\": \"no\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nowiki/*\"}]}, {\"config_name\": \"nqo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nqowiki/*\"}]}, {\"config_name\": \"nrm\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nrmwiki/*\"}]}, {\"config_name\": \"nso\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nsowiki/*\"}]}, {\"config_name\": \"nv\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nvwiki/*\"}]}, {\"config_name\": \"ny\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/nywiki/*\"}]}, {\"config_name\": \"oc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ocwiki/*\"}]}, {\"config_name\": \"olo\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/olowiki/*\"}]}, {\"config_name\": \"om\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/omwiki/*\"}]}, {\"config_name\": \"or\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/orwiki/*\"}]}, {\"config_name\": \"os\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/oswiki/*\"}]}, {\"config_name\": \"pag\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pagwiki/*\"}]}, {\"config_name\": \"pam\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pamwiki/*\"}]}, {\"config_name\": \"pap\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/papwiki/*\"}]}, {\"config_name\": \"pa\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pawiki/*\"}]}, {\"config_name\": \"pcd\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pcdwiki/*\"}]}, {\"config_name\": \"pcm\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pcmwiki/*\"}]}, {\"config_name\": \"pdc\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pdcwiki/*\"}]}, {\"config_name\": \"pfl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pflwiki/*\"}]}, {\"config_name\": \"pih\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pihwiki/*\"}]}, {\"config_name\": \"pi\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/piwiki/*\"}]}, {\"config_name\": \"pl\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/plwiki/*\"}]}, {\"config_name\": \"pms\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pmswiki/*\"}]}, {\"config_name\": \"pnb\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pnbwiki/*\"}]}, {\"config_name\": \"pnt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pntwiki/*\"}]}, {\"config_name\": \"ps\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pswiki/*\"}]}, {\"config_name\": \"pt\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/ptwiki/*\"}]}, {\"config_name\": \"pwn\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/pwnwiki/*\"}]}, {\"config_name\": \"q",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2025-10-22T11:02:22.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
       "id": "hf:dataset:HuggingFaceFW/finephrase",
       "type": "dataset",
       "title": "HuggingFaceFW/finephrase",
@@ -12223,22 +12313,6 @@
         "doi": []
       },
       "updated_at": "2026-03-31T06:26:09.000Z",
-      "is_external": true,
-      "verification": "api_confirmed_public_metadata"
-    },
-    {
-      "id": "hf:dataset:nvidia/Nemotron-CC-v2",
-      "type": "dataset",
-      "title": "nvidia/Nemotron-CC-v2",
-      "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-v2",
-      "description": "{\"license\": \"other\", \"task_categories\": [\"text-generation\"], \"extra_gated_prompt\": \"By clicking “Agree” I confirm I have read and agree to NVIDIA Data Agreement for Model Training and agree that I intend to use this data for model training purposes only. (https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Dataset-sample/raw/main/LICENSE.md) \", \"extra_gated_fields\": {\"Company\": \"text\", \"Institutional Email\": \"text\", \"I agree to use this dataset for model training purposes ONLY\": \"checkbox\"}, \"configs\": [{\"config_name\": \"High-Quality\", \"data_files\": [{\"path\": \"High-Quality/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"High-Quality-Synthetic\", \"data_files\": [{\"path\": \"High-Quality-Synthetic/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"Medium-High-Quality\", \"data_files\": [{\"path\": \"Medium-High-Quality/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"Medium-Quality\", \"data_files\": [{\"path\": \"Medium-Quality/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"Diverse-QA\", \"data_files\": [{\"path\": \"Diverse-QA/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"Translated-Diverse-QA\", \"data_files\": [{\"path\": \"Translated-Diverse-QA/*.parquet\", \"split\": \"train\"}]}], \"track_downloads\": true}",
-      "identifiers": {
-        "arxiv": [
-          "2508.14444"
-        ],
-        "doi": []
-      },
-      "updated_at": "2026-07-07T15:21:11.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12260,18 +12334,34 @@
       "resolved_from_alias": "LLM360/MegaMath"
     },
     {
-      "id": "hf:dataset:nvidia/Nemotron-Math-v2",
+      "id": "hf:dataset:nvidia/Nemotron-CC-v2",
       "type": "dataset",
-      "title": "nvidia/Nemotron-Math-v2",
-      "url": "https://huggingface.co/datasets/nvidia/Nemotron-Math-v2",
-      "description": "{\"language\": [\"en\"], \"license\": [\"cc-by-4.0\", \"cc-by-sa-4.0\"], \"task_categories\": [\"text-generation\"], \"tags\": [\"mathematical-reasoning\", \"tool-use\", \"long-context\"], \"configs\": [{\"config_name\": \"default\", \"data_files\": [{\"split\": \"high_part00\", \"path\": \"data/high_part00.parquet\"}, {\"split\": \"high_part01\", \"path\": \"data/high_part01.parquet\"}, {\"split\": \"high_part02\", \"path\": \"data/high_part02.parquet\"}, {\"split\": \"medium\", \"path\": \"data/medium.parquet\"}, {\"split\": \"low\", \"path\": \"data/low.parquet\"}]}]}",
+      "title": "nvidia/Nemotron-CC-v2",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-v2",
+      "description": "{\"license\": \"other\", \"task_categories\": [\"text-generation\"], \"extra_gated_prompt\": \"By clicking “Agree” I confirm I have read and agree to NVIDIA Data Agreement for Model Training and agree that I intend to use this data for model training purposes only. (https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Dataset-sample/raw/main/LICENSE.md) \", \"extra_gated_fields\": {\"Company\": \"text\", \"Institutional Email\": \"text\", \"I agree to use this dataset for model training purposes ONLY\": \"checkbox\"}, \"configs\": [{\"config_name\": \"High-Quality\", \"data_files\": [{\"path\": \"High-Quality/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"High-Quality-Synthetic\", \"data_files\": [{\"path\": \"High-Quality-Synthetic/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"Medium-High-Quality\", \"data_files\": [{\"path\": \"Medium-High-Quality/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"Medium-Quality\", \"data_files\": [{\"path\": \"Medium-Quality/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"Diverse-QA\", \"data_files\": [{\"path\": \"Diverse-QA/*.parquet\", \"split\": \"train\"}]}, {\"config_name\": \"Translated-Diverse-QA\", \"data_files\": [{\"path\": \"Translated-Diverse-QA/*.parquet\", \"split\": \"train\"}]}], \"track_downloads\": true}",
       "identifiers": {
         "arxiv": [
-          "2512.15489"
+          "2508.14444"
         ],
         "doi": []
       },
-      "updated_at": "2026-02-11T22:43:35.000Z",
+      "updated_at": "2026-07-07T15:21:11.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
+      "id": "hf:dataset:mlfoundations/dclm-baseline-1.0",
+      "type": "dataset",
+      "title": "mlfoundations/dclm-baseline-1.0",
+      "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+      "description": "{\"license\": \"cc-by-4.0\", \"dataset_info\": {\"features\": [{\"name\": \"bff_contained_ngram_count_before_dedupe\", \"dtype\": \"int64\"}, {\"name\": \"language_id_whole_page_fasttext\", \"struct\": [{\"name\": \"en\", \"dtype\": \"float64\"}]}, {\"name\": \"metadata\", \"struct\": [{\"name\": \"Content-Length\", \"dtype\": \"string\"}, {\"name\": \"Content-Type\", \"dtype\": \"string\"}, {\"name\": \"WARC-Block-Digest\", \"dtype\": \"string\"}, {\"name\": \"WARC-Concurrent-To\", \"dtype\": \"string\"}, {\"name\": \"WARC-Date\", \"dtype\": \"timestamp[s]\"}, {\"name\": \"WARC-IP-Address\", \"dtype\": \"string\"}, {\"name\": \"WARC-Identified-Payload-Type\", \"dtype\": \"string\"}, {\"name\": \"WARC-Payload-Digest\", \"dtype\": \"string\"}, {\"name\": \"WARC-Record-ID\", \"dtype\": \"string\"}, {\"name\": \"WARC-Target-URI\", \"dtype\": \"string\"}, {\"name\": \"WARC-Type\", \"dtype\": \"string\"}, {\"name\": \"WARC-Warcinfo-ID\", \"dtype\": \"string\"}, {\"name\": \"WARC-Truncated\", \"dtype\": \"string\"}]}, {\"name\": \"previous_word_count\", \"dtype\": \"int64\"}, {\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"url\", \"dtype\": \"string\"}, {\"name\": \"warcinfo\", \"dtype\": \"string\"}, {\"name\": \"fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob\", \"dtype\": \"float64\"}]}}",
+      "identifiers": {
+        "arxiv": [
+          "2406.11794"
+        ],
+        "doi": []
+      },
+      "updated_at": "2024-07-22T15:27:52.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12294,18 +12384,18 @@
       "verification": "api_confirmed_public_metadata"
     },
     {
-      "id": "hf:dataset:mlfoundations/dclm-baseline-1.0",
+      "id": "hf:dataset:nvidia/Nemotron-Math-v2",
       "type": "dataset",
-      "title": "mlfoundations/dclm-baseline-1.0",
-      "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
-      "description": "{\"license\": \"cc-by-4.0\", \"dataset_info\": {\"features\": [{\"name\": \"bff_contained_ngram_count_before_dedupe\", \"dtype\": \"int64\"}, {\"name\": \"language_id_whole_page_fasttext\", \"struct\": [{\"name\": \"en\", \"dtype\": \"float64\"}]}, {\"name\": \"metadata\", \"struct\": [{\"name\": \"Content-Length\", \"dtype\": \"string\"}, {\"name\": \"Content-Type\", \"dtype\": \"string\"}, {\"name\": \"WARC-Block-Digest\", \"dtype\": \"string\"}, {\"name\": \"WARC-Concurrent-To\", \"dtype\": \"string\"}, {\"name\": \"WARC-Date\", \"dtype\": \"timestamp[s]\"}, {\"name\": \"WARC-IP-Address\", \"dtype\": \"string\"}, {\"name\": \"WARC-Identified-Payload-Type\", \"dtype\": \"string\"}, {\"name\": \"WARC-Payload-Digest\", \"dtype\": \"string\"}, {\"name\": \"WARC-Record-ID\", \"dtype\": \"string\"}, {\"name\": \"WARC-Target-URI\", \"dtype\": \"string\"}, {\"name\": \"WARC-Type\", \"dtype\": \"string\"}, {\"name\": \"WARC-Warcinfo-ID\", \"dtype\": \"string\"}, {\"name\": \"WARC-Truncated\", \"dtype\": \"string\"}]}, {\"name\": \"previous_word_count\", \"dtype\": \"int64\"}, {\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"url\", \"dtype\": \"string\"}, {\"name\": \"warcinfo\", \"dtype\": \"string\"}, {\"name\": \"fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob\", \"dtype\": \"float64\"}]}}",
+      "title": "nvidia/Nemotron-Math-v2",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-Math-v2",
+      "description": "{\"language\": [\"en\"], \"license\": [\"cc-by-4.0\", \"cc-by-sa-4.0\"], \"task_categories\": [\"text-generation\"], \"tags\": [\"mathematical-reasoning\", \"tool-use\", \"long-context\"], \"configs\": [{\"config_name\": \"default\", \"data_files\": [{\"split\": \"high_part00\", \"path\": \"data/high_part00.parquet\"}, {\"split\": \"high_part01\", \"path\": \"data/high_part01.parquet\"}, {\"split\": \"high_part02\", \"path\": \"data/high_part02.parquet\"}, {\"split\": \"medium\", \"path\": \"data/medium.parquet\"}, {\"split\": \"low\", \"path\": \"data/low.parquet\"}]}]}",
       "identifiers": {
         "arxiv": [
-          "2406.11794"
+          "2512.15489"
         ],
         "doi": []
       },
-      "updated_at": "2024-07-22T15:27:52.000Z",
+      "updated_at": "2026-02-11T22:43:35.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12326,6 +12416,22 @@
       "verification": "api_confirmed_public_metadata"
     },
     {
+      "id": "hf:dataset:nvidia/Nemotron-Terminal-Corpus",
+      "type": "dataset",
+      "title": "nvidia/Nemotron-Terminal-Corpus",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-Terminal-Corpus",
+      "description": "{\"license\": \"cc-by-4.0\", \"task_categories\": [\"question-answering\"], \"language\": [\"en\"], \"tags\": [\"code\"], \"size_categories\": [\"100K<n<1M\"], \"configs\": [{\"config_name\": \"dataset_adapters\", \"data_files\": [{\"split\": \"train\", \"path\": \"dataset_adapters/*.parquet\"}]}, {\"config_name\": \"skill_based_easy\", \"data_files\": [{\"split\": \"train\", \"path\": \"synthetic_tasks/skill_based/easy/*/data_filtered.parquet\"}]}, {\"config_name\": \"skill_based_medium\", \"data_files\": [{\"split\": \"train\", \"path\": \"synthetic_tasks/skill_based/medium/*/data_filtered.parquet\"}]}, {\"config_name\": \"skill_based_mixed\", \"data_files\": [{\"split\": \"train\", \"path\": \"synthetic_tasks/skill_based/mixed/*/data_filtered.parquet\"}]}]}",
+      "identifiers": {
+        "arxiv": [
+          "2602.21193"
+        ],
+        "doi": []
+      },
+      "updated_at": "2026-11-07T02:27:21.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
       "id": "hf:dataset:nvidia/Nemotron-Pretraining-Specialized-v1",
       "type": "dataset",
       "title": "nvidia/Nemotron-Pretraining-Specialized-v1",
@@ -12341,22 +12447,6 @@
         "doi": []
       },
       "updated_at": "2026-10-28T17:56:57.000Z",
-      "is_external": true,
-      "verification": "api_confirmed_public_metadata"
-    },
-    {
-      "id": "hf:dataset:allenai/dolma3_dolmino_mix-100B-1125",
-      "type": "dataset",
-      "title": "allenai/dolma3_dolmino_mix-100B-1125",
-      "url": "https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1125",
-      "description": "{\"license\": \"odc-by\", \"language\": [\"en\"], \"configs\": [{\"config_name\": \"default\", \"data_files\": [{\"split\": \"train\", \"path\": \"data/**/*\"}], \"features\": [{\"name\": \"id\", \"dtype\": \"string\"}, {\"name\": \"text\", \"dtype\": \"string\"}, {\"name\": \"metadata\", \"dtype\": \"string\"}, {\"name\": \"source\", \"dtype\": \"string\"}, {\"name\": \"version\", \"dtype\": \"string\"}, {\"name\": \"created\", \"dtype\": \"string\"}, {\"name\": \"added\", \"dtype\": \"string\"}, {\"name\": \"doc\", \"dtype\": \"string\"}, {\"name\": \"attributes\", \"dtype\": \"string\"}]}]}",
-      "identifiers": {
-        "arxiv": [
-          "2512.13961"
-        ],
-        "doi": []
-      },
-      "updated_at": "2026-02-23T19:03:37.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12391,22 +12481,6 @@
       "verification": "api_confirmed_public_metadata"
     },
     {
-      "id": "hf:dataset:nvidia/Nemotron-Terminal-Corpus",
-      "type": "dataset",
-      "title": "nvidia/Nemotron-Terminal-Corpus",
-      "url": "https://huggingface.co/datasets/nvidia/Nemotron-Terminal-Corpus",
-      "description": "{\"license\": \"cc-by-4.0\", \"task_categories\": [\"question-answering\"], \"language\": [\"en\"], \"tags\": [\"code\"], \"size_categories\": [\"100K<n<1M\"], \"configs\": [{\"config_name\": \"dataset_adapters\", \"data_files\": [{\"split\": \"train\", \"path\": \"dataset_adapters/*.parquet\"}]}, {\"config_name\": \"skill_based_easy\", \"data_files\": [{\"split\": \"train\", \"path\": \"synthetic_tasks/skill_based/easy/*/data_filtered.parquet\"}]}, {\"config_name\": \"skill_based_medium\", \"data_files\": [{\"split\": \"train\", \"path\": \"synthetic_tasks/skill_based/medium/*/data_filtered.parquet\"}]}, {\"config_name\": \"skill_based_mixed\", \"data_files\": [{\"split\": \"train\", \"path\": \"synthetic_tasks/skill_based/mixed/*/data_filtered.parquet\"}]}]}",
-      "identifiers": {
-        "arxiv": [
-          "2602.21193"
-        ],
-        "doi": []
-      },
-      "updated_at": "2026-11-07T02:27:21.000Z",
-      "is_external": true,
-      "verification": "api_confirmed_public_metadata"
-    },
-    {
       "id": "hf:dataset:open-web-math/open-web-math",
       "type": "dataset",
       "title": "open-web-math/open-web-math",
@@ -12419,6 +12493,22 @@
         "doi": []
       },
       "updated_at": "2023-10-17T20:14:00.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
+      "id": "hf:dataset:tokyotech-llm/swallow-math-v2",
+      "type": "dataset",
+      "title": "tokyotech-llm/swallow-math-v2",
+      "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2",
+      "description": "{\"license\": \"apache-2.0\", \"task_categories\": [\"text-generation\"], \"language\": [\"en\"], \"tags\": [\"math\"], \"pretty_name\": \"swallowmath2\", \"size_categories\": [\"10M<n<100M\"], \"modalities\": [\"Text\"], \"formats\": [\"json\"], \"configs\": [{\"config_name\": \"swallow-math-v2-qa\", \"data_files\": [{\"split\": \"train\", \"path\": \"stage3-qa/train*\"}]}, {\"config_name\": \"swallow-math-v2-textbook\", \"data_files\": [{\"split\": \"train\", \"path\": \"stage3-textbook/train*\"}]}]}",
+      "identifiers": {
+        "arxiv": [
+          "2505.02881"
+        ],
+        "doi": []
+      },
+      "updated_at": "2025-11-06T05:11:09.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12466,22 +12556,6 @@
         "doi": []
       },
       "updated_at": "2026-01-05T16:23:33.000Z",
-      "is_external": true,
-      "verification": "api_confirmed_public_metadata"
-    },
-    {
-      "id": "hf:dataset:tokyotech-llm/swallow-math-v2",
-      "type": "dataset",
-      "title": "tokyotech-llm/swallow-math-v2",
-      "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2",
-      "description": "{\"license\": \"apache-2.0\", \"task_categories\": [\"text-generation\"], \"language\": [\"en\"], \"tags\": [\"math\"], \"pretty_name\": \"swallowmath2\", \"size_categories\": [\"10M<n<100M\"], \"modalities\": [\"Text\"], \"formats\": [\"json\"], \"configs\": [{\"config_name\": \"swallow-math-v2-qa\", \"data_files\": [{\"split\": \"train\", \"path\": \"stage3-qa/train*\"}]}, {\"config_name\": \"swallow-math-v2-textbook\", \"data_files\": [{\"split\": \"train\", \"path\": \"stage3-textbook/train*\"}]}]}",
-      "identifiers": {
-        "arxiv": [
-          "2505.02881"
-        ],
-        "doi": []
-      },
-      "updated_at": "2025-11-06T05:11:09.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12565,10 +12639,10 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/openthoughts-3/metadata.yaml",
       "type": "source_file",
       "title": "flag/openthoughts-3/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/openthoughts-3/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/openthoughts-3/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "5de6838ab0fb487f6d095e8027b26cf0555db38a",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "8c1a34604a54bf7513aa1ed0c5274e57cdb86ad8",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12576,9 +12650,9 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/openthoughts-3/etc/textify.py",
       "type": "processing_script",
       "title": "flag/openthoughts-3/etc/textify.py",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/openthoughts-3/etc/textify.py",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/openthoughts-3/etc/textify.py",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
       "blob_sha": "edc953bd4ce23a5837965606da41bd759ec7173e",
       "description": "Processing script found in the same directory; execution not verified",
       "updated_at": null
@@ -12587,9 +12661,9 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/openthoughts-3/etc/textify.slurm",
       "type": "processing_script",
       "title": "flag/openthoughts-3/etc/textify.slurm",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/openthoughts-3/etc/textify.slurm",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/openthoughts-3/etc/textify.slurm",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
       "blob_sha": "58bfadd3338c7619a07f8e47a5a903a945b0cb6e",
       "description": "Processing script found in the same directory; execution not verified",
       "updated_at": null
@@ -12598,10 +12672,10 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/agenttrove-0.0-pure/metadata.yaml",
       "type": "source_file",
       "title": "flag/agenttrove-0.0-pure/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/agenttrove-0.0-pure/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/agenttrove-0.0-pure/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "b17040de862620301200bf4fde45ae73762994f8",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "5d9f8bcd15939f5a8bff504f1a73de04602a6f31",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12609,10 +12683,10 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/agenttrove-0.0/metadata.yaml",
       "type": "source_file",
       "title": "flag/agenttrove-0.0/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/agenttrove-0.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/agenttrove-0.0/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "a589feb421d1c00cba38b530827873e47827f651",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "f208f6fd9a2ddc6c7bb4e503d3eb93739dec67e0",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12620,10 +12694,10 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/dolmino-mix-100b-1125-pure/metadata.yaml",
       "type": "source_file",
       "title": "flag/dolmino-mix-100b-1125-pure/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/dolmino-mix-100b-1125-pure/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/dolmino-mix-100b-1125-pure/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "75e16b3ffd9e70f1a10337414b6e93f5d1b7e774",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "7e7318a0872e7ed94883992de89549bfbd270bf0",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12631,10 +12705,54 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/dolmino-mix-100b-1125/metadata.yaml",
       "type": "source_file",
       "title": "flag/dolmino-mix-100b-1125/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/dolmino-mix-100b-1125/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/dolmino-mix-100b-1125/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "952e5ff914ef55cce190df62c682be437a67c0f8",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "755e5b668619759a8eea0f063ce47f0ab10b2d94",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/fineopus-filtered-0.4/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/fineopus-filtered-0.4/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/fineopus-filtered-0.4/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "ae1087a1925ca1906000094e74502fa665946d29",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/finepdfs-1.0.0/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/finepdfs-1.0.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/finepdfs-1.0.0/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "bbdd0d7ad0432f2fc68295ffa975f6ffe44e4927",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/finepdfs-edu-1.0.0/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/finepdfs-edu-1.0.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/finepdfs-edu-1.0.0/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "0d6ffa0c0b35ba819d7ded6b6d962eed594a47c8",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/finephrase-0.0.0/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/finephrase-0.0.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/finephrase-0.0.0/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "ba5c50fd50b612c65e0cbdf5fa6b4d1c35e141d0",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12642,10 +12760,65 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/fineweb2-hq-1.0.0/metadata.yaml",
       "type": "source_file",
       "title": "flag/fineweb2-hq-1.0.0/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/fineweb2-hq-1.0.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/fineweb2-hq-1.0.0/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "37158f74dee38a0613114dc2f09ecf4bc5678a1a",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "ec9e6fe3fce40fabe607e1e19c0184a425b12eed",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/finewiki-0.0.0/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/finewiki-0.0.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/finewiki-0.0.0/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "6c241815e572edd431dbf936523148a67c35f40b",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/megamath-0.0.0-pure/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/megamath-0.0.0-pure/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/megamath-0.0.0-pure/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "e8fee03005505de93d272f464091ebe43dc3ecb8",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/megamath-0.0.0/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/megamath-0.0.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/megamath-0.0.0/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "55f742c51dc154dcd89ba4110f0ba4345f05bf82",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/mixture-vitae-1.0-nuggets/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/mixture-vitae-1.0-nuggets/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/mixture-vitae-1.0-nuggets/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "8a45078656275839e480df78c73f40d7ac9eb30b",
+      "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
+      "updated_at": null
+    },
+    {
+      "id": "github_file:OpenEuroLLM/training-data-collection/flag/mixture-vitae-1.0/metadata.yaml",
+      "type": "source_file",
+      "title": "flag/mixture-vitae-1.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/mixture-vitae-1.0/metadata.yaml",
+      "repository": "OpenEuroLLM/training-data-collection",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "c21feeb85f9c5d9a627e499874963c78f9c57f8e",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12653,10 +12826,10 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/nemotron-mind-0.0/metadata.yaml",
       "type": "source_file",
       "title": "flag/nemotron-mind-0.0/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/nemotron-mind-0.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/nemotron-mind-0.0/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "073912ff448938fac8ab7c9d7b0a09f9ce9c7212",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "193e6a404038c9176f109f2591a09473d6163117",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12664,10 +12837,10 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/nemotron-pretraining-specialized-1.0/metadata.yaml",
       "type": "source_file",
       "title": "flag/nemotron-pretraining-specialized-1.0/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/nemotron-pretraining-specialized-1.0/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/nemotron-pretraining-specialized-1.0/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "2aa880a488268b5a304faec0ab31efac6d17a6a0",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "5337e08ac9d6244a21b160ce48134e160afc959a",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12675,10 +12848,10 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/nemotron-pretraining-specialized-1.1/metadata.yaml",
       "type": "source_file",
       "title": "flag/nemotron-pretraining-specialized-1.1/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/nemotron-pretraining-specialized-1.1/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/nemotron-pretraining-specialized-1.1/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "ce89d1c6758e98ad137285a6a5f9158d8cfc1013",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "a27b22578660061ad4b65b03c3b1b0974d8b7cd0",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12686,10 +12859,10 @@
       "id": "github_file:OpenEuroLLM/training-data-collection/flag/openthoughts-3-pure/metadata.yaml",
       "type": "source_file",
       "title": "flag/openthoughts-3-pure/metadata.yaml",
-      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/99f6d9cca326586b899048f6ad1761b9b3ae63a6/flag/openthoughts-3-pure/metadata.yaml",
+      "url": "https://github.com/OpenEuroLLM/training-data-collection/blob/62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e/flag/openthoughts-3-pure/metadata.yaml",
       "repository": "OpenEuroLLM/training-data-collection",
-      "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
-      "blob_sha": "b97abe52a270b3a8d8665e1f64926025f5ab9556",
+      "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
+      "blob_sha": "bf6230d518f7b89e5d5329dd3e3b2d1c8cb145eb",
       "description": "GitHub YAML manifest with explicit dataset URL; not proof of training use",
       "updated_at": null
     },
@@ -12704,6 +12877,20 @@
         "doi": []
       },
       "updated_at": "2026-05-07T14:20:40.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
+      "id": "hf:dataset:MaLA-LM/FineOPUS-Filtered-Stage4",
+      "type": "dataset",
+      "title": "MaLA-LM/FineOPUS-Filtered-Stage4",
+      "url": "https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage4",
+      "description": "{\"license\": \"odc-by\"}",
+      "identifiers": {
+        "arxiv": [],
+        "doi": []
+      },
+      "updated_at": "2026-07-19T13:04:58.000Z",
       "is_external": true,
       "verification": "api_confirmed_public_metadata"
     },
@@ -12724,6 +12911,22 @@
       "verification": "api_confirmed_public_metadata"
     },
     {
+      "id": "hf:dataset:ontocord/MixtureVitae-v1-decontaminated",
+      "type": "dataset",
+      "title": "ontocord/MixtureVitae-v1-decontaminated",
+      "url": "https://huggingface.co/datasets/ontocord/MixtureVitae-v1-decontaminated",
+      "description": "{\"License\": \"odc-by\"}",
+      "identifiers": {
+        "arxiv": [
+          "2509.25531"
+        ],
+        "doi": []
+      },
+      "updated_at": "2026-04-18T00:07:19.000Z",
+      "is_external": true,
+      "verification": "api_confirmed_public_metadata"
+    },
+    {
       "id": "hf:dataset:nvidia/Nemotron-MIND",
       "type": "dataset",
       "title": "nvidia/Nemotron-MIND",
@@ -12740,6 +12943,36 @@
       "verification": "api_confirmed_public_metadata"
     },
     {
+      "id": "openaire:od______2659::db954e5589a24cf426d63fefe0f4d7be",
+      "type": "research_product",
+      "title": "EUROPA Alignment: A Transparent, Parallel Safety Benchmark for 36 European Languages",
+      "url": "https://doi.org/10.5281/zenodo.24338447",
+      "description": "",
+      "identifiers": {
+        "arxiv": [],
+        "doi": [
+          "10.5281/zenodo.24338447"
+        ]
+      },
+      "updated_at": null,
+      "research_type": "publication"
+    },
+    {
+      "id": "openaire:od______2659::d6754d0a9251ad07a58e023341568c7d",
+      "type": "research_product",
+      "title": "EUROPA Eval: A Parallel, Inspectable Capability Benchmark for Post-Training in 36 European Languages",
+      "url": "https://doi.org/10.5281/zenodo.24339071",
+      "description": "",
+      "identifiers": {
+        "arxiv": [],
+        "doi": [
+          "10.5281/zenodo.24339071"
+        ]
+      },
+      "updated_at": null,
+      "research_type": "publication"
+    },
+    {
       "id": "openaire:doi_dedup___::c61226cdeafcfd8765ce9fdf206911d1",
       "type": "research_product",
       "title": "Deriving Scaling Laws for OpenEuroLLM Models: Learning Rate, Batch Size and Loss",
@@ -12751,6 +12984,38 @@
         ],
         "doi": [
           "10.48550/arxiv.2608.28308"
+        ]
+      },
+      "updated_at": null,
+      "research_type": "publication"
+    },
+    {
+      "id": "openaire:od______2659::728c85f885efc712a79146e12b2ef2b0",
+      "type": "research_product",
+      "title": "Deriving Scaling Laws for OpenEuroLLM Models: Learning Rate, Batch Size and Loss",
+      "url": "https://doi.org/10.48550/arxiv.2608.28308",
+      "description": "",
+      "identifiers": {
+        "arxiv": [
+          "2608.28308"
+        ],
+        "doi": [
+          "10.48550/arxiv.2608.28308"
+        ]
+      },
+      "updated_at": null,
+      "research_type": "publication"
+    },
+    {
+      "id": "openaire:od______2659::c9b518fa6051ab08837d1b084498c060",
+      "type": "research_product",
+      "title": "The Start of the Window: RoPE's Critical Dimension Predicts the Base Frequency Needed for 128K–256K Context Extension",
+      "url": "https://doi.org/10.5281/zenodo.24340637",
+      "description": "",
+      "identifiers": {
+        "arxiv": [],
+        "doi": [
+          "10.5281/zenodo.24340637"
         ]
       },
       "updated_at": null,
@@ -13759,6 +14024,23 @@
       "research_type": "publication"
     },
     {
+      "id": "openaire:doi_dedup___::8701b42f62749eba0a2f70a2f52e28e7",
+      "type": "research_product",
+      "title": "MixtureVitae: Open Web-Scale Pretraining Dataset With High Quality Instruction and Reasoning Data Built from Permissive-First Text Sources",
+      "url": "https://arxiv.org/abs/2509.25531",
+      "description": "",
+      "identifiers": {
+        "arxiv": [
+          "2509.25531"
+        ],
+        "doi": [
+          "10.48550/arxiv.2509.25531"
+        ]
+      },
+      "updated_at": null,
+      "research_type": "publication"
+    },
+    {
       "id": "openaire:doi_dedup___::963869d4219c04be056e59b80b388391",
       "type": "research_product",
       "title": "propella-1: Multi-Property Document Annotation for LLM Data Curation at Scale",
@@ -14471,6 +14753,15 @@
       "evidence_type": "url",
       "evidence": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1.1",
       "context": "ttps://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1, https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1.1 ) 300B Overall: ca. 1T (2T ? do we manage that much? eg via rephrasing?",
+      "reason": "Source mentions a specific HF resource"
+    },
+    {
+      "source": "github:OpenEuroLLM/Taskboard#297",
+      "target": "hf:dataset:ontocord/MixtureVitae-v1-decontaminated",
+      "status": "explicit_reference",
+      "evidence_type": "url",
+      "evidence": "https://huggingface.co/datasets/ontocord/MixtureVitae-v1-decontaminated",
+      "context": "3, tokenizer oellm-256k, 100B tokens i) 1.4B 100B on MV1-decontaminated (https://huggingface.co/datasets/ontocord/MixtureVitae-v1-decontaminated) ii) 1.4B 100B on current oellm-mix-web (standard, web dominant) mix iii)",
       "reason": "Source mentions a specific HF resource"
     },
     {
@@ -15212,24 +15503,6 @@
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
-      "source": "hf:dataset:allenai/Dolci-Instruct-SFT",
-      "target": "openaire:doi_dedup___::15e8a4a172234c499f7aecbe6af5a603",
-      "status": "identifier_match",
-      "evidence_type": "arxiv",
-      "evidence": "2512.13961",
-      "context": "Both public metadata records contain arxiv:2512.13961",
-      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
-    },
-    {
-      "source": "hf:dataset:Agent-Ark/Toucan-1.5M",
-      "target": "openaire:doi_dedup___::ed703a76b888369199f017a5bb7d469f",
-      "status": "identifier_match",
-      "evidence_type": "arxiv",
-      "evidence": "2510.01179",
-      "context": "Both public metadata records contain arxiv:2510.01179",
-      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
-    },
-    {
       "source": "hf:dataset:Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
       "target": "openaire:doi_dedup___::0cf39ecf056ba0d4f09fe7c7aeddaef2",
       "status": "identifier_match",
@@ -15248,6 +15521,24 @@
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
+      "source": "hf:dataset:allenai/Dolci-Instruct-SFT",
+      "target": "openaire:doi_dedup___::15e8a4a172234c499f7aecbe6af5a603",
+      "status": "identifier_match",
+      "evidence_type": "arxiv",
+      "evidence": "2512.13961",
+      "context": "Both public metadata records contain arxiv:2512.13961",
+      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
+    },
+    {
+      "source": "hf:dataset:Agent-Ark/Toucan-1.5M",
+      "target": "openaire:doi_dedup___::ed703a76b888369199f017a5bb7d469f",
+      "status": "identifier_match",
+      "evidence_type": "arxiv",
+      "evidence": "2510.01179",
+      "context": "Both public metadata records contain arxiv:2510.01179",
+      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
+    },
+    {
       "source": "hf:dataset:common-pile/stackv2_edu_filtered",
       "target": "openaire:doi_dedup___::71c317ecfa4a1627fd81a73e7e3fffa8",
       "status": "identifier_match",
@@ -15281,6 +15572,15 @@
       "evidence_type": "arxiv",
       "evidence": "2506.05209",
       "context": "Both public metadata records contain arxiv:2506.05209",
+      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
+    },
+    {
+      "source": "hf:dataset:allenai/dolma3_dolmino_mix-100B-1125",
+      "target": "openaire:doi_dedup___::15e8a4a172234c499f7aecbe6af5a603",
+      "status": "identifier_match",
+      "evidence_type": "arxiv",
+      "evidence": "2512.13961",
+      "context": "Both public metadata records contain arxiv:2512.13961",
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
@@ -15320,15 +15620,6 @@
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
-      "source": "hf:dataset:nvidia/Nemotron-CC-v2",
-      "target": "openaire:doi_dedup___::9e73395fd7477cac05491b9201cb791c",
-      "status": "identifier_match",
-      "evidence_type": "arxiv",
-      "evidence": "2508.14444",
-      "context": "Both public metadata records contain arxiv:2508.14444",
-      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
-    },
-    {
       "source": "hf:dataset:IFM/MegaMath",
       "target": "openaire:doi_dedup___::164bdcf076b7281d085cc169cb1e2423",
       "status": "identifier_match",
@@ -15338,12 +15629,21 @@
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
-      "source": "hf:dataset:nvidia/Nemotron-Math-v2",
-      "target": "openaire:doi_dedup___::28927c151ce3da8b3ba89fa98fc76d97",
+      "source": "hf:dataset:nvidia/Nemotron-CC-v2",
+      "target": "openaire:doi_dedup___::9e73395fd7477cac05491b9201cb791c",
       "status": "identifier_match",
       "evidence_type": "arxiv",
-      "evidence": "2512.15489",
-      "context": "Both public metadata records contain arxiv:2512.15489",
+      "evidence": "2508.14444",
+      "context": "Both public metadata records contain arxiv:2508.14444",
+      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
+    },
+    {
+      "source": "hf:dataset:mlfoundations/dclm-baseline-1.0",
+      "target": "openaire:doi_dedup___::fa204c6ab454ff65e99d82f522f2e466",
+      "status": "identifier_match",
+      "evidence_type": "arxiv",
+      "evidence": "2406.11794",
+      "context": "Both public metadata records contain arxiv:2406.11794",
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
@@ -15374,12 +15674,12 @@
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
-      "source": "hf:dataset:mlfoundations/dclm-baseline-1.0",
-      "target": "openaire:doi_dedup___::fa204c6ab454ff65e99d82f522f2e466",
+      "source": "hf:dataset:nvidia/Nemotron-Math-v2",
+      "target": "openaire:doi_dedup___::28927c151ce3da8b3ba89fa98fc76d97",
       "status": "identifier_match",
       "evidence_type": "arxiv",
-      "evidence": "2406.11794",
-      "context": "Both public metadata records contain arxiv:2406.11794",
+      "evidence": "2512.15489",
+      "context": "Both public metadata records contain arxiv:2512.15489",
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
@@ -15389,6 +15689,15 @@
       "evidence_type": "arxiv",
       "evidence": "2508.14444",
       "context": "Both public metadata records contain arxiv:2508.14444",
+      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
+    },
+    {
+      "source": "hf:dataset:nvidia/Nemotron-Terminal-Corpus",
+      "target": "openaire:doi_dedup___::b99668b101b196b1e7502835245735ef",
+      "status": "identifier_match",
+      "evidence_type": "arxiv",
+      "evidence": "2602.21193",
+      "context": "Both public metadata records contain arxiv:2602.21193",
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
@@ -15428,15 +15737,6 @@
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
-      "source": "hf:dataset:allenai/dolma3_dolmino_mix-100B-1125",
-      "target": "openaire:doi_dedup___::15e8a4a172234c499f7aecbe6af5a603",
-      "status": "identifier_match",
-      "evidence_type": "arxiv",
-      "evidence": "2512.13961",
-      "context": "Both public metadata records contain arxiv:2512.13961",
-      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
-    },
-    {
       "source": "hf:dataset:open-thoughts/OpenThoughts3-1.2M",
       "target": "openaire:doi_dedup___::1b1ca0f5429bec58f5ca6d7b223b79df",
       "status": "identifier_match",
@@ -15446,21 +15746,21 @@
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
-      "source": "hf:dataset:nvidia/Nemotron-Terminal-Corpus",
-      "target": "openaire:doi_dedup___::b99668b101b196b1e7502835245735ef",
-      "status": "identifier_match",
-      "evidence_type": "arxiv",
-      "evidence": "2602.21193",
-      "context": "Both public metadata records contain arxiv:2602.21193",
-      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
-    },
-    {
       "source": "hf:dataset:open-web-math/open-web-math",
       "target": "openaire:doi_dedup___::7e37ef6754b1894804cda904eb104f04",
       "status": "identifier_match",
       "evidence_type": "arxiv",
       "evidence": "2310.06786",
       "context": "Both public metadata records contain arxiv:2310.06786",
+      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
+    },
+    {
+      "source": "hf:dataset:tokyotech-llm/swallow-math-v2",
+      "target": "openaire:doi_dedup___::68973b60f637bc921d90c268ddcfbb35",
+      "status": "identifier_match",
+      "evidence_type": "arxiv",
+      "evidence": "2505.02881",
+      "context": "Both public metadata records contain arxiv:2505.02881",
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
@@ -15488,15 +15788,6 @@
       "evidence_type": "arxiv",
       "evidence": "2512.13961",
       "context": "Both public metadata records contain arxiv:2512.13961",
-      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
-    },
-    {
-      "source": "hf:dataset:tokyotech-llm/swallow-math-v2",
-      "target": "openaire:doi_dedup___::68973b60f637bc921d90c268ddcfbb35",
-      "status": "identifier_match",
-      "evidence_type": "arxiv",
-      "evidence": "2505.02881",
-      "context": "Both public metadata records contain arxiv:2505.02881",
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
@@ -15533,6 +15824,15 @@
       "evidence_type": "arxiv",
       "evidence": "2502.10361",
       "context": "Both public metadata records contain arxiv:2502.10361",
+      "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
+    },
+    {
+      "source": "hf:dataset:ontocord/MixtureVitae-v1-decontaminated",
+      "target": "openaire:doi_dedup___::8701b42f62749eba0a2f70a2f52e28e7",
+      "status": "identifier_match",
+      "evidence_type": "arxiv",
+      "evidence": "2509.25531",
+      "context": "Both public metadata records contain arxiv:2509.25531",
       "reason": "Shared persistent scholarly ID; not proof of usage, endorsement, or scientific dependence"
     },
     {
@@ -16278,6 +16578,42 @@
       "reason": "Source card declares a resource; independent lineage verification not performed"
     },
     {
+      "source": "hf:model:openeurollm/prelude-dpo-ablation-all-data",
+      "target": "hf:model:openeurollm/prelude-sft-ablation-all-data",
+      "status": "declared_metadata",
+      "evidence_type": "base_model",
+      "evidence": "openeurollm/prelude-sft-ablation-all-data",
+      "context": "Hugging Face model-card field base_model: openeurollm/prelude-sft-ablation-all-data",
+      "reason": "Source card declares a resource; independent lineage verification not performed"
+    },
+    {
+      "source": "hf:model:openeurollm/prelude-dpo-ablation-minus-dolci-think",
+      "target": "hf:model:openeurollm/prelude-sft-ablation-minus-dolci-think",
+      "status": "declared_metadata",
+      "evidence_type": "base_model",
+      "evidence": "openeurollm/prelude-sft-ablation-minus-dolci-think",
+      "context": "Hugging Face model-card field base_model: openeurollm/prelude-sft-ablation-minus-dolci-think",
+      "reason": "Source card declares a resource; independent lineage verification not performed"
+    },
+    {
+      "source": "hf:model:openeurollm/prelude-dpo-ablation-minus-dolci-instruct",
+      "target": "hf:model:openeurollm/prelude-sft-ablation-minus-dolci-instruct",
+      "status": "declared_metadata",
+      "evidence_type": "base_model",
+      "evidence": "openeurollm/prelude-sft-ablation-minus-dolci-instruct",
+      "context": "Hugging Face model-card field base_model: openeurollm/prelude-sft-ablation-minus-dolci-instruct",
+      "reason": "Source card declares a resource; independent lineage verification not performed"
+    },
+    {
+      "source": "hf:model:openeurollm/prelude-dpo-ablation-minus-dolci-instruct-antidegen",
+      "target": "hf:model:openeurollm/prelude-sft-ablation-minus-dolci-instruct",
+      "status": "declared_metadata",
+      "evidence_type": "base_model",
+      "evidence": "openeurollm/prelude-sft-ablation-minus-dolci-instruct",
+      "context": "Hugging Face model-card field base_model: openeurollm/prelude-sft-ablation-minus-dolci-instruct",
+      "reason": "Source card declares a resource; independent lineage verification not performed"
+    },
+    {
       "source": "github_file:OpenEuroLLM/training-data-collection/flag/openthoughts-3/metadata.yaml",
       "target": "hf:dataset:open-thoughts/OpenThoughts3-1.2M",
       "status": "declared_source_file",
@@ -16333,6 +16669,50 @@
       "target_verification": "indexed"
     },
     {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/fineopus-filtered-0.4/metadata.yaml",
+      "target": "hf:dataset:MaLA-LM/FineOPUS-Filtered-Stage4",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage4",
+      "context": "huggingface: https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage4",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "verified_public"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/finepdfs-1.0.0/metadata.yaml",
+      "target": "hf:dataset:HuggingFaceFW/finepdfs",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs",
+      "context": "huggingface: https://huggingface.co/datasets/HuggingFaceFW/finepdfs",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "indexed"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/finepdfs-edu-1.0.0/metadata.yaml",
+      "target": "hf:dataset:HuggingFaceFW/finepdfs-edu",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs-edu",
+      "context": "huggingface: https://huggingface.co/datasets/HuggingFaceFW/finepdfs-edu",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "indexed"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/finephrase-0.0.0/metadata.yaml",
+      "target": "hf:dataset:HuggingFaceFW/finephrase",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/HuggingFaceFW/finephrase",
+      "context": "huggingface: https://huggingface.co/datasets/HuggingFaceFW/finephrase",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "indexed"
+    },
+    {
       "source": "github_file:OpenEuroLLM/training-data-collection/flag/fineweb2-hq-1.0.0/metadata.yaml",
       "target": "hf:dataset:epfml/FineWeb2-HQ",
       "status": "declared_source_file",
@@ -16340,6 +16720,61 @@
       "evidence_type": "dataset_url",
       "evidence": "https://huggingface.co/datasets/epfml/FineWeb2-HQ",
       "context": "huggingface: https://huggingface.co/datasets/epfml/FineWeb2-HQ",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "verified_public"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/finewiki-0.0.0/metadata.yaml",
+      "target": "hf:dataset:HuggingFaceFW/finewiki",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/HuggingFaceFW/finewiki",
+      "context": "huggingface: https://huggingface.co/datasets/HuggingFaceFW/finewiki",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "indexed"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/megamath-0.0.0-pure/metadata.yaml",
+      "target": "hf:dataset:IFM/MegaMath",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/IFM/MegaMath",
+      "context": "huggingface: https://huggingface.co/datasets/IFM/MegaMath",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "indexed"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/megamath-0.0.0/metadata.yaml",
+      "target": "hf:dataset:IFM/MegaMath",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/IFM/MegaMath",
+      "context": "huggingface: https://huggingface.co/datasets/IFM/MegaMath",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "indexed"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/mixture-vitae-1.0-nuggets/metadata.yaml",
+      "target": "hf:dataset:ontocord/MixtureVitae-v1-decontaminated",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/ontocord/MixtureVitae-v1-decontaminated",
+      "context": "huggingface: https://huggingface.co/datasets/ontocord/MixtureVitae-v1-decontaminated",
+      "reason": "Dataset URL declared in versioned source code; not proof of model training",
+      "target_verification": "verified_public"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/mixture-vitae-1.0/metadata.yaml",
+      "target": "hf:dataset:ontocord/MixtureVitae-v1-decontaminated",
+      "status": "declared_source_file",
+      "relationship": "declares_dataset",
+      "evidence_type": "dataset_url",
+      "evidence": "https://huggingface.co/datasets/ontocord/MixtureVitae-v1-decontaminated",
+      "context": "huggingface: https://huggingface.co/datasets/ontocord/MixtureVitae-v1-decontaminated",
       "reason": "Dataset URL declared in versioned source code; not proof of model training",
       "target_verification": "verified_public"
     },
@@ -19155,10 +19590,10 @@
   ],
   "github_code_scan": {
     "repository": "OpenEuroLLM/training-data-collection",
-    "commit_sha": "99f6d9cca326586b899048f6ad1761b9b3ae63a6",
+    "commit_sha": "62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e",
     "candidate_manifests": 40,
     "selected_manifests": 32,
-    "manifests_with_dataset_url": 10,
+    "manifests_with_dataset_url": 19,
     "sample_limited": true,
     "skipped_oversized": 0
   },
@@ -19194,10 +19629,64 @@
       "canonical_id": "allenai/dolma3_dolmino_mix-100B-1125"
     },
     {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/fineopus-filtered-0.4/metadata.yaml",
+      "declared_id": "MaLA-LM/FineOPUS-Filtered-Stage4",
+      "status": "verified_public",
+      "canonical_id": "MaLA-LM/FineOPUS-Filtered-Stage4"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/finepdfs-1.0.0/metadata.yaml",
+      "declared_id": "HuggingFaceFW/finepdfs",
+      "status": "indexed",
+      "canonical_id": "HuggingFaceFW/finepdfs"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/finepdfs-edu-1.0.0/metadata.yaml",
+      "declared_id": "HuggingFaceFW/finepdfs-edu",
+      "status": "indexed",
+      "canonical_id": "HuggingFaceFW/finepdfs-edu"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/finephrase-0.0.0/metadata.yaml",
+      "declared_id": "HuggingFaceFW/finephrase",
+      "status": "indexed",
+      "canonical_id": "HuggingFaceFW/finephrase"
+    },
+    {
       "source": "github_file:OpenEuroLLM/training-data-collection/flag/fineweb2-hq-1.0.0/metadata.yaml",
       "declared_id": "epfml/FineWeb2-HQ",
       "status": "verified_public",
       "canonical_id": "epfml/FineWeb2-HQ"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/finewiki-0.0.0/metadata.yaml",
+      "declared_id": "HuggingFaceFW/finewiki",
+      "status": "indexed",
+      "canonical_id": "HuggingFaceFW/finewiki"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/megamath-0.0.0-pure/metadata.yaml",
+      "declared_id": "IFM/MegaMath",
+      "status": "indexed",
+      "canonical_id": "IFM/MegaMath"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/megamath-0.0.0/metadata.yaml",
+      "declared_id": "IFM/MegaMath",
+      "status": "indexed",
+      "canonical_id": "IFM/MegaMath"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/mixture-vitae-1.0-nuggets/metadata.yaml",
+      "declared_id": "ontocord/MixtureVitae-v1-decontaminated",
+      "status": "verified_public",
+      "canonical_id": "ontocord/MixtureVitae-v1-decontaminated"
+    },
+    {
+      "source": "github_file:OpenEuroLLM/training-data-collection/flag/mixture-vitae-1.0/metadata.yaml",
+      "declared_id": "ontocord/MixtureVitae-v1-decontaminated",
+      "status": "verified_public",
+      "canonical_id": "ontocord/MixtureVitae-v1-decontaminated"
     },
     {
       "source": "github_file:OpenEuroLLM/training-data-collection/flag/nemotron-mind-0.0/metadata.yaml",
@@ -19408,20 +19897,20 @@
     "fetched_comments": 19
   },
   "errors": {},
-  "openaire_search_total": 9,
+  "openaire_search_total": 13,
   "quality": {
     "duplicate_node_ids": 0,
     "duplicate_edge_pairs": 0,
     "edges_with_missing_endpoints": 0,
     "github_open_issues": 224,
     "github_closed_issues": 287,
-    "github_open_prs": 15,
+    "github_open_prs": 16,
     "github_closed_prs": 183,
-    "missing_update_timestamps": 87
+    "missing_update_timestamps": 101
   },
   "citation_coverage": {
-    "referenced_unique_arxiv_ids": 66,
-    "resolved_unique_arxiv_ids": 66,
+    "referenced_unique_arxiv_ids": 67,
+    "resolved_unique_arxiv_ids": 67,
     "unresolved_arxiv_ids": [],
     "by_source_type": {
       "issue": {
@@ -19430,19 +19919,19 @@
         "linked_to_openaire": 21
       },
       "pull_request": {
-        "records": 198,
+        "records": 199,
         "with_identifier": 2,
         "linked_to_openaire": 2
       },
       "model": {
-        "records": 121,
+        "records": 125,
         "with_identifier": 14,
         "linked_to_openaire": 14
       },
       "dataset": {
-        "records": 82,
-        "with_identifier": 32,
-        "linked_to_openaire": 32
+        "records": 85,
+        "with_identifier": 33,
+        "linked_to_openaire": 33
       }
     },
     "publications_bridging_github_and_hf": 3
