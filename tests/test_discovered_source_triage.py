@@ -102,3 +102,48 @@ class DiscoveredSourceTriageTests(unittest.TestCase):
         self.assertEqual(result["issue_repositories"], [])
         self.assertEqual(result["filter_counts"]["technical_signals"], 2)
         build.assert_not_called()
+
+
+class ActionableShortlistTests(unittest.TestCase):
+    def task(self, number, **overrides):
+        row = {"repository": "Known/seed", "issue_url": f"https://github.com/Known/seed/issues/{number}",
+               "state": {"status": "new", "reason": "unassigned"},
+               "score": number, "labels": ["help wanted"], "evidence_terms": ["steps to reproduce"]}
+        return {**row, **overrides}
+
+    def meta(self, **overrides):
+        return [{"repo": "known/seed", "affiliation_status": "curated_owner_context_only",
+                 "license_hint": True, "license_spdx": "MIT", **overrides}]
+
+    def test_limit_and_deterministic_order(self):
+        from discovered_source_triage import actionable_shortlist
+        result = actionable_shortlist([self.task(n) for n in range(1, 6)], self.meta(), {})
+        self.assertEqual(len(result["recommendations"]), 3)
+        self.assertEqual([x["score"] for x in result["recommendations"]], [5, 4, 3])
+        self.assertTrue(all(x["status"] == "ask_first" for x in result["recommendations"]))
+
+    def test_abstain_without_invitation_evidence_or_affiliation(self):
+        from discovered_source_triage import actionable_shortlist
+        for task, meta in [(self.task(1, labels=[]), self.meta()),
+                           (self.task(2, evidence_terms=[]), self.meta()),
+                           (self.task(3), self.meta(affiliation_status="unknown")),
+                           (self.task(4), self.meta(license_hint=False))]:
+            result = actionable_shortlist([task], meta, {})
+            self.assertEqual(result["recommendations"], [])
+            self.assertEqual(result["dispositions"][0]["status"], "abstain")
+
+    def test_existing_implementation_and_pr_not_recommended(self):
+        from discovered_source_triage import actionable_shortlist
+        records = [self.task(733, state={"status": "needs_review", "reason": "implementation_offer_requires_coordination"}),
+                   self.task(1037, state={"status": "in_progress", "reason": "open_cross_referenced_pr_not_proof_of_fix"})]
+        result = actionable_shortlist(records, self.meta(), {})
+        self.assertEqual(result["recommendations"], [])
+        self.assertEqual([x["status"] for x in result["dispositions"]], ["ask_first", "already_in_progress"])
+
+    def test_shared_reference_is_not_a_confirmed_dependency(self):
+        from discovered_source_triage import actionable_shortlist
+        leverage = {"candidates": [{"component": "https://github.com/known/seed",
+                                    "distinct_source_owners": 2, "references": [{"source_url": "https://github.com/example/repo"}]}]}
+        result = actionable_shortlist([self.task(1)], self.meta(), leverage)
+        self.assertEqual(result["recommendations"][0]["shared_reference_owners"], 2)
+        self.assertEqual(result["recommendations"][0]["status"], "ask_first")
