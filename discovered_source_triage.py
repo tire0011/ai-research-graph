@@ -49,7 +49,7 @@ def actionable_shortlist(records, metadata, leverage, *, limit=3):
         blockers = []
         if state != "new":
             blockers.append(reason)
-        if meta.get("affiliation_status") != "curated_owner_context_only":
+        if meta.get("affiliation_status") not in {"curated_owner_context_only", "reviewed_owner_context_only"}:
             blockers.append("European relevance requires independent verification")
         if not meta.get("license_hint"):
             blockers.append("License unknown")
@@ -98,6 +98,8 @@ def analyze(config, snapshot, fetch=get_json, *, previous=None, now=None):
     for source in config["repositories"]:
         anchors[source_owner(source["repo"])].append(
             {"source": "https://github.com/" + source["repo"], "region": source["region"]})
+    reviewed_owners = {name.casefold(): url for name, url in config.get("discovery_owner_evidence", {}).items()
+                       if isinstance(url, str) and url.casefold() == "https://github.com/" + name.casefold()}
     urls = {}
     for item in snapshot["candidates"]:
         key = canonical(item["url"])
