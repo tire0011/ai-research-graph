@@ -147,3 +147,30 @@ class ActionableShortlistTests(unittest.TestCase):
         result = actionable_shortlist([self.task(1)], self.meta(), leverage)
         self.assertEqual(result["recommendations"][0]["shared_reference_owners"], 2)
         self.assertEqual(result["recommendations"][0]["status"], "ask_first")
+
+
+class ImplementationOfferTests(unittest.TestCase):
+    def test_evalport_proposer_offer_requires_coordination(self):
+        from opportunity_state import classify
+        url = "https://github.com/Aleph-Alpha-Research/eval-framework/issues/733"
+        issue = {"html_url": url, "state": "open", "user": {"login": "proposer"},
+                 "body": "Can put up a draft PR with real e2e output.", "assignees": []}
+        result = classify(issue, [], [], actor="tester")
+        self.assertEqual(result["reason"], "implementation_offer_requires_coordination")
+
+    def test_offer_in_comment_and_existing_pr(self):
+        from opportunity_state import classify
+        url = "https://github.com/Aleph-Alpha-Research/eval-framework/issues/1037"
+        issue = {"html_url": url, "state": "open", "user": {"login": "proposer"},
+                 "body": "Regression in standard error.", "assignees": []}
+        comment = {"body": "I can submit a patch.", "user": {"login": "other"},
+                   "html_url": url + "#issuecomment-1"}
+        self.assertEqual(classify(issue, [comment], [], actor="tester")["status"], "needs_review")
+        self.assertEqual(classify(issue, [comment], [{"url": "https://github.com/Aleph-Alpha-Research/eval-framework/pull/1177",
+                                                      "state": "open", "author": "other"}], actor="tester")["status"], "in_progress")
+
+    def test_request_is_not_offer(self):
+        from opportunity_state import classify
+        issue = {"html_url": "https://github.com/example/repo/issues/1", "state": "open",
+                 "user": {"login": "proposer"}, "body": "Could someone submit a PR?", "assignees": []}
+        self.assertEqual(classify(issue, [], [], actor="tester")["status"], "new")
