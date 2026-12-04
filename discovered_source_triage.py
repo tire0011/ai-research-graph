@@ -33,6 +33,61 @@ def source_owner(repo):
     return repo.split("/")[0].casefold()
 
 
+def actionable_shortlist(records, metadata, leverage, *, limit=3):
+    """Rank evidence-backed review leads, never automatically approve implementation."""
+    if not 1 <= limit <= 3:
+        raise ValueError("Invalid actionable shortlist limit")
+    by_repo = {r["repo"].casefold(): r for r in metadata if "repo" in r}
+    shared = {c["component"].casefold(): c for c in leverage.get("candidates", [])}
+    candidates, dispositions = [], []
+    for task in records:
+        meta = by_repo.get(task["repository"].casefold(), {})
+        state = task["state"]["status"]
+        reason = task["state"]["reason"]
+        labels = {x.casefold() for x in task.get("labels", [])}
+        license_id = meta.get("license_spdx")
+        blockers = []
+        if state != "new":
+            blockers.append(reason)
+        if meta.get("affiliation_status") != "curated_owner_context_only":
+            blockers.append("European relevance requires independent verification")
+        if not meta.get("license_hint"):
+            blockers.append("License unknown")
+        if not task.get("evidence_terms"):
+            blockers.append("No explicit reproduction or acceptance-criteria signal")
+        if not labels & VOLUNTEER_LABELS:
+            blockers.append("No public invitation label; maintainer interest unknown")
+        if blockers:
+            status = ("already_in_progress" if state == "in_progress" else
+                      "ask_first" if reason == "implementation_offer_requires_coordination" else "abstain")
+            dispositions.append({"issue_url": task["issue_url"], "status": status,
+                                 "blockers": blockers})
+            continue
+        component = shared.get(("https://github.com/" + task["repository"]).casefold())
+        leverage_count = component["distinct_source_owners"] if component else 0
+        candidates.append({**task, "status": "ask_first",
+                           "affiliation_status": meta["affiliation_status"],
+                           "license_spdx": license_id,
+                           "repository_evidence_url": meta.get("source_url"),
+                           "shared_reference_owners": leverage_count,
+                           "shared_reference_evidence": component["references"] if component else [],
+                           "proposed_contribution": "Reproduce the reported requirement with a minimal regression fixture; propose a scoped change only after confirmation.",
+                           "verification_steps": ["Inspect pinned source and existing tests",
+                                                  "Reproduce on CPU if feasible and verify the regression",
+                                                  "Check current PRs, license compatibility and maintainer interest"],
+                           "effort_band": "unknown until reproduction",
+                           "blockers": ["No independent reproduction, verified European affiliation or maintainer approval yet"],
+                           "action": "Validate first; do not claim or implement automatically.",
+                           "invitation_labels": sorted(labels & VOLUNTEER_LABELS)})
+    candidates.sort(key=lambda c: (-c["shared_reference_owners"], -len(c["evidence_terms"]),
+                                   -c["score"], c["issue_url"]))
+    return {"schema": 1, "recommendations": candidates[:limit], "dispositions": dispositions,
+            "eligible_count": len(candidates), "reviewed_count": len(records),
+            "limitations": ["Signals are not evidence of a defect or measured impact.",
+                            "Shared references are not proven reuse.",
+                            "CPU feasibility and effort remain unknown until reproduction."]}
+
+
 def analyze(config, snapshot, fetch=get_json, *, previous=None, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat()
@@ -181,6 +236,12 @@ def analyze(config, snapshot, fetch=get_json, *, previous=None, now=None):
         errors.extend({"stage": "leverage_collection", **x} for x in collection["errors"])
     leverage_input = {**snapshot, "verified_references": snapshot.get("verified_references", []) +
                       (collection["archive_edges"] if collection else [])}
+    leverage = rank_leverage(config, leverage_input)
+    actionable = None
+    if config.get("actionable_discovery"):
+        actionable = actionable_shortlist(issue_result["all_reviewed"] if issue_result else [],
+                                          metadata, leverage)
+        tasks = actionable["recommendations"]
     web = snapshot.get("web_discovery") or {}
     return {"schema": 1, "retrieved_at": stamp, "snapshot_retrieved_at": snapshot.get("retrieved_at"),
             "pool_size": len(urls), "selected": selected, "last_attempt": history,
@@ -190,7 +251,7 @@ def analyze(config, snapshot, fetch=get_json, *, previous=None, now=None):
                 "unknown_license_among_topical": sum(not r["license_hint"] for r in topical)}, "issue_repositories": [r["repo"] for r in issue_sources],
             "issue_review": issue_result, "tasks": tasks, "topic_hypotheses": pairs[:5],
             "suppressed_contact_hypotheses": suppressed_pairs, "collaboration_review": collaboration,
-            "technical_leverage": rank_leverage(config, leverage_input),
+            "technical_leverage": leverage, "actionable_discovery": actionable,
             "leverage_collection": collection,
             "adapter_review": web.get("adapter_proposals", []), "errors": errors,
             "limitations": ["Repository descriptions and topics are lexical signals, not scientific assessment.",
@@ -207,12 +268,23 @@ def markdown(result):
              "", "## Selection diagnostics"]
     lines += [f"- {key}: {value}" for key, value in result["filter_counts"].items()]
     lines += [f"- Issue review: {len(result['issue_repositories'])} repositories"]
-    lines += ["", "## Up to five engineering tasks (review only)"]
+    lines += ["", "## Engineering task shortlist (review only)"]
     for task in result["tasks"]:
         lines += [f"- {task['issue_url']} — {task['title']}",
                   f"  - Affiliation: {task['affiliation_status']}; invitation labels: {', '.join(task['invitation_labels']) or 'unknown'}.",
                   f"  - License metadata: {task['license_spdx'] or 'unknown'}; reuse requires license review.",
                   f"  - {task['action']}"]
+    if result.get("actionable_discovery") is not None:
+        review = result["actionable_discovery"]
+        lines += ["", "### Actionability evidence"]
+        for task in review["recommendations"]:
+            lines += [f"- {task['issue_url']}: {task['proposed_contribution']}",
+                      f"  - Effort: {task['effort_band']}; shared reference owners: {task['shared_reference_owners']}",
+                      "  - Verification: " + "; ".join(task["verification_steps"]),
+                      "  - Blockers: " + "; ".join(task["blockers"])]
+        for row in review["dispositions"]:
+            lines.append(f"- {row['issue_url']} — {row['status']}: " + "; ".join(row["blockers"]))
+        lines.extend("- " + item for item in review["limitations"])
     if not result["tasks"]:
         lines.append("No task surfaced in this bounded review; absence is not evidence of no opportunities.")
     lines += ["", "## Up to five topical hypotheses (not collaboration claims)"]
