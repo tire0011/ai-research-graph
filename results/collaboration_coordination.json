@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "status": "public_evidence_only",
-  "generated_at_utc": "2026-12-02T03:09:19.658156+00:00",
-  "source_matcher_run": "2026-12-02T03:08:22.197986+00:00",
-  "source_items_rechecked": 27,
-  "pairs_checked": 23,
+  "generated_at_utc": "2026-12-08T18:51:02.639356+00:00",
+  "source_matcher_run": "2026-12-08T18:50:18.698284+00:00",
+  "source_items_rechecked": 28,
+  "pairs_checked": 25,
   "comments_read": 148,
   "counts": {
     "direct_task_link": 0,
     "shared_public_participants": 10,
     "same_repository_mentioned": 2,
-    "no_direct_public_link_observed": 11
+    "no_direct_public_link_observed": 13
   },
   "pairs": [
     {
@@ -400,6 +400,21 @@
       "requires_human_review": true
     },
     {
+      "id": "match:github:OpenEuroLLM/Taskboard#465->github:LAION-AI/CLIP_benchmark#19",
+      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/465",
+      "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/19",
+      "technical_terms": [
+        "tokenizer"
+      ],
+      "public_coordination_signal": "no_direct_public_link_observed",
+      "shared_people": [],
+      "references": [],
+      "comments_source": 0,
+      "comments_target": 0,
+      "new_collaboration_confirmed": false,
+      "requires_human_review": true
+    },
+    {
       "id": "match:github:OpenEuroLLM/Taskboard#188->github:LAION-AI/CLIP_benchmark#148",
       "source": "https://github.com/OpenEuroLLM/Taskboard/issues/188",
       "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/148",
@@ -743,6 +758,21 @@
       "references": [],
       "comments_source": 2,
       "comments_target": 9,
+      "new_collaboration_confirmed": false,
+      "requires_human_review": true
+    },
+    {
+      "id": "match:github:OpenEuroLLM/Taskboard#465->github:LAION-AI/CLIP_benchmark#148",
+      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/465",
+      "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/148",
+      "technical_terms": [
+        "tokenizer"
+      ],
+      "public_coordination_signal": "no_direct_public_link_observed",
+      "shared_people": [],
+      "references": [],
+      "comments_source": 0,
+      "comments_target": 6,
       "new_collaboration_confirmed": false,
       "requires_human_review": true
     }
