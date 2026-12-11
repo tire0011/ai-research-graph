@@ -1,14 +1,14 @@
 # Two-hop research evidence: graph versus source-following
 
-Snapshot: `2026-12-11T11:09:51.714236+00:00`. Checked: **20/20** case sources; original GitHub task bodies verified: **40**. Status: `completed`.
+Snapshot: `2026-12-11T11:16:24.085901+00:00`. Checked: **20/20** case sources; original GitHub task bodies verified: **40**. Status: `completed`.
 
 ## Exact evidence paths
 
 | Cohort | Cases | Explicit 2-hop paths | Graph correct | Follow-source correct | Graph ms | Follow-source ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 20 | 16 | 20/20 | 20/20 | 0.0171 | 12.0118 |
-| positive | 9 | 16 | 9/9 | 9/9 | 0.0179 | 33.4233 |
-| negative | 11 | 0 | 11/11 | 11/11 | 0.0166 | 4.0906 |
+| all | 20 | 16 | 20/20 | 20/20 | 0.031 | 18.6626 |
+| positive | 9 | 16 | 9/9 | 9/9 | 0.0308 | 46.2829 |
+| negative | 11 | 0 | 11/11 | 11/11 | 0.0312 | 5.8959 |
 
 Lookup times are in-memory medians after snapshot collection and graph construction. They exclude original source fetches, index construction, parsing at ingestion, human research and review time; do **not** treat them as an end-to-end speedup.
 
