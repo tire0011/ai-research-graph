@@ -343,8 +343,8 @@
       "source": "https://cordis.europa.eu/project/id/101070350",
       "target": "https://hplt-project.org/",
       "relationship": "identifies_project",
-      "source_url": "https://hplt-project.org/tools-and-pipelines",
-      "assertion": "The HPLT project site presents the software and pipelines produced by the project under the same name.",
+      "source_url": "https://hplt-project.org/",
+      "assertion": "The HPLT project site explicitly names grant agreement 101070350.",
       "checked_on": "2026-12-11"
     },
     {
@@ -513,6 +513,14 @@
       "relationship": "lists_project_repository",
       "source_url": "https://gcos.ai/projects",
       "assertion": "GC.OS links this repository in its organization profile or public projects list.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://github.com/hplt-project/OpusCleaner/issues/164",
+      "target": "https://github.com/hplt-project/OpusCleaner/blob/main/opuscleaner/filters/clean_common.py",
+      "relationship": "implementation_intent_discussed",
+      "source_url": "https://github.com/hplt-project/OpusCleaner/issues/164#issuecomment-2841552281",
+      "assertion": "A project contributor says unanchored patterns were likely intentional for removing obvious noise. Clarify desired behavior before proposing a patch.",
       "checked_on": "2026-12-11"
     }
   ]
