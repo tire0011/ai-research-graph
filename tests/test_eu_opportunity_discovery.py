@@ -173,6 +173,29 @@ class CrossProjectTests(unittest.TestCase):
         self.assertEqual(c["state"]["status"], "needs_review")
         self.assertTrue(result["errors"])
 
+    def test_linked_pr_budget_abstains_without_failing_the_run(self):
+        from opportunity_state import MAX_LINKED_PRS
+
+        gh = GitHubFixture()
+        repo = "kyutai-labs/moshi"
+        issue_url = f"https://github.com/{repo}/issues/1"
+
+        def busy_issue(url):
+            if f"/repos/{repo}/issues/1/timeline?" in url:
+                return [{"event": "cross-referenced", "source": {"issue": {"pull_request": {
+                    "url": f"https://api.github.com/repos/{repo}/pulls/{number}"
+                }}}} for number in range(1, MAX_LINKED_PRS + 2)]
+            return gh(url)
+
+        result = d.build(registry(), busy_issue)
+        issue = next(row for row in result["all_reviewed"] if row["issue_url"] == issue_url)
+        self.assertEqual(issue["state"]["status"], "needs_review")
+        self.assertEqual(issue["state"]["reason"], "linked_pr_review_budget_exceeded")
+        self.assertFalse(result["errors"])
+        self.assertEqual(result["fully_checked"], result["candidate_count"] - 1)
+        self.assertNotIn(issue, result["new_top5"])
+        self.assertIn(issue_url, d.markdown(result))
+
     def test_missing_pr_context_never_returns_new(self):
         gh = GitHubFixture()
         gh.fail_timeline = True
