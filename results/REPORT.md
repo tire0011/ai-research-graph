@@ -1,13 +1,13 @@
 # OpenEuroLLM research graph – exploratory snapshot
 
-Collected: `2026-12-04T20:55:19.846913+00:00` (UTC). Source: public APIs, read-only.
+Collected: `2026-12-11T11:09:51.714236+00:00` (UTC). Source: public APIs, read-only.
 
 ## Coverage
 
-- issue: **511** records
-- pull_request: **199** records
-- model: **125** records
-- dataset: **85** records
+- issue: **515** records
+- pull_request: **203** records
+- model: **142** records
+- dataset: **86** records
 - research_product: **79** records
 - source_file: **19** records
 - processing_script: **2** records
@@ -15,25 +15,25 @@ Collected: `2026-12-04T20:55:19.846913+00:00` (UTC). Source: public APIs, read-o
 - Of HF models/datasets, publicly verified one-hop targets outside the initial inventory: **41**
 - OpenAIRE keyword-search total (not project coverage): **13**
 
-- GitHub open issues / closed issues: **224 / 287**
-- GitHub open PRs / closed PRs: **16 / 183**
+- GitHub open issues / closed issues: **219 / 296**
+- GitHub open PRs / closed PRs: **19 / 184**
 
 ## Evidenced relationships
 
-- Explicit URL/ID mentions (not semantic proof): **43**
+- Explicit URL/ID mentions (not semantic proof): **45**
 - Name-only candidates, NOT confirmed: **7**
 - Shared scholarly identifiers (arXiv/DOI): **95**
-- HF model-card declarations to indexed/verified targets: **85**
+- HF model-card declarations to indexed/verified targets: **89**
 
 - GitHub YAML manifest declarations to indexed/verified datasets: **19**
 - Processing script paths co-located with those manifests: **2**
 
 - Concrete W&B run URLs in GitHub tasks (source links only): **1**
 
-- Literal GitHub issue/PR cross-references to indexed tasks: **164**
-- GitHub issue/PR references without an indexed target: **22**
+- Literal GitHub issue/PR cross-references to indexed tasks: **167**
+- GitHub issue/PR references without an indexed target: **26**
 
-- Public comments on selected issues, individually source-hashed: **19**
+- Public comments on selected issues, individually source-hashed: **20**
 - Explicitly author-declared task dependencies: **5**
 - Commenter-reported OOM failure statements: **1**
 
@@ -71,6 +71,8 @@ GitHub task links are **textual mentions only**; they do not prove a dependency,
 | [#142](https://github.com/OpenEuroLLM/Taskboard/issues/142) | [openeurollm/datamix-2b-90-10](https://huggingface.co/openeurollm/datamix-2b-90-10) | url | `https://huggingface.co/openeurollm/datamix-2b-90-10` |
 | [#142](https://github.com/OpenEuroLLM/Taskboard/issues/142) | [openeurollm/datamix-2b-80-20](https://huggingface.co/openeurollm/datamix-2b-80-20) | url | `https://huggingface.co/openeurollm/datamix-2b-80-20` |
 | [#142](https://github.com/OpenEuroLLM/Taskboard/issues/142) | [openeurollm/datamix-2b-en](https://huggingface.co/openeurollm/datamix-2b-en) | url | `https://huggingface.co/openeurollm/datamix-2b-en` |
+| [#185](https://github.com/OpenEuroLLM/oellm-eval/pull/185) | [openeurollm/multilingual-lingsoft-fluency-benchmark](https://huggingface.co/datasets/openeurollm/multilingual-lingsoft-fluency-benchmark) | url | `https://huggingface.co/datasets/openeurollm/multilingual-lingsoft-fluency-benchmark` |
+| [#182](https://github.com/OpenEuroLLM/oellm-eval/issues/182) | [openeurollm/prelude-base](https://huggingface.co/openeurollm/prelude-base) | repository_id | `openeurollm/prelude-base` |
 | [#163](https://github.com/OpenEuroLLM/oellm-eval/issues/163) | [openeurollm/prelude-base-eval-scores](https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores) | url | `https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores` |
 | [#161](https://github.com/OpenEuroLLM/oellm-eval/pull/161) | [openeurollm/datamix-2b-80-20](https://huggingface.co/openeurollm/datamix-2b-80-20) | repository_id | `openeurollm/datamix-2b-80-20` |
 | [#158](https://github.com/OpenEuroLLM/oellm-eval/pull/158) | [openeurollm/datamix-2b-80-20](https://huggingface.co/openeurollm/datamix-2b-80-20) | repository_id | `openeurollm/datamix-2b-80-20` |
@@ -89,8 +91,6 @@ GitHub task links are **textual mentions only**; they do not prove a dependency,
 | [#232](https://github.com/OpenEuroLLM/Taskboard/issues/232) | [openeurollm/OLMo-3-7B-Instruct-SFT](https://huggingface.co/openeurollm/OLMo-3-7B-Instruct-SFT) | name_only | `Olmo-3-7B-Instruct-SFT` |
 | [#186](https://github.com/OpenEuroLLM/Taskboard/issues/186) | [openeurollm/OLMo-3-7B-Instruct-SFT](https://huggingface.co/openeurollm/OLMo-3-7B-Instruct-SFT) | name_only | `OLMo-3-7B-Instruct-SFT` |
 | [#175](https://github.com/OpenEuroLLM/oellm-eval/pull/175) | [openeurollm/datamix-2b-80-20](https://huggingface.co/openeurollm/datamix-2b-80-20) | name_only | `datamix-2b-80-20` |
-| [#175](https://github.com/OpenEuroLLM/oellm-eval/pull/175) | [openeurollm/datamix-flag-top_level-1.7b-option_5-100bt](https://huggingface.co/openeurollm/datamix-flag-top_level-1.7b-option_5-100bt) | name_only | `datamix-flag-top_level-1.7b-option_5-100bt` |
-| [#101](https://github.com/OpenEuroLLM/oellm-eval/pull/101) | [openeurollm/datamix-9b-80-20](https://huggingface.co/openeurollm/datamix-9b-80-20) | name_only | `datamix-9b-80-20` |
 
 ## GitHub issue / pull request references
 
@@ -169,7 +169,7 @@ Only exact issue numbers and GitHub task URLs count; every target is present in 
 | [github:OpenEuroLLM/Taskboard#9](https://github.com/OpenEuroLLM/Taskboard/issues/9) | [github:OpenEuroLLM/Taskboard#1](https://github.com/OpenEuroLLM/Taskboard/issues/1) | `#1` |
 | [github:OpenEuroLLM/Taskboard#4](https://github.com/OpenEuroLLM/Taskboard/issues/4) | [github:OpenEuroLLM/Taskboard#3](https://github.com/OpenEuroLLM/Taskboard/issues/3) | `#3` |
 
-Showing the first 70 of 164 task links; all are in snapshot.json.
+Showing the first 70 of 167 task links; all are in snapshot.json.
 
 ## Scoped GitHub comment and dependency evidence
 
@@ -245,10 +245,10 @@ Comments are collected only for the ten preselected change-impact issues, not al
 | [openeurollm/oellm-code-rlvr](https://huggingface.co/datasets/openeurollm/oellm-code-rlvr) | [OpenCodeReasoning: Advancing Data Distillation for Competitive Coding](https://arxiv.org/abs/2504.01943) | `arxiv:2504.01943` |
 | [openeurollm/oellm-code-rlvr](https://huggingface.co/datasets/openeurollm/oellm-code-rlvr) | [LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code](https://arxiv.org/abs/2403.07974) | `arxiv:2403.07974` |
 | [openeurollm/oellm-code-rlvr](https://huggingface.co/datasets/openeurollm/oellm-code-rlvr) | [DRIVE: Data Curation Best Practices for Reinforcement Learning with Verifiable Reward in Competitive Code Generation](https://arxiv.org/abs/2511.06307) | `arxiv:2511.06307` |
-| [Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b](https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b) | [Where Did This Sentence Come From? Tracing Provenance in LLM Reasoning Distillation](https://arxiv.org/abs/2512.20908) | `arxiv:2512.20908` |
-| [Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b](https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b) | [Distribution-Aligned Sequence Distillation for Superior Long-CoT Reasoning](https://arxiv.org/abs/2601.09088) | `arxiv:2601.09088` |
 | [allenai/Dolci-Instruct-SFT](https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT) | [Olmo 3](https://arxiv.org/abs/2512.13961) | `arxiv:2512.13961` |
 | [Agent-Ark/Toucan-1.5M](https://huggingface.co/datasets/Agent-Ark/Toucan-1.5M) | [TOUCAN: Synthesizing 1.5M Tool-Agentic Data from Real-World MCP Environments](https://arxiv.org/abs/2510.01179) | `arxiv:2510.01179` |
+| [Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b](https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b) | [Where Did This Sentence Come From? Tracing Provenance in LLM Reasoning Distillation](https://arxiv.org/abs/2512.20908) | `arxiv:2512.20908` |
+| [Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b](https://huggingface.co/datasets/Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b) | [Distribution-Aligned Sequence Distillation for Superior Long-CoT Reasoning](https://arxiv.org/abs/2601.09088) | `arxiv:2601.09088` |
 | [common-pile/stackv2_edu_filtered](https://huggingface.co/datasets/common-pile/stackv2_edu_filtered) | [StarCoder 2 and The Stack v2: The Next Generation](https://arxiv.org/abs/2402.19173) | `arxiv:2402.19173` |
 | [common-pile/stackv2_edu_filtered](https://huggingface.co/datasets/common-pile/stackv2_edu_filtered) | [The Common Pile v0.1: An 8TB Dataset of Public Domain and Openly Licensed Text](https://arxiv.org/abs/2506.05209) | `arxiv:2506.05209` |
 | [common-pile/stackv2](https://huggingface.co/datasets/common-pile/stackv2) | [StarCoder 2 and The Stack v2: The Next Generation](https://arxiv.org/abs/2402.19173) | `arxiv:2402.19173` |
@@ -258,24 +258,24 @@ Comments are collected only for the ten preselected change-impact issues, not al
 | [HuggingFaceFW/finepdfs](https://huggingface.co/datasets/HuggingFaceFW/finepdfs) | [Challenges in Detoxifying Language Models](https://arxiv.org/abs/2109.07445) | `arxiv:2109.07445` |
 | [HuggingFaceFW/finepdfs](https://huggingface.co/datasets/HuggingFaceFW/finepdfs) | [TReB: A Comprehensive Benchmark for Evaluating Table Reasoning Capabilities of Large Language Models](https://arxiv.org/abs/2506.18421) | `arxiv:2506.18421` |
 | [HuggingFaceTB/finemath](https://huggingface.co/datasets/HuggingFaceTB/finemath) | [SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model](https://arxiv.org/abs/2502.02737) | `arxiv:2502.02737` |
-| [IFM/MegaMath](https://huggingface.co/datasets/IFM/MegaMath) | [MegaMath: Pushing the Limits of Open Math Corpora](https://arxiv.org/abs/2504.02807) | `arxiv:2504.02807` |
 | [nvidia/Nemotron-CC-v2](https://huggingface.co/datasets/nvidia/Nemotron-CC-v2) | [NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model](https://arxiv.org/abs/2508.14444) | `arxiv:2508.14444` |
-| [mlfoundations/dclm-baseline-1.0](https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0) | [DataComp-LM: In search of the next generation of training sets for language models](https://arxiv.org/abs/2406.11794) | `arxiv:2406.11794` |
+| [IFM/MegaMath](https://huggingface.co/datasets/IFM/MegaMath) | [MegaMath: Pushing the Limits of Open Math Corpora](https://arxiv.org/abs/2504.02807) | `arxiv:2504.02807` |
 | [nvidia/Nemotron-Math-Proofs-v1](https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1) | [gpt-oss-120b &amp; gpt-oss-20b Model Card](https://arxiv.org/abs/2508.10925) | `arxiv:2508.10925` |
 | [nvidia/Nemotron-Math-Proofs-v1](https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1) | [Nemotron-Math: Efficient Long-Context Distillation of Mathematical Reasoning from Multi-Mode Supervision](https://arxiv.org/abs/2512.15489) | `arxiv:2512.15489` |
 | [nvidia/Nemotron-Math-Proofs-v1](https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1) | [Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction](https://arxiv.org/abs/2508.03613) | `arxiv:2508.03613` |
+| [mlfoundations/dclm-baseline-1.0](https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0) | [DataComp-LM: In search of the next generation of training sets for language models](https://arxiv.org/abs/2406.11794) | `arxiv:2406.11794` |
 | [nvidia/Nemotron-Math-v2](https://huggingface.co/datasets/nvidia/Nemotron-Math-v2) | [Nemotron-Math: Efficient Long-Context Distillation of Mathematical Reasoning from Multi-Mode Supervision](https://arxiv.org/abs/2512.15489) | `arxiv:2512.15489` |
-| [nvidia/Nemotron-Post-Training-Dataset-v2](https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v2) | [NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model](https://arxiv.org/abs/2508.14444) | `arxiv:2508.14444` |
-| [nvidia/Nemotron-Terminal-Corpus](https://huggingface.co/datasets/nvidia/Nemotron-Terminal-Corpus) | [On Data Engineering for Scaling LLM Terminal Capabilities](https://arxiv.org/abs/2602.21193) | `arxiv:2602.21193` |
 | [nvidia/Nemotron-Pretraining-Specialized-v1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1) | [Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset](https://arxiv.org/abs/2412.02595) | `arxiv:2412.02595` |
 | [nvidia/Nemotron-Pretraining-Specialized-v1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1) | [Rewriting Pre-Training Data Boosts LLM Performance in Math and Code](https://arxiv.org/abs/2505.02881) | `arxiv:2505.02881` |
 | [nvidia/Nemotron-Pretraining-Specialized-v1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1) | [Nemotron-CC-Math: A 133 Billion-Token-Scale High Quality Math Pretraining Dataset](https://arxiv.org/abs/2508.15096) | `arxiv:2508.15096` |
 | [nvidia/Nemotron-Pretraining-Specialized-v1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1) | [NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model](https://arxiv.org/abs/2508.14444) | `arxiv:2508.14444` |
+| [nvidia/Nemotron-Post-Training-Dataset-v2](https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v2) | [NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model](https://arxiv.org/abs/2508.14444) | `arxiv:2508.14444` |
+| [nvidia/Nemotron-Terminal-Corpus](https://huggingface.co/datasets/nvidia/Nemotron-Terminal-Corpus) | [On Data Engineering for Scaling LLM Terminal Capabilities](https://arxiv.org/abs/2602.21193) | `arxiv:2602.21193` |
 | [open-thoughts/OpenThoughts3-1.2M](https://huggingface.co/datasets/open-thoughts/OpenThoughts3-1.2M) | [OpenThoughts: Data Recipes for Reasoning Models](https://arxiv.org/abs/2506.04178) | `arxiv:2506.04178` |
 | [open-web-math/open-web-math](https://huggingface.co/datasets/open-web-math/open-web-math) | [OpenWebMath: An Open Dataset of High-Quality Mathematical Web Text](https://arxiv.org/abs/2310.06786) | `arxiv:2310.06786` |
-| [tokyotech-llm/swallow-math-v2](https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2) | [Rewriting Pre-Training Data Boosts LLM Performance in Math and Code](https://arxiv.org/abs/2505.02881) | `arxiv:2505.02881` |
 | [tokyotech-llm/swallow-code-v2](https://huggingface.co/datasets/tokyotech-llm/swallow-code-v2) | [Seed-Coder: Let the Code Model Curate Data for Itself](https://arxiv.org/abs/2506.03524) | `arxiv:2506.03524` |
 | [tokyotech-llm/swallow-code-v2](https://huggingface.co/datasets/tokyotech-llm/swallow-code-v2) | [Rewriting Pre-Training Data Boosts LLM Performance in Math and Code](https://arxiv.org/abs/2505.02881) | `arxiv:2505.02881` |
+| [tokyotech-llm/swallow-math-v2](https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2) | [Rewriting Pre-Training Data Boosts LLM Performance in Math and Code](https://arxiv.org/abs/2505.02881) | `arxiv:2505.02881` |
 | [allenai/Olmo-3-7B-Instruct-SFT](https://huggingface.co/allenai/Olmo-3-7B-Instruct-SFT) | [Olmo 3](https://arxiv.org/abs/2512.13961) | `arxiv:2512.13961` |
 | [allenai/Olmo-3-7B-Think-SFT](https://huggingface.co/allenai/Olmo-3-7B-Think-SFT) | [Olmo 3](https://arxiv.org/abs/2512.13961) | `arxiv:2512.13961` |
 | [google/gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) | [Gemma 4 Technical Report](https://arxiv.org/abs/2607.02770) | `arxiv:2607.02770` |
@@ -288,7 +288,7 @@ Comments are collected only for the ten preselected change-impact issues, not al
 
 These are explicit **metadata claims** made by model publishers; model ancestry and dataset usage have not been independently reproduced.
 
-- Declared links inside initial HF inventory: **20**
+- Declared links inside initial HF inventory: **24**
 - Declared links to API-verified one-hop targets: **65**
 - Of these, links resolved through verified HF canonical IDs: **4**
 - Declared references still unresolved in this graph: **3**
@@ -380,6 +380,10 @@ These are explicit **metadata claims** made by model publishers; model ancestry 
 | [openeurollm/prelude-dpo-ablation-minus-dolci-think](https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-think) | `base_model` | [openeurollm/prelude-sft-ablation-minus-dolci-think](https://huggingface.co/openeurollm/prelude-sft-ablation-minus-dolci-think) |
 | [openeurollm/prelude-dpo-ablation-minus-dolci-instruct](https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-instruct) | `base_model` | [openeurollm/prelude-sft-ablation-minus-dolci-instruct](https://huggingface.co/openeurollm/prelude-sft-ablation-minus-dolci-instruct) |
 | [openeurollm/prelude-dpo-ablation-minus-dolci-instruct-antidegen](https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-instruct-antidegen) | `base_model` | [openeurollm/prelude-sft-ablation-minus-dolci-instruct](https://huggingface.co/openeurollm/prelude-sft-ablation-minus-dolci-instruct) |
+| [openeurollm/prelude-sft-r03](https://huggingface.co/openeurollm/prelude-sft-r03) | `base_model` | [openeurollm/prelude-base](https://huggingface.co/openeurollm/prelude-base) |
+| [openeurollm/prelude-sft-r03](https://huggingface.co/openeurollm/prelude-sft-r03) | `datasets` | [openeurollm/Prelude-SFT-ratio-study-mixes](https://huggingface.co/datasets/openeurollm/Prelude-SFT-ratio-study-mixes) |
+| [openeurollm/prelude-fo-base](https://huggingface.co/openeurollm/prelude-fo-base) | `base_model` | [openeurollm/prelude-base](https://huggingface.co/openeurollm/prelude-base) |
+| [openeurollm/prelude-fo-sft](https://huggingface.co/openeurollm/prelude-fo-sft) | `base_model` | [openeurollm/prelude-fo-base](https://huggingface.co/openeurollm/prelude-fo-base) |
 
 ### Verification of one-hop Hugging Face targets
 
@@ -464,20 +468,20 @@ These are shared citations, **not** proof of direct model/task dependence.
 
 | Source type | Records | With DOI/arXiv ID | Linked to OpenAIRE |
 | --- | ---: | ---: | ---: |
-| issue | 511 | 21 | 21 |
-| pull_request | 199 | 2 | 2 |
-| model | 125 | 14 | 14 |
-| dataset | 85 | 33 | 33 |
+| issue | 515 | 21 | 21 |
+| pull_request | 203 | 2 | 2 |
+| model | 142 | 14 | 14 |
+| dataset | 86 | 33 | 33 |
 
 ## Automated quality checks
 
 - duplicate node ids: **0**
 - duplicate edge pairs: **0**
 - edges with missing endpoints: **0**
-- github open issues: **224**
-- github closed issues: **287**
-- github open prs: **16**
-- github closed prs: **183**
+- github open issues: **219**
+- github closed issues: **296**
+- github open prs: **19**
+- github closed prs: **184**
 - missing update timestamps: **101**
 
 ## Source errors / incomplete coverage

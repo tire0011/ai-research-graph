@@ -2,7 +2,7 @@
 
 This is **source verification**, not an automated LLM response. The listed evidence is the minimal context an AI agent could receive; a language model must still be evaluated separately.
 
-Graph snapshot: `2026-12-04T20:55:19.846913+00:00` UTC. Passed: **4/4** evidence checks.
+Graph snapshot: `2026-12-11T11:09:51.714236+00:00` UTC. Passed: **4/4** evidence checks.
 
 ## openthoughts_bridge
 

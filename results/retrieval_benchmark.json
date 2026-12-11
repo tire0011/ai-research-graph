@@ -1,9 +1,9 @@
 {
-  "snapshot_utc": "2026-12-04T20:55:19.846913+00:00",
-  "evaluated_utc": "2026-12-04T20:57:39.025404+00:00",
-  "nodes": 1040,
-  "edges": 441,
-  "index_build_ms": 0.2384,
+  "snapshot_utc": "2026-12-11T11:09:51.714236+00:00",
+  "evaluated_utc": "2026-12-11T11:13:42.783039+00:00",
+  "nodes": 1067,
+  "edges": 451,
+  "index_build_ms": 0.2922,
   "repetitions": 31,
   "top_k": 10,
   "targets": 6,
@@ -36,10 +36,10 @@
         "hf:dataset:openeurollm/Nemotron-Post-Training-Dataset-v2-decontaminated",
         "hf:dataset:openeurollm/prelude-base-eval-scores",
         "hf:dataset:nvidia/Nemotron-Post-Training-Dataset-v2",
-        "hf:dataset:openeurollm/smoltalk2-decontaminated"
+        "hf:dataset:openeurollm/Prelude-SFT-ratio-study-mixes"
       ],
-      "graph_median_ms": 0.0047,
-      "text_median_ms": 1.5014
+      "graph_median_ms": 0.0088,
+      "text_median_ms": 2.027
     },
     {
       "id": "tokenizer_v2",
@@ -70,8 +70,8 @@
         "hf:model:openeurollm/prelude-reward-models",
         "hf:model:openeurollm/oellm-9b-yarn-multilingual-v2-32k"
       ],
-      "graph_median_ms": 0.0048,
-      "text_median_ms": 0.3059
+      "graph_median_ms": 0.0082,
+      "text_median_ms": 0.5955
     },
     {
       "id": "openthoughts_shared_paper",
@@ -101,8 +101,8 @@
         "hf:dataset:nvidia/Nemotron-Terminal-Corpus",
         "hf:dataset:open-web-math/open-web-math"
       ],
-      "graph_median_ms": 0.0048,
-      "text_median_ms": 1.4962
+      "graph_median_ms": 0.0084,
+      "text_median_ms": 2.0478
     },
     {
       "id": "finemath_shared_paper",
@@ -124,16 +124,16 @@
         "hf:dataset:HuggingFaceTB/finemath",
         "hf:dataset:allenai/tulu-3-sft-mixture",
         "hf:dataset:ontocord/MixtureVitae-v1-decontaminated",
+        "hf:dataset:openeurollm/Prelude-SFT-ratio-study-mixes",
         "hf:dataset:openeurollm/Propella-Excellent-SFT",
         "hf:dataset:openeurollm/Propella-Excellent-SFT-decontaminated-v0.1",
         "hf:dataset:Alibaba-Apsara/Superior-Reasoning-SFT-gpt-oss-120b",
         "hf:dataset:HPLT/HPLT2.0_cleaned",
         "hf:dataset:HPLT/HPLT3.0",
-        "hf:dataset:HuggingFaceFW/finepdfs",
-        "hf:dataset:HuggingFaceFW/finepdfs-edu"
+        "hf:dataset:HuggingFaceFW/finepdfs"
       ],
-      "graph_median_ms": 0.0068,
-      "text_median_ms": 1.4086
+      "graph_median_ms": 0.012,
+      "text_median_ms": 1.9995
     },
     {
       "id": "olmo3_shared_paper",
@@ -166,8 +166,8 @@
         "hf:model:openeurollm/datamix-9b-Dolci-Translated-A-75EN",
         "hf:model:openeurollm/oellm-9b-256k-sft"
       ],
-      "graph_median_ms": 0.0091,
-      "text_median_ms": 0.3551
+      "graph_median_ms": 0.0157,
+      "text_median_ms": 0.7706
     },
     {
       "id": "hplt_unverified",
