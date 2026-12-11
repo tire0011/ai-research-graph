@@ -1,7 +1,7 @@
 {
   "status": "completed",
-  "snapshot_utc": "2026-12-04T20:55:19.846913+00:00",
-  "evaluated_utc": "2026-12-04T20:58:18.436943+00:00",
+  "snapshot_utc": "2026-12-11T11:09:51.714236+00:00",
+  "evaluated_utc": "2026-12-11T11:14:26.763302+00:00",
   "source_bodies_verified": 40,
   "source_sha256": {
     "github:OpenEuroLLM/Taskboard#220": "7dbf26df6d3a8d5b575ff697251efe2f955e38d87826278b47ecd979965ec2ad",
@@ -64,8 +64,8 @@
       "source_follow_exact": 20,
       "correct_graph_abstentions": 11,
       "reference_paths": 16,
-      "graph_median_ms": 0.0294,
-      "source_follow_median_ms": 17.1585
+      "graph_median_ms": 0.0171,
+      "source_follow_median_ms": 12.0118
     },
     "positive": {
       "cases": 9,
@@ -73,8 +73,8 @@
       "source_follow_exact": 9,
       "correct_graph_abstentions": 0,
       "reference_paths": 16,
-      "graph_median_ms": 0.0369,
-      "source_follow_median_ms": 43.0651
+      "graph_median_ms": 0.0179,
+      "source_follow_median_ms": 33.4233
     },
     "negative": {
       "cases": 11,
@@ -82,8 +82,8 @@
       "source_follow_exact": 11,
       "correct_graph_abstentions": 11,
       "reference_paths": 0,
-      "graph_median_ms": 0.0284,
-      "source_follow_median_ms": 5.3586
+      "graph_median_ms": 0.0166,
+      "source_follow_median_ms": 4.0906
     }
   },
   "cases": [
@@ -123,8 +123,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.1208,
-      "source_follow_lookup_ms": 99.3434,
+      "graph_lookup_ms": 0.0686,
+      "source_follow_lookup_ms": 73.8318,
       "status": "evaluated"
     },
     {
@@ -157,8 +157,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0271,
-      "source_follow_lookup_ms": 88.7448,
+      "graph_lookup_ms": 0.0176,
+      "source_follow_lookup_ms": 67.3559,
       "status": "evaluated"
     },
     {
@@ -191,8 +191,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0277,
-      "source_follow_lookup_ms": 86.6572,
+      "graph_lookup_ms": 0.0176,
+      "source_follow_lookup_ms": 67.2663,
       "status": "evaluated"
     },
     {
@@ -238,8 +238,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0437,
-      "source_follow_lookup_ms": 24.9011,
+      "graph_lookup_ms": 0.0262,
+      "source_follow_lookup_ms": 17.0441,
       "status": "evaluated"
     },
     {
@@ -272,8 +272,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0281,
-      "source_follow_lookup_ms": 40.2054,
+      "graph_lookup_ms": 0.0175,
+      "source_follow_lookup_ms": 30.3586,
       "status": "evaluated"
     },
     {
@@ -306,8 +306,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.028,
-      "source_follow_lookup_ms": 97.2683,
+      "graph_lookup_ms": 0.0179,
+      "source_follow_lookup_ms": 67.29,
       "status": "evaluated"
     },
     {
@@ -413,8 +413,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0523,
-      "source_follow_lookup_ms": 33.5353,
+      "graph_lookup_ms": 0.0268,
+      "source_follow_lookup_ms": 25.1881,
       "status": "evaluated"
     },
     {
@@ -449,8 +449,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0542,
-      "source_follow_lookup_ms": 43.0651,
+      "graph_lookup_ms": 0.0332,
+      "source_follow_lookup_ms": 33.4233,
       "status": "evaluated"
     },
     {
@@ -483,8 +483,8 @@
       ],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0369,
-      "source_follow_lookup_ms": 16.8426,
+      "graph_lookup_ms": 0.0169,
+      "source_follow_lookup_ms": 12.2584,
       "status": "evaluated"
     },
     {
@@ -502,8 +502,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0362,
-      "source_follow_lookup_ms": 5.3586,
+      "graph_lookup_ms": 0.0173,
+      "source_follow_lookup_ms": 4.0906,
       "status": "evaluated"
     },
     {
@@ -521,8 +521,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0284,
-      "source_follow_lookup_ms": 35.0068,
+      "graph_lookup_ms": 0.0164,
+      "source_follow_lookup_ms": 26.5787,
       "status": "evaluated"
     },
     {
@@ -540,8 +540,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0303,
-      "source_follow_lookup_ms": 7.7604,
+      "graph_lookup_ms": 0.017,
+      "source_follow_lookup_ms": 5.6187,
       "status": "evaluated"
     },
     {
@@ -559,8 +559,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0356,
-      "source_follow_lookup_ms": 9.0954,
+      "graph_lookup_ms": 0.0167,
+      "source_follow_lookup_ms": 6.7485,
       "status": "evaluated"
     },
     {
@@ -578,8 +578,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0346,
-      "source_follow_lookup_ms": 3.7454,
+      "graph_lookup_ms": 0.0173,
+      "source_follow_lookup_ms": 2.819,
       "status": "evaluated"
     },
     {
@@ -597,8 +597,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0347,
-      "source_follow_lookup_ms": 17.4745,
+      "graph_lookup_ms": 0.0166,
+      "source_follow_lookup_ms": 11.7653,
       "status": "evaluated"
     },
     {
@@ -616,8 +616,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0276,
-      "source_follow_lookup_ms": 15.5789,
+      "graph_lookup_ms": 0.0168,
+      "source_follow_lookup_ms": 11.2401,
       "status": "evaluated"
     },
     {
@@ -633,8 +633,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0146,
-      "source_follow_lookup_ms": 0.3895,
+      "graph_lookup_ms": 0.0086,
+      "source_follow_lookup_ms": 0.2468,
       "status": "evaluated"
     },
     {
@@ -650,8 +650,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0145,
-      "source_follow_lookup_ms": 0.4034,
+      "graph_lookup_ms": 0.0087,
+      "source_follow_lookup_ms": 0.2602,
       "status": "evaluated"
     },
     {
@@ -667,8 +667,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0143,
-      "source_follow_lookup_ms": 0.4081,
+      "graph_lookup_ms": 0.0084,
+      "source_follow_lookup_ms": 0.2678,
       "status": "evaluated"
     },
     {
@@ -684,8 +684,8 @@
       "source_follow_paths": [],
       "graph_exact": true,
       "source_follow_exact": true,
-      "graph_lookup_ms": 0.0138,
-      "source_follow_lookup_ms": 0.4423,
+      "graph_lookup_ms": 0.008,
+      "source_follow_lookup_ms": 0.2796,
       "status": "evaluated"
     }
   ]
