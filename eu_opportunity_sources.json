@@ -10,7 +10,9 @@
     "https://www.ercim.eu/",
     "https://limeslabs.eu/",
     "https://openllm-france.fr/en/main-page-en/",
-    "https://forum.raise4science.eu/"
+    "https://forum.raise4science.eu/",
+    "https://gcos.ai/",
+    "https://gcos.ai/projects"
   ],
   "scope": "Curated EU-based open AI research and enabling infrastructure; verified source registry expanded 2026-11-21. This is not a census; historical pilot cohorts must remain separately identified.",
   "selection": "Each source must have a directly inspected public GitHub repository. Expand via reviewed PRs; do not imply these are all EU AI initiatives.",
@@ -125,6 +127,41 @@
       "region": "EU consortium",
       "source_checked_at": "2026-11-21",
       "repository_url": "https://github.com/OpenEuroLLM/oellm-autoexp"
+    },
+    {
+      "repo": "gc-os-ai/mentoring-projects",
+      "area": "open source AI mentoring and contribution opportunities",
+      "region": "GC.OS affiliated ecosystem (Germany-based initiative)",
+      "source_checked_at": "2026-12-11",
+      "repository_url": "https://github.com/gc-os-ai/mentoring-projects"
+    },
+    {
+      "repo": "CodeGraphContext/CodeGraphContext",
+      "area": "code knowledge graphs and MCP tooling",
+      "region": "GC.OS affiliated ecosystem (Germany-based initiative)",
+      "source_checked_at": "2026-12-11",
+      "repository_url": "https://github.com/CodeGraphContext/CodeGraphContext"
+    },
+    {
+      "repo": "sktime/sktime",
+      "area": "time series machine learning",
+      "region": "GC.OS affiliated ecosystem (Germany-based initiative)",
+      "source_checked_at": "2026-12-11",
+      "repository_url": "https://github.com/sktime/sktime"
+    },
+    {
+      "repo": "pgmpy/pgmpy",
+      "area": "causal and probabilistic AI",
+      "region": "GC.OS affiliated ecosystem (Germany-based initiative)",
+      "source_checked_at": "2026-12-11",
+      "repository_url": "https://github.com/pgmpy/pgmpy"
+    },
+    {
+      "repo": "shap/shap",
+      "area": "explainable AI",
+      "region": "GC.OS affiliated ecosystem (Germany-based initiative)",
+      "source_checked_at": "2026-12-11",
+      "repository_url": "https://github.com/shap/shap"
     }
   ],
   "review_referrals": [
@@ -252,11 +289,13 @@
   "technical_leverage_collection": true,
   "discovery_owners": [
     "INRIA",
-    "Limes-Labs"
+    "Limes-Labs",
+    "gc-os-ai"
   ],
   "discovery_owner_evidence": {
     "INRIA": "https://github.com/INRIA",
-    "Limes-Labs": "https://github.com/Limes-Labs"
+    "Limes-Labs": "https://github.com/Limes-Labs",
+    "gc-os-ai": "https://github.com/gc-os-ai"
   },
   "actionable_discovery": true
 }
