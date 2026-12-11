@@ -85,9 +85,14 @@ class ReviewedSourceExpansionTests(unittest.TestCase):
             "kyutai-labs/hibiki",
             "OpenEuroLLM/JudgeArena",
             "OpenEuroLLM/oellm-autoexp",
+            "gc-os-ai/mentoring-projects",
+            "CodeGraphContext/CodeGraphContext",
+            "sktime/sktime",
+            "pgmpy/pgmpy",
+            "shap/shap",
+            "QuTech-Delft/quantuminspire",
         }
         self.assertTrue(expected.issubset(repos))
-        self.assertEqual(len(config["repositories"]), 19)
         self.assertGreaterEqual(len({repo.split("/")[0] for repo in repos}), 8)
         self.assertTrue(all(item.get("repository_url") ==
                             "https://github.com/" + item["repo"]

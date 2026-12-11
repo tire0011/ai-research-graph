@@ -45,8 +45,11 @@ def check_config(cfg: dict, registry: dict) -> None:
     if cfg.get("schema") != 1 or registry.get("schema") != 1:
         raise ValueError("Unsupported study or source schema")
     scope = cfg.get("repository_scope")
-    declared = sorted(x["repo"] for x in registry["repositories"])
-    if not isinstance(scope, list) or len(scope) != 19 or scope != declared:
+    declared = {x["repo"] for x in registry["repositories"]}
+    # The preregistered scope drives every query even as the live registry grows.
+    if (not isinstance(scope, list) or len(scope) != 19
+            or any(not isinstance(repo, str) or repo not in declared for repo in scope)
+            or scope != sorted(set(scope))):
         raise ValueError("Repository scope changed: create a separate holdout")
     if cfg.get("search_terms") != ["bug", "test"]:
         raise ValueError("Holdout search terms are frozen")

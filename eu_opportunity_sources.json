@@ -12,7 +12,19 @@
     "https://openllm-france.fr/en/main-page-en/",
     "https://forum.raise4science.eu/",
     "https://gcos.ai/",
-    "https://gcos.ai/projects"
+    "https://gcos.ai/projects",
+    "https://forum.raise4science.eu/latest.rss",
+    "https://cordis.europa.eu/project/id/101070350",
+    "https://cordis.europa.eu/project/id/101070350/results",
+    "https://hplt-project.org/tools-and-pipelines",
+    "https://www.eurohpc-ju.europa.eu/ai-factories_en",
+    "https://www.eurohpc-ju.europa.eu/ai-factories/germany_en",
+    "https://www.eurohpc-ju.europa.eu/development-artificial-intelligence-factories-software-stack_en",
+    "https://www.hammerhai.eu/get-started/",
+    "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+    "https://www.gamelab.tech/en/haiq-gamelab-consortium-subsidie-quantumgames/",
+    "https://www.quantum-inspire.com/",
+    "https://www.fz-juelich.de/en/jsc/jupiter/jaif-jupiter-ai-factory"
   ],
   "scope": "Curated EU-based open AI research and enabling infrastructure; verified source registry expanded 2026-11-21. This is not a census; historical pilot cohorts must remain separately identified.",
   "selection": "Each source must have a directly inspected public GitHub repository. Expand via reviewed PRs; do not imply these are all EU AI initiatives.",
@@ -162,6 +174,14 @@
       "region": "GC.OS affiliated ecosystem (Germany-based initiative)",
       "source_checked_at": "2026-12-11",
       "repository_url": "https://github.com/shap/shap"
+    },
+    {
+      "repo": "QuTech-Delft/quantuminspire",
+      "area": "public quantum computing SDK and CLI",
+      "region": "Netherlands",
+      "source_checked_at": "2026-12-11",
+      "repository_url": "https://github.com/QuTech-Delft/quantuminspire",
+      "affiliation_evidence_url": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/"
     }
   ],
   "review_referrals": [
@@ -297,5 +317,203 @@
     "Limes-Labs": "https://github.com/Limes-Labs",
     "gc-os-ai": "https://github.com/gc-os-ai"
   },
-  "actionable_discovery": true
+  "actionable_discovery": true,
+  "priority_web_seeds": [
+    "https://forum.raise4science.eu/latest.rss",
+    "https://cordis.europa.eu/project/id/101070350/results"
+  ],
+  "curated_relationships": [
+    {
+      "source": "https://cordis.europa.eu/project/id/101070350",
+      "target": "https://cuni.cz/UKEN-1.html",
+      "relationship": "coordinated_by",
+      "source_url": "https://cordis.europa.eu/project/id/101070350",
+      "assertion": "CORDIS lists Charles University as coordinator of HPLT grant 101070350.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://cordis.europa.eu/project/id/101070350",
+      "target": "https://cordis.europa.eu/project/id/101070350/results",
+      "relationship": "lists_results_at",
+      "source_url": "https://cordis.europa.eu/project/id/101070350/results",
+      "assertion": "The grant's results include the HPLT resource catalogue and a pipelines and tools deliverable.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://cordis.europa.eu/project/id/101070350",
+      "target": "https://hplt-project.org/",
+      "relationship": "identifies_project",
+      "source_url": "https://hplt-project.org/tools-and-pipelines",
+      "assertion": "The HPLT project site presents the software and pipelines produced by the project under the same name.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://hplt-project.org/",
+      "target": "https://github.com/hplt-project/OpusCleaner",
+      "relationship": "lists_research_software",
+      "source_url": "https://hplt-project.org/tools-and-pipelines",
+      "assertion": "HPLT lists OpusCleaner in its official tools and pipelines catalogue.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://github.com/hplt-project/OpusCleaner",
+      "target": "https://github.com/hplt-project/OpusCleaner/issues/164",
+      "relationship": "open_issue_observed",
+      "source_url": "https://github.com/hplt-project/OpusCleaner/issues/164",
+      "assertion": "The issue reports a language filter that matches a single character rather than the whole token. Open when checked. Review linked work and current code before offering a patch.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://www.eurohpc-ju.europa.eu/",
+      "target": "https://www.eurohpc-ju.europa.eu/ai-factories_en",
+      "relationship": "runs_programme",
+      "source_url": "https://www.eurohpc-ju.europa.eu/ai-factories_en",
+      "assertion": "EuroHPC JU publishes the AI Factories programme and its sites.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://www.eurohpc-ju.europa.eu/ai-factories_en",
+      "target": "https://www.eurohpc-ju.europa.eu/development-artificial-intelligence-factories-software-stack_en",
+      "relationship": "covered_by_call",
+      "source_url": "https://www.eurohpc-ju.europa.eu/development-artificial-intelligence-factories-software-stack_en",
+      "assertion": "Call HORIZON-JU-EUROHPC-2026-AIFSW-15 funds development of an interoperable software stack for the AI Factories. Deadline as published: 2027-04-06, 17:00 CEST.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://www.eurohpc-ju.europa.eu/development-artificial-intelligence-factories-software-stack_en",
+      "target": "https://www.eurohpc-ju.europa.eu/eurohpc-ju-launches-call-develop-sovereign-open-source-ai-software-platform-europes-ai-factories-2026-12-08_en",
+      "relationship": "requires_federation_integration",
+      "source_url": "https://www.eurohpc-ju.europa.eu/development-artificial-intelligence-factories-software-stack_en",
+      "assertion": "The proposed software stack must integrate with the EuroHPC Federation Platform. The linked announcement explains the requirement.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://www.eurohpc-ju.europa.eu/ai-factories_en",
+      "target": "https://www.hammerhai.eu/",
+      "relationship": "includes_factory",
+      "source_url": "https://www.eurohpc-ju.europa.eu/ai-factories/germany_en",
+      "assertion": "EuroHPC lists HammerHAI in Stuttgart as an AI Factory.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://www.eurohpc-ju.europa.eu/ai-factories_en",
+      "target": "https://www.fz-juelich.de/en/jsc/jupiter/jaif-jupiter-ai-factory",
+      "relationship": "includes_factory",
+      "source_url": "https://www.eurohpc-ju.europa.eu/ai-factories/germany_en",
+      "assertion": "EuroHPC lists the JUPITER AI Factory in Juelich.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://www.hammerhai.eu/",
+      "target": "https://www.hammerhai.eu/get-started/",
+      "relationship": "publishes_access_process",
+      "source_url": "https://www.hammerhai.eu/get-started/",
+      "assertion": "HammerHAI invites Germany-based companies, startups and researchers to request access and describes how requests are reviewed.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+      "target": "https://www.universiteitleiden.nl/en/",
+      "relationship": "coordinated_by",
+      "source_url": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+      "assertion": "QuTech identifies Leiden University as HAIQ coordinator.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+      "target": "https://www.nwo.nl/en",
+      "relationship": "funded_by",
+      "source_url": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+      "assertion": "QuTech identifies NWO's Dutch Research Agenda as HAIQ's funding programme.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+      "target": "https://www.quantum-inspire.com/",
+      "relationship": "plans_platform_extension",
+      "source_url": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+      "assertion": "QuTech describes a planned extension of Quantum Inspire for citizen learning and experimentation.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://www.quantum-inspire.com/",
+      "target": "https://github.com/QuTech-Delft/quantuminspire",
+      "relationship": "publishes_sdk",
+      "source_url": "https://github.com/QuTech-Delft/quantuminspire",
+      "assertion": "The repository identifies itself as the Quantum Inspire SDK.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+      "target": "https://www.surf.nl/en",
+      "relationship": "has_partner",
+      "source_url": "https://www.gamelab.tech/en/haiq-gamelab-consortium-subsidie-quantumgames/",
+      "assertion": "HAIQ consortium participant GameLab lists SURF as a partner.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://openeurollm.eu/",
+      "target": "https://www.surf.nl/en",
+      "relationship": "has_partner",
+      "source_url": "https://www.openeurollm.eu/reports/D3_1__Initial_Training_Data_Catalogue.pdf",
+      "assertion": "OpenEuroLLM's D3.1 consortium overview lists SURF as a partner.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://qutech.nl/2026/11/27/involving-citizens-in-the-development-of-quantum-computers/",
+      "target": "https://www.tue.nl/en/",
+      "relationship": "has_partner",
+      "source_url": "https://www.gamelab.tech/en/haiq-gamelab-consortium-subsidie-quantumgames/",
+      "assertion": "HAIQ consortium participant GameLab lists TU Eindhoven as a partner.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://openeurollm.eu/",
+      "target": "https://www.tue.nl/en/",
+      "relationship": "has_partner",
+      "source_url": "https://www.openeurollm.eu/reports/D3_1__Initial_Training_Data_Catalogue.pdf",
+      "assertion": "OpenEuroLLM's D3.1 consortium overview lists TU Eindhoven as a partner.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://gcos.ai/",
+      "target": "https://github.com/gc-os-ai/mentoring-projects",
+      "relationship": "lists_project_repository",
+      "source_url": "https://github.com/gc-os-ai/.github/blob/main/profile/README.md",
+      "assertion": "GC.OS links this repository in its organization profile or public projects list.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://gcos.ai/",
+      "target": "https://github.com/CodeGraphContext/CodeGraphContext",
+      "relationship": "lists_project_repository",
+      "source_url": "https://gcos.ai/projects",
+      "assertion": "GC.OS links this repository in its organization profile or public projects list.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://gcos.ai/",
+      "target": "https://github.com/sktime/sktime",
+      "relationship": "lists_project_repository",
+      "source_url": "https://gcos.ai/projects",
+      "assertion": "GC.OS links this repository in its organization profile or public projects list.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://gcos.ai/",
+      "target": "https://github.com/pgmpy/pgmpy",
+      "relationship": "lists_project_repository",
+      "source_url": "https://gcos.ai/projects",
+      "assertion": "GC.OS links this repository in its organization profile or public projects list.",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "source": "https://gcos.ai/",
+      "target": "https://github.com/shap/shap",
+      "relationship": "lists_project_repository",
+      "source_url": "https://gcos.ai/projects",
+      "assertion": "GC.OS links this repository in its organization profile or public projects list.",
+      "checked_on": "2026-12-11"
+    }
+  ]
 }
