@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-04T20:58:01.814546+00:00",
+  "timestamp_utc": "2026-12-11T11:14:04.257606+00:00",
   "status": "comparable",
   "source": {
     "dataset": "openeurollm/prelude-base-eval-scores",
-    "revision_sha": "4ed88631648f27e1d61bcadb5803adfe00b9e528",
-    "last_modified": "2026-11-30T10:40:58.000Z",
+    "revision_sha": "dede6b1bff062ba58d751a888a1ac2526c2db44f",
+    "last_modified": "2026-12-08T08:50:30.000Z",
     "config": "original_files",
     "split": "all",
     "model": "prelude_anneal2t",
@@ -16,7 +16,7 @@
     "source_files": [
       {
         "path": "english_lm_eval_scores.parquet",
-        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/4ed88631648f27e1d61bcadb5803adfe00b9e528/english_lm_eval_scores.parquet",
+        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/dede6b1bff062ba58d751a888a1ac2526c2db44f/english_lm_eval_scores.parquet",
         "rows": 374,
         "bytes": 14347,
         "sha256": "80dfc85431e5c325b60bb3a7033aa506853f3c5279cfa265d89cb2f7e32d614e",
@@ -26,11 +26,26 @@
         "score_type": "double"
       },
       {
-        "path": "eval_framework_scores.parquet",
-        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/4ed88631648f27e1d61bcadb5803adfe00b9e528/eval_framework_scores.parquet",
-        "rows": 96678,
-        "bytes": 483730,
-        "sha256": "5e6ad16d08a88a9501752d885f991dd0d246d26a379e7c93188fc948bd894d2d",
+        "path": "eval_framework/comparison_full_suite_scores.parquet",
+        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/dede6b1bff062ba58d751a888a1ac2526c2db44f/eval_framework/comparison_full_suite_scores.parquet",
+        "rows": 530761,
+        "bytes": 6441267,
+        "sha256": "67235679455b7cd4a0aecc5c14f74ba704a8bb1ee73742ca726364d3be144b4e",
+        "matched_rows": 0,
+        "missing_required_columns": [
+          "model",
+          "step",
+          "task_config"
+        ],
+        "step_type": null,
+        "score_type": "double"
+      },
+      {
+        "path": "eval_framework/eval_framework_scores.parquet",
+        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/dede6b1bff062ba58d751a888a1ac2526c2db44f/eval_framework/eval_framework_scores.parquet",
+        "rows": 167896,
+        "bytes": 788736,
+        "sha256": "2958917e6092c3c487910a7d2e357baa0a6477661233ac6081f99320347e602d",
         "matched_rows": 0,
         "missing_required_columns": [
           "task_config"
@@ -39,8 +54,38 @@
         "score_type": "double"
       },
       {
+        "path": "eval_framework/full_suite_scores.parquet",
+        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/dede6b1bff062ba58d751a888a1ac2526c2db44f/eval_framework/full_suite_scores.parquet",
+        "rows": 75162,
+        "bytes": 867416,
+        "sha256": "be30575d0747507ed81c350501176c7d3faca90c05e15dc07d2ac853da886418",
+        "matched_rows": 0,
+        "missing_required_columns": [
+          "model",
+          "step",
+          "task_config"
+        ],
+        "step_type": null,
+        "score_type": "double"
+      },
+      {
+        "path": "eval_framework/version_compare_scores.parquet",
+        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/dede6b1bff062ba58d751a888a1ac2526c2db44f/eval_framework/version_compare_scores.parquet",
+        "rows": 9916,
+        "bytes": 76682,
+        "sha256": "c43784d8fa2c053eb4a0b0d8041fcb142d4479239dfa38a3506eb528dad09a35",
+        "matched_rows": 0,
+        "missing_required_columns": [
+          "model",
+          "step",
+          "task_config"
+        ],
+        "step_type": null,
+        "score_type": "double"
+      },
+      {
         "path": "multilingual_scores.parquet",
-        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/4ed88631648f27e1d61bcadb5803adfe00b9e528/multilingual_scores.parquet",
+        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/dede6b1bff062ba58d751a888a1ac2526c2db44f/multilingual_scores.parquet",
         "rows": 68278,
         "bytes": 7417596,
         "sha256": "e77a979ecc65eedb22fdd09f264e02178b66ab8728945b103d9d3b6027643412",
@@ -51,7 +96,7 @@
       },
       {
         "path": "noreval_scores.parquet",
-        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/4ed88631648f27e1d61bcadb5803adfe00b9e528/noreval_scores.parquet",
+        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/dede6b1bff062ba58d751a888a1ac2526c2db44f/noreval_scores.parquet",
         "rows": 9135,
         "bytes": 459951,
         "sha256": "f882a28e9ea438ec595e124f0c755cb9a5bba22478fc4042d2344c033b5c5926",
@@ -62,10 +107,10 @@
       },
       {
         "path": "scores.parquet",
-        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/4ed88631648f27e1d61bcadb5803adfe00b9e528/scores.parquet",
-        "rows": 136658,
-        "bytes": 1086531,
-        "sha256": "1ceeeb32bbd89e0146ffded33cb6af52b442231fb65ed4e1dc8c91cce14d0c05",
+        "url": "https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores/resolve/dede6b1bff062ba58d751a888a1ac2526c2db44f/scores.parquet",
+        "rows": 149977,
+        "bytes": 1173638,
+        "sha256": "ebe52503ac0335dc6d23fc1b7dbaf804e84436bc8df165d3f6bba5416848f5a2",
         "matched_rows": 321,
         "missing_required_columns": [],
         "step_type": "double",
@@ -93,13 +138,17 @@
     "scan_truncated": false,
     "feature_names": [
       "category",
+      "ctx_note",
       "ef_unique",
+      "ef_version",
       "eval_config",
       "eval_config_source",
       "eval_date",
       "eval_suite",
       "family",
+      "hf_repo",
       "higher_is_better",
+      "image_sha",
       "is_checkpoint",
       "is_micro",
       "label",
@@ -108,6 +157,7 @@
       "metric_filter",
       "model",
       "model_display_name",
+      "model_label",
       "model_path",
       "n_samples",
       "num_fewshot",
@@ -150,7 +200,7 @@
           {
             "step": 955200,
             "score": 0.7600475838747474,
-            "row_idx": 206078,
+            "row_idx": 893135,
             "source_file": "scores.parquet",
             "source_file_row_idx": 31613,
             "model": "prelude_anneal2t",
@@ -164,7 +214,7 @@
           {
             "step": 957600,
             "score": 0.6743667350454103,
-            "row_idx": 206779,
+            "row_idx": 893836,
             "source_file": "scores.parquet",
             "source_file_row_idx": 32314,
             "model": "prelude_anneal2t",
@@ -178,7 +228,7 @@
           {
             "step": 960000,
             "score": 0.7853473623176761,
-            "row_idx": 207480,
+            "row_idx": 894537,
             "source_file": "scores.parquet",
             "source_file_row_idx": 33015,
             "model": "prelude_anneal2t",
@@ -192,7 +242,7 @@
           {
             "step": 962400,
             "score": 0.7157055219899083,
-            "row_idx": 208181,
+            "row_idx": 895238,
             "source_file": "scores.parquet",
             "source_file_row_idx": 33716,
             "model": "prelude_anneal2t",
@@ -206,7 +256,7 @@
           {
             "step": 964800,
             "score": 0.5237610694038358,
-            "row_idx": 208882,
+            "row_idx": 895939,
             "source_file": "scores.parquet",
             "source_file_row_idx": 34417,
             "model": "prelude_anneal2t",
@@ -220,7 +270,7 @@
           {
             "step": 967200,
             "score": 0.5143583093685811,
-            "row_idx": 209583,
+            "row_idx": 896640,
             "source_file": "scores.parquet",
             "source_file_row_idx": 35118,
             "model": "prelude_anneal2t",
@@ -234,7 +284,7 @@
           {
             "step": 969600,
             "score": 0.78215669750787,
-            "row_idx": 210284,
+            "row_idx": 897341,
             "source_file": "scores.parquet",
             "source_file_row_idx": 35819,
             "model": "prelude_anneal2t",
@@ -248,7 +298,7 @@
           {
             "step": 972000,
             "score": 0.7756260377422552,
-            "row_idx": 210985,
+            "row_idx": 898042,
             "source_file": "scores.parquet",
             "source_file_row_idx": 36520,
             "model": "prelude_anneal2t",
@@ -262,7 +312,7 @@
           {
             "step": 974400,
             "score": 0.6108082692919405,
-            "row_idx": 211686,
+            "row_idx": 898743,
             "source_file": "scores.parquet",
             "source_file_row_idx": 37221,
             "model": "prelude_anneal2t",
@@ -276,7 +326,7 @@
           {
             "step": 975965,
             "score": 0.7624809269844306,
-            "row_idx": 212387,
+            "row_idx": 899444,
             "source_file": "scores.parquet",
             "source_file_row_idx": 37922,
             "model": "prelude_anneal2t",
@@ -290,7 +340,7 @@
           {
             "step": 976800,
             "score": 0.7653375588754684,
-            "row_idx": 213088,
+            "row_idx": 900145,
             "source_file": "scores.parquet",
             "source_file_row_idx": 38623,
             "model": "prelude_anneal2t",
@@ -304,7 +354,7 @@
           {
             "step": 979200,
             "score": 0.6830002398111281,
-            "row_idx": 213789,
+            "row_idx": 900846,
             "source_file": "scores.parquet",
             "source_file_row_idx": 39324,
             "model": "prelude_anneal2t",
@@ -318,7 +368,7 @@
           {
             "step": 981600,
             "score": 0.7787905770579033,
-            "row_idx": 214490,
+            "row_idx": 901547,
             "source_file": "scores.parquet",
             "source_file_row_idx": 40025,
             "model": "prelude_anneal2t",
@@ -332,7 +382,7 @@
           {
             "step": 984000,
             "score": 0.7845847618974411,
-            "row_idx": 215191,
+            "row_idx": 902248,
             "source_file": "scores.parquet",
             "source_file_row_idx": 40726,
             "model": "prelude_anneal2t",
@@ -346,7 +396,7 @@
           {
             "step": 986400,
             "score": 0.7122308194486195,
-            "row_idx": 215892,
+            "row_idx": 902949,
             "source_file": "scores.parquet",
             "source_file_row_idx": 41427,
             "model": "prelude_anneal2t",
@@ -360,7 +410,7 @@
           {
             "step": 988800,
             "score": 0.7701123469010729,
-            "row_idx": 216593,
+            "row_idx": 903650,
             "source_file": "scores.parquet",
             "source_file_row_idx": 42128,
             "model": "prelude_anneal2t",
@@ -374,7 +424,7 @@
           {
             "step": 991200,
             "score": 0.7849699126354555,
-            "row_idx": 217294,
+            "row_idx": 904351,
             "source_file": "scores.parquet",
             "source_file_row_idx": 42829,
             "model": "prelude_anneal2t",
@@ -388,7 +438,7 @@
           {
             "step": 993600,
             "score": 0.7197402096174973,
-            "row_idx": 217995,
+            "row_idx": 905052,
             "source_file": "scores.parquet",
             "source_file_row_idx": 43530,
             "model": "prelude_anneal2t",
@@ -402,7 +452,7 @@
           {
             "step": 996000,
             "score": 0.7604335580119905,
-            "row_idx": 218696,
+            "row_idx": 905753,
             "source_file": "scores.parquet",
             "source_file_row_idx": 44231,
             "model": "prelude_anneal2t",
@@ -416,7 +466,7 @@
           {
             "step": 998400,
             "score": 0.7534704192707105,
-            "row_idx": 219397,
+            "row_idx": 906454,
             "source_file": "scores.parquet",
             "source_file_row_idx": 44932,
             "model": "prelude_anneal2t",
@@ -430,7 +480,7 @@
           {
             "step": 1000800,
             "score": 0.7117642311716293,
-            "row_idx": 220098,
+            "row_idx": 907155,
             "source_file": "scores.parquet",
             "source_file_row_idx": 45633,
             "model": "prelude_anneal2t",
@@ -444,7 +494,7 @@
           {
             "step": 1003200,
             "score": 0.6309950526509409,
-            "row_idx": 220799,
+            "row_idx": 907856,
             "source_file": "scores.parquet",
             "source_file_row_idx": 46334,
             "model": "prelude_anneal2t",
@@ -458,7 +508,7 @@
           {
             "step": 1005600,
             "score": 0.7598842836578211,
-            "row_idx": 221500,
+            "row_idx": 908557,
             "source_file": "scores.parquet",
             "source_file_row_idx": 47035,
             "model": "prelude_anneal2t",
@@ -472,7 +522,7 @@
           {
             "step": 1008000,
             "score": 0.7593176587093312,
-            "row_idx": 222201,
+            "row_idx": 909258,
             "source_file": "scores.parquet",
             "source_file_row_idx": 47736,
             "model": "prelude_anneal2t",
@@ -486,7 +536,7 @@
           {
             "step": 1010400,
             "score": 0.6959728303631887,
-            "row_idx": 222902,
+            "row_idx": 909959,
             "source_file": "scores.parquet",
             "source_file_row_idx": 48437,
             "model": "prelude_anneal2t",
@@ -500,7 +550,7 @@
           {
             "step": 1012800,
             "score": 0.6852089696219725,
-            "row_idx": 223603,
+            "row_idx": 910660,
             "source_file": "scores.parquet",
             "source_file_row_idx": 49138,
             "model": "prelude_anneal2t",
@@ -514,7 +564,7 @@
           {
             "step": 1015200,
             "score": 0.7204355028724246,
-            "row_idx": 224304,
+            "row_idx": 911361,
             "source_file": "scores.parquet",
             "source_file_row_idx": 49839,
             "model": "prelude_anneal2t",
@@ -528,7 +578,7 @@
           {
             "step": 1017600,
             "score": 0.6210454104367324,
-            "row_idx": 225005,
+            "row_idx": 912062,
             "source_file": "scores.parquet",
             "source_file_row_idx": 50540,
             "model": "prelude_anneal2t",
@@ -542,7 +592,7 @@
           {
             "step": 1020000,
             "score": 0.6043855534406105,
-            "row_idx": 225706,
+            "row_idx": 912763,
             "source_file": "scores.parquet",
             "source_file_row_idx": 51241,
             "model": "prelude_anneal2t",
@@ -556,7 +606,7 @@
           {
             "step": 1022400,
             "score": 0.7276553492561386,
-            "row_idx": 226407,
+            "row_idx": 913464,
             "source_file": "scores.parquet",
             "source_file_row_idx": 51942,
             "model": "prelude_anneal2t",
@@ -570,7 +620,7 @@
           {
             "step": 1022722,
             "score": 0.6396221236789549,
-            "row_idx": 227108,
+            "row_idx": 914165,
             "source_file": "scores.parquet",
             "source_file_row_idx": 52643,
             "model": "prelude_anneal2t",
@@ -584,7 +634,7 @@
           {
             "step": 1024800,
             "score": 0.4669667938217864,
-            "row_idx": 227809,
+            "row_idx": 914866,
             "source_file": "scores.parquet",
             "source_file_row_idx": 53344,
             "model": "prelude_anneal2t",
@@ -598,7 +648,7 @@
           {
             "step": 1027200,
             "score": 0.7665532289030227,
-            "row_idx": 228510,
+            "row_idx": 915567,
             "source_file": "scores.parquet",
             "source_file_row_idx": 54045,
             "model": "prelude_anneal2t",
@@ -612,7 +662,7 @@
           {
             "step": 1029600,
             "score": 0.6616367980847321,
-            "row_idx": 229211,
+            "row_idx": 916268,
             "source_file": "scores.parquet",
             "source_file_row_idx": 54746,
             "model": "prelude_anneal2t",
@@ -626,7 +676,7 @@
           {
             "step": 1032000,
             "score": 0.784374750246888,
-            "row_idx": 229912,
+            "row_idx": 916969,
             "source_file": "scores.parquet",
             "source_file_row_idx": 55447,
             "model": "prelude_anneal2t",
@@ -640,7 +690,7 @@
           {
             "step": 1034400,
             "score": 0.75969462852284,
-            "row_idx": 230613,
+            "row_idx": 917670,
             "source_file": "scores.parquet",
             "source_file_row_idx": 56148,
             "model": "prelude_anneal2t",
@@ -654,7 +704,7 @@
           {
             "step": 1036800,
             "score": 0.7605683938281892,
-            "row_idx": 231314,
+            "row_idx": 918371,
             "source_file": "scores.parquet",
             "source_file_row_idx": 56849,
             "model": "prelude_anneal2t",
@@ -668,7 +718,7 @@
           {
             "step": 1039200,
             "score": 0.4092353136061216,
-            "row_idx": 232015,
+            "row_idx": 919072,
             "source_file": "scores.parquet",
             "source_file_row_idx": 57550,
             "model": "prelude_anneal2t",
@@ -682,7 +732,7 @@
           {
             "step": 1041600,
             "score": 0.5527940055191364,
-            "row_idx": 232716,
+            "row_idx": 919773,
             "source_file": "scores.parquet",
             "source_file_row_idx": 58251,
             "model": "prelude_anneal2t",
@@ -696,7 +746,7 @@
           {
             "step": 1044000,
             "score": 0.6515485131084395,
-            "row_idx": 233417,
+            "row_idx": 920474,
             "source_file": "scores.parquet",
             "source_file_row_idx": 58952,
             "model": "prelude_anneal2t",
@@ -710,7 +760,7 @@
           {
             "step": 1046400,
             "score": 0.7670154540498465,
-            "row_idx": 234118,
+            "row_idx": 921175,
             "source_file": "scores.parquet",
             "source_file_row_idx": 59653,
             "model": "prelude_anneal2t",
@@ -724,7 +774,7 @@
           {
             "step": 1048800,
             "score": 0.7810549167713972,
-            "row_idx": 234819,
+            "row_idx": 921876,
             "source_file": "scores.parquet",
             "source_file_row_idx": 60354,
             "model": "prelude_anneal2t",
@@ -738,7 +788,7 @@
           {
             "step": 1051200,
             "score": 0.7484984106369329,
-            "row_idx": 235520,
+            "row_idx": 922577,
             "source_file": "scores.parquet",
             "source_file_row_idx": 61055,
             "model": "prelude_anneal2t",
@@ -752,7 +802,7 @@
           {
             "step": 1053600,
             "score": 0.5338864411498953,
-            "row_idx": 236221,
+            "row_idx": 923278,
             "source_file": "scores.parquet",
             "source_file_row_idx": 61756,
             "model": "prelude_anneal2t",
@@ -766,7 +816,7 @@
           {
             "step": 1056000,
             "score": 0.6383535162295061,
-            "row_idx": 236922,
+            "row_idx": 923979,
             "source_file": "scores.parquet",
             "source_file_row_idx": 62457,
             "model": "prelude_anneal2t",
@@ -780,7 +830,7 @@
           {
             "step": 1058400,
             "score": 0.6784116278819268,
-            "row_idx": 237623,
+            "row_idx": 924680,
             "source_file": "scores.parquet",
             "source_file_row_idx": 63158,
             "model": "prelude_anneal2t",
@@ -794,7 +844,7 @@
           {
             "step": 1060800,
             "score": 0.6354653064972926,
-            "row_idx": 238324,
+            "row_idx": 925381,
             "source_file": "scores.parquet",
             "source_file_row_idx": 63859,
             "model": "prelude_anneal2t",
@@ -808,7 +858,7 @@
           {
             "step": 1063200,
             "score": 0.7837949444946257,
-            "row_idx": 239025,
+            "row_idx": 926082,
             "source_file": "scores.parquet",
             "source_file_row_idx": 64560,
             "model": "prelude_anneal2t",
@@ -822,7 +872,7 @@
           {
             "step": 1065600,
             "score": 0.7649991468065519,
-            "row_idx": 239726,
+            "row_idx": 926783,
             "source_file": "scores.parquet",
             "source_file_row_idx": 65261,
             "model": "prelude_anneal2t",
@@ -836,7 +886,7 @@
           {
             "step": 1067939,
             "score": 0.5029513876886276,
-            "row_idx": 240427,
+            "row_idx": 927484,
             "source_file": "scores.parquet",
             "source_file_row_idx": 65962,
             "model": "prelude_anneal2t",
@@ -850,7 +900,7 @@
           {
             "step": 1068000,
             "score": 0.7571489474294177,
-            "row_idx": 241128,
+            "row_idx": 928185,
             "source_file": "scores.parquet",
             "source_file_row_idx": 66663,
             "model": "prelude_anneal2t",
@@ -864,7 +914,7 @@
           {
             "step": 1070400,
             "score": 0.7750147202731218,
-            "row_idx": 241829,
+            "row_idx": 928886,
             "source_file": "scores.parquet",
             "source_file_row_idx": 67364,
             "model": "prelude_anneal2t",
@@ -878,7 +928,7 @@
           {
             "step": 1072800,
             "score": 0.7439544478293569,
-            "row_idx": 242530,
+            "row_idx": 929587,
             "source_file": "scores.parquet",
             "source_file_row_idx": 68065,
             "model": "prelude_anneal2t",
@@ -892,7 +942,7 @@
           {
             "step": 1075200,
             "score": 0.7615019251102345,
-            "row_idx": 243231,
+            "row_idx": 930288,
             "source_file": "scores.parquet",
             "source_file_row_idx": 68766,
             "model": "prelude_anneal2t",
@@ -906,7 +956,7 @@
           {
             "step": 1077600,
             "score": 0.7458845628826429,
-            "row_idx": 243932,
+            "row_idx": 930989,
             "source_file": "scores.parquet",
             "source_file_row_idx": 69467,
             "model": "prelude_anneal2t",
@@ -920,7 +970,7 @@
           {
             "step": 1080000,
             "score": 0.7665903724048188,
-            "row_idx": 244633,
+            "row_idx": 931690,
             "source_file": "scores.parquet",
             "source_file_row_idx": 70168,
             "model": "prelude_anneal2t",
@@ -934,7 +984,7 @@
           {
             "step": 1082318,
             "score": 0.6841924111605355,
-            "row_idx": 245334,
+            "row_idx": 932391,
             "source_file": "scores.parquet",
             "source_file_row_idx": 70869,
             "model": "prelude_anneal2t",
@@ -948,7 +998,7 @@
           {
             "step": 1082400,
             "score": 0.7169832876350658,
-            "row_idx": 246035,
+            "row_idx": 933092,
             "source_file": "scores.parquet",
             "source_file_row_idx": 71570,
             "model": "prelude_anneal2t",
@@ -962,7 +1012,7 @@
           {
             "step": 1084800,
             "score": 0.6166756838550844,
-            "row_idx": 246736,
+            "row_idx": 933793,
             "source_file": "scores.parquet",
             "source_file_row_idx": 72271,
             "model": "prelude_anneal2t",
@@ -976,7 +1026,7 @@
           {
             "step": 1087200,
             "score": 0.6862507175195945,
-            "row_idx": 247437,
+            "row_idx": 934494,
             "source_file": "scores.parquet",
             "source_file_row_idx": 72972,
             "model": "prelude_anneal2t",
@@ -990,7 +1040,7 @@
           {
             "step": 1089600,
             "score": 0.5545957452503013,
-            "row_idx": 248138,
+            "row_idx": 935195,
             "source_file": "scores.parquet",
             "source_file_row_idx": 73673,
             "model": "prelude_anneal2t",
@@ -1004,7 +1054,7 @@
           {
             "step": 1092000,
             "score": 0.3201947542835512,
-            "row_idx": 248839,
+            "row_idx": 935896,
             "source_file": "scores.parquet",
             "source_file_row_idx": 74374,
             "model": "prelude_anneal2t",
@@ -1018,7 +1068,7 @@
           {
             "step": 1094400,
             "score": 0.7445789120277425,
-            "row_idx": 249540,
+            "row_idx": 936597,
             "source_file": "scores.parquet",
             "source_file_row_idx": 75075,
             "model": "prelude_anneal2t",
@@ -1032,7 +1082,7 @@
           {
             "step": 1096800,
             "score": 0.507315163374487,
-            "row_idx": 250241,
+            "row_idx": 937298,
             "source_file": "scores.parquet",
             "source_file_row_idx": 75776,
             "model": "prelude_anneal2t",
@@ -1046,7 +1096,7 @@
           {
             "step": 1099200,
             "score": 0.7334877186168833,
-            "row_idx": 250942,
+            "row_idx": 937999,
             "source_file": "scores.parquet",
             "source_file_row_idx": 76477,
             "model": "prelude_anneal2t",
@@ -1060,7 +1110,7 @@
           {
             "step": 1101600,
             "score": 0.8017035572945453,
-            "row_idx": 251643,
+            "row_idx": 938700,
             "source_file": "scores.parquet",
             "source_file_row_idx": 77178,
             "model": "prelude_anneal2t",
@@ -1074,7 +1124,7 @@
           {
             "step": 1104000,
             "score": 0.559818537629465,
-            "row_idx": 252344,
+            "row_idx": 939401,
             "source_file": "scores.parquet",
             "source_file_row_idx": 77879,
             "model": "prelude_anneal2t",
@@ -1088,7 +1138,7 @@
           {
             "step": 1106400,
             "score": 0.7290340331599918,
-            "row_idx": 253045,
+            "row_idx": 940102,
             "source_file": "scores.parquet",
             "source_file_row_idx": 78580,
             "model": "prelude_anneal2t",
@@ -1102,7 +1152,7 @@
           {
             "step": 1108800,
             "score": 0.68115378301623,
-            "row_idx": 253746,
+            "row_idx": 940803,
             "source_file": "scores.parquet",
             "source_file_row_idx": 79281,
             "model": "prelude_anneal2t",
@@ -1116,7 +1166,7 @@
           {
             "step": 1111200,
             "score": 0.5421662149832633,
-            "row_idx": 254447,
+            "row_idx": 941504,
             "source_file": "scores.parquet",
             "source_file_row_idx": 79982,
             "model": "prelude_anneal2t",
@@ -1130,7 +1180,7 @@
           {
             "step": 1113600,
             "score": 0.5348137954303527,
-            "row_idx": 255148,
+            "row_idx": 942205,
             "source_file": "scores.parquet",
             "source_file_row_idx": 80683,
             "model": "prelude_anneal2t",
@@ -1144,7 +1194,7 @@
           {
             "step": 1116000,
             "score": 0.5702199333389333,
-            "row_idx": 255849,
+            "row_idx": 942906,
             "source_file": "scores.parquet",
             "source_file_row_idx": 81384,
             "model": "prelude_anneal2t",
@@ -1158,7 +1208,7 @@
           {
             "step": 1118400,
             "score": 0.7113891354789671,
-            "row_idx": 256550,
+            "row_idx": 943607,
             "source_file": "scores.parquet",
             "source_file_row_idx": 82085,
             "model": "prelude_anneal2t",
@@ -1172,7 +1222,7 @@
           {
             "step": 1120800,
             "score": 0.6412307979702737,
-            "row_idx": 257251,
+            "row_idx": 944308,
             "source_file": "scores.parquet",
             "source_file_row_idx": 82786,
             "model": "prelude_anneal2t",
@@ -1186,7 +1236,7 @@
           {
             "step": 1123200,
             "score": 0.7346364121077568,
-            "row_idx": 257952,
+            "row_idx": 945009,
             "source_file": "scores.parquet",
             "source_file_row_idx": 83487,
             "model": "prelude_anneal2t",
@@ -1200,7 +1250,7 @@
           {
             "step": 1125600,
             "score": 0.7406016617411838,
-            "row_idx": 258653,
+            "row_idx": 945710,
             "source_file": "scores.parquet",
             "source_file_row_idx": 84188,
             "model": "prelude_anneal2t",
@@ -1214,7 +1264,7 @@
           {
             "step": 1128000,
             "score": 0.7092342459468569,
-            "row_idx": 259354,
+            "row_idx": 946411,
             "source_file": "scores.parquet",
             "source_file_row_idx": 84889,
             "model": "prelude_anneal2t",
@@ -1228,7 +1278,7 @@
           {
             "step": 1130400,
             "score": 0.5473799644787933,
-            "row_idx": 260055,
+            "row_idx": 947112,
             "source_file": "scores.parquet",
             "source_file_row_idx": 85590,
             "model": "prelude_anneal2t",
@@ -1242,7 +1292,7 @@
           {
             "step": 1132800,
             "score": 0.5919899246247838,
-            "row_idx": 260756,
+            "row_idx": 947813,
             "source_file": "scores.parquet",
             "source_file_row_idx": 86291,
             "model": "prelude_anneal2t",
@@ -1256,7 +1306,7 @@
           {
             "step": 1134771,
             "score": 0.5731745835458307,
-            "row_idx": 261457,
+            "row_idx": 948514,
             "source_file": "scores.parquet",
             "source_file_row_idx": 86992,
             "model": "prelude_anneal2t",
@@ -1270,7 +1320,7 @@
           {
             "step": 1135200,
             "score": 0.6858463460101968,
-            "row_idx": 262158,
+            "row_idx": 949215,
             "source_file": "scores.parquet",
             "source_file_row_idx": 87693,
             "model": "prelude_anneal2t",
@@ -1284,7 +1334,7 @@
           {
             "step": 1137600,
             "score": 0.6718517771621738,
-            "row_idx": 262859,
+            "row_idx": 949916,
             "source_file": "scores.parquet",
             "source_file_row_idx": 88394,
             "model": "prelude_anneal2t",
@@ -1298,7 +1348,7 @@
           {
             "step": 1140000,
             "score": 0.550379237494859,
-            "row_idx": 263560,
+            "row_idx": 950617,
             "source_file": "scores.parquet",
             "source_file_row_idx": 89095,
             "model": "prelude_anneal2t",
@@ -1312,7 +1362,7 @@
           {
             "step": 1142400,
             "score": 0.6212401669388063,
-            "row_idx": 264261,
+            "row_idx": 951318,
             "source_file": "scores.parquet",
             "source_file_row_idx": 89796,
             "model": "prelude_anneal2t",
@@ -1326,7 +1376,7 @@
           {
             "step": 1144800,
             "score": 0.46526389184713746,
-            "row_idx": 264962,
+            "row_idx": 952019,
             "source_file": "scores.parquet",
             "source_file_row_idx": 90497,
             "model": "prelude_anneal2t",
@@ -1340,7 +1390,7 @@
           {
             "step": 1147200,
             "score": 0.5351441233667055,
-            "row_idx": 265663,
+            "row_idx": 952720,
             "source_file": "scores.parquet",
             "source_file_row_idx": 91198,
             "model": "prelude_anneal2t",
@@ -1354,7 +1404,7 @@
           {
             "step": 1149600,
             "score": 0.5365845176933264,
-            "row_idx": 266364,
+            "row_idx": 953421,
             "source_file": "scores.parquet",
             "source_file_row_idx": 91899,
             "model": "prelude_anneal2t",
@@ -1368,7 +1418,7 @@
           {
             "step": 1152000,
             "score": 0.4550536087637702,
-            "row_idx": 267065,
+            "row_idx": 954122,
             "source_file": "scores.parquet",
             "source_file_row_idx": 92600,
             "model": "prelude_anneal2t",
@@ -1382,7 +1432,7 @@
           {
             "step": 1154400,
             "score": 0.590152754670303,
-            "row_idx": 267766,
+            "row_idx": 954823,
             "source_file": "scores.parquet",
             "source_file_row_idx": 93301,
             "model": "prelude_anneal2t",
@@ -1396,7 +1446,7 @@
           {
             "step": 1156800,
             "score": 0.5316164523541548,
-            "row_idx": 268467,
+            "row_idx": 955524,
             "source_file": "scores.parquet",
             "source_file_row_idx": 94002,
             "model": "prelude_anneal2t",
@@ -1410,7 +1460,7 @@
           {
             "step": 1159200,
             "score": 0.5635364184089651,
-            "row_idx": 269168,
+            "row_idx": 956225,
             "source_file": "scores.parquet",
             "source_file_row_idx": 94703,
             "model": "prelude_anneal2t",
@@ -1424,7 +1474,7 @@
           {
             "step": 1161600,
             "score": 0.6303383159078005,
-            "row_idx": 269869,
+            "row_idx": 956926,
             "source_file": "scores.parquet",
             "source_file_row_idx": 95404,
             "model": "prelude_anneal2t",
@@ -1438,7 +1488,7 @@
           {
             "step": 1164000,
             "score": 0.718113288076749,
-            "row_idx": 270570,
+            "row_idx": 957627,
             "source_file": "scores.parquet",
             "source_file_row_idx": 96105,
             "model": "prelude_anneal2t",
@@ -1452,7 +1502,7 @@
           {
             "step": 1166400,
             "score": 0.6275131343120319,
-            "row_idx": 271271,
+            "row_idx": 958328,
             "source_file": "scores.parquet",
             "source_file_row_idx": 96806,
             "model": "prelude_anneal2t",
@@ -1466,7 +1516,7 @@
           {
             "step": 1166666,
             "score": 0.6161002149457764,
-            "row_idx": 271972,
+            "row_idx": 959029,
             "source_file": "scores.parquet",
             "source_file_row_idx": 97507,
             "model": "prelude_anneal2t",
@@ -1480,7 +1530,7 @@
           {
             "step": 1168800,
             "score": 0.6929226652567043,
-            "row_idx": 272673,
+            "row_idx": 959730,
             "source_file": "scores.parquet",
             "source_file_row_idx": 98208,
             "model": "prelude_anneal2t",
@@ -1494,7 +1544,7 @@
           {
             "step": 1171200,
             "score": 0.5948596941699926,
-            "row_idx": 273374,
+            "row_idx": 960431,
             "source_file": "scores.parquet",
             "source_file_row_idx": 98909,
             "model": "prelude_anneal2t",
@@ -1508,7 +1558,7 @@
           {
             "step": 1173600,
             "score": 0.6622804128510169,
-            "row_idx": 274075,
+            "row_idx": 961132,
             "source_file": "scores.parquet",
             "source_file_row_idx": 99610,
             "model": "prelude_anneal2t",
@@ -1522,7 +1572,7 @@
           {
             "step": 1176000,
             "score": 0.5639725014536092,
-            "row_idx": 274776,
+            "row_idx": 961833,
             "source_file": "scores.parquet",
             "source_file_row_idx": 100311,
             "model": "prelude_anneal2t",
@@ -1536,7 +1586,7 @@
           {
             "step": 1178400,
             "score": 0.5129140347706946,
-            "row_idx": 275477,
+            "row_idx": 962534,
             "source_file": "scores.parquet",
             "source_file_row_idx": 101012,
             "model": "prelude_anneal2t",
@@ -1550,7 +1600,7 @@
           {
             "step": 1180800,
             "score": 0.5104749363956365,
-            "row_idx": 276178,
+            "row_idx": 963235,
             "source_file": "scores.parquet",
             "source_file_row_idx": 101713,
             "model": "prelude_anneal2t",
@@ -1564,7 +1614,7 @@
           {
             "step": 1183200,
             "score": 0.5443992043955598,
-            "row_idx": 276879,
+            "row_idx": 963936,
             "source_file": "scores.parquet",
             "source_file_row_idx": 102414,
             "model": "prelude_anneal2t",
@@ -1578,7 +1628,7 @@
           {
             "step": 1185600,
             "score": 0.6172550935123559,
-            "row_idx": 277580,
+            "row_idx": 964637,
             "source_file": "scores.parquet",
             "source_file_row_idx": 103115,
             "model": "prelude_anneal2t",
@@ -1592,7 +1642,7 @@
           {
             "step": 1188000,
             "score": 0.5303918994254663,
-            "row_idx": 278281,
+            "row_idx": 965338,
             "source_file": "scores.parquet",
             "source_file_row_idx": 103816,
             "model": "prelude_anneal2t",
@@ -1606,7 +1656,7 @@
           {
             "step": 1190400,
             "score": 0.5458474415202592,
-            "row_idx": 278982,
+            "row_idx": 966039,
             "source_file": "scores.parquet",
             "source_file_row_idx": 104517,
             "model": "prelude_anneal2t",
@@ -1620,7 +1670,7 @@
           {
             "step": 1191105,
             "score": 0.5406250045978237,
-            "row_idx": 279683,
+            "row_idx": 966740,
             "source_file": "scores.parquet",
             "source_file_row_idx": 105218,
             "model": "prelude_anneal2t",
@@ -1634,7 +1684,7 @@
           {
             "step": 1192093,
             "score": 0.5391272528794036,
-            "row_idx": 280384,
+            "row_idx": 967441,
             "source_file": "scores.parquet",
             "source_file_row_idx": 105919,
             "model": "prelude_anneal2t",
@@ -1677,7 +1727,7 @@
           {
             "step": 955200,
             "score": 0.8533902691511387,
-            "row_idx": 206079,
+            "row_idx": 893136,
             "source_file": "scores.parquet",
             "source_file_row_idx": 31614,
             "model": "prelude_anneal2t",
@@ -1691,7 +1741,7 @@
           {
             "step": 957600,
             "score": 0.8511904761904762,
-            "row_idx": 206780,
+            "row_idx": 893837,
             "source_file": "scores.parquet",
             "source_file_row_idx": 32315,
             "model": "prelude_anneal2t",
@@ -1705,7 +1755,7 @@
           {
             "step": 960000,
             "score": 0.8267339544513458,
-            "row_idx": 207481,
+            "row_idx": 894538,
             "source_file": "scores.parquet",
             "source_file_row_idx": 33016,
             "model": "prelude_anneal2t",
@@ -1719,7 +1769,7 @@
           {
             "step": 962400,
             "score": 0.8268633540372671,
-            "row_idx": 208182,
+            "row_idx": 895239,
             "source_file": "scores.parquet",
             "source_file_row_idx": 33717,
             "model": "prelude_anneal2t",
@@ -1733,7 +1783,7 @@
           {
             "step": 964800,
             "score": 0.8540372670807453,
-            "row_idx": 208883,
+            "row_idx": 895940,
             "source_file": "scores.parquet",
             "source_file_row_idx": 34418,
             "model": "prelude_anneal2t",
@@ -1747,7 +1797,7 @@
           {
             "step": 967200,
             "score": 0.8425207039337475,
-            "row_idx": 209584,
+            "row_idx": 896641,
             "source_file": "scores.parquet",
             "source_file_row_idx": 35119,
             "model": "prelude_anneal2t",
@@ -1761,7 +1811,7 @@
           {
             "step": 969600,
             "score": 0.8615424430641822,
-            "row_idx": 210285,
+            "row_idx": 897342,
             "source_file": "scores.parquet",
             "source_file_row_idx": 35820,
             "model": "prelude_anneal2t",
@@ -1775,7 +1825,7 @@
           {
             "step": 972000,
             "score": 0.8544254658385093,
-            "row_idx": 210986,
+            "row_idx": 898043,
             "source_file": "scores.parquet",
             "source_file_row_idx": 36521,
             "model": "prelude_anneal2t",
@@ -1789,7 +1839,7 @@
           {
             "step": 974400,
             "score": 0.84277950310559,
-            "row_idx": 211687,
+            "row_idx": 898744,
             "source_file": "scores.parquet",
             "source_file_row_idx": 37222,
             "model": "prelude_anneal2t",
@@ -1803,7 +1853,7 @@
           {
             "step": 975965,
             "score": 0.8651656314699793,
-            "row_idx": 212388,
+            "row_idx": 899445,
             "source_file": "scores.parquet",
             "source_file_row_idx": 37923,
             "model": "prelude_anneal2t",
@@ -1817,7 +1867,7 @@
           {
             "step": 976800,
             "score": 0.8596014492753623,
-            "row_idx": 213089,
+            "row_idx": 900146,
             "source_file": "scores.parquet",
             "source_file_row_idx": 38624,
             "model": "prelude_anneal2t",
@@ -1831,7 +1881,7 @@
           {
             "step": 979200,
             "score": 0.8297101449275363,
-            "row_idx": 213790,
+            "row_idx": 900847,
             "source_file": "scores.parquet",
             "source_file_row_idx": 39325,
             "model": "prelude_anneal2t",
@@ -1845,7 +1895,7 @@
           {
             "step": 981600,
             "score": 0.8612836438923396,
-            "row_idx": 214491,
+            "row_idx": 901548,
             "source_file": "scores.parquet",
             "source_file_row_idx": 40026,
             "model": "prelude_anneal2t",
@@ -1859,7 +1909,7 @@
           {
             "step": 984000,
             "score": 0.8497670807453416,
-            "row_idx": 215192,
+            "row_idx": 902249,
             "source_file": "scores.parquet",
             "source_file_row_idx": 40727,
             "model": "prelude_anneal2t",
@@ -1873,7 +1923,7 @@
           {
             "step": 986400,
             "score": 0.843944099378882,
-            "row_idx": 215893,
+            "row_idx": 902950,
             "source_file": "scores.parquet",
             "source_file_row_idx": 41428,
             "model": "prelude_anneal2t",
@@ -1887,7 +1937,7 @@
           {
             "step": 988800,
             "score": 0.8531314699792961,
-            "row_idx": 216594,
+            "row_idx": 903651,
             "source_file": "scores.parquet",
             "source_file_row_idx": 42129,
             "model": "prelude_anneal2t",
@@ -1901,7 +1951,7 @@
           {
             "step": 991200,
             "score": 0.8718944099378882,
-            "row_idx": 217295,
+            "row_idx": 904352,
             "source_file": "scores.parquet",
             "source_file_row_idx": 42830,
             "model": "prelude_anneal2t",
@@ -1915,7 +1965,7 @@
           {
             "step": 993600,
             "score": 0.8430383022774327,
-            "row_idx": 217996,
+            "row_idx": 905053,
             "source_file": "scores.parquet",
             "source_file_row_idx": 43531,
             "model": "prelude_anneal2t",
@@ -1929,7 +1979,7 @@
           {
             "step": 996000,
             "score": 0.859860248447205,
-            "row_idx": 218697,
+            "row_idx": 905754,
             "source_file": "scores.parquet",
             "source_file_row_idx": 44232,
             "model": "prelude_anneal2t",
@@ -1943,7 +1993,7 @@
           {
             "step": 998400,
             "score": 0.8530020703933747,
-            "row_idx": 219398,
+            "row_idx": 906455,
             "source_file": "scores.parquet",
             "source_file_row_idx": 44933,
             "model": "prelude_anneal2t",
@@ -1957,7 +2007,7 @@
           {
             "step": 1000800,
             "score": 0.8693064182194618,
-            "row_idx": 220099,
+            "row_idx": 907156,
             "source_file": "scores.parquet",
             "source_file_row_idx": 45634,
             "model": "prelude_anneal2t",
@@ -1971,7 +2021,7 @@
           {
             "step": 1003200,
             "score": 0.8373447204968945,
-            "row_idx": 220800,
+            "row_idx": 907857,
             "source_file": "scores.parquet",
             "source_file_row_idx": 46335,
             "model": "prelude_anneal2t",
@@ -1985,7 +2035,7 @@
           {
             "step": 1005600,
             "score": 0.8212991718426501,
-            "row_idx": 221501,
+            "row_idx": 908558,
             "source_file": "scores.parquet",
             "source_file_row_idx": 47036,
             "model": "prelude_anneal2t",
@@ -1999,7 +2049,7 @@
           {
             "step": 1008000,
             "score": 0.843167701863354,
-            "row_idx": 222202,
+            "row_idx": 909259,
             "source_file": "scores.parquet",
             "source_file_row_idx": 47737,
             "model": "prelude_anneal2t",
@@ -2013,7 +2063,7 @@
           {
             "step": 1010400,
             "score": 0.8464026915113871,
-            "row_idx": 222903,
+            "row_idx": 909960,
             "source_file": "scores.parquet",
             "source_file_row_idx": 48438,
             "model": "prelude_anneal2t",
@@ -2027,7 +2077,7 @@
           {
             "step": 1012800,
             "score": 0.8398033126293996,
-            "row_idx": 223604,
+            "row_idx": 910661,
             "source_file": "scores.parquet",
             "source_file_row_idx": 49139,
             "model": "prelude_anneal2t",
@@ -2041,7 +2091,7 @@
           {
             "step": 1015200,
             "score": 0.8137939958592133,
-            "row_idx": 224305,
+            "row_idx": 911362,
             "source_file": "scores.parquet",
             "source_file_row_idx": 49840,
             "model": "prelude_anneal2t",
@@ -2055,7 +2105,7 @@
           {
             "step": 1017600,
             "score": 0.8782349896480331,
-            "row_idx": 225006,
+            "row_idx": 912063,
             "source_file": "scores.parquet",
             "source_file_row_idx": 50541,
             "model": "prelude_anneal2t",
@@ -2069,7 +2119,7 @@
           {
             "step": 1020000,
             "score": 0.8288043478260869,
-            "row_idx": 225707,
+            "row_idx": 912764,
             "source_file": "scores.parquet",
             "source_file_row_idx": 51242,
             "model": "prelude_anneal2t",
@@ -2083,7 +2133,7 @@
           {
             "step": 1022400,
             "score": 0.8537784679089027,
-            "row_idx": 226408,
+            "row_idx": 913465,
             "source_file": "scores.parquet",
             "source_file_row_idx": 51943,
             "model": "prelude_anneal2t",
@@ -2097,7 +2147,7 @@
           {
             "step": 1022722,
             "score": 0.8664596273291926,
-            "row_idx": 227109,
+            "row_idx": 914166,
             "source_file": "scores.parquet",
             "source_file_row_idx": 52644,
             "model": "prelude_anneal2t",
@@ -2111,7 +2161,7 @@
           {
             "step": 1024800,
             "score": 0.8508022774327122,
-            "row_idx": 227810,
+            "row_idx": 914867,
             "source_file": "scores.parquet",
             "source_file_row_idx": 53345,
             "model": "prelude_anneal2t",
@@ -2125,7 +2175,7 @@
           {
             "step": 1027200,
             "score": 0.8320393374741201,
-            "row_idx": 228511,
+            "row_idx": 915568,
             "source_file": "scores.parquet",
             "source_file_row_idx": 54046,
             "model": "prelude_anneal2t",
@@ -2139,7 +2189,7 @@
           {
             "step": 1029600,
             "score": 0.8537784679089027,
-            "row_idx": 229212,
+            "row_idx": 916269,
             "source_file": "scores.parquet",
             "source_file_row_idx": 54747,
             "model": "prelude_anneal2t",
@@ -2153,7 +2203,7 @@
           {
             "step": 1032000,
             "score": 0.8310041407867494,
-            "row_idx": 229913,
+            "row_idx": 916970,
             "source_file": "scores.parquet",
             "source_file_row_idx": 55448,
             "model": "prelude_anneal2t",
@@ -2167,7 +2217,7 @@
           {
             "step": 1034400,
             "score": 0.8523550724637681,
-            "row_idx": 230614,
+            "row_idx": 917671,
             "source_file": "scores.parquet",
             "source_file_row_idx": 56149,
             "model": "prelude_anneal2t",
@@ -2181,7 +2231,7 @@
           {
             "step": 1036800,
             "score": 0.8518374741200828,
-            "row_idx": 231315,
+            "row_idx": 918372,
             "source_file": "scores.parquet",
             "source_file_row_idx": 56850,
             "model": "prelude_anneal2t",
@@ -2195,7 +2245,7 @@
           {
             "step": 1039200,
             "score": 0.8592132505175983,
-            "row_idx": 232016,
+            "row_idx": 919073,
             "source_file": "scores.parquet",
             "source_file_row_idx": 57551,
             "model": "prelude_anneal2t",
@@ -2209,7 +2259,7 @@
           {
             "step": 1041600,
             "score": 0.8592132505175983,
-            "row_idx": 232717,
+            "row_idx": 919774,
             "source_file": "scores.parquet",
             "source_file_row_idx": 58252,
             "model": "prelude_anneal2t",
@@ -2223,7 +2273,7 @@
           {
             "step": 1044000,
             "score": 0.8487318840579711,
-            "row_idx": 233418,
+            "row_idx": 920475,
             "source_file": "scores.parquet",
             "source_file_row_idx": 58953,
             "model": "prelude_anneal2t",
@@ -2237,7 +2287,7 @@
           {
             "step": 1046400,
             "score": 0.845108695652174,
-            "row_idx": 234119,
+            "row_idx": 921176,
             "source_file": "scores.parquet",
             "source_file_row_idx": 59654,
             "model": "prelude_anneal2t",
@@ -2251,7 +2301,7 @@
           {
             "step": 1048800,
             "score": 0.8580486542443064,
-            "row_idx": 234820,
+            "row_idx": 921877,
             "source_file": "scores.parquet",
             "source_file_row_idx": 60355,
             "model": "prelude_anneal2t",
@@ -2265,7 +2315,7 @@
           {
             "step": 1051200,
             "score": 0.839544513457557,
-            "row_idx": 235521,
+            "row_idx": 922578,
             "source_file": "scores.parquet",
             "source_file_row_idx": 61056,
             "model": "prelude_anneal2t",
@@ -2279,7 +2329,7 @@
           {
             "step": 1053600,
             "score": 0.8566252587991718,
-            "row_idx": 236222,
+            "row_idx": 923279,
             "source_file": "scores.parquet",
             "source_file_row_idx": 61757,
             "model": "prelude_anneal2t",
@@ -2293,7 +2343,7 @@
           {
             "step": 1056000,
             "score": 0.8445910973084886,
-            "row_idx": 236923,
+            "row_idx": 923980,
             "source_file": "scores.parquet",
             "source_file_row_idx": 62458,
             "model": "prelude_anneal2t",
@@ -2307,7 +2357,7 @@
           {
             "step": 1058400,
             "score": 0.8577898550724637,
-            "row_idx": 237624,
+            "row_idx": 924681,
             "source_file": "scores.parquet",
             "source_file_row_idx": 63159,
             "model": "prelude_anneal2t",
@@ -2321,7 +2371,7 @@
           {
             "step": 1060800,
             "score": 0.8385093167701864,
-            "row_idx": 238325,
+            "row_idx": 925382,
             "source_file": "scores.parquet",
             "source_file_row_idx": 63860,
             "model": "prelude_anneal2t",
@@ -2335,7 +2385,7 @@
           {
             "step": 1063200,
             "score": 0.8440734989648033,
-            "row_idx": 239026,
+            "row_idx": 926083,
             "source_file": "scores.parquet",
             "source_file_row_idx": 64561,
             "model": "prelude_anneal2t",
@@ -2349,7 +2399,7 @@
           {
             "step": 1065600,
             "score": 0.8486024844720497,
-            "row_idx": 239727,
+            "row_idx": 926784,
             "source_file": "scores.parquet",
             "source_file_row_idx": 65262,
             "model": "prelude_anneal2t",
@@ -2363,7 +2413,7 @@
           {
             "step": 1067939,
             "score": 0.8640010351966874,
-            "row_idx": 240428,
+            "row_idx": 927485,
             "source_file": "scores.parquet",
             "source_file_row_idx": 65963,
             "model": "prelude_anneal2t",
@@ -2377,7 +2427,7 @@
           {
             "step": 1068000,
             "score": 0.8651656314699793,
-            "row_idx": 241129,
+            "row_idx": 928186,
             "source_file": "scores.parquet",
             "source_file_row_idx": 66664,
             "model": "prelude_anneal2t",
@@ -2391,7 +2441,7 @@
           {
             "step": 1070400,
             "score": 0.8558488612836439,
-            "row_idx": 241830,
+            "row_idx": 928887,
             "source_file": "scores.parquet",
             "source_file_row_idx": 67365,
             "model": "prelude_anneal2t",
@@ -2405,7 +2455,7 @@
           {
             "step": 1072800,
             "score": 0.8289337474120083,
-            "row_idx": 242531,
+            "row_idx": 929588,
             "source_file": "scores.parquet",
             "source_file_row_idx": 68066,
             "model": "prelude_anneal2t",
@@ -2419,7 +2469,7 @@
           {
             "step": 1075200,
             "score": 0.8725414078674948,
-            "row_idx": 243232,
+            "row_idx": 930289,
             "source_file": "scores.parquet",
             "source_file_row_idx": 68767,
             "model": "prelude_anneal2t",
@@ -2433,7 +2483,7 @@
           {
             "step": 1077600,
             "score": 0.8436853002070394,
-            "row_idx": 243933,
+            "row_idx": 930990,
             "source_file": "scores.parquet",
             "source_file_row_idx": 69468,
             "model": "prelude_anneal2t",
@@ -2447,7 +2497,7 @@
           {
             "step": 1080000,
             "score": 0.8354037267080745,
-            "row_idx": 244634,
+            "row_idx": 931691,
             "source_file": "scores.parquet",
             "source_file_row_idx": 70169,
             "model": "prelude_anneal2t",
@@ -2461,7 +2511,7 @@
           {
             "step": 1082318,
             "score": 0.8356625258799172,
-            "row_idx": 245335,
+            "row_idx": 932392,
             "source_file": "scores.parquet",
             "source_file_row_idx": 70870,
             "model": "prelude_anneal2t",
@@ -2475,7 +2525,7 @@
           {
             "step": 1082400,
             "score": 0.8372153209109731,
-            "row_idx": 246036,
+            "row_idx": 933093,
             "source_file": "scores.parquet",
             "source_file_row_idx": 71571,
             "model": "prelude_anneal2t",
@@ -2489,7 +2539,7 @@
           {
             "step": 1084800,
             "score": 0.852743271221532,
-            "row_idx": 246737,
+            "row_idx": 933794,
             "source_file": "scores.parquet",
             "source_file_row_idx": 72272,
             "model": "prelude_anneal2t",
@@ -2503,7 +2553,7 @@
           {
             "step": 1087200,
             "score": 0.8575310559006211,
-            "row_idx": 247438,
+            "row_idx": 934495,
             "source_file": "scores.parquet",
             "source_file_row_idx": 72973,
             "model": "prelude_anneal2t",
@@ -2517,7 +2567,7 @@
           {
             "step": 1089600,
             "score": 0.8417443064182195,
-            "row_idx": 248139,
+            "row_idx": 935196,
             "source_file": "scores.parquet",
             "source_file_row_idx": 73674,
             "model": "prelude_anneal2t",
@@ -2531,7 +2581,7 @@
           {
             "step": 1092000,
             "score": 0.8559782608695652,
-            "row_idx": 248840,
+            "row_idx": 935897,
             "source_file": "scores.parquet",
             "source_file_row_idx": 74375,
             "model": "prelude_anneal2t",
@@ -2545,7 +2595,7 @@
           {
             "step": 1094400,
             "score": 0.8610248447204969,
-            "row_idx": 249541,
+            "row_idx": 936598,
             "source_file": "scores.parquet",
             "source_file_row_idx": 75076,
             "model": "prelude_anneal2t",
@@ -2559,7 +2609,7 @@
           {
             "step": 1096800,
             "score": 0.8473084886128365,
-            "row_idx": 250242,
+            "row_idx": 937299,
             "source_file": "scores.parquet",
             "source_file_row_idx": 75777,
             "model": "prelude_anneal2t",
@@ -2573,7 +2623,7 @@
           {
             "step": 1099200,
             "score": 0.847955486542443,
-            "row_idx": 250943,
+            "row_idx": 938000,
             "source_file": "scores.parquet",
             "source_file_row_idx": 76478,
             "model": "prelude_anneal2t",
@@ -2587,7 +2637,7 @@
           {
             "step": 1101600,
             "score": 0.8610248447204969,
-            "row_idx": 251644,
+            "row_idx": 938701,
             "source_file": "scores.parquet",
             "source_file_row_idx": 77179,
             "model": "prelude_anneal2t",
@@ -2601,7 +2651,7 @@
           {
             "step": 1104000,
             "score": 0.8579192546583851,
-            "row_idx": 252345,
+            "row_idx": 939402,
             "source_file": "scores.parquet",
             "source_file_row_idx": 77880,
             "model": "prelude_anneal2t",
@@ -2615,7 +2665,7 @@
           {
             "step": 1106400,
             "score": 0.8504140786749482,
-            "row_idx": 253046,
+            "row_idx": 940103,
             "source_file": "scores.parquet",
             "source_file_row_idx": 78581,
             "model": "prelude_anneal2t",
@@ -2629,7 +2679,7 @@
           {
             "step": 1108800,
             "score": 0.8537784679089027,
-            "row_idx": 253747,
+            "row_idx": 940804,
             "source_file": "scores.parquet",
             "source_file_row_idx": 79282,
             "model": "prelude_anneal2t",
@@ -2643,7 +2693,7 @@
           {
             "step": 1111200,
             "score": 0.8432971014492754,
-            "row_idx": 254448,
+            "row_idx": 941505,
             "source_file": "scores.parquet",
             "source_file_row_idx": 79983,
             "model": "prelude_anneal2t",
@@ -2657,7 +2707,7 @@
           {
             "step": 1113600,
             "score": 0.8382505175983437,
-            "row_idx": 255149,
+            "row_idx": 942206,
             "source_file": "scores.parquet",
             "source_file_row_idx": 80684,
             "model": "prelude_anneal2t",
@@ -2671,7 +2721,7 @@
           {
             "step": 1116000,
             "score": 0.8540372670807453,
-            "row_idx": 255850,
+            "row_idx": 942907,
             "source_file": "scores.parquet",
             "source_file_row_idx": 81385,
             "model": "prelude_anneal2t",
@@ -2685,7 +2735,7 @@
           {
             "step": 1118400,
             "score": 0.8335921325051759,
-            "row_idx": 256551,
+            "row_idx": 943608,
             "source_file": "scores.parquet",
             "source_file_row_idx": 82086,
             "model": "prelude_anneal2t",
@@ -2699,7 +2749,7 @@
           {
             "step": 1120800,
             "score": 0.837603519668737,
-            "row_idx": 257252,
+            "row_idx": 944309,
             "source_file": "scores.parquet",
             "source_file_row_idx": 82787,
             "model": "prelude_anneal2t",
@@ -2713,7 +2763,7 @@
           {
             "step": 1123200,
             "score": 0.859083850931677,
-            "row_idx": 257953,
+            "row_idx": 945010,
             "source_file": "scores.parquet",
             "source_file_row_idx": 83488,
             "model": "prelude_anneal2t",
@@ -2727,7 +2777,7 @@
           {
             "step": 1125600,
             "score": 0.859860248447205,
-            "row_idx": 258654,
+            "row_idx": 945711,
             "source_file": "scores.parquet",
             "source_file_row_idx": 84189,
             "model": "prelude_anneal2t",
@@ -2741,7 +2791,7 @@
           {
             "step": 1128000,
             "score": 0.8580486542443064,
-            "row_idx": 259355,
+            "row_idx": 946412,
             "source_file": "scores.parquet",
             "source_file_row_idx": 84890,
             "model": "prelude_anneal2t",
@@ -2755,7 +2805,7 @@
           {
             "step": 1130400,
             "score": 0.8566252587991718,
-            "row_idx": 260056,
+            "row_idx": 947113,
             "source_file": "scores.parquet",
             "source_file_row_idx": 85591,
             "model": "prelude_anneal2t",
@@ -2769,7 +2819,7 @@
           {
             "step": 1132800,
             "score": 0.8400621118012422,
-            "row_idx": 260757,
+            "row_idx": 947814,
             "source_file": "scores.parquet",
             "source_file_row_idx": 86292,
             "model": "prelude_anneal2t",
@@ -2783,7 +2833,7 @@
           {
             "step": 1134771,
             "score": 0.8412267080745341,
-            "row_idx": 261458,
+            "row_idx": 948515,
             "source_file": "scores.parquet",
             "source_file_row_idx": 86993,
             "model": "prelude_anneal2t",
@@ -2797,7 +2847,7 @@
           {
             "step": 1135200,
             "score": 0.8369565217391305,
-            "row_idx": 262159,
+            "row_idx": 949216,
             "source_file": "scores.parquet",
             "source_file_row_idx": 87694,
             "model": "prelude_anneal2t",
@@ -2811,7 +2861,7 @@
           {
             "step": 1137600,
             "score": 0.8486024844720497,
-            "row_idx": 262860,
+            "row_idx": 949917,
             "source_file": "scores.parquet",
             "source_file_row_idx": 88395,
             "model": "prelude_anneal2t",
@@ -2825,7 +2875,7 @@
           {
             "step": 1140000,
             "score": 0.8420031055900621,
-            "row_idx": 263561,
+            "row_idx": 950618,
             "source_file": "scores.parquet",
             "source_file_row_idx": 89096,
             "model": "prelude_anneal2t",
@@ -2839,7 +2889,7 @@
           {
             "step": 1142400,
             "score": 0.8422619047619048,
-            "row_idx": 264262,
+            "row_idx": 951319,
             "source_file": "scores.parquet",
             "source_file_row_idx": 89797,
             "model": "prelude_anneal2t",
@@ -2853,7 +2903,7 @@
           {
             "step": 1144800,
             "score": 0.8458850931677019,
-            "row_idx": 264963,
+            "row_idx": 952020,
             "source_file": "scores.parquet",
             "source_file_row_idx": 90498,
             "model": "prelude_anneal2t",
@@ -2867,7 +2917,7 @@
           {
             "step": 1147200,
             "score": 0.849120082815735,
-            "row_idx": 265664,
+            "row_idx": 952721,
             "source_file": "scores.parquet",
             "source_file_row_idx": 91199,
             "model": "prelude_anneal2t",
@@ -2881,7 +2931,7 @@
           {
             "step": 1149600,
             "score": 0.8506728778467909,
-            "row_idx": 266365,
+            "row_idx": 953422,
             "source_file": "scores.parquet",
             "source_file_row_idx": 91900,
             "model": "prelude_anneal2t",
@@ -2895,7 +2945,7 @@
           {
             "step": 1152000,
             "score": 0.8486024844720497,
-            "row_idx": 267066,
+            "row_idx": 954123,
             "source_file": "scores.parquet",
             "source_file_row_idx": 92601,
             "model": "prelude_anneal2t",
@@ -2909,7 +2959,7 @@
           {
             "step": 1154400,
             "score": 0.8530020703933747,
-            "row_idx": 267767,
+            "row_idx": 954824,
             "source_file": "scores.parquet",
             "source_file_row_idx": 93302,
             "model": "prelude_anneal2t",
@@ -2923,7 +2973,7 @@
           {
             "step": 1156800,
             "score": 0.8523550724637681,
-            "row_idx": 268468,
+            "row_idx": 955525,
             "source_file": "scores.parquet",
             "source_file_row_idx": 94003,
             "model": "prelude_anneal2t",
@@ -2937,7 +2987,7 @@
           {
             "step": 1159200,
             "score": 0.8545548654244306,
-            "row_idx": 269169,
+            "row_idx": 956226,
             "source_file": "scores.parquet",
             "source_file_row_idx": 94704,
             "model": "prelude_anneal2t",
@@ -2951,7 +3001,7 @@
           {
             "step": 1161600,
             "score": 0.8539078674948241,
-            "row_idx": 269870,
+            "row_idx": 956927,
             "source_file": "scores.parquet",
             "source_file_row_idx": 95405,
             "model": "prelude_anneal2t",
@@ -2965,7 +3015,7 @@
           {
             "step": 1164000,
             "score": 0.8359213250517599,
-            "row_idx": 270571,
+            "row_idx": 957628,
             "source_file": "scores.parquet",
             "source_file_row_idx": 96106,
             "model": "prelude_anneal2t",
@@ -2979,7 +3029,7 @@
           {
             "step": 1166400,
             "score": 0.8513198757763976,
-            "row_idx": 271272,
+            "row_idx": 958329,
             "source_file": "scores.parquet",
             "source_file_row_idx": 96807,
             "model": "prelude_anneal2t",
@@ -2993,7 +3043,7 @@
           {
             "step": 1166666,
             "score": 0.8533902691511387,
-            "row_idx": 271973,
+            "row_idx": 959030,
             "source_file": "scores.parquet",
             "source_file_row_idx": 97508,
             "model": "prelude_anneal2t",
@@ -3007,7 +3057,7 @@
           {
             "step": 1168800,
             "score": 0.8606366459627329,
-            "row_idx": 272674,
+            "row_idx": 959731,
             "source_file": "scores.parquet",
             "source_file_row_idx": 98209,
             "model": "prelude_anneal2t",
@@ -3021,7 +3071,7 @@
           {
             "step": 1171200,
             "score": 0.8618012422360248,
-            "row_idx": 273375,
+            "row_idx": 960432,
             "source_file": "scores.parquet",
             "source_file_row_idx": 98910,
             "model": "prelude_anneal2t",
@@ -3035,7 +3085,7 @@
           {
             "step": 1173600,
             "score": 0.8414855072463768,
-            "row_idx": 274076,
+            "row_idx": 961133,
             "source_file": "scores.parquet",
             "source_file_row_idx": 99611,
             "model": "prelude_anneal2t",
@@ -3049,7 +3099,7 @@
           {
             "step": 1176000,
             "score": 0.8482142857142857,
-            "row_idx": 274777,
+            "row_idx": 961834,
             "source_file": "scores.parquet",
             "source_file_row_idx": 100312,
             "model": "prelude_anneal2t",
@@ -3063,7 +3113,7 @@
           {
             "step": 1178400,
             "score": 0.8511904761904762,
-            "row_idx": 275478,
+            "row_idx": 962535,
             "source_file": "scores.parquet",
             "source_file_row_idx": 101013,
             "model": "prelude_anneal2t",
@@ -3077,7 +3127,7 @@
           {
             "step": 1180800,
             "score": 0.8461438923395446,
-            "row_idx": 276179,
+            "row_idx": 963236,
             "source_file": "scores.parquet",
             "source_file_row_idx": 101714,
             "model": "prelude_anneal2t",
@@ -3091,7 +3141,7 @@
           {
             "step": 1183200,
             "score": 0.8448498964803313,
-            "row_idx": 276880,
+            "row_idx": 963937,
             "source_file": "scores.parquet",
             "source_file_row_idx": 102415,
             "model": "prelude_anneal2t",
@@ -3105,7 +3155,7 @@
           {
             "step": 1185600,
             "score": 0.8502846790890269,
-            "row_idx": 277581,
+            "row_idx": 964638,
             "source_file": "scores.parquet",
             "source_file_row_idx": 103116,
             "model": "prelude_anneal2t",
@@ -3119,7 +3169,7 @@
           {
             "step": 1188000,
             "score": 0.8533902691511387,
-            "row_idx": 278282,
+            "row_idx": 965339,
             "source_file": "scores.parquet",
             "source_file_row_idx": 103817,
             "model": "prelude_anneal2t",
@@ -3133,7 +3183,7 @@
           {
             "step": 1190400,
             "score": 0.8531314699792961,
-            "row_idx": 278983,
+            "row_idx": 966040,
             "source_file": "scores.parquet",
             "source_file_row_idx": 104518,
             "model": "prelude_anneal2t",
@@ -3147,7 +3197,7 @@
           {
             "step": 1191105,
             "score": 0.8536490683229814,
-            "row_idx": 279684,
+            "row_idx": 966741,
             "source_file": "scores.parquet",
             "source_file_row_idx": 105219,
             "model": "prelude_anneal2t",
@@ -3161,7 +3211,7 @@
           {
             "step": 1192093,
             "score": 0.8531314699792961,
-            "row_idx": 280385,
+            "row_idx": 967442,
             "source_file": "scores.parquet",
             "source_file_row_idx": 105920,
             "model": "prelude_anneal2t",
@@ -3204,7 +3254,7 @@
           {
             "step": 955200,
             "score": 0.8728763843945254,
-            "row_idx": 206704,
+            "row_idx": 893761,
             "source_file": "scores.parquet",
             "source_file_row_idx": 32239,
             "model": "prelude_anneal2t",
@@ -3218,7 +3268,7 @@
           {
             "step": 957600,
             "score": 0.8673655506203899,
-            "row_idx": 207405,
+            "row_idx": 894462,
             "source_file": "scores.parquet",
             "source_file_row_idx": 32940,
             "model": "prelude_anneal2t",
@@ -3232,7 +3282,7 @@
           {
             "step": 960000,
             "score": 0.870875341468149,
-            "row_idx": 208106,
+            "row_idx": 895163,
             "source_file": "scores.parquet",
             "source_file_row_idx": 33641,
             "model": "prelude_anneal2t",
@@ -3246,7 +3296,7 @@
           {
             "step": 962400,
             "score": 0.8702475845115194,
-            "row_idx": 208807,
+            "row_idx": 895864,
             "source_file": "scores.parquet",
             "source_file_row_idx": 34342,
             "model": "prelude_anneal2t",
@@ -3260,7 +3310,7 @@
           {
             "step": 964800,
             "score": 0.8806277907088786,
-            "row_idx": 209508,
+            "row_idx": 896565,
             "source_file": "scores.parquet",
             "source_file_row_idx": 35043,
             "model": "prelude_anneal2t",
@@ -3274,7 +3324,7 @@
           {
             "step": 967200,
             "score": 0.8801220151635314,
-            "row_idx": 210209,
+            "row_idx": 897266,
             "source_file": "scores.parquet",
             "source_file_row_idx": 35744,
             "model": "prelude_anneal2t",
@@ -3288,7 +3338,7 @@
           {
             "step": 969600,
             "score": 0.8818960556846426,
-            "row_idx": 210910,
+            "row_idx": 897967,
             "source_file": "scores.parquet",
             "source_file_row_idx": 36445,
             "model": "prelude_anneal2t",
@@ -3302,7 +3352,7 @@
           {
             "step": 972000,
             "score": 0.8718503721714076,
-            "row_idx": 211611,
+            "row_idx": 898668,
             "source_file": "scores.parquet",
             "source_file_row_idx": 37146,
             "model": "prelude_anneal2t",
@@ -3316,7 +3366,7 @@
           {
             "step": 974400,
             "score": 0.8779447579257056,
-            "row_idx": 212312,
+            "row_idx": 899369,
             "source_file": "scores.parquet",
             "source_file_row_idx": 37847,
             "model": "prelude_anneal2t",
@@ -3330,7 +3380,7 @@
           {
             "step": 975965,
             "score": 0.8788351232489974,
-            "row_idx": 213013,
+            "row_idx": 900070,
             "source_file": "scores.parquet",
             "source_file_row_idx": 38548,
             "model": "prelude_anneal2t",
@@ -3344,7 +3394,7 @@
           {
             "step": 976800,
             "score": 0.8868415265032239,
-            "row_idx": 213714,
+            "row_idx": 900771,
             "source_file": "scores.parquet",
             "source_file_row_idx": 39249,
             "model": "prelude_anneal2t",
@@ -3358,7 +3408,7 @@
           {
             "step": 979200,
             "score": 0.8822697972115365,
-            "row_idx": 214415,
+            "row_idx": 901472,
             "source_file": "scores.parquet",
             "source_file_row_idx": 39950,
             "model": "prelude_anneal2t",
@@ -3372,7 +3422,7 @@
           {
             "step": 981600,
             "score": 0.8841386948367691,
-            "row_idx": 215116,
+            "row_idx": 902173,
             "source_file": "scores.parquet",
             "source_file_row_idx": 40651,
             "model": "prelude_anneal2t",
@@ -3386,7 +3436,7 @@
           {
             "step": 984000,
             "score": 0.8872430617250169,
-            "row_idx": 215817,
+            "row_idx": 902874,
             "source_file": "scores.parquet",
             "source_file_row_idx": 41352,
             "model": "prelude_anneal2t",
@@ -3400,7 +3450,7 @@
           {
             "step": 986400,
             "score": 0.8878135234566098,
-            "row_idx": 216518,
+            "row_idx": 903575,
             "source_file": "scores.parquet",
             "source_file_row_idx": 42053,
             "model": "prelude_anneal2t",
@@ -3414,7 +3464,7 @@
           {
             "step": 988800,
             "score": 0.8857558885700235,
-            "row_idx": 217219,
+            "row_idx": 904276,
             "source_file": "scores.parquet",
             "source_file_row_idx": 42754,
             "model": "prelude_anneal2t",
@@ -3428,7 +3478,7 @@
           {
             "step": 991200,
             "score": 0.8928392789361054,
-            "row_idx": 217920,
+            "row_idx": 904977,
             "source_file": "scores.parquet",
             "source_file_row_idx": 43455,
             "model": "prelude_anneal2t",
@@ -3442,7 +3492,7 @@
           {
             "step": 993600,
             "score": 0.8929426608590019,
-            "row_idx": 218621,
+            "row_idx": 905678,
             "source_file": "scores.parquet",
             "source_file_row_idx": 44156,
             "model": "prelude_anneal2t",
@@ -3456,7 +3506,7 @@
           {
             "step": 996000,
             "score": 0.883675572797995,
-            "row_idx": 219322,
+            "row_idx": 906379,
             "source_file": "scores.parquet",
             "source_file_row_idx": 44857,
             "model": "prelude_anneal2t",
@@ -3470,7 +3520,7 @@
           {
             "step": 998400,
             "score": 0.8918419914570882,
-            "row_idx": 220023,
+            "row_idx": 907080,
             "source_file": "scores.parquet",
             "source_file_row_idx": 45558,
             "model": "prelude_anneal2t",
@@ -3484,7 +3534,7 @@
           {
             "step": 1000800,
             "score": 0.8935370999341364,
-            "row_idx": 220724,
+            "row_idx": 907781,
             "source_file": "scores.parquet",
             "source_file_row_idx": 46259,
             "model": "prelude_anneal2t",
@@ -3498,7 +3548,7 @@
           {
             "step": 1003200,
             "score": 0.8782393877300818,
-            "row_idx": 221425,
+            "row_idx": 908482,
             "source_file": "scores.parquet",
             "source_file_row_idx": 46960,
             "model": "prelude_anneal2t",
@@ -3512,7 +3562,7 @@
           {
             "step": 1005600,
             "score": 0.8883328336640091,
-            "row_idx": 222126,
+            "row_idx": 909183,
             "source_file": "scores.parquet",
             "source_file_row_idx": 47661,
             "model": "prelude_anneal2t",
@@ -3526,7 +3576,7 @@
           {
             "step": 1008000,
             "score": 0.8992722861703517,
-            "row_idx": 222827,
+            "row_idx": 909884,
             "source_file": "scores.parquet",
             "source_file_row_idx": 48362,
             "model": "prelude_anneal2t",
@@ -3540,7 +3590,7 @@
           {
             "step": 1010400,
             "score": 0.906082086525908,
-            "row_idx": 223528,
+            "row_idx": 910585,
             "source_file": "scores.parquet",
             "source_file_row_idx": 49063,
             "model": "prelude_anneal2t",
@@ -3554,7 +3604,7 @@
           {
             "step": 1012800,
             "score": 0.8976701633637263,
-            "row_idx": 224229,
+            "row_idx": 911286,
             "source_file": "scores.parquet",
             "source_file_row_idx": 49764,
             "model": "prelude_anneal2t",
@@ -3568,7 +3618,7 @@
           {
             "step": 1015200,
             "score": 0.8868632515217986,
-            "row_idx": 224930,
+            "row_idx": 911987,
             "source_file": "scores.parquet",
             "source_file_row_idx": 50465,
             "model": "prelude_anneal2t",
@@ -3582,7 +3632,7 @@
           {
             "step": 1017600,
             "score": 0.8993328852977134,
-            "row_idx": 225631,
+            "row_idx": 912688,
             "source_file": "scores.parquet",
             "source_file_row_idx": 51166,
             "model": "prelude_anneal2t",
@@ -3596,7 +3646,7 @@
           {
             "step": 1020000,
             "score": 0.8985764632396221,
-            "row_idx": 226332,
+            "row_idx": 913389,
             "source_file": "scores.parquet",
             "source_file_row_idx": 51867,
             "model": "prelude_anneal2t",
@@ -3610,7 +3660,7 @@
           {
             "step": 1022400,
             "score": 0.8947120430734354,
-            "row_idx": 227033,
+            "row_idx": 914090,
             "source_file": "scores.parquet",
             "source_file_row_idx": 52568,
             "model": "prelude_anneal2t",
@@ -3624,7 +3674,7 @@
           {
             "step": 1022722,
             "score": 0.888643289678169,
-            "row_idx": 227734,
+            "row_idx": 914791,
             "source_file": "scores.parquet",
             "source_file_row_idx": 53269,
             "model": "prelude_anneal2t",
@@ -3638,7 +3688,7 @@
           {
             "step": 1024800,
             "score": 0.8977751044201653,
-            "row_idx": 228435,
+            "row_idx": 915492,
             "source_file": "scores.parquet",
             "source_file_row_idx": 53970,
             "model": "prelude_anneal2t",
@@ -3652,7 +3702,7 @@
           {
             "step": 1027200,
             "score": 0.8841655065253728,
-            "row_idx": 229136,
+            "row_idx": 916193,
             "source_file": "scores.parquet",
             "source_file_row_idx": 54671,
             "model": "prelude_anneal2t",
@@ -3666,7 +3716,7 @@
           {
             "step": 1029600,
             "score": 0.8942616067759565,
-            "row_idx": 229837,
+            "row_idx": 916894,
             "source_file": "scores.parquet",
             "source_file_row_idx": 55372,
             "model": "prelude_anneal2t",
@@ -3680,7 +3730,7 @@
           {
             "step": 1032000,
             "score": 0.8948571798437663,
-            "row_idx": 230538,
+            "row_idx": 917595,
             "source_file": "scores.parquet",
             "source_file_row_idx": 56073,
             "model": "prelude_anneal2t",
@@ -3694,7 +3744,7 @@
           {
             "step": 1034400,
             "score": 0.8852367681213813,
-            "row_idx": 231239,
+            "row_idx": 918296,
             "source_file": "scores.parquet",
             "source_file_row_idx": 56774,
             "model": "prelude_anneal2t",
@@ -3708,7 +3758,7 @@
           {
             "step": 1036800,
             "score": 0.8858737424085392,
-            "row_idx": 231940,
+            "row_idx": 918997,
             "source_file": "scores.parquet",
             "source_file_row_idx": 57475,
             "model": "prelude_anneal2t",
@@ -3722,7 +3772,7 @@
           {
             "step": 1039200,
             "score": 0.8906664562509985,
-            "row_idx": 232641,
+            "row_idx": 919698,
             "source_file": "scores.parquet",
             "source_file_row_idx": 58176,
             "model": "prelude_anneal2t",
@@ -3736,7 +3786,7 @@
           {
             "step": 1041600,
             "score": 0.8833470114870208,
-            "row_idx": 233342,
+            "row_idx": 920399,
             "source_file": "scores.parquet",
             "source_file_row_idx": 58877,
             "model": "prelude_anneal2t",
@@ -3750,7 +3800,7 @@
           {
             "step": 1044000,
             "score": 0.8945966297931761,
-            "row_idx": 234043,
+            "row_idx": 921100,
             "source_file": "scores.parquet",
             "source_file_row_idx": 59578,
             "model": "prelude_anneal2t",
@@ -3764,7 +3814,7 @@
           {
             "step": 1046400,
             "score": 0.8912901550382789,
-            "row_idx": 234744,
+            "row_idx": 921801,
             "source_file": "scores.parquet",
             "source_file_row_idx": 60279,
             "model": "prelude_anneal2t",
@@ -3778,7 +3828,7 @@
           {
             "step": 1048800,
             "score": 0.8923748813233514,
-            "row_idx": 235445,
+            "row_idx": 922502,
             "source_file": "scores.parquet",
             "source_file_row_idx": 60980,
             "model": "prelude_anneal2t",
@@ -3792,7 +3842,7 @@
           {
             "step": 1051200,
             "score": 0.887223253755741,
-            "row_idx": 236146,
+            "row_idx": 923203,
             "source_file": "scores.parquet",
             "source_file_row_idx": 61681,
             "model": "prelude_anneal2t",
@@ -3806,7 +3856,7 @@
           {
             "step": 1053600,
             "score": 0.8853866612675457,
-            "row_idx": 236847,
+            "row_idx": 923904,
             "source_file": "scores.parquet",
             "source_file_row_idx": 62382,
             "model": "prelude_anneal2t",
@@ -3820,7 +3870,7 @@
           {
             "step": 1056000,
             "score": 0.8887346168871054,
-            "row_idx": 237548,
+            "row_idx": 924605,
             "source_file": "scores.parquet",
             "source_file_row_idx": 63083,
             "model": "prelude_anneal2t",
@@ -3834,7 +3884,7 @@
           {
             "step": 1058400,
             "score": 0.8852939090209379,
-            "row_idx": 238249,
+            "row_idx": 925306,
             "source_file": "scores.parquet",
             "source_file_row_idx": 63784,
             "model": "prelude_anneal2t",
@@ -3848,7 +3898,7 @@
           {
             "step": 1060800,
             "score": 0.8915521844758192,
-            "row_idx": 238950,
+            "row_idx": 926007,
             "source_file": "scores.parquet",
             "source_file_row_idx": 64485,
             "model": "prelude_anneal2t",
@@ -3862,7 +3912,7 @@
           {
             "step": 1063200,
             "score": 0.8865090798618872,
-            "row_idx": 239651,
+            "row_idx": 926708,
             "source_file": "scores.parquet",
             "source_file_row_idx": 65186,
             "model": "prelude_anneal2t",
@@ -3876,7 +3926,7 @@
           {
             "step": 1065600,
             "score": 0.8861936705883259,
-            "row_idx": 240352,
+            "row_idx": 927409,
             "source_file": "scores.parquet",
             "source_file_row_idx": 65887,
             "model": "prelude_anneal2t",
@@ -3890,7 +3940,7 @@
           {
             "step": 1067939,
             "score": 0.8907339606355171,
-            "row_idx": 241053,
+            "row_idx": 928110,
             "source_file": "scores.parquet",
             "source_file_row_idx": 66588,
             "model": "prelude_anneal2t",
@@ -3904,7 +3954,7 @@
           {
             "step": 1068000,
             "score": 0.8932023379650084,
-            "row_idx": 241754,
+            "row_idx": 928811,
             "source_file": "scores.parquet",
             "source_file_row_idx": 67289,
             "model": "prelude_anneal2t",
@@ -3918,7 +3968,7 @@
           {
             "step": 1070400,
             "score": 0.880929515624452,
-            "row_idx": 242455,
+            "row_idx": 929512,
             "source_file": "scores.parquet",
             "source_file_row_idx": 67990,
             "model": "prelude_anneal2t",
@@ -3932,7 +3982,7 @@
           {
             "step": 1072800,
             "score": 0.8889771644574488,
-            "row_idx": 243156,
+            "row_idx": 930213,
             "source_file": "scores.parquet",
             "source_file_row_idx": 68691,
             "model": "prelude_anneal2t",
@@ -3946,7 +3996,7 @@
           {
             "step": 1075200,
             "score": 0.8949468701157497,
-            "row_idx": 243857,
+            "row_idx": 930914,
             "source_file": "scores.parquet",
             "source_file_row_idx": 69392,
             "model": "prelude_anneal2t",
@@ -3960,7 +4010,7 @@
           {
             "step": 1077600,
             "score": 0.8955400286090629,
-            "row_idx": 244558,
+            "row_idx": 931615,
             "source_file": "scores.parquet",
             "source_file_row_idx": 70093,
             "model": "prelude_anneal2t",
@@ -3974,7 +4024,7 @@
           {
             "step": 1080000,
             "score": 0.8962177670255052,
-            "row_idx": 245259,
+            "row_idx": 932316,
             "source_file": "scores.parquet",
             "source_file_row_idx": 70794,
             "model": "prelude_anneal2t",
@@ -3988,7 +4038,7 @@
           {
             "step": 1082318,
             "score": 0.891901513638841,
-            "row_idx": 245960,
+            "row_idx": 933017,
             "source_file": "scores.parquet",
             "source_file_row_idx": 71495,
             "model": "prelude_anneal2t",
@@ -4002,7 +4052,7 @@
           {
             "step": 1082400,
             "score": 0.8981113493959225,
-            "row_idx": 246661,
+            "row_idx": 933718,
             "source_file": "scores.parquet",
             "source_file_row_idx": 72196,
             "model": "prelude_anneal2t",
@@ -4016,7 +4066,7 @@
           {
             "step": 1084800,
             "score": 0.8954477034128077,
-            "row_idx": 247362,
+            "row_idx": 934419,
             "source_file": "scores.parquet",
             "source_file_row_idx": 72897,
             "model": "prelude_anneal2t",
@@ -4030,7 +4080,7 @@
           {
             "step": 1087200,
             "score": 0.8973699433022695,
-            "row_idx": 248063,
+            "row_idx": 935120,
             "source_file": "scores.parquet",
             "source_file_row_idx": 73598,
             "model": "prelude_anneal2t",
@@ -4044,7 +4094,7 @@
           {
             "step": 1089600,
             "score": 0.893572497584113,
-            "row_idx": 248764,
+            "row_idx": 935821,
             "source_file": "scores.parquet",
             "source_file_row_idx": 74299,
             "model": "prelude_anneal2t",
@@ -4058,7 +4108,7 @@
           {
             "step": 1092000,
             "score": 0.9012456814773355,
-            "row_idx": 249465,
+            "row_idx": 936522,
             "source_file": "scores.parquet",
             "source_file_row_idx": 75000,
             "model": "prelude_anneal2t",
@@ -4072,7 +4122,7 @@
           {
             "step": 1094400,
             "score": 0.9046591052380478,
-            "row_idx": 250166,
+            "row_idx": 937223,
             "source_file": "scores.parquet",
             "source_file_row_idx": 75701,
             "model": "prelude_anneal2t",
@@ -4086,7 +4136,7 @@
           {
             "step": 1096800,
             "score": 0.8991104196112888,
-            "row_idx": 250867,
+            "row_idx": 937924,
             "source_file": "scores.parquet",
             "source_file_row_idx": 76402,
             "model": "prelude_anneal2t",
@@ -4100,7 +4150,7 @@
           {
             "step": 1099200,
             "score": 0.894658897409413,
-            "row_idx": 251568,
+            "row_idx": 938625,
             "source_file": "scores.parquet",
             "source_file_row_idx": 77103,
             "model": "prelude_anneal2t",
@@ -4114,7 +4164,7 @@
           {
             "step": 1101600,
             "score": 0.9045810266596093,
-            "row_idx": 252269,
+            "row_idx": 939326,
             "source_file": "scores.parquet",
             "source_file_row_idx": 77804,
             "model": "prelude_anneal2t",
@@ -4128,7 +4178,7 @@
           {
             "step": 1104000,
             "score": 0.900442118986922,
-            "row_idx": 252970,
+            "row_idx": 940027,
             "source_file": "scores.parquet",
             "source_file_row_idx": 78505,
             "model": "prelude_anneal2t",
@@ -4142,7 +4192,7 @@
           {
             "step": 1106400,
             "score": 0.9052166534114966,
-            "row_idx": 253671,
+            "row_idx": 940728,
             "source_file": "scores.parquet",
             "source_file_row_idx": 79206,
             "model": "prelude_anneal2t",
@@ -4156,7 +4206,7 @@
           {
             "step": 1108800,
             "score": 0.8945820304076701,
-            "row_idx": 254372,
+            "row_idx": 941429,
             "source_file": "scores.parquet",
             "source_file_row_idx": 79907,
             "model": "prelude_anneal2t",
@@ -4170,7 +4220,7 @@
           {
             "step": 1111200,
             "score": 0.8997452390509185,
-            "row_idx": 255073,
+            "row_idx": 942130,
             "source_file": "scores.parquet",
             "source_file_row_idx": 80608,
             "model": "prelude_anneal2t",
@@ -4184,7 +4234,7 @@
           {
             "step": 1113600,
             "score": 0.9011659544312505,
-            "row_idx": 255774,
+            "row_idx": 942831,
             "source_file": "scores.parquet",
             "source_file_row_idx": 81309,
             "model": "prelude_anneal2t",
@@ -4198,7 +4248,7 @@
           {
             "step": 1116000,
             "score": 0.9018725666919608,
-            "row_idx": 256475,
+            "row_idx": 943532,
             "source_file": "scores.parquet",
             "source_file_row_idx": 82010,
             "model": "prelude_anneal2t",
@@ -4212,7 +4262,7 @@
           {
             "step": 1118400,
             "score": 0.8921789203203361,
-            "row_idx": 257176,
+            "row_idx": 944233,
             "source_file": "scores.parquet",
             "source_file_row_idx": 82711,
             "model": "prelude_anneal2t",
@@ -4226,7 +4276,7 @@
           {
             "step": 1120800,
             "score": 0.9052009070957249,
-            "row_idx": 257877,
+            "row_idx": 944934,
             "source_file": "scores.parquet",
             "source_file_row_idx": 83412,
             "model": "prelude_anneal2t",
@@ -4240,7 +4290,7 @@
           {
             "step": 1123200,
             "score": 0.8955355408810369,
-            "row_idx": 258578,
+            "row_idx": 945635,
             "source_file": "scores.parquet",
             "source_file_row_idx": 84113,
             "model": "prelude_anneal2t",
@@ -4254,7 +4304,7 @@
           {
             "step": 1125600,
             "score": 0.8998290998092587,
-            "row_idx": 259279,
+            "row_idx": 946336,
             "source_file": "scores.parquet",
             "source_file_row_idx": 84814,
             "model": "prelude_anneal2t",
@@ -4268,7 +4318,7 @@
           {
             "step": 1128000,
             "score": 0.9010718113303178,
-            "row_idx": 259980,
+            "row_idx": 947037,
             "source_file": "scores.parquet",
             "source_file_row_idx": 85515,
             "model": "prelude_anneal2t",
@@ -4282,7 +4332,7 @@
           {
             "step": 1130400,
             "score": 0.9111152882119211,
-            "row_idx": 260681,
+            "row_idx": 947738,
             "source_file": "scores.parquet",
             "source_file_row_idx": 86216,
             "model": "prelude_anneal2t",
@@ -4296,7 +4346,7 @@
           {
             "step": 1132800,
             "score": 0.9063239460272167,
-            "row_idx": 261382,
+            "row_idx": 948439,
             "source_file": "scores.parquet",
             "source_file_row_idx": 86917,
             "model": "prelude_anneal2t",
@@ -4310,7 +4360,7 @@
           {
             "step": 1134771,
             "score": 0.9059878630915636,
-            "row_idx": 262083,
+            "row_idx": 949140,
             "source_file": "scores.parquet",
             "source_file_row_idx": 87618,
             "model": "prelude_anneal2t",
@@ -4324,7 +4374,7 @@
           {
             "step": 1135200,
             "score": 0.9115841802325962,
-            "row_idx": 262784,
+            "row_idx": 949841,
             "source_file": "scores.parquet",
             "source_file_row_idx": 88319,
             "model": "prelude_anneal2t",
@@ -4338,7 +4388,7 @@
           {
             "step": 1137600,
             "score": 0.9084242974152619,
-            "row_idx": 263485,
+            "row_idx": 950542,
             "source_file": "scores.parquet",
             "source_file_row_idx": 89020,
             "model": "prelude_anneal2t",
@@ -4352,7 +4402,7 @@
           {
             "step": 1140000,
             "score": 0.9103749631891939,
-            "row_idx": 264186,
+            "row_idx": 951243,
             "source_file": "scores.parquet",
             "source_file_row_idx": 89721,
             "model": "prelude_anneal2t",
@@ -4366,7 +4416,7 @@
           {
             "step": 1142400,
             "score": 0.9070667883733046,
-            "row_idx": 264887,
+            "row_idx": 951944,
             "source_file": "scores.parquet",
             "source_file_row_idx": 90422,
             "model": "prelude_anneal2t",
@@ -4380,7 +4430,7 @@
           {
             "step": 1144800,
             "score": 0.908602020121754,
-            "row_idx": 265588,
+            "row_idx": 952645,
             "source_file": "scores.parquet",
             "source_file_row_idx": 91123,
             "model": "prelude_anneal2t",
@@ -4394,7 +4444,7 @@
           {
             "step": 1147200,
             "score": 0.9034081617078998,
-            "row_idx": 266289,
+            "row_idx": 953346,
             "source_file": "scores.parquet",
             "source_file_row_idx": 91824,
             "model": "prelude_anneal2t",
@@ -4408,7 +4458,7 @@
           {
             "step": 1149600,
             "score": 0.914337960770109,
-            "row_idx": 266990,
+            "row_idx": 954047,
             "source_file": "scores.parquet",
             "source_file_row_idx": 92525,
             "model": "prelude_anneal2t",
@@ -4422,7 +4472,7 @@
           {
             "step": 1152000,
             "score": 0.9052898347911732,
-            "row_idx": 267691,
+            "row_idx": 954748,
             "source_file": "scores.parquet",
             "source_file_row_idx": 93226,
             "model": "prelude_anneal2t",
@@ -4436,7 +4486,7 @@
           {
             "step": 1154400,
             "score": 0.903849425910565,
-            "row_idx": 268392,
+            "row_idx": 955449,
             "source_file": "scores.parquet",
             "source_file_row_idx": 93927,
             "model": "prelude_anneal2t",
@@ -4450,7 +4500,7 @@
           {
             "step": 1156800,
             "score": 0.9005750276226562,
-            "row_idx": 269093,
+            "row_idx": 956150,
             "source_file": "scores.parquet",
             "source_file_row_idx": 94628,
             "model": "prelude_anneal2t",
@@ -4464,7 +4514,7 @@
           {
             "step": 1159200,
             "score": 0.9102925080520675,
-            "row_idx": 269794,
+            "row_idx": 956851,
             "source_file": "scores.parquet",
             "source_file_row_idx": 95329,
             "model": "prelude_anneal2t",
@@ -4478,7 +4528,7 @@
           {
             "step": 1161600,
             "score": 0.9117324004204888,
-            "row_idx": 270495,
+            "row_idx": 957552,
             "source_file": "scores.parquet",
             "source_file_row_idx": 96030,
             "model": "prelude_anneal2t",
@@ -4492,7 +4542,7 @@
           {
             "step": 1164000,
             "score": 0.905764276234486,
-            "row_idx": 271196,
+            "row_idx": 958253,
             "source_file": "scores.parquet",
             "source_file_row_idx": 96731,
             "model": "prelude_anneal2t",
@@ -4506,7 +4556,7 @@
           {
             "step": 1166400,
             "score": 0.9094770859828841,
-            "row_idx": 271897,
+            "row_idx": 958954,
             "source_file": "scores.parquet",
             "source_file_row_idx": 97432,
             "model": "prelude_anneal2t",
@@ -4520,7 +4570,7 @@
           {
             "step": 1166666,
             "score": 0.9101683639002767,
-            "row_idx": 272598,
+            "row_idx": 959655,
             "source_file": "scores.parquet",
             "source_file_row_idx": 98133,
             "model": "prelude_anneal2t",
@@ -4534,7 +4584,7 @@
           {
             "step": 1168800,
             "score": 0.9026856700541498,
-            "row_idx": 273299,
+            "row_idx": 960356,
             "source_file": "scores.parquet",
             "source_file_row_idx": 98834,
             "model": "prelude_anneal2t",
@@ -4548,7 +4598,7 @@
           {
             "step": 1171200,
             "score": 0.9120899105548376,
-            "row_idx": 274000,
+            "row_idx": 961057,
             "source_file": "scores.parquet",
             "source_file_row_idx": 99535,
             "model": "prelude_anneal2t",
@@ -4562,7 +4612,7 @@
           {
             "step": 1173600,
             "score": 0.9078274542088217,
-            "row_idx": 274701,
+            "row_idx": 961758,
             "source_file": "scores.parquet",
             "source_file_row_idx": 100236,
             "model": "prelude_anneal2t",
@@ -4576,7 +4626,7 @@
           {
             "step": 1176000,
             "score": 0.9099391575620365,
-            "row_idx": 275402,
+            "row_idx": 962459,
             "source_file": "scores.parquet",
             "source_file_row_idx": 100937,
             "model": "prelude_anneal2t",
@@ -4590,7 +4640,7 @@
           {
             "step": 1178400,
             "score": 0.9105604559591904,
-            "row_idx": 276103,
+            "row_idx": 963160,
             "source_file": "scores.parquet",
             "source_file_row_idx": 101638,
             "model": "prelude_anneal2t",
@@ -4604,7 +4654,7 @@
           {
             "step": 1180800,
             "score": 0.9117839577520475,
-            "row_idx": 276804,
+            "row_idx": 963861,
             "source_file": "scores.parquet",
             "source_file_row_idx": 102339,
             "model": "prelude_anneal2t",
@@ -4618,7 +4668,7 @@
           {
             "step": 1183200,
             "score": 0.906751582434081,
-            "row_idx": 277505,
+            "row_idx": 964562,
             "source_file": "scores.parquet",
             "source_file_row_idx": 103040,
             "model": "prelude_anneal2t",
@@ -4632,7 +4682,7 @@
           {
             "step": 1185600,
             "score": 0.9070862622259395,
-            "row_idx": 278206,
+            "row_idx": 965263,
             "source_file": "scores.parquet",
             "source_file_row_idx": 103741,
             "model": "prelude_anneal2t",
@@ -4646,7 +4696,7 @@
           {
             "step": 1188000,
             "score": 0.9094068202187588,
-            "row_idx": 278907,
+            "row_idx": 965964,
             "source_file": "scores.parquet",
             "source_file_row_idx": 104442,
             "model": "prelude_anneal2t",
@@ -4660,7 +4710,7 @@
           {
             "step": 1190400,
             "score": 0.9102242533299404,
-            "row_idx": 279608,
+            "row_idx": 966665,
             "source_file": "scores.parquet",
             "source_file_row_idx": 105143,
             "model": "prelude_anneal2t",
@@ -4674,7 +4724,7 @@
           {
             "step": 1191105,
             "score": 0.910138896497083,
-            "row_idx": 280309,
+            "row_idx": 967366,
             "source_file": "scores.parquet",
             "source_file_row_idx": 105844,
             "model": "prelude_anneal2t",
@@ -4688,7 +4738,7 @@
           {
             "step": 1192093,
             "score": 0.9094208545180362,
-            "row_idx": 281010,
+            "row_idx": 968067,
             "source_file": "scores.parquet",
             "source_file_row_idx": 106545,
             "model": "prelude_anneal2t",

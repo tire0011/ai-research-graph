@@ -1,12 +1,12 @@
 # Prelude checkpoint-matched benchmark controls
 
-Collected: 2026-12-04T20:58:01.814546+00:00 UTC.
+Collected: 2026-12-11T11:14:04.257606+00:00 UTC.
 
 Source: [openeurollm/prelude-base-eval-scores](https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores) and [research issue #163](https://github.com/OpenEuroLLM/oellm-eval/issues/163).
 All data are published evaluation aggregates; no evaluation was rerun.
 
-Dataset revision: 4ed88631648f27e1d61bcadb5803adfe00b9e528 (modified 2026-11-30T10:40:58.000Z).
-Original source files inspected: 5; their SHA256 and provenance URLs are in the JSON evidence.
+Dataset revision: dede6b1bff062ba58d751a888a1ac2526c2db44f (modified 2026-12-08T08:50:30.000Z).
+Original source files inspected: 8; their SHA256 and provenance URLs are in the JSON evidence.
 
 ## Per-task data quality
 
