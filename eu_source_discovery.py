@@ -24,7 +24,6 @@ ID = re.compile(r"[\w.-]+/[\w.-]+", re.ASCII)
 LIMITATIONS = [
     "Owner membership is a scope hint, not proof of geography or collaboration.",
     "Bounded first two pages; not an exhaustive index.",
-    "CORDIS not enabled; endpoint and mapping require validation.",
     "Explicit references prove references only, not dependencies or cooperation.",
     "No graph advantage established; search comparison and independent review pending.",
 ]
@@ -220,6 +219,12 @@ def discover(config, *, fetch=None, previous=None, now=None, max_owners=4, max_f
                                "last_seen": stamp, "evidence": proof}
             # Do not automatically crawl external review services or execute their audit scripts.
     connection_reviews = copy.deepcopy(config.get("connection_reviews", []))
+    curated_relationships = copy.deepcopy(config.get("curated_relationships", []))
+    for edge in curated_relationships:
+        if (edge["source"] == edge["target"]
+                or not all(public_url(edge[field]) for field in ("source", "target", "source_url"))
+                or not all(edge[field] for field in ("relationship", "assertion", "checked_on"))):
+            raise ValueError("invalid curated source relationship")
 
     for owner in owners:
         for adapter in (GitHub(), HuggingFace()):
@@ -322,6 +327,7 @@ def discover(config, *, fetch=None, previous=None, now=None, max_owners=4, max_f
     if web_seeds:
         web_state = discover_web(web_seeds, previous=previous.get("web_discovery"),
                                  referrals=web_referrals, refresh_referrals=refreshed_org_sites, platform_key=canonical,
+                                 priority_seeds=config.get("priority_web_seeds", []),
                                  fetch=web_fetch, now=instant, max_pages=max_web_pages)
         for reference in web_state["platform_refs"]:
             target = canonical(reference["target"])
@@ -345,6 +351,7 @@ def discover(config, *, fetch=None, previous=None, now=None, max_owners=4, max_f
             "openaire_discovery": openaire_state,
             "organization_expansion": expansion_state,
             "connection_reviews": connection_reviews,
+            "curated_relationships": curated_relationships,
             "review_referrals": copy.deepcopy(config.get("review_referrals", [])),
             "listings": listings, "detail_checks": checks, "pending": pending, "expanded": expanded,
             "new_reference_count": len(set(edges) - prior_edges),
@@ -423,6 +430,12 @@ def write_report(result, output):
         for item in audits["records"].values():
             if item["status"] == "versioned_audit_reference":
                 lines += [f"- {item['paper_version']} — {item['source_url']}"]
+    curated = result.get("curated_relationships", [])
+    if curated:
+        lines += ["", "## Source-attributed relationships (human reviewed)"]
+        for edge in curated:
+            lines += [f"- {edge['source']} → {edge['target']} ({edge['relationship']}): "
+                      f"{edge['assertion']} [source]({edge['source_url']}) · checked {edge['checked_on']}"]
     reviews = result.get("connection_reviews", [])
     if reviews:
         lines += ["", "## Previously handled connections (human feedback; evidence unchanged)"]
@@ -448,6 +461,10 @@ def write_report(result, output):
                   "", "### Source format / adapter review"]
         lines += [f"- {x['url']} — {x['format']} ({x['status']})"
                   for x in web["sources"].values() if x["status"] != "pending"]
+        for source in web["sources"].values():
+            if source.get("status") == "read" and "deliverables" in source:
+                lines += ["", f"### CORDIS deliverables · {source['url']}"]
+                lines += [f"- [{item['title']}]({item['url']})" for item in source["deliverables"]]
         lines += ["", "### Adapter proposals (review required; not executed)"]
         lines += [f"- {x['url']} — {x['format']}: {x['action']}" for x in web["adapter_proposals"]]
         lines += ["", "### Web source diagnostics"] + ["- " + json.dumps(x) for x in web["errors"]]

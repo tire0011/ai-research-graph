@@ -21,6 +21,11 @@ MAX_LINKS = 30
 SIGNAL = re.compile(r"research|science|project|initiative|observatory|catalog|resource|dataset|model|open.?source|artificial|machine.learning|(?:^|[\W_])ai(?:$|[\W_])|api|feed|publication|software|infrastructure|community|partner|consortium|data|github|huggingface", re.I)
 SKIP = re.compile(r"privacy|cookie|imprint|legal|login|logout|sign.?up|register|contact|subscribe|donate|share|calendar|wp-admin|wp-login|\.pdf$|\.zip$|\.png$|\.jpg$|\.svg$|\.mp4$", re.I)
 SOCIAL = {"facebook.com", "instagram.com", "linkedin.com", "youtube.com", "youtu.be", "x.com", "twitter.com", "t.co"}
+CORDIS_RESULTS = re.compile(r"https://cordis\.europa\.eu/project/id/[0-9]+/results")
+CORDIS_DOCUMENT = re.compile(
+    r"https://ec\.europa\.eu/research/participants/documents/downloadPublic"
+    r"\?documentIds=[0-9a-fA-F]+&appId=PPGMS"
+)
 URL_PATTERN = re.compile(r'https://[^\s<>"\x27\]\)\\]+', re.ASCII)
 
 
@@ -234,7 +239,7 @@ def metadata_links(text, source_entity, platform_key):
              for m in URL_PATTERN.finditer(text)], source_entity, platform_key) if not platform_key(url)]
 
 
-def discover_web(seeds, *, previous=None, referrals=(), refresh_referrals=(), platform_key, fetch=None, now=None, max_pages=8):
+def discover_web(seeds, *, previous=None, referrals=(), refresh_referrals=(), priority_seeds=(), platform_key, fetch=None, now=None, max_pages=8):
     instant = now or dt.datetime.now(dt.timezone.utc)
     stamp = instant.isoformat()
     state = copy.deepcopy(previous or {})
@@ -250,6 +255,9 @@ def discover_web(seeds, *, previous=None, referrals=(), refresh_referrals=(), pl
     core = {public_url(s) for s in seeds}
     if None in core:
         raise ValueError("invalid core seed")
+    priority_seeds = [public_url(url) for url in priority_seeds]
+    if not set(priority_seeds) <= core:
+        raise ValueError("priority web sources must be core seeds")
 
     def queue(url, evidence=None):
         nonlocal dropped
@@ -289,7 +297,7 @@ def discover_web(seeds, *, previous=None, referrals=(), refresh_referrals=(), pl
         queue(url, proof)
     # Revisit a bounded number of explicitly refreshed organization entry points.
     priority = []
-    for url in dict.fromkeys(refresh_referrals):
+    for url in dict.fromkeys([*priority_seeds, *refresh_referrals]):
         item = sources.get(url)
         if not item:
             continue
@@ -336,6 +344,13 @@ def discover_web(seeds, *, previous=None, referrals=(), refresh_referrals=(), pl
                 kind, links = parse_document(mime, body)
                 item.update(status="read", format=kind, content_type=mime,
                             body_sha256=hashlib.sha256(body).hexdigest() if body else None)
+                if kind == "html" and CORDIS_RESULTS.fullmatch(url):
+                    # These exact query URLs identify documents. Record them without fetching PDFs.
+                    outputs = {href: " ".join(label.replace("(opens in new window)", "").split())
+                               for href, label, _ in links if CORDIS_DOCUMENT.fullmatch(href)}
+                    item["deliverables"] = [{"url": href, "title": title}
+                                            for href, title in list(outputs.items())[:MAX_LINKS]]
+                    links = []  # Skip the shared Commission navigation on this scoped results page.
                 if kind in ("openapi", "unsupported", "xml_requires_review"):
                     item["status"] = "adapter_review"
             item.pop("error", None)

@@ -17,6 +17,38 @@ class GenericSourceDiscoveryTests(unittest.TestCase):
         return discover_web([self.seed], platform_key=canonical, fetch=fetch,
                             now=self.now, **kwargs)
 
+    def test_priority_sources_include_forum_topics_and_cordis_deliverables(self):
+        forum = "https://forum.raise4science.eu/latest.rss"
+        topic = "https://forum.raise4science.eu/t/ai-in-science/293"
+        cordis = "https://cordis.europa.eu/project/id/101070350/results"
+        document = ("https://ec.europa.eu/research/participants/documents/downloadPublic"
+                    "?documentIds=080166e51956a6df&appId=PPGMS")
+        responses = {
+            forum: ("application/rss+xml",
+                    f"<rss><channel><item><link>{topic}</link></item></channel></rss>"),
+            cordis: ("text/html", f'<a href="{document.replace("&", "&amp;")}">'
+                     'HPLT resource catalogue<span> (opens in new window)</span></a>'),
+        }
+        seen = []
+
+        def fetch(url):
+            seen.append(url)
+            mime, body = responses[url]
+            return 200, mime, body.encode(), None
+
+        def run(now, previous=None):
+            return discover_web([self.seed, forum, cordis], previous=previous,
+                                priority_seeds=[forum, cordis], platform_key=canonical,
+                                fetch=fetch, now=now, max_pages=2)
+
+        result = run(self.now)
+        self.assertIn(topic, result["sources"])
+        self.assertEqual(result["references"][0]["evidence"]["source_url"], forum)
+        self.assertEqual(result["sources"][cordis]["deliverables"],
+                         [{"url": document, "title": "HPLT resource catalogue"}])
+        run(self.now + dt.timedelta(days=7), previous=result)
+        self.assertEqual(seen, [forum, cordis, forum, cordis])
+
     def test_public_url_policy(self):
         for url in ("http://example.org/", "https://127.0.0.1/", "https://[::1]/",
                     "https://user:secret@example.org/", "https://example.org:8080/",
