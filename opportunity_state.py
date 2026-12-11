@@ -36,6 +36,10 @@ IMPLEMENTATION_OFFER = re.compile(
 )
 
 
+class LinkedPullRequestLimitExceeded(ValueError):
+    """The timeline contains more linked PRs than the review budget allows."""
+
+
 def related_pull_requests(fetch, issue_url: str) -> list[dict]:
     """Read the bounded timeline and verify cross-referenced PRs live.
 
@@ -72,7 +76,7 @@ def related_pull_requests(fetch, issue_url: str) -> list[dict]:
                 raise ValueError("Invalid cross-referenced PR URL")
             links.add(url)
             if len(links) > MAX_LINKED_PRS:
-                raise ValueError("Too many linked PRs to verify")
+                raise LinkedPullRequestLimitExceeded("Too many linked PRs to verify")
         if len(events) < PAGE_SIZE:
             break
     else:

@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 from http_util import get_json as shared_get_json
-from opportunity_state import classify, related_pull_requests
+from opportunity_state import LinkedPullRequestLimitExceeded, classify, related_pull_requests
 from opportunity_quality_review import (annotate as annotate_quality,
                                         fetch_code_heads, markdown as quality_markdown)
 
@@ -151,7 +151,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False):
     now = now or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
         raise ValueError("Current date must be timezone-aware")
-    records, errors, examined = [], [], 0
+    records, errors, examined, fully_checked = [], [], 0, 0
     for source in config["repositories"]:
         repo = source["repo"]
         # Fail per source rather than erase other verified results.
@@ -187,6 +187,11 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False):
                         disposition = {"status": "needs_review",
                                        "reason": "stale_issue_requires_maintainer_reconfirmation",
                                        "evidence_urls": [url]}
+                fully_checked += 1
+            except LinkedPullRequestLimitExceeded:
+                disposition = {"status": "needs_review", "reason": "linked_pr_review_budget_exceeded",
+                               "evidence_urls": [url]}
+                related = []
             except (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError) as exc:
                 # Show an unverified candidate only if its GitHub identity is sound.
                 errors.append({"repository": repo, "issue_url": url, "stage": "verify",
@@ -220,7 +225,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False):
     return {
         "schema": 1, "created_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "actor": actor, "sources": len(config["repositories"]), "sampled_issues": examined,
-        "fully_checked": len(records) - sum(e["stage"] == "verify" for e in errors),
+        "fully_checked": fully_checked,
         "candidate_count": len(records), "state_counts": dict(Counter(
             c["state"]["status"] for c in records)),
         "new_top5": suggestions, "same_source_title_baseline_urls": baseline_new,
@@ -254,6 +259,11 @@ def markdown(result):
     lines += [f"- {url}" for url in result["same_source_title_baseline_urls"]]
     lines += ["", "## Status counts", ""]
     lines += [f"- {key}: {value}" for key, value in sorted(result["state_counts"].items())]
+    over_budget = [c["issue_url"] for c in result["all_reviewed"]
+                   if c["state"]["reason"] == "linked_pr_review_budget_exceeded"]
+    if over_budget:
+        lines += ["", "## Issues exceeding the linked pull request review budget", ""]
+        lines += [f"- {url}" for url in over_budget]
     lines += ["", "## Limitations", ""]
     lines += [f"- {v}" for v in result["limitations"]]
     if result["errors"]:
