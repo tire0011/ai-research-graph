@@ -29,3 +29,7 @@ The second command builds a fresh snapshot in `results/` (`REPORT.md` and `snaps
 - [docs/DETAILS.md](docs/DETAILS.md): all pilots, studies, results and limits.
 - [RESEARCH_DECISION_GATES.md](RESEARCH_DECISION_GATES.md): how candidates are reviewed before any action.
 - [results/REPORT.md](results/REPORT.md): latest coverage report.
+
+## License and contributing
+
+Licensed under the [Apache License 2.0](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
