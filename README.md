@@ -395,3 +395,7 @@ full catalogue coverage, licensing and change detection remain unverified.
 **Platform coverage is not a score; missing evidence is not
 evidence of a missing feature.**
 
+
+## License and contributing
+
+Licensed under the [Apache License 2.0](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
