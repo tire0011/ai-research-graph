@@ -1,20 +1,20 @@
 # Twenty source-grounded GitHub research questions
 
-Snapshot: `2026-12-11T11:16:24.085901+00:00`. Verified: **20/20**. Status: `completed`.
+Snapshot: `2026-12-13T15:16:04.026494+00:00`. Verified: **20/20**. Status: `completed`.
 
 ## Exact target-set correctness and correct abstentions
 
 | Cohort | Method | Exact answers | Correct no-link answers | Source top-1 | Median lookup (ms) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| all | Precomputed evidence graph | 18/20 | 8 | 18/20 | 2.8427 |
-| all | Source text (same snapshot) | 18/20 | 8 | 18/20 | 2.9012 |
-| all | Live GitHub issue/PR search | 18/20 | 8 | 18/20 | 385.85 |
-| random | Precomputed evidence graph | 10/10 | 8 | 10/10 | 1.8868 |
-| random | Source text (same snapshot) | 10/10 | 8 | 10/10 | 1.9223 |
-| random | Live GitHub issue/PR search | 10/10 | 8 | 10/10 | 365.2 |
-| reference_rich | Precomputed evidence graph | 8/10 | 0 | 8/10 | 2.8427 |
-| reference_rich | Source text (same snapshot) | 8/10 | 0 | 8/10 | 2.9012 |
-| reference_rich | Live GitHub issue/PR search | 8/10 | 0 | 8/10 | 398.5 |
+| all | Precomputed evidence graph | 18/20 | 8 | 18/20 | 1.8316 |
+| all | Source text (same snapshot) | 18/20 | 8 | 18/20 | 1.8491 |
+| all | Live GitHub issue/PR search | 18/20 | 8 | 18/20 | 369.6 |
+| random | Precomputed evidence graph | 10/10 | 8 | 10/10 | 1.1248 |
+| random | Source text (same snapshot) | 10/10 | 8 | 10/10 | 1.1392 |
+| random | Live GitHub issue/PR search | 10/10 | 8 | 10/10 | 367.15 |
+| reference_rich | Precomputed evidence graph | 8/10 | 0 | 8/10 | 1.8316 |
+| reference_rich | Source text (same snapshot) | 8/10 | 0 | 8/10 | 1.8491 |
+| reference_rich | Live GitHub issue/PR search | 8/10 | 0 | 8/10 | 369.6 |
 
 **Do not compare snapshot milliseconds with live GitHub search milliseconds as a speedup.** The former has already paid data-collection and graph-indexing costs; the latter includes network latency. GitHub search indexing and rate limits may also affect results.
 
