@@ -2,20 +2,7 @@
 
 **Read-only pilot.** Every finding is derived from the independent ten-issue impact audit. No GitHub messages, labels or notifications have been sent. Selection is not a project-wide ranking or a verified acceleration.
 
-Examined **10** purposefully sampled issues; **2** evidence-triggered proposals.
-
-## [github:OpenEuroLLM/Taskboard#385](https://github.com/OpenEuroLLM/Taskboard/issues/385) — Train and export the OELLM 9B function-calling SFT checkpoint on LUMI
-
-- Evidence: `reported_speedup_pending_validation` (reported, not reproduced).
-- Proposed action: Validate the revised sequence-to-worker assignment before production adoption.
-- Required verification: Reproduce throughput and complete the pending memory, save and resume acceptance checks.
-- Public contact: @ReinforcedKnowledge (`github_issue_assignee`; please confirm the appropriate person).
-- Suggested channel: [existing issue](https://github.com/OpenEuroLLM/Taskboard/issues/385); **human approval required before any outreach**.
-- Draft question for review: Would a reproducible check help? Reproduce throughput and complete the pending memory, save and resume acceptance checks.
-- Original-source evidence:
-  - [106–107k tokens/s](https://github.com/OpenEuroLLM/Taskboard/issues/385) (SHA256 `4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc`)
-  - [about 9.5% faster](https://github.com/OpenEuroLLM/Taskboard/issues/385) (SHA256 `4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc`)
-  - [remain required before adoption](https://github.com/OpenEuroLLM/Taskboard/issues/385) (SHA256 `4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc`)
+Examined **10** purposefully sampled issues; **1** evidence-triggered proposals.
 
 ## [github:OpenEuroLLM/Taskboard#391](https://github.com/OpenEuroLLM/Taskboard/issues/391) — Ensuring post-training pipeline works
 

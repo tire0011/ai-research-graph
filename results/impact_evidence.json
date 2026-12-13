@@ -1,7 +1,7 @@
 {
   "status": "completed",
-  "evaluated_utc": "2026-11-25T09:16:12.418120+00:00",
-  "snapshot_utc": "2026-11-25T09:13:23.558637+00:00",
+  "evaluated_utc": "2026-12-13T15:18:47.168136+00:00",
+  "snapshot_utc": "2026-12-13T15:16:04.026494+00:00",
   "selection": {
     "date_utc": "2026-11-08",
     "scope": "Ten deliberately selected public, open OpenEuroLLM/Taskboard issues spanning training throughput, evaluation quality, explicit dependencies, memory failures and automation",
@@ -41,9 +41,9 @@
       "candidate": "Validate the revised sequence-to-worker assignment before production adoption.",
       "next_check": "Reproduce throughput and complete the pending memory, save and resume acceptance checks.",
       "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/385",
-      "source_updated_at": "2026-11-09T12:58:08Z",
+      "source_updated_at": "2026-12-07T13:46:43Z",
       "source_sha256": "4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc",
-      "live_state": "open",
+      "live_state": "closed",
       "title": "Train and export the OELLM 9B function-calling SFT checkpoint on LUMI",
       "issue_author": "ReinforcedKnowledge",
       "assignees": [
@@ -55,7 +55,7 @@
         {
           "source": "body",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/385",
-          "updated_at": "2026-11-09T12:58:08Z",
+          "updated_at": "2026-12-07T13:46:43Z",
           "sha256": "4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc",
           "matched_text": "106–107k tokens/s",
           "meaning": "A revised assignment was timed above the earlier 94–99k-token/s production range."
@@ -63,7 +63,7 @@
         {
           "source": "body",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/385",
-          "updated_at": "2026-11-09T12:58:08Z",
+          "updated_at": "2026-12-07T13:46:43Z",
           "sha256": "4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc",
           "matched_text": "about 9.5% faster",
           "meaning": "Issue authors report a controlled comparison, not independently reproduced here."
@@ -71,7 +71,7 @@
         {
           "source": "body",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/385",
-          "updated_at": "2026-11-09T12:58:08Z",
+          "updated_at": "2026-12-07T13:46:43Z",
           "sha256": "4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc",
           "matched_text": "remain required before adoption",
           "meaning": "Production validation is explicitly outstanding."
@@ -142,7 +142,7 @@
       "candidate": "Isolate the chat-template/thinking-adherence effect with a same-base control.",
       "next_check": "Report same-base accuracy and generated-token costs; quality gains are not throughput gains.",
       "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/442",
-      "source_updated_at": "2026-11-13T08:52:13Z",
+      "source_updated_at": "2026-11-25T16:05:51Z",
       "source_sha256": "ad5a17676b4198296557197aa63670eba4225d61f788eca8cad39fd8f40308fe",
       "live_state": "closed",
       "title": "Investigate performance gap between current and Marianna's pipeline",
@@ -157,7 +157,7 @@
         {
           "source": "body",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/442",
-          "updated_at": "2026-11-13T08:52:13Z",
+          "updated_at": "2026-11-25T16:05:51Z",
           "sha256": "ad5a17676b4198296557197aa63670eba4225d61f788eca8cad39fd8f40308fe",
           "matched_text": "before / after chat template fix",
           "meaning": "The issue requests a controlled comparison to address a confounding factor."
@@ -181,9 +181,9 @@
         {
           "source": "comment",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/442#issuecomment-6721237269",
-          "updated_at": "2026-11-09T11:04:17Z",
-          "sha256": "d3fc74842429b60182d1d627c4833e7c653dd68a0a49cc852a832a5e4596a8a3",
-          "matched_text": "same base model as SFT-Excellent-v0.1",
+          "updated_at": "2026-11-25T16:05:51Z",
+          "sha256": "aeb36f90647f6fa55bbc691ff5c83035ac29f5cfa1193cbbe2202a9ee5dae636",
+          "matched_text": "same base model as SFT-Propella-Excellent-v0.1",
           "meaning": "A later comment says the same-base training control is still in progress."
         }
       ],
@@ -250,7 +250,7 @@
       "candidate": "Add and verify LlamaFactory in the post-training repository.",
       "next_check": "Validate an equivalent checkpoint before treating the backend as a credible TRL alternative.",
       "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/432",
-      "source_updated_at": "2026-10-26T12:35:44Z",
+      "source_updated_at": "2026-12-07T13:39:22Z",
       "source_sha256": "cc9dbde87ac631bbe255cf1b164301cc2ceedbef5648128b31d06b99b6d23393",
       "live_state": "open",
       "title": "Extend LLMFactory support to the post-training repo",
@@ -264,7 +264,7 @@
         {
           "source": "body",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/432",
-          "updated_at": "2026-10-26T12:35:44Z",
+          "updated_at": "2026-12-07T13:39:22Z",
           "sha256": "cc9dbde87ac631bbe255cf1b164301cc2ceedbef5648128b31d06b99b6d23393",
           "matched_text": "Support LlamaFactory",
           "meaning": "The issue is a planned implementation, not a measured improvement."
@@ -272,7 +272,7 @@
         {
           "source": "body",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/432",
-          "updated_at": "2026-10-26T12:35:44Z",
+          "updated_at": "2026-12-07T13:39:22Z",
           "sha256": "cc9dbde87ac631bbe255cf1b164301cc2ceedbef5648128b31d06b99b6d23393",
           "matched_text": "performance comparable",
           "meaning": "Comparable performance is an acceptance target, not an observed result."
@@ -399,7 +399,7 @@
       "candidate": "Evaluate instruction-level dataset selection against the recorded baseline.",
       "next_check": "Compare model quality and data-processing cost on consistent training/evaluation setups; do not infer faster training from a link to a dataset.",
       "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/416",
-      "source_updated_at": "2026-10-28T09:14:34Z",
+      "source_updated_at": "2026-11-25T16:05:17Z",
       "source_sha256": "91d6419829bd9fdf51ccb72a81ee9053a4c6d78bb3d5fe67806da46766bcc8fd",
       "live_state": "open",
       "title": "Post-training dataset curation using instruction-level selection",
@@ -413,7 +413,7 @@
         {
           "source": "body",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/416",
-          "updated_at": "2026-10-28T09:14:34Z",
+          "updated_at": "2026-11-25T16:05:17Z",
           "sha256": "91d6419829bd9fdf51ccb72a81ee9053a4c6d78bb3d5fe67806da46766bcc8fd",
           "matched_text": "instruction-level selection",
           "meaning": "The issue proposes a data-quality experiment."
@@ -421,7 +421,7 @@
         {
           "source": "body",
           "url": "https://github.com/OpenEuroLLM/Taskboard/issues/416",
-          "updated_at": "2026-10-28T09:14:34Z",
+          "updated_at": "2026-11-25T16:05:17Z",
           "sha256": "91d6419829bd9fdf51ccb72a81ee9053a4c6d78bb3d5fe67806da46766bcc8fd",
           "matched_text": "The goal was to have a baseline",
           "meaning": "A baseline is described, but not a measured speed gain."

@@ -1,6 +1,6 @@
 # OpenEuroLLM change-impact candidates: ten original-source audits
 
-Graph snapshot: `2026-11-25T09:13:23.558637+00:00`. Evaluated: `2026-11-25T09:16:12.418120+00:00`. Evidence verified: **10/10** cases, **21** literal phrases, **4** separately fetched comments. Status: `completed`.
+Graph snapshot: `2026-12-13T15:16:04.026494+00:00`. Evaluated: `2026-12-13T15:18:47.168136+00:00`. Evidence verified: **10/10** cases, **21** literal phrases, **4** separately fetched comments. Status: `completed`.
 
 Graph source parity for selected comments: **4/4**. Author-declared upstream links in the graph: **1**; commenter-reported OOM links: **1**. These are evidence classifications, not independent validation of the asserted dependency or failure.
 
@@ -25,7 +25,7 @@ Graph source parity for selected comments: **4/4**. Author-declared upstream lin
 
 ### github:OpenEuroLLM/Taskboard#385 — Train and export the OELLM 9B function-calling SFT checkpoint on LUMI
 
-Live issue state: `open`. Body versus graph: `exact_parity`. GitHub task-reference edges from this issue: **1**. Issue-body SHA256: `4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc`.
+Live issue state: `closed`. Body versus graph: `exact_parity`. GitHub task-reference edges from this issue: **1**. Issue-body SHA256: `4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc`.
 
 - [body evidence](https://github.com/OpenEuroLLM/Taskboard/issues/385): `106–107k tokens/s` — A revised assignment was timed above the earlier 94–99k-token/s production range.
 - [body evidence](https://github.com/OpenEuroLLM/Taskboard/issues/385): `about 9.5% faster` — Issue authors report a controlled comparison, not independently reproduced here.
@@ -47,7 +47,7 @@ Live issue state: `closed`. Body versus graph: `exact_parity`. GitHub task-refer
 - [body evidence](https://github.com/OpenEuroLLM/Taskboard/issues/442): `before / after chat template fix` — The issue requests a controlled comparison to address a confounding factor.
 - [comment evidence](https://github.com/OpenEuroLLM/Taskboard/issues/442#issuecomment-6635516812): `84.6%` — The comment reports forced-thinking MATH500 accuracy.
 - [comment evidence](https://github.com/OpenEuroLLM/Taskboard/issues/442#issuecomment-6635516812): `34.8%` — The default-thinking MATH500 accuracy is reported separately.
-- [comment evidence](https://github.com/OpenEuroLLM/Taskboard/issues/442#issuecomment-6721237269): `same base model as SFT-Excellent-v0.1` — A later comment says the same-base training control is still in progress.
+- [comment evidence](https://github.com/OpenEuroLLM/Taskboard/issues/442#issuecomment-6721237269): `same base model as SFT-Propella-Excellent-v0.1` — A later comment says the same-base training control is still in progress.
 - Source-hashed comment nodes in graph: `github_comment:OpenEuroLLM/Taskboard#6635516812` (`exact_parity`), `github_comment:OpenEuroLLM/Taskboard#6721237269` (`exact_parity`)
 
 ### github:OpenEuroLLM/Taskboard#391 — Ensuring post-training pipeline works

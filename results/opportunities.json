@@ -1,50 +1,10 @@
 {
   "status": "review_only",
-  "generated_at_utc": "2026-11-25T09:16:12.465877+00:00",
-  "evidence_snapshot_utc": "2026-11-25T09:13:23.558637+00:00",
+  "generated_at_utc": "2026-12-13T15:18:47.234317+00:00",
+  "evidence_snapshot_utc": "2026-12-13T15:16:04.026494+00:00",
   "scope": "Three explicit evidence categories within ten purposefully selected Taskboard issues",
   "examined": 10,
   "opportunities": [
-    {
-      "issue_id": "github:OpenEuroLLM/Taskboard#385",
-      "title": "Train and export the OELLM 9B function-calling SFT checkpoint on LUMI",
-      "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/385",
-      "source_sha256": "4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc",
-      "evidence_class": "reported_speedup_pending_validation",
-      "opportunity_type": "validate_reported_speedup",
-      "claim_scope": "reported, not reproduced",
-      "candidate": "Validate the revised sequence-to-worker assignment before production adoption.",
-      "validation_needed": "Reproduce throughput and complete the pending memory, save and resume acceptance checks.",
-      "evidence": [
-        {
-          "url": "https://github.com/OpenEuroLLM/Taskboard/issues/385",
-          "sha256": "4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc",
-          "quoted_phrase": "106–107k tokens/s",
-          "meaning": "A revised assignment was timed above the earlier 94–99k-token/s production range."
-        },
-        {
-          "url": "https://github.com/OpenEuroLLM/Taskboard/issues/385",
-          "sha256": "4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc",
-          "quoted_phrase": "about 9.5% faster",
-          "meaning": "Issue authors report a controlled comparison, not independently reproduced here."
-        },
-        {
-          "url": "https://github.com/OpenEuroLLM/Taskboard/issues/385",
-          "sha256": "4a7887b689cbdc129280936e03a9a1684aaabf7c5b42deaf375b4f6039151ffc",
-          "quoted_phrase": "remain required before adoption",
-          "meaning": "Production validation is explicitly outstanding."
-        }
-      ],
-      "related_dependency": null,
-      "contacts": [
-        "ReinforcedKnowledge"
-      ],
-      "contact_basis": "github_issue_assignee",
-      "suggested_channel": "existing_github_issue_comment",
-      "suggested_question": "Would a reproducible check help? Reproduce throughput and complete the pending memory, save and resume acceptance checks.",
-      "communication_status": "human_review_required",
-      "sent": false
-    },
     {
       "issue_id": "github:OpenEuroLLM/Taskboard#391",
       "title": "Ensuring post-training pipeline works",
