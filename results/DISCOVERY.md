@@ -2,52 +2,53 @@
 
 **Read-only experiment. No messages were sent.** Mentions are evidence for triage, not proof of a performance gain, confirmed blocker, or available contributor.
 
-Sample: **50** ID-selected open issues out of **205** open issues, excluding **10** original cases. Seed: 2026-W50. Source re-reads: **50**.
+Sample: **50** ID-selected open issues out of **208** open issues, excluding **10** original cases. Seed: 2026-W51. Source re-reads: **50**.
 
-Found **3** source-linked review cards across **3** issues. No automatic impact ranking.
+Found **3** source-linked review cards across **2** issues. No automatic impact ranking.
 
 ## Up to five new, unclaimed review candidates
 
-None in this sample passed the public state checks. This is not proof that no work exists.
-
+- [#467: Prelude 9B v3 Post-Training (Ablations → Phase 1 SFT → Phase 2 Cooldown → Phase 3 RLVR)](https://github.com/OpenEuroLLM/Taskboard/issues/467) — performance_mention; inspect the evidence before volunteering.
 
 ## All source-backed candidates and dispositions
 
-## [55: explore diffusion llm](https://github.com/OpenEuroLLM/Taskboard/issues/55)
+## [438: Qwen3.5 35B-A3B hybrid MoE weak and strong scaling](https://github.com/OpenEuroLLM/Taskboard/issues/438)
 
 - Signal: performance_mention — literal source mention; claim not independently verified
 - Required verification: Reported performance phrase, not an independently reproduced gain; request comparable measurements.
 - Manual feedback state: new
 - Opportunity state: **in_progress** (issue_assigned_activity_unconfirmed)
-- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/55
-- Suggested contact (not notified): @dianaonutu (github_assignee)
-- Stable ID: github:OpenEuroLLM/Taskboard#55:performance_mention
+- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/438
+- Suggested contact (not notified): @ibaucells (github_assignee)
+- Stable ID: github:OpenEuroLLM/Taskboard#438:performance_mention
 - Source excerpts:
-  - [issue_body](https://github.com/OpenEuroLLM/Taskboard/issues/55): gnificantly reducing inference time (InceptionLabs reports a 10x speedup in decoding with Mercury). The number of generation steps is def (SHA256 a3b81b9b7f1c25b13f8940c7ca0ac1c2894d4594f4bc8f0cc549d2b953689b70)
+  - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241): x loss, coefficient 1e-3), throughput is 115.0 TFLOP/s/GPU and 6,016 tokens/s/GPU (mean over iterations 11–40). That is −14% compared with for (SHA256 6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f)
+  - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981): -A3B, 8 nodes, GBS 4096, forced balancing) our stack reaches **7,239 tokens/s/GPU (141.0 TFLOP/s/GPU, 14.3 % MFU)**, +4 % over 6,971. With **r (SHA256 97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc)
 
-## [153: Context length extension experiments with Yarn + Longrope](https://github.com/OpenEuroLLM/Taskboard/issues/153)
+## [438: Qwen3.5 35B-A3B hybrid MoE weak and strong scaling](https://github.com/OpenEuroLLM/Taskboard/issues/438)
 
 - Signal: reported_memory_issue — literal source mention; claim not independently verified
 - Required verification: Reported memory difficulty; reproduce it and locate the failure phase.
 - Manual feedback state: new
 - Opportunity state: **in_progress** (issue_assigned_activity_unconfirmed)
-- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/153
-- Suggested contact (not notified): @luomajouni (github_assignee)
-- Stable ID: github:OpenEuroLLM/Taskboard#153:reported_memory_issue
+- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/438
+- Suggested contact (not notified): @ibaucells (github_assignee)
+- Stable ID: github:OpenEuroLLM/Taskboard#438:reported_memory_issue
 - Source excerpts:
-  - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/153#issuecomment-3569547105): ength for training - Context parallel needed to be used to avoid OOM - Comparing the models with Ruler & Helmet evals - Out of 13 R (SHA256 3ce3d12a70c5fe1e4e9e1e301f8fa9122efccec5ad81bcd5a7bdae1f5a8c3d4c)
+  - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241): other runs use flash. ### Also tried (8 nodes unless noted, all out of memory) - No recompute: MBS 1 on 4 nodes. - Selective recompute: - ' (SHA256 6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f)
+  - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981): ipeline boundary. mHC-4 does not fit at 8k with this layout yet (out of memory on PP stage 0); coarser recompute checkpoints and PP4 without VP (SHA256 97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc)
 
-## [216: sparse multilingual models scaling experiments](https://github.com/OpenEuroLLM/Taskboard/issues/216)
+## [467: Prelude 9B v3 Post-Training (Ablations → Phase 1 SFT → Phase 2 Cooldown → Phase 3 RLVR)](https://github.com/OpenEuroLLM/Taskboard/issues/467)
 
-- Signal: reported_memory_issue — literal source mention; claim not independently verified
-- Required verification: Reported memory difficulty; reproduce it and locate the failure phase.
+- Signal: performance_mention — literal source mention; claim not independently verified
+- Required verification: Reported performance phrase, not an independently reproduced gain; request comparable measurements.
 - Manual feedback state: new
-- Opportunity state: **in_progress** (issue_assigned_activity_unconfirmed)
-- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/216
-- Suggested contact (not notified): @aaronkl, @swag2198, @dharmsen, @abhash-er (github_assignee)
-- Stable ID: github:OpenEuroLLM/Taskboard#216:reported_memory_issue
+- Opportunity state: **new** (open_unassigned_no_observed_actor_or_pr_activity)
+- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/467
+- Suggested contact (not notified): @jonabur (issue_author_fallback)
+- Stable ID: github:OpenEuroLLM/Taskboard#467:performance_mention
 - Source excerpts:
-  - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/216#issuecomment-5088095350): | | 0.4B | 87.5% | 4 | EP=4 | oom | oom | oom | (SHA256 c1d914c077407aaac40a6712c100c3d9c12e4dff5e290da9ea27f75c51937963)
+  - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/467#issuecomment-7676199280): *Long-Context ('8/8' TW 'RULER 65k/131k', 'ROCM_AITER_FA' '7.2×' speedup) & 'm-ArenaHard v2.0' ('6/6' battles, '12,948' judgments each):* (SHA256 38b591e23f1aac4989c797f17d9b181961653ba67c5649e1d05f70d3f860285a)
 
 ## Limitations
 
