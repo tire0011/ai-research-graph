@@ -241,7 +241,24 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
     }
 
 
+def performance_evidence_kind(quote: str) -> str:
+    """Describe the reported comparison, without validating the claim."""
+    unit = re.search(r"tokens/s\b|\b(?:TFLOP/s|MFU)\b|[x×][`'\s]*speedup\b", quote, re.I)
+    baseline = re.search(r"\b(?:vs|over|compared with)\b", quote, re.I)
+    # A relative change such as "+4 % over 6,971" supplies its own unit.
+    if baseline and re.search(r"\d\s*%", quote):
+        return "measured_result"
+    if unit and re.search(r"\d", quote) and (baseline or "%" in quote):
+        return "measured_result"
+    return "summary_fragment"
+
+
 def markdown(data):
+    # A discovery snapshot covers one repository. Keep stable IDs per signal.
+    groups = {}
+    for card in data["candidates"]:
+        groups.setdefault(card["issue_number"], []).append(card)
+
     lines = [
         "# Research opportunity discovery — human review", "",
         "**Read-only experiment. No messages were sent.** Mentions are evidence for triage, "
@@ -250,8 +267,8 @@ def markdown(data):
         f"**{data['population_open']}** open issues, excluding "
         f"**{len(data['excluded_preselected'])}** original cases. Seed: {data['seed']}. "
         f"Source re-reads: **{data['verified_issue_reads']}**.", "",
-        f"Found **{len(data['candidates'])}** source-linked review cards across "
-        f"**{len(set(c['issue_number'] for c in data['candidates']))}** issues. "
+        f"Found **{len(groups)}** source-linked review cards with "
+        f"**{len(data['candidates'])}** signals. "
         "No automatic impact ranking.", "",
         "## Up to five new, unclaimed review candidates", "",
     ]
@@ -260,32 +277,45 @@ def markdown(data):
         lines += ["None in this sample passed the public state checks. This is not proof that no work exists.", ""]
     for key in data.get("new_top5", []):
         card = by_id[key]
+        signals = ", ".join(item["kind"] for item in groups[card["issue_number"]])
         lines.append(f"- [#{card['issue_number']}: {card['title']}]({card['issue_url']}) "
-                     f"— {card['kind']}; inspect the evidence before volunteering.")
+                     f"— {signals}; inspect the evidence before volunteering.")
     lines += ["", "## All source-backed candidates and dispositions", ""]
-    for c in data["candidates"]:
+    for cards in groups.values():
+        c = cards[0]
         title = c["title"].replace("\n", " ")
         lines += [
             f"## [{c['issue_number']}: {title}]({c['issue_url']})", "",
-            f"- Signal: {c['kind']} — {c['claim_scope']}",
-            f"- Required verification: {c['verification_needed']}",
-            f"- Manual feedback state: {c['review_status']}",
             f"- Opportunity state: **{c['opportunity_state']['status']}** "
-            f"({c['opportunity_state']['reason']})", 
+            f"({c['opportunity_state']['reason']})",
             f"- State evidence: {', '.join(c['opportunity_state']['evidence_urls'])}",
             *( [f"- State check unavailable: {c['state_check_error']}"]
                if c.get("state_check_error") else [] ),
             f"- Suggested contact (not notified): {', '.join('@' + x for x in c['contacts']) or 'unknown'} "
-            f"({c['contact_basis']})", f"- Stable ID: {c['id']}", "- Source excerpts:",
+            f"({c['contact_basis']})",
         ]
-        for e in c["evidence"]:
+        excerpts = {}
+        for signal in cards:
+            lines += [
+                f"- Signal: {signal['kind']} — {signal['claim_scope']}",
+                f"  - Required verification: {signal['verification_needed']}",
+                f"  - Manual feedback state: {signal['review_status']}",
+                f"  - Stable ID: {signal['id']}",
+            ]
+            if signal["kind"] == "performance_mention":
+                kinds = dict.fromkeys(performance_evidence_kind(e["quote"]) for e in signal["evidence"])
+                lines.append(f"  - Evidence kind: {', '.join(kinds)}")
+            target = signal["related_issue_number"]
+            if target:
+                lines.append(f"  - Explicit dependency mention: [#{target}](https://github.com/{data['repo']}/issues/{target}) "
+                             "(target status not independently checked).")
+            for proof in signal["evidence"]:
+                excerpts.setdefault(proof["sha256"], proof)
+        lines.append("- Source excerpts:")
+        for e in excerpts.values():
             clean = " ".join(e["quote"].split()).replace(chr(96), "'")
             lines.append(f"  - [{e['origin']}]({e['source_url']}): {clean} "
                          f"(SHA256 {e['sha256']})")
-        if c["related_issue_number"]:
-            lines.append(f"- Explicit dependency mention: "
-                         f"[#{c['related_issue_number']}](https://github.com/{REPO}/issues/{c['related_issue_number']}) "
-                         "(target status not independently checked).")
         lines.append("")
     lines += ["## Limitations", "", data["limitations"], "",
               "Feedback is human-entered, not automatically verified against GitHub. "
@@ -314,7 +344,7 @@ def main(argv=None):
             json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
         (out / "DISCOVERY.md").write_text(markdown(result), encoding="utf-8")
-        print(f"Discovery: {len(result['candidates'])} review cards, "
+        print(f"Discovery: {len(result['candidates'])} signals, "
               f"{len(result['new_top5'])} new / {result['sampled']} issues")
         return 0
     except (OSError, ValueError, TypeError, KeyError, urllib.error.URLError) as exc:
