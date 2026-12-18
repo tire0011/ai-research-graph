@@ -2,13 +2,14 @@
 
 **Read-only experiment. No messages were sent.** Mentions are evidence for triage, not proof of a performance gain, confirmed blocker, or available contributor.
 
-Sample: **50** ID-selected open issues out of **208** open issues, excluding **10** original cases. Seed: 2026-W51. Source re-reads: **50**.
+Sample: **50** ID-selected open issues out of **210** open issues, excluding **10** original cases. Seed: 2026-W51. Source re-reads: **50**.
 
 Found **2** source-linked review cards with **3** signals. No automatic impact ranking.
 
 ## Up to five new, unclaimed review candidates
 
-- [#467: Prelude 9B v3 Post-Training (Ablations → Phase 1 SFT → Phase 2 Cooldown → Phase 3 RLVR)](https://github.com/OpenEuroLLM/Taskboard/issues/467) — performance_mention; inspect the evidence before volunteering.
+None in this sample passed the public state checks. This is not proof that no work exists.
+
 
 ## All source-backed candidates and dispositions
 
@@ -32,9 +33,9 @@ Found **2** source-linked review cards with **3** signals. No automatic impact r
 
 ## [467: Prelude 9B v3 Post-Training (Ablations → Phase 1 SFT → Phase 2 Cooldown → Phase 3 RLVR)](https://github.com/OpenEuroLLM/Taskboard/issues/467)
 
-- Opportunity state: **new** (open_unassigned_no_observed_actor_or_pr_activity)
+- Opportunity state: **in_progress** (issue_assigned_activity_unconfirmed)
 - State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/467
-- Suggested contact (not notified): @jonabur (issue_author_fallback)
+- Suggested contact (not notified): @jonabur (github_assignee)
 - Signal: performance_mention — literal source mention; claim not independently verified
   - Required verification: Reported performance phrase, not an independently reproduced gain; request comparable measurements.
   - Manual feedback state: new

@@ -3,8 +3,8 @@
   "status": "review_only",
   "seed": "2026-W51",
   "repo": "OpenEuroLLM/Taskboard",
-  "generated_at_utc": "2026-12-14T23:23:30.610338+00:00",
-  "population_open": 208,
+  "generated_at_utc": "2026-12-18T07:13:48.832679+00:00",
+  "population_open": 210,
   "excluded_preselected": [
     207,
     340,
@@ -51,6 +51,7 @@
     96,
     288,
     112,
+    470,
     438,
     277,
     266,
@@ -68,8 +69,7 @@
     292,
     236,
     423,
-    401,
-    426
+    401
   ],
   "candidates": [
     {
@@ -167,8 +167,8 @@
       "issue_number": 467,
       "title": "Prelude 9B v3 Post-Training (Ablations → Phase 1 SFT → Phase 2 Cooldown → Phase 3 RLVR)",
       "issue_url": "https://github.com/OpenEuroLLM/Taskboard/issues/467",
-      "issue_updated_at": "2026-12-14T23:21:18Z",
-      "issue_sha256": "fe0281a8a90dd0115017c829ed8ab053ca5f6b1be6cb07a32a2071b9fc9927dd",
+      "issue_updated_at": "2026-12-15T17:48:06Z",
+      "issue_sha256": "aba33e2e35b3c4937342a7022a1cde333a174d2d066da418f1b297d89725aaac",
       "kind": "performance_mention",
       "claim_scope": "literal source mention; claim not independently verified",
       "verification_needed": "Reported performance phrase, not an independently reproduced gain; request comparable measurements.",
@@ -186,11 +186,11 @@
       "contacts": [
         "jonabur"
       ],
-      "contact_basis": "issue_author_fallback",
+      "contact_basis": "github_assignee",
       "review_status": "new",
       "opportunity_state": {
-        "status": "new",
-        "reason": "open_unassigned_no_observed_actor_or_pr_activity",
+        "status": "in_progress",
+        "reason": "issue_assigned_activity_unconfirmed",
         "evidence_urls": [
           "https://github.com/OpenEuroLLM/Taskboard/issues/467"
         ]
@@ -201,12 +201,9 @@
     }
   ],
   "state_actor": "tire0011",
-  "new_top5": [
-    "github:OpenEuroLLM/Taskboard#467:performance_mention"
-  ],
+  "new_top5": [],
   "state_counts": {
-    "in_progress": 1,
-    "new": 1
+    "in_progress": 2
   },
   "signal_counts": {
     "performance_mention": 2,
