@@ -38,6 +38,11 @@ SIGNALS = {
         re.compile(r"\b(?:speedup|faster|\d+(?:\.\d+)?\s*%\s*(?:improvement|faster)|\d+(?:\.\d+)?\s*[kKmM]?\s*tokens/s)\b", re.I),
         "Reported performance phrase, not an independently reproduced gain; request comparable measurements.",
     ),
+    "open_question": (
+        re.compile(r"\b(?:does anyone|has anyone|help wanted|not sure how|any idea|"
+                   r"we need someone|open question|TODO: figure out)\b", re.I),
+        "question may already be answered off-GitHub; confirm before volunteering",
+    ),
 }
 DEPENDENCY = re.compile(
     r"(?im)^\s*(?:#{1,4}\s*)?(?:\*\*|__)?dependenc(?:y|ies)(?:\*\*|__)?\s*:?\s*"
@@ -83,19 +88,54 @@ def excerpt(body: str, match: re.Match) -> str:
     return body[max(0, match.start() - 65):min(len(body), match.end() + 65)]
 
 
+def question_quote(body, phrase):
+    """Keep literal sentences outside fenced and indented Markdown code."""
+    fence = None
+    for line in body.splitlines():
+        if fence:
+            if line.strip().startswith(fence) and not line.strip().strip(fence[0]):
+                fence = None
+            continue
+        marker = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            fence = marker[1]
+        elif not line.startswith(("    ", "\t")):
+            for sentence in re.split(r"(?<=[.!?])", line):
+                if sentence.endswith("?") and phrase.search(sentence):
+                    return sentence.strip()
+
+
+def last_possible_answer(issue, comments):
+    """GitHub lists oldest first. Conservatively treat an author or assignee statement as a possible answer."""
+    people = [issue.get("user"), *(issue.get("assignees") or [])]
+    logins = {((p or {}).get("login") or "").lower() for p in people}
+    for index in range(len(comments) - 1, -1, -1):
+        comment = comments[index]
+        login = (comment.get("user") or {}).get("login")
+        body = (comment.get("body") or "").strip()
+        if login and login.lower() in logins and body and not body.endswith("?"):
+            return index + 1
+    return 0
+
+
 def identify(issue: dict, comments: list[dict]):
     """Literal source phrases only, never measured improvements or inferred blockers."""
     sources = [("issue_body", issue, issue["html_url"])]
     sources += [("issue_comment", c, c["html_url"]) for c in comments]
     found: dict[str, list[dict]] = {}
-    for origin, item, url in sources:
+    cutoff = last_possible_answer(issue, comments)
+    for index, (origin, item, url) in enumerate(sources):
         body = item.get("body") or ""
         for kind, (pattern, _) in SIGNALS.items():
-            hit = pattern.search(body)
-            if hit:
+            if kind == "open_question":
+                quote = question_quote(body, pattern) if index >= cutoff else None
+            else:
+                hit = pattern.search(body)
+                quote = excerpt(body, hit) if hit else None
+            if quote:
                 found.setdefault(kind, []).append({
                     "origin": origin, "source_url": url, "sha256": digest(body),
-                    "quote": excerpt(body, hit), "updated_at": item.get("updated_at"),
+                    "quote": quote, "updated_at": item.get("updated_at"),
                     "comment_id": item.get("id") if origin == "issue_comment" else None,
                 })
         if origin == "issue_body":
@@ -270,6 +310,9 @@ def markdown(data):
         f"Found **{len(groups)}** source-linked review cards with "
         f"**{len(data['candidates'])}** signals. "
         "No automatic impact ranking.", "",
+        f"**{sum(c['kind'] == 'open_question' for c in data['candidates'])}** issues "
+        "matched `open_question` in this sample. A later author or assignee reply ending "
+        "in a statement counts as a possible answer.", "",
         "## Up to five new, unclaimed review candidates", "",
     ]
     by_id = {card["id"]: card for card in data["candidates"]}

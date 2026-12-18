@@ -6,6 +6,8 @@ Sample: **50** ID-selected open issues out of **210** open issues, excluding **1
 
 Found **2** source-linked review cards with **3** signals. No automatic impact ranking.
 
+**0** issues matched `open_question` in this sample. A later author or assignee reply ending in a statement counts as a possible answer.
+
 ## Up to five new, unclaimed review candidates
 
 None in this sample passed the public state checks. This is not proof that no work exists.

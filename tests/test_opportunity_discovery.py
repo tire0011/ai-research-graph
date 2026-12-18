@@ -121,6 +121,43 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(mem["origin"], "issue_comment")
         self.assertNotIn("performance_mention", od.identify(gh.issues[20], []))
 
+    def test_open_question_card_preserves_comment_and_other_signals(self):
+        gh = FakeGitHub()
+        comment = gh.comments[21][0]
+        question = "Does anyone know how to fix this?"
+        comment["body"] += " " + question
+        existing = od.identify(gh.issues[21], [comment])
+        proof = existing.pop("open_question")[0]
+        self.assertEqual(list(existing), ["reported_memory_issue"])
+        self.assertEqual(proof["quote"], question)
+        self.assertEqual(proof["source_url"], comment["html_url"])
+        self.assertEqual(proof["sha256"], od.digest(comment["body"]))
+        result = od.build(gh, seed="2026-W46")
+        card = next(c for c in result["candidates"] if c["kind"] == "open_question")
+        self.assertEqual(card["evidence"], [proof])
+        self.assertTrue(fb.ID.fullmatch(card["id"]))
+        self.assertIn("question may already be answered off-GitHub; confirm before volunteering",
+                      od.markdown(result))
+
+    def test_only_later_author_or_assignee_reply_suppresses_question(self):
+        issue = FakeGitHub().issues[19]
+        issue["body"] += " Any idea why?"
+        reply = {"user": {"login": "Other"}, "body": "Use batching.", "html_url": "reply"}
+        signals = od.identify(issue, [reply])
+        self.assertEqual(signals.pop("open_question")[0]["quote"], "Any idea why?")
+        for login in ("author", "Reviewer"):
+            reply["user"]["login"] = login
+            self.assertEqual(od.identify(issue, [reply]), signals)
+            later = {"body": "Has anyone tried this?", "html_url": "later"}
+            self.assertIn("open_question", od.identify(issue, [reply, later]))
+
+    def test_question_requires_help_phrase_in_same_prose_sentence(self):
+        issue = FakeGitHub().issues[19]
+        for body in ("```python\n# Does anyone care?\n```", "~~~\nAny idea?\n~~~",
+                     "    Open question?", "Help wanted. Why?", "Not sure how."):
+            issue["body"] = body
+            self.assertNotIn("open_question", od.identify(issue, []), body)
+
     def test_verified_cards_are_never_sent_and_feedback_is_preserved(self):
         gh = FakeGitHub()
         feedback = {f"github:{od.REPO}#21:reported_memory_issue": "reviewed"}
