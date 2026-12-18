@@ -17,6 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from http_util import get_json as fetch_json
 
@@ -306,6 +307,40 @@ def performance_evidence_kind(quote: str) -> str:
     return "summary_fragment"
 
 
+@dataclass(frozen=True)
+class Metric:
+    value: str
+    unit: str
+    relative_pct: str | None
+    source_url: str
+
+
+_NUMBER = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
+_REPORTED = re.compile(
+    rf"(?<![\w.,])(?:(?P<change>[+−±-]{_NUMBER})\s*%(?!\s*MFU\b)"
+    rf"|(?P<value>{_NUMBER})\s*(?P<unit>tokens/s/GPU\b|TFLOP/s/GPU\b|%\s*MFU\b|×))"
+)
+
+
+def extract_reported_metrics(text: str, source_url: str = "") -> list[Metric]:
+    """Keep reported precision and signs. A change need not refer to any one rate."""
+    metrics = []
+    for match in _REPORTED.finditer(text):
+        if change := match["change"]:
+            metrics.append(Metric(change, "%", change, source_url))
+        else:
+            unit = "% MFU" if match["unit"].startswith("%") else match["unit"]
+            metrics.append(Metric(match["value"], unit, None, source_url))
+    return metrics
+
+
+def reported_numbers(metrics: list[Metric]) -> str:
+    labels = {"tokens/s/GPU": " tok/s/GPU", "TFLOP/s/GPU": " TFLOP/s/GPU",
+              "% MFU": " % MFU", "%": " %", "×": "×"}
+    return " · ".join(m.value + label for unit, label in labels.items()
+                      for m in metrics if m.unit == unit)
+
+
 def markdown(data):
     # A discovery snapshot covers one repository. Keep stable IDs per signal.
     groups = {}
@@ -359,6 +394,7 @@ def markdown(data):
             lines.append(f"- Last observed assignee activity ({state['activity_days']}-day window): "
                          f"{state['last_activity_at'] or 'none observed'}")
         excerpts = {}
+        reported = {}
         for signal in cards:
             lines += [
                 f"- Signal: {signal['kind']} — {signal['claim_scope']}",
@@ -367,7 +403,14 @@ def markdown(data):
                 f"  - Stable ID: {signal['id']}",
             ]
             if signal["kind"] == "performance_mention":
-                kinds = dict.fromkeys(performance_evidence_kind(e["quote"]) for e in signal["evidence"])
+                kinds = {}
+                for proof in signal["evidence"]:
+                    kind = performance_evidence_kind(proof["quote"])
+                    kinds[kind] = None
+                    if kind == "measured_result":
+                        metrics = extract_reported_metrics(proof["quote"], proof["source_url"])
+                        if metrics:
+                            reported[proof["source_url"]] = reported_numbers(metrics)
                 lines.append(f"  - Evidence kind: {', '.join(kinds)}")
             target = signal["related_issue_number"]
             if target:
@@ -377,6 +420,10 @@ def markdown(data):
                 # A shared metric excerpt can omit the question from the same source.
                 question_url = proof["source_url"] if signal["kind"] == "open_question" else None
                 excerpts.setdefault((proof["sha256"], question_url), proof)
+        if reported:
+            groups_text = [f"{numbers} [c{i}]({url})"
+                           for i, (url, numbers) in enumerate(reported.items(), 1)]
+            lines.append("- Reported numbers (unverified): " + "; ".join(groups_text))
         lines.append("- Source excerpts:")
         for e in excerpts.values():
             clean = " ".join(e["quote"].split()).replace(chr(96), "'")
