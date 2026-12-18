@@ -60,6 +60,43 @@ class FakeGitHub:
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_grouped_discovery(self):
+        def render():
+            gh = FakeGitHub()
+            result = od.build(gh, excluded=set(range(1, 19)), seed="2026-W51")
+            base = result["candidates"][0]
+            comments = [
+                {"id": 1, "body": "115 TFLOP/s, 6016 tokens/s, −14% compared with last run. OOM"},
+                {"id": 2, "body": "7,239 tokens/s/GPU, +4 % over 6,971. Out of memory"},
+            ]
+            url = f"https://github.com/{od.REPO}/issues/438"
+            for comment in comments:
+                comment["html_url"] = f"{url}#issuecomment-{comment['id']}"
+            signals = od.identify({"html_url": url}, comments)
+            result["candidates"] = [
+                dict(base, issue_number=438, issue_url=url, kind=kind, id=kind, evidence=proofs)
+                for kind, proofs in signals.items()
+            ]
+            result["new_top5"] = []
+            return od.markdown(result)
+
+        report = render()
+        self.assertEqual(report, render())
+        self.assertEqual(report.count("## [438:"), 1)
+        self.assertEqual(report.count("- Signal:"), 2)
+        self.assertEqual(report.count("(SHA256 "), 2)
+        for number in (1, 2):
+            self.assertEqual(report.count(f"#issuecomment-{number}"), 1)
+        self.assertIn("Evidence kind: measured_result", report)
+
+    def test_performance_evidence_kind(self):
+        self.assertEqual(od.performance_evidence_kind("+4 % over 6,971"), "measured_result")
+        self.assertEqual(od.performance_evidence_kind(
+            "`ROCM_AITER_FA` `7.2×` speedup & m-ArenaHard v2.0 (6/6 battles, 12,948 judgments each)"
+        ), "summary_fragment")
+        self.assertEqual(od.performance_evidence_kind("500 tokens/s"), "summary_fragment")
+        self.assertEqual(od.performance_evidence_kind("2x speedup vs baseline"), "measured_result")
+
     def test_sample_is_deterministic_rotating_and_excludes_original_cases(self):
         population = od.list_population(FakeGitHub())
         self.assertEqual(len(population), 80)
