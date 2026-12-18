@@ -29,6 +29,7 @@ Found **2** source-linked review cards with **3** signals. No automatic impact r
   - Required verification: Reported memory difficulty; reproduce it and locate the failure phase.
   - Manual feedback state: new
   - Stable ID: github:OpenEuroLLM/Taskboard#438:reported_memory_issue
+- Reported numbers (unverified): 6,016 tok/s/GPU · 115.0 TFLOP/s/GPU · −14 % [c1](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241); 7,239 tok/s/GPU · 141.0 TFLOP/s/GPU · 14.3 % MFU · +4 % [c2](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981)
 - Source excerpts:
   - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241): x loss, coefficient 1e-3), throughput is 115.0 TFLOP/s/GPU and 6,016 tokens/s/GPU (mean over iterations 11–40). That is −14% compared with for (SHA256 6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f)
   - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981): -A3B, 8 nodes, GBS 4096, forced balancing) our stack reaches **7,239 tokens/s/GPU (141.0 TFLOP/s/GPU, 14.3 % MFU)**, +4 % over 6,971. With **r (SHA256 97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc)

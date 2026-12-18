@@ -86,8 +86,47 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(report.count("- Signal:"), 2)
         self.assertEqual(report.count("(SHA256 "), 2)
         for number in (1, 2):
-            self.assertEqual(report.count(f"#issuecomment-{number}"), 1)
+            self.assertEqual(report.split("- Source excerpts:")[1].count(f"#issuecomment-{number}"), 1)
         self.assertIn("Evidence kind: measured_result", report)
+
+    def test_reported_metrics(self):
+        url = f"https://github.com/{od.REPO}/issues/438"
+        c1 = url + "#issuecomment-6262337241"
+        c2 = url + "#issuecomment-6266459981"
+        first = ("x loss, coefficient 1e-3), throughput is 115.0 TFLOP/s/GPU and 6,016 tokens/s/GPU "
+                 "(mean over iterations 11–40). That is −14% compared with for")
+        second = ("-A3B, 8 nodes, GBS 4096, forced balancing) our stack reaches **7,239 tokens/s/GPU "
+                  "(141.0 TFLOP/s/GPU, 14.3 % MFU)**, +4 % over 6,971. With **r")
+        self.assertEqual(od.extract_reported_metrics(first, c1), [
+            od.Metric("115.0", "TFLOP/s/GPU", None, c1),
+            od.Metric("6,016", "tokens/s/GPU", None, c1),
+            od.Metric("−14", "%", "−14", c1),
+        ])
+        self.assertEqual(od.extract_reported_metrics(second, c2), [
+            od.Metric("7,239", "tokens/s/GPU", None, c2),
+            od.Metric("141.0", "TFLOP/s/GPU", None, c2),
+            od.Metric("14.3", "% MFU", None, c2),
+            od.Metric("+4", "%", "+4", c2),
+        ])
+        self.assertEqual(od.extract_reported_metrics("8 nodes, 50%, 500 tokens/s, 2x"), [])
+        self.assertEqual(od.extract_reported_metrics("7.2× speedup vs baseline", c1),
+                         [od.Metric("7.2", "×", None, c1)])
+
+    def test_summary_metrics_omitted(self):
+        data = od.build(FakeGitHub(), excluded=set(range(1, 19)), seed="2026-W51")
+        signal = dict(data["candidates"][0], kind="performance_mention", evidence=[
+            dict(quote="6,016 tokens/s/GPU, −14% compared with last run",
+                 source_url="https://example.org/run", origin="issue_comment", sha256="hash1"),
+        ])
+        data.update(candidates=[signal], new_top5=[])
+        summary = dict(quote="`ROCM_AITER_FA` `7.2×` speedup & m-ArenaHard v2.0 (6/6 battles, 12,948 judgments each)",
+                       source_url=f"https://github.com/{od.REPO}/issues/467#issuecomment-7676199280",
+                       origin="issue_comment", sha256="hash3")
+        signal["evidence"].append(summary)
+        self.assertNotIn("7.2×", next(line for line in od.markdown(data).splitlines()
+                                      if "Reported numbers" in line))
+        signal["evidence"] = [summary]
+        self.assertNotIn("Reported numbers", od.markdown(data))
 
     def test_performance_evidence_kind(self):
         self.assertEqual(od.performance_evidence_kind("+4 % over 6,971"), "measured_result")
