@@ -8,18 +8,18 @@ Found **2** source-linked review cards with **3** signals. No automatic impact r
 
 **0** issues matched `open_question` in this sample. A later author or assignee reply ending in a statement counts as a possible answer.
 
-## Up to five new, unclaimed review candidates
+## Up to five new or stale assigned review candidates
 
-None in this sample passed the public state checks. This is not proof that no work exists.
-
+- **Stale assignment** — [#438: Qwen3.5 35B-A3B hybrid MoE weak and strong scaling](https://github.com/OpenEuroLLM/Taskboard/issues/438) — performance_mention, reported_memory_issue; inspect the evidence before volunteering.
 
 ## All source-backed candidates and dispositions
 
 ## [438: Qwen3.5 35B-A3B hybrid MoE weak and strong scaling](https://github.com/OpenEuroLLM/Taskboard/issues/438)
 
-- Opportunity state: **in_progress** (issue_assigned_activity_unconfirmed)
-- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/438
+- Opportunity state: **in_progress** (assigned_stale)
+- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241
 - Suggested contact (not notified): @ibaucells (github_assignee)
+- Last observed assignee activity (30-day window): 2026-10-19T07:48:35+00:00
 - Signal: performance_mention — literal source mention; claim not independently verified
   - Required verification: Reported performance phrase, not an independently reproduced gain; request comparable measurements.
   - Manual feedback state: new
@@ -35,9 +35,10 @@ None in this sample passed the public state checks. This is not proof that no wo
 
 ## [467: Prelude 9B v3 Post-Training (Ablations → Phase 1 SFT → Phase 2 Cooldown → Phase 3 RLVR)](https://github.com/OpenEuroLLM/Taskboard/issues/467)
 
-- Opportunity state: **in_progress** (issue_assigned_activity_unconfirmed)
-- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/467
+- Opportunity state: **in_progress** (assigned_active)
+- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/467#issuecomment-7676199280
 - Suggested contact (not notified): @jonabur (github_assignee)
+- Last observed assignee activity (30-day window): 2026-12-13T16:44:37+00:00
 - Signal: performance_mention — literal source mention; claim not independently verified
   - Required verification: Reported performance phrase, not an independently reproduced gain; request comparable measurements.
   - Manual feedback state: new

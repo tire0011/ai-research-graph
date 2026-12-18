@@ -108,10 +108,12 @@
       "review_status": "new",
       "opportunity_state": {
         "status": "in_progress",
-        "reason": "issue_assigned_activity_unconfirmed",
+        "reason": "assigned_stale",
         "evidence_urls": [
-          "https://github.com/OpenEuroLLM/Taskboard/issues/438"
-        ]
+          "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241"
+        ],
+        "last_activity_at": "2026-10-19T07:48:35+00:00",
+        "activity_days": 30
       },
       "state_check_error": null,
       "communication_status": "human_approval_required",
@@ -153,10 +155,12 @@
       "review_status": "new",
       "opportunity_state": {
         "status": "in_progress",
-        "reason": "issue_assigned_activity_unconfirmed",
+        "reason": "assigned_stale",
         "evidence_urls": [
-          "https://github.com/OpenEuroLLM/Taskboard/issues/438"
-        ]
+          "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241"
+        ],
+        "last_activity_at": "2026-10-19T07:48:35+00:00",
+        "activity_days": 30
       },
       "state_check_error": null,
       "communication_status": "human_approval_required",
@@ -190,10 +194,12 @@
       "review_status": "new",
       "opportunity_state": {
         "status": "in_progress",
-        "reason": "issue_assigned_activity_unconfirmed",
+        "reason": "assigned_active",
         "evidence_urls": [
-          "https://github.com/OpenEuroLLM/Taskboard/issues/467"
-        ]
+          "https://github.com/OpenEuroLLM/Taskboard/issues/467#issuecomment-7676199280"
+        ],
+        "last_activity_at": "2026-12-13T16:44:37+00:00",
+        "activity_days": 30
       },
       "state_check_error": null,
       "communication_status": "human_approval_required",
@@ -201,7 +207,9 @@
     }
   ],
   "state_actor": "tire0011",
-  "new_top5": [],
+  "new_top5": [
+    "github:OpenEuroLLM/Taskboard#438:performance_mention"
+  ],
   "state_counts": {
     "in_progress": 2
   },
