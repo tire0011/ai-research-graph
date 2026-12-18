@@ -21,7 +21,7 @@ from pathlib import Path
 from http_util import get_json as fetch_json
 
 from opportunity_feedback import read_feedback
-from opportunity_state import classify, related_pull_requests
+from opportunity_state import TimelineTruncated, classify, related_pull_requests
 
 REPO = "OpenEuroLLM/Taskboard"
 LIMIT = 50
@@ -165,8 +165,10 @@ def verify_source(issue: dict, proof: dict, fetch=get_json):
         raise ValueError(f"Changed or invalid supporting text at {proof['source_url']}")
 
 
-def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None):
+def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None, now=None, activity_days=30):
     """Fail closed on stale or incomplete sources before writing reports."""
+    if activity_days < 1:
+        raise ValueError("Activity window must be positive")
     excluded = set() if excluded is None else set(excluded)
     seed = seed or dt.datetime.now(dt.timezone.utc).strftime("%G-W%V")
     population = list_population(fetch)
@@ -213,9 +215,14 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
         # One bounded live PR-context check per issue with an actual signal.
         # Failed/incomplete checks quarantine the candidate, never mark it new.
         pr_context, pr_error = None, None
-        if signals and actor:
+        truncated = False
+        if signals and (actor or assignees):
             try:
                 pr_context = related_pull_requests(fetch, reread["html_url"])
+            except TimelineTruncated as exc:
+                pr_context = exc.pulls
+                truncated = True
+                pr_error = str(exc)
             except (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError) as exc:
                 pr_error = f"{type(exc).__name__}: {exc}"
         # Feedback was originally signal-level. Any prior intervention on the
@@ -237,7 +244,8 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
             key = f"github:{REPO}#{number}:{kind}"
             state = classify(reread, comments, pr_context, actor=actor,
                              feedback_state=issue_feedback_state,
-                             validation_error=pr_error)
+                             validation_error=pr_error, timeline_truncated=truncated,
+                             activity_days=activity_days, now=now)
             cards.append({
                 "id": key, "issue_number": number, "title": reread.get("title") or "",
                 "issue_url": reread["html_url"], "issue_updated_at": reread.get("updated_at"),
@@ -253,19 +261,11 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
                 "communication_status": "human_approval_required", "sent": False,
             })
     cards.sort(key=lambda c: (c["issue_number"], c["kind"]))
-    # Stable, issue-deduplicated queue. No impact ranking is implied.
-    states_by_issue = {}
-    new_top5, seen_new = [], set()
-    for card in cards:
-        issue_number = card["issue_number"]
-        state = card["opportunity_state"]["status"]
-        states_by_issue.setdefault(issue_number, state)
-        if state == "new" and issue_number not in seen_new and len(new_top5) < 5:
-            new_top5.append(card["id"])
-            seen_new.add(issue_number)
+    new_top5 = review_queue(cards)
+    states_by_issue = {c["issue_number"]: c["opportunity_state"]["status"] for c in cards}
     return {
         "schema": 1, "status": "review_only", "seed": seed, "repo": REPO,
-        "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "generated_at_utc": (now or dt.datetime.now(dt.timezone.utc)).isoformat(),
         "population_open": len(population), "excluded_preselected": sorted(excluded),
         "sampled": len(selected), "verified_issue_reads": verified,
         "selected_issue_numbers": selected, "candidates": cards,
@@ -279,6 +279,19 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
                        "New means unclaimed in observed public evidence, not maintainer-approved. "
                        "Human review required before communication; no posts sent.",
     }
+
+
+def review_queue(cards):
+    # Stable, issue-deduplicated queue. No impact ranking is implied.
+    new_top5, seen_new = [], set()
+    for card in cards:
+        issue_number = card["issue_number"]
+        state = card["opportunity_state"]["status"]
+        eligible = state == "new" or card["opportunity_state"]["reason"] == "assigned_stale"
+        if eligible and issue_number not in seen_new and len(new_top5) < 5:
+            new_top5.append(card["id"])
+            seen_new.add(issue_number)
+    return new_top5
 
 
 def performance_evidence_kind(quote: str) -> str:
@@ -299,6 +312,8 @@ def markdown(data):
     for card in data["candidates"]:
         groups.setdefault(card["issue_number"], []).append(card)
 
+    stale = {c["id"] for c in data["candidates"]
+             if c["opportunity_state"]["reason"] == "assigned_stale"}
     lines = [
         "# Research opportunity discovery — human review", "",
         "**Read-only experiment. No messages were sent.** Mentions are evidence for triage, "
@@ -313,7 +328,8 @@ def markdown(data):
         f"**{sum(c['kind'] == 'open_question' for c in data['candidates'])}** issues "
         "matched `open_question` in this sample. A later author or assignee reply ending "
         "in a statement counts as a possible answer.", "",
-        "## Up to five new, unclaimed review candidates", "",
+        ("## Up to five new or stale assigned review candidates" if stale else
+         "## Up to five new, unclaimed review candidates"), "",
     ]
     by_id = {card["id"]: card for card in data["candidates"]}
     if not data.get("new_top5"):
@@ -321,7 +337,8 @@ def markdown(data):
     for key in data.get("new_top5", []):
         card = by_id[key]
         signals = ", ".join(item["kind"] for item in groups[card["issue_number"]])
-        lines.append(f"- [#{card['issue_number']}: {card['title']}]({card['issue_url']}) "
+        label = "**Stale assignment** — " if key in stale else ""
+        lines.append(f"- {label}[#{card['issue_number']}: {card['title']}]({card['issue_url']}) "
                      f"— {signals}; inspect the evidence before volunteering.")
     lines += ["", "## All source-backed candidates and dispositions", ""]
     for cards in groups.values():
@@ -337,6 +354,10 @@ def markdown(data):
             f"- Suggested contact (not notified): {', '.join('@' + x for x in c['contacts']) or 'unknown'} "
             f"({c['contact_basis']})",
         ]
+        state = c["opportunity_state"]
+        if "activity_days" in state:
+            lines.append(f"- Last observed assignee activity ({state['activity_days']}-day window): "
+                         f"{state['last_activity_at'] or 'none observed'}")
         excerpts = {}
         for signal in cards:
             lines += [
@@ -374,6 +395,7 @@ def main(argv=None):
     parser.add_argument("--feedback", default="results/opportunity_feedback.jsonl")
     parser.add_argument("--output", default="results")
     parser.add_argument("--seed", default=None)
+    parser.add_argument("--activity-days", type=int, default=30)
     parser.add_argument("--actor", default=None, help="GitHub login for personal follow-up detection")
     args = parser.parse_args(argv)
     try:
@@ -382,7 +404,8 @@ def main(argv=None):
         if len(excluded) != 10:
             raise ValueError("Expected original ten-case exclusion list")
         result = build(excluded=excluded, seed=args.seed,
-                       feedback=read_feedback(Path(args.feedback)), actor=args.actor)
+                       feedback=read_feedback(Path(args.feedback)), actor=args.actor,
+                       activity_days=args.activity_days)
         out = Path(args.output)
         out.mkdir(parents=True, exist_ok=True)
         (out / "discovery.json").write_text(
@@ -390,7 +413,7 @@ def main(argv=None):
         )
         (out / "DISCOVERY.md").write_text(markdown(result), encoding="utf-8")
         print(f"Discovery: {len(result['candidates'])} signals, "
-              f"{len(result['new_top5'])} new / {result['sampled']} issues")
+              f"{len(result['new_top5'])} for review / {result['sampled']} issues")
         return 0
     except (OSError, ValueError, TypeError, KeyError, urllib.error.URLError) as exc:
         print(f"Discovery failed without publishing: {type(exc).__name__}: {exc}", file=sys.stderr)

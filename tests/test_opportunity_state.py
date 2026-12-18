@@ -48,7 +48,8 @@ class HistoricalIssueRegressionTests(unittest.TestCase):
                      assignees=("nvanva", "akutuzov", "MariaFjodorowa"))
         observed = status(task)
         self.assertEqual(observed["status"], "in_progress")
-        self.assertIn("unconfirmed", observed["reason"])
+        self.assertEqual(observed["reason"], "assigned_stale")
+        self.assertIsNone(observed["last_activity_at"])
 
     def test_evalchemy_165_is_a_new_candidate_not_a_verified_slot(self):
         # https://github.com/OpenEuroLLM/oellm-eval/issues/165

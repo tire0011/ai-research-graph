@@ -195,6 +195,19 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("Up to five new", od.markdown(result))
         self.assertTrue(any("/timeline?" in url for url in gh.calls))
 
+    def test_truncated_timeline_never_queues_silent_assignment(self):
+        gh = FakeGitHub()
+
+        def fetch(url):
+            if "/timeline?" in url:
+                return [{"event": "labeled"}] * 100
+            return gh(url)
+
+        result = od.build(fetch, seed="2026-W46", actor="external-dev")
+        self.assertEqual(result["new_top5"], [])
+        self.assertEqual({c["opportunity_state"]["reason"] for c in result["candidates"]},
+                         {"issue_assigned_activity_unconfirmed"})
+
     def test_new_queue_is_issue_deduplicated_and_capped(self):
         gh = FakeGitHub()
         for issue in gh.issues.values():

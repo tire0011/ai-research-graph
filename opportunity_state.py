@@ -6,6 +6,7 @@ This module never posts, claims a task, or infers scientific benefit.
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 from urllib.parse import urlencode
 
@@ -36,6 +37,14 @@ IMPLEMENTATION_OFFER = re.compile(
 )
 
 
+class TimelineTruncated(ValueError):
+    """The bounded timeline may omit more recent events."""
+
+    def __init__(self, pulls):
+        super().__init__("Issue timeline pagination cap reached")
+        self.pulls = pulls
+
+
 class LinkedPullRequestLimitExceeded(ValueError):
     """The timeline contains more linked PRs than the review budget allows."""
 
@@ -52,6 +61,7 @@ def related_pull_requests(fetch, issue_url: str) -> list[dict]:
     owner, repo, number = match.groups()
     api = f"https://api.github.com/repos/{owner}/{repo}/issues/{number}/timeline"
     links: set[str] = set()
+    truncated = False
     for page in range(1, MAX_TIMELINE_PAGES + 1):
         query = urlencode({"per_page": PAGE_SIZE, "page": page})
         events = fetch(f"{api}?{query}")
@@ -80,7 +90,7 @@ def related_pull_requests(fetch, issue_url: str) -> list[dict]:
         if len(events) < PAGE_SIZE:
             break
     else:
-        raise ValueError("Issue timeline pagination cap reached")
+        truncated = True
 
     result = []
     for url in sorted(links):
@@ -101,12 +111,16 @@ def related_pull_requests(fetch, issue_url: str) -> list[dict]:
             "state": pull["state"],
             "merged": bool(pull.get("merged_at")),
             "author": author,
+            "created_at": pull.get("created_at"),
         })
+    if truncated:
+        raise TimelineTruncated(result)
     return result
 
 
 def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
              *, actor: str | None, feedback_state: str = "new",
+             now=None, activity_days=30, timeline_truncated=False,
              validation_error: str | None = None) -> dict:
     """Give a reason and original evidence links for a conservative state."""
     url = issue.get("html_url")
@@ -190,17 +204,41 @@ def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
             if actor and isinstance(pr.get("author"), str) and pr["author"].casefold() == user:
                 return verdict("follow_up", "actor_cross_referenced_pr", [pr_url])
 
-    if validation_error or linked_prs is None:
-        return verdict("needs_review", "pr_context_unavailable")
+    evidence = {}
+    if assigned:
+        names = {login.casefold() for login in assigned}
+        events = [((c.get("user") or {}).get("login"), c.get("created_at"), c.get("html_url"))
+                  for c in comments]
+        events.extend((p.get("author"), p.get("created_at"), p["url"]) for p in same_repo_prs)
+        now = now or dt.datetime.now(dt.timezone.utc)
+        activity = []
+        for author, timestamp, link in events:
+            if not isinstance(author, str) or author.casefold() not in names:
+                continue
+            try:
+                when = dt.datetime.fromisoformat((timestamp or "").replace("Z", "+00:00"))
+            except (ValueError, AttributeError):
+                return verdict("needs_review", "invalid_assignee_activity")
+            if (not when.tzinfo or when > now or not isinstance(link, str)
+                    or not (link.startswith(url + "#issuecomment-") or PR_URL.fullmatch(link))):
+                return verdict("needs_review", "invalid_assignee_activity")
+            activity.append((when, link))
+        last, source = max(activity) if activity else (None, url)
+        evidence = {"last_activity_at": last.isoformat() if last else None,
+                    "activity_days": activity_days}
+        if last and now - last <= dt.timedelta(days=activity_days):
+            return verdict("in_progress", "assigned_active", [source]) | evidence
+        if timeline_truncated and not last:
+            return verdict("in_progress", "issue_assigned_activity_unconfirmed")
+    if validation_error or linked_prs is None or timeline_truncated:
+        return verdict("needs_review", "pr_context_unavailable") | evidence
     open_prs = [pr["url"] for pr in same_repo_prs if pr["state"] == "open"]
     if open_prs:
         return verdict("in_progress", "open_cross_referenced_pr_not_proof_of_fix", open_prs)
     if same_repo_prs:
         return verdict("needs_review", "closed_cross_referenced_pr_not_proof_of_fix",
                        [pr["url"] for pr in same_repo_prs])
-    if assigned:
-        return verdict("in_progress", "issue_assigned_activity_unconfirmed")
-    # Preserve open PR and assignment precedence.
+    # An explicit offer still requires coordination on a silent assignment.
     offer_sources = [(issue.get("body"), url)]
     for comment in comments:
         offer_sources.append((comment.get("body"), comment.get("html_url")))
@@ -208,4 +246,6 @@ def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
         if isinstance(statement, str) and IMPLEMENTATION_OFFER.search(statement):
             return verdict("needs_review", "implementation_offer_requires_coordination",
                            [proof] if isinstance(proof, str) and proof.startswith("https://github.com/") else [url])
+    if assigned:
+        return verdict("in_progress", "assigned_stale", [source]) | evidence
     return verdict("new", "open_unassigned_no_observed_actor_or_pr_activity")
