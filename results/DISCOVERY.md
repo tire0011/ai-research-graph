@@ -2,7 +2,7 @@
 
 **Read-only experiment. No messages were sent.** Mentions are evidence for triage, not proof of a performance gain, confirmed blocker, or available contributor.
 
-Sample: **50** ID-selected open issues out of **210** open issues, excluding **10** original cases. Seed: 2026-W51. Source re-reads: **50**.
+Sample: **50** ID-selected open issues out of **213** open issues, excluding **10** original cases. Seed: 2026-W51. Source re-reads: **50**.
 
 Found **2** source-linked review cards with **3** signals. No automatic impact ranking.
 
