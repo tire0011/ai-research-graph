@@ -100,7 +100,7 @@ def question_quote(body, phrase):
         if marker:
             fence = marker[1]
         elif not line.startswith(("    ", "\t")):
-            for sentence in re.split(r"(?<=[.!?])", line):
+            for sentence in re.split(r"(?<=[.!?])\s+", line):
                 if sentence.endswith("?") and phrase.search(sentence):
                     return sentence.strip()
 
@@ -353,7 +353,9 @@ def markdown(data):
                 lines.append(f"  - Explicit dependency mention: [#{target}](https://github.com/{data['repo']}/issues/{target}) "
                              "(target status not independently checked).")
             for proof in signal["evidence"]:
-                excerpts.setdefault(proof["sha256"], proof)
+                # A shared metric excerpt can omit the question from the same source.
+                question_url = proof["source_url"] if signal["kind"] == "open_question" else None
+                excerpts.setdefault((proof["sha256"], question_url), proof)
         lines.append("- Source excerpts:")
         for e in excerpts.values():
             clean = " ".join(e["quote"].split()).replace(chr(96), "'")

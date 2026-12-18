@@ -139,6 +139,15 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("question may already be answered off-GitHub; confirm before volunteering",
                       od.markdown(result))
 
+    def test_question_excerpt_survives_grouping_with_dependency(self):
+        gh = FakeGitHub()
+        question = "Has anyone tested v3.5?"
+        gh.issues[20]["body"] += "\n" + question
+        result = od.build(gh, excluded=set(range(1, 19)), seed="2026-W51")
+        report = od.markdown(result)
+        self.assertIn(question, report)
+        self.assertIn("Issue #12", report)
+
     def test_only_later_author_or_assignee_reply_suppresses_question(self):
         issue = FakeGitHub().issues[19]
         issue["body"] += " Any idea why?"
