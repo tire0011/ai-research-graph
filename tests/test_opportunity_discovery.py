@@ -82,6 +82,8 @@ class DiscoveryTests(unittest.TestCase):
 
         report = render()
         self.assertEqual(report, render())
+        self.assertIn("−14 % vs last run [c1]", report)
+        self.assertIn("+4 % vs 6,971 [c2]", report)
         self.assertEqual(report.count("## [438:"), 1)
         self.assertEqual(report.count("- Signal:"), 2)
         self.assertEqual(report.count("(SHA256 "), 2)
@@ -102,11 +104,17 @@ class DiscoveryTests(unittest.TestCase):
             od.Metric("6,016", "tokens/s/GPU", None, c1),
             od.Metric("−14", "%", "−14", c1),
         ])
+        self.assertIn("−14 % (baseline not stated in excerpt)",
+                      od.reported_numbers(od.extract_reported_metrics(first)))
+        body = "Earlier −14% vs 123. " + first + "ced balancing."
+        self.assertEqual(od.extract_reported_metrics(first, c1, body)[-1],
+                         od.Metric("−14", "%", "−14", c1, "forced balancing", "full_comment"))
+        self.assertIsNone(od.extract_reported_metrics("+5% on eight nodes")[0].baseline)
         self.assertEqual(od.extract_reported_metrics(second, c2), [
             od.Metric("7,239", "tokens/s/GPU", None, c2),
             od.Metric("141.0", "TFLOP/s/GPU", None, c2),
             od.Metric("14.3", "% MFU", None, c2),
-            od.Metric("+4", "%", "+4", c2),
+            od.Metric("+4", "%", "+4", c2, "6,971", "excerpt"),
         ])
         self.assertEqual(od.extract_reported_metrics("8 nodes, 50%, 500 tokens/s, 2x"), [])
         self.assertEqual(od.extract_reported_metrics("7.2× speedup vs baseline", c1),

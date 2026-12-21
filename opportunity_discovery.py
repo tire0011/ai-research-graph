@@ -19,6 +19,7 @@ import urllib.request
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 from http_util import get_json as fetch_json
 
 from opportunity_feedback import read_feedback
@@ -165,6 +166,8 @@ def verify_source(issue: dict, proof: dict, fetch=get_json):
             or record.get("html_url") != proof["source_url"]):
         raise ValueError(f"Changed or invalid supporting text at {proof['source_url']}")
 
+    return record.get("body") or ""
+
 
 def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None, now=None, activity_days=30):
     """Fail closed on stale or incomplete sources before writing reports."""
@@ -241,7 +244,13 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
             issue_feedback_state = "new"
         for kind, proofs in sorted(signals.items()):
             for proof in proofs:
-                verify_source(reread, proof, fetch)
+                body = verify_source(reread, proof, fetch)
+                if kind == "performance_mention" and proof["origin"] == "issue_comment":
+                    quote = proof["quote"]
+                    metrics = extract_reported_metrics(quote, proof["source_url"], body)
+                    if any(m.baseline_source == "full_comment" for m in metrics):
+                        end = body.index(quote) + len(quote)
+                        proof["comparison_context"] = body[end:end + _WINDOW]
             key = f"github:{REPO}#{number}:{kind}"
             state = classify(reread, comments, pr_context, actor=actor,
                              feedback_state=issue_feedback_state,
@@ -313,6 +322,8 @@ class Metric:
     unit: str
     relative_pct: str | None
     source_url: str
+    baseline: str | None = None
+    baseline_source: Literal["excerpt", "full_comment"] | None = None
 
 
 _NUMBER = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
@@ -322,12 +333,37 @@ _REPORTED = re.compile(
 )
 
 
-def extract_reported_metrics(text: str, source_url: str = "") -> list[Metric]:
+_WINDOW = 96
+_COMPARISON = re.compile(
+    rf"\s*(?:(?:over|vs\.?)\s+({_NUMBER})\b|"
+    r"(?:compared (?:with|to)|relative to|than)\s+"
+    r"([\w/-]+(?:[.,]\d+)*(?:[ \t]+[\w/-]+(?:[.,]\d+)*){0,5}))", re.I
+)
+
+
+def find_baseline(text: str, pct_span: tuple[int, int]) -> str | None:
+    end = pct_span[1]
+    match = _COMPARISON.match(text, end, end + _WINDOW)
+    if match:
+        baseline = match[1] or match[2]
+        if baseline.lower() not in {"for", "the", "a", "an"}:
+            return baseline
+    return None
+
+
+def extract_reported_metrics(text: str, source_url: str = "", full_comment: str | None = None) -> list[Metric]:
     """Keep reported precision and signs. A change need not refer to any one rate."""
     metrics = []
     for match in _REPORTED.finditer(text):
         if change := match["change"]:
-            metrics.append(Metric(change, "%", change, source_url))
+            baseline = find_baseline(text, match.span())
+            source = "excerpt" if baseline else None
+            if not baseline and full_comment and full_comment.count(text) == 1:
+                offset = full_comment.index(text)
+                baseline = find_baseline(full_comment, (offset + match.start(), offset + match.end()))
+                if baseline:
+                    source = "full_comment"
+            metrics.append(Metric(change, "%", change, source_url, baseline, source))
         else:
             unit = "% MFU" if match["unit"].startswith("%") else match["unit"]
             metrics.append(Metric(match["value"], unit, None, source_url))
@@ -337,7 +373,12 @@ def extract_reported_metrics(text: str, source_url: str = "") -> list[Metric]:
 def reported_numbers(metrics: list[Metric]) -> str:
     labels = {"tokens/s/GPU": " tok/s/GPU", "TFLOP/s/GPU": " TFLOP/s/GPU",
               "% MFU": " % MFU", "%": " %", "×": "×"}
-    return " · ".join(m.value + label for unit, label in labels.items()
+    def comparison(metric):
+        if not metric.relative_pct:
+            return ""
+        return f" vs {metric.baseline}" if metric.baseline else " (baseline not stated in excerpt)"
+
+    return " · ".join(m.value + label + comparison(m) for unit, label in labels.items()
                       for m in metrics if m.unit == unit)
 
 
@@ -408,7 +449,10 @@ def markdown(data):
                     kind = performance_evidence_kind(proof["quote"])
                     kinds[kind] = None
                     if kind == "measured_result":
-                        metrics = extract_reported_metrics(proof["quote"], proof["source_url"])
+                        quote = proof["quote"]
+                        metrics = extract_reported_metrics(
+                            quote, proof["source_url"], quote + proof.get("comparison_context", "")
+                        )
                         if metrics:
                             reported[proof["source_url"]] = reported_numbers(metrics)
                 lines.append(f"  - Evidence kind: {', '.join(kinds)}")
