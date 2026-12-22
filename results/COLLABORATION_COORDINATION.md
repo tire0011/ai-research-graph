@@ -2,9 +2,9 @@
 
 **No outreach. No automatic assertion of new collaboration.**
 
-25 shortlisted pairs, 28 original tasks rechecked, 148 comments inspected.
+25 shortlisted pairs, 28 original tasks rechecked, 143 comments inspected.
 
-Direct task links: 0; shared participants: 10; broader repo links: 2; no directly visible link: 13.
+Direct task links: 0; shared participants: 11; broader repo links: 2; no directly visible link: 12.
 
 **No directly visible link** is *unknown*, not proof of novel collaboration.
 
@@ -83,15 +83,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 0 / 0
 - Next: manually check relevance and whether these people already cooperate.
 
-## 10. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/146) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
-
-- Observation: no_direct_public_link_observed
-- Technical terms: tokenizer
-- Public participants in both: none found
-- Issue comments inspected: 8 / 0
-- Next: manually check relevance and whether these people already cooperate.
-
-## 11. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/188) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
+## 10. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/188) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
 
 - Observation: no_direct_public_link_observed
 - Technical terms: tokenizer
@@ -99,7 +91,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 5 / 0
 - Next: manually check relevance and whether these people already cooperate.
 
-## 12. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/377) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
+## 11. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/377) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
 
 - Observation: no_direct_public_link_observed
 - Technical terms: tokenizer
@@ -107,7 +99,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 2 / 0
 - Next: manually check relevance and whether these people already cooperate.
 
-## 13. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/465) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
+## 12. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/465) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
 
 - Observation: no_direct_public_link_observed
 - Technical terms: tokenizer
@@ -115,7 +107,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 0 / 0
 - Next: manually check relevance and whether these people already cooperate.
 
-## 14. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/188) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/148)
+## 13. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/188) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/148)
 
 - Observation: no_direct_public_link_observed
 - Technical terms: tokenizer, markdown
@@ -123,7 +115,39 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 5 / 6
 - Next: manually check relevance and whether these people already cooperate.
 
-## 15. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/1) ↔ [Prior task](https://github.com/hplt-project/HPLT-textpipes/issues/7)
+## 14. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/471) ↔ [Prior task](https://github.com/hplt-project/HPLT-textpipes/pull/15)
+
+- Observation: no_direct_public_link_observed
+- Technical terms: lumio
+- Public participants in both: none found
+- Issue comments inspected: 3 / 5
+- Next: manually check relevance and whether these people already cooperate.
+
+## 15. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/471) ↔ [Prior task](https://github.com/hplt-project/HPLT-textpipes/issues/9)
+
+- Observation: shared_public_participants
+- Technical terms: lumio
+- Public participants in both: @oepen
+- Issue comments inspected: 3 / 6
+- Next: manually check relevance and whether these people already cooperate.
+
+## 16. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/477) ↔ [Prior task](https://github.com/hplt-project/HPLT-textpipes/pull/15)
+
+- Observation: no_direct_public_link_observed
+- Technical terms: lumio
+- Public participants in both: none found
+- Issue comments inspected: 0 / 5
+- Next: manually check relevance and whether these people already cooperate.
+
+## 17. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/477) ↔ [Prior task](https://github.com/hplt-project/HPLT-textpipes/issues/9)
+
+- Observation: no_direct_public_link_observed
+- Technical terms: lumio
+- Public participants in both: none found
+- Issue comments inspected: 0 / 6
+- Next: manually check relevance and whether these people already cooperate.
+
+## 18. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/1) ↔ [Prior task](https://github.com/hplt-project/HPLT-textpipes/issues/7)
 
 - Observation: shared_public_participants
 - Technical terms: lumio
@@ -131,7 +155,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 4 / 11
 - Next: manually check relevance and whether these people already cooperate.
 
-## 16. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/1) ↔ [Prior task](https://github.com/hplt-project/HPLT-textpipes/issues/9)
+## 19. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/1) ↔ [Prior task](https://github.com/hplt-project/HPLT-textpipes/issues/9)
 
 - Observation: shared_public_participants
 - Technical terms: lumio
@@ -139,7 +163,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 4 / 6
 - Next: manually check relevance and whether these people already cooperate.
 
-## 17. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/3) ↔ [Prior task](https://github.com/hplt-project/warc2text-runner/issues/22)
+## 20. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/3) ↔ [Prior task](https://github.com/hplt-project/warc2text-runner/issues/22)
 
 - Observation: shared_public_participants
 - Technical terms: warc2text
@@ -147,7 +171,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 5 / 1
 - Next: manually check relevance and whether these people already cooperate.
 
-## 18. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/3) ↔ [Prior task](https://github.com/hplt-project/warc2text-runner/pull/3)
+## 21. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/3) ↔ [Prior task](https://github.com/hplt-project/warc2text-runner/pull/3)
 
 - Observation: no_direct_public_link_observed
 - Technical terms: warc2text
@@ -155,7 +179,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 5 / 0
 - Next: manually check relevance and whether these people already cooperate.
 
-## 19. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/8) ↔ [Prior task](https://github.com/hplt-project/warc2text-runner/issues/22)
+## 22. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/8) ↔ [Prior task](https://github.com/hplt-project/warc2text-runner/issues/22)
 
 - Observation: shared_public_participants
 - Technical terms: warc2text
@@ -163,7 +187,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 29 / 1
 - Next: manually check relevance and whether these people already cooperate.
 
-## 20. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/8) ↔ [Prior task](https://github.com/hplt-project/warc2text-runner/issues/6)
+## 23. [Active task](https://github.com/OpenEuroLLM/web-data-processing/issues/8) ↔ [Prior task](https://github.com/hplt-project/warc2text-runner/issues/6)
 
 - Observation: shared_public_participants
 - Technical terms: warc2text
@@ -171,15 +195,7 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 29 / 4
 - Next: manually check relevance and whether these people already cooperate.
 
-## 21. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/146) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/113)
-
-- Observation: no_direct_public_link_observed
-- Technical terms: tokenizer
-- Public participants in both: none found
-- Issue comments inspected: 8 / 9
-- Next: manually check relevance and whether these people already cooperate.
-
-## 22. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/148) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
+## 24. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/339) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
 
 - Observation: no_direct_public_link_observed
 - Technical terms: tokenizer
@@ -187,28 +203,12 @@ Direct task links: 0; shared participants: 10; broader repo links: 2; no directl
 - Issue comments inspected: 0 / 0
 - Next: manually check relevance and whether these people already cooperate.
 
-## 23. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/339) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/19)
-
-- Observation: no_direct_public_link_observed
-- Technical terms: tokenizer
-- Public participants in both: none found
-- Issue comments inspected: 0 / 0
-- Next: manually check relevance and whether these people already cooperate.
-
-## 24. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/377) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/113)
+## 25. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/377) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/113)
 
 - Observation: no_direct_public_link_observed
 - Technical terms: tokenizer
 - Public participants in both: none found
 - Issue comments inspected: 2 / 9
-- Next: manually check relevance and whether these people already cooperate.
-
-## 25. [Active task](https://github.com/OpenEuroLLM/Taskboard/issues/465) ↔ [Prior task](https://github.com/LAION-AI/CLIP_benchmark/pull/148)
-
-- Observation: no_direct_public_link_observed
-- Technical terms: tokenizer
-- Public participants in both: none found
-- Issue comments inspected: 0 / 6
 - Next: manually check relevance and whether these people already cooperate.
 
 ## Limitations

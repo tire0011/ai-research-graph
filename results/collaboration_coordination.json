@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "status": "public_evidence_only",
-  "generated_at_utc": "2026-12-16T02:30:11.382239+00:00",
-  "source_matcher_run": "2026-12-16T02:29:24.509528+00:00",
+  "generated_at_utc": "2026-12-22T14:25:03.034294+00:00",
+  "source_matcher_run": "2026-12-22T14:24:11.201677+00:00",
   "source_items_rechecked": 28,
   "pairs_checked": 25,
-  "comments_read": 148,
+  "comments_read": 143,
   "counts": {
     "direct_task_link": 0,
-    "shared_public_participants": 10,
+    "shared_public_participants": 11,
     "same_repository_mentioned": 2,
-    "no_direct_public_link_observed": 13
+    "no_direct_public_link_observed": 12
   },
   "pairs": [
     {
@@ -355,21 +355,6 @@
       "requires_human_review": true
     },
     {
-      "id": "match:github:OpenEuroLLM/Taskboard#146->github:LAION-AI/CLIP_benchmark#19",
-      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/146",
-      "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/19",
-      "technical_terms": [
-        "tokenizer"
-      ],
-      "public_coordination_signal": "no_direct_public_link_observed",
-      "shared_people": [],
-      "references": [],
-      "comments_source": 8,
-      "comments_target": 0,
-      "new_collaboration_confirmed": false,
-      "requires_human_review": true
-    },
-    {
       "id": "match:github:OpenEuroLLM/Taskboard#188->github:LAION-AI/CLIP_benchmark#19",
       "source": "https://github.com/OpenEuroLLM/Taskboard/issues/188",
       "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/19",
@@ -426,6 +411,86 @@
       "shared_people": [],
       "references": [],
       "comments_source": 5,
+      "comments_target": 6,
+      "new_collaboration_confirmed": false,
+      "requires_human_review": true
+    },
+    {
+      "id": "match:github:OpenEuroLLM/Taskboard#471->github:hplt-project/HPLT-textpipes#15",
+      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/471",
+      "target": "https://github.com/hplt-project/HPLT-textpipes/pull/15",
+      "technical_terms": [
+        "lumio"
+      ],
+      "public_coordination_signal": "no_direct_public_link_observed",
+      "shared_people": [],
+      "references": [],
+      "comments_source": 3,
+      "comments_target": 5,
+      "new_collaboration_confirmed": false,
+      "requires_human_review": true
+    },
+    {
+      "id": "match:github:OpenEuroLLM/Taskboard#471->github:hplt-project/HPLT-textpipes#9",
+      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/471",
+      "target": "https://github.com/hplt-project/HPLT-textpipes/issues/9",
+      "technical_terms": [
+        "lumio"
+      ],
+      "public_coordination_signal": "shared_public_participants",
+      "shared_people": [
+        {
+          "login": "oepen",
+          "source_roles": [
+            "commenter"
+          ],
+          "target_roles": [
+            "assignee",
+            "author",
+            "commenter"
+          ],
+          "source_urls": [
+            "https://github.com/OpenEuroLLM/Taskboard/issues/471#issuecomment-7801341051"
+          ],
+          "target_urls": [
+            "https://github.com/hplt-project/HPLT-textpipes/issues/9",
+            "https://github.com/hplt-project/HPLT-textpipes/issues/9#issuecomment-3082735581",
+            "https://github.com/hplt-project/HPLT-textpipes/issues/9#issuecomment-3145330495"
+          ]
+        }
+      ],
+      "references": [],
+      "comments_source": 3,
+      "comments_target": 6,
+      "new_collaboration_confirmed": false,
+      "requires_human_review": true
+    },
+    {
+      "id": "match:github:OpenEuroLLM/Taskboard#477->github:hplt-project/HPLT-textpipes#15",
+      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/477",
+      "target": "https://github.com/hplt-project/HPLT-textpipes/pull/15",
+      "technical_terms": [
+        "lumio"
+      ],
+      "public_coordination_signal": "no_direct_public_link_observed",
+      "shared_people": [],
+      "references": [],
+      "comments_source": 0,
+      "comments_target": 5,
+      "new_collaboration_confirmed": false,
+      "requires_human_review": true
+    },
+    {
+      "id": "match:github:OpenEuroLLM/Taskboard#477->github:hplt-project/HPLT-textpipes#9",
+      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/477",
+      "target": "https://github.com/hplt-project/HPLT-textpipes/issues/9",
+      "technical_terms": [
+        "lumio"
+      ],
+      "public_coordination_signal": "no_direct_public_link_observed",
+      "shared_people": [],
+      "references": [],
+      "comments_source": 0,
       "comments_target": 6,
       "new_collaboration_confirmed": false,
       "requires_human_review": true
@@ -702,36 +767,6 @@
       "requires_human_review": true
     },
     {
-      "id": "match:github:OpenEuroLLM/Taskboard#146->github:LAION-AI/CLIP_benchmark#113",
-      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/146",
-      "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/113",
-      "technical_terms": [
-        "tokenizer"
-      ],
-      "public_coordination_signal": "no_direct_public_link_observed",
-      "shared_people": [],
-      "references": [],
-      "comments_source": 8,
-      "comments_target": 9,
-      "new_collaboration_confirmed": false,
-      "requires_human_review": true
-    },
-    {
-      "id": "match:github:OpenEuroLLM/Taskboard#148->github:LAION-AI/CLIP_benchmark#19",
-      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/148",
-      "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/19",
-      "technical_terms": [
-        "tokenizer"
-      ],
-      "public_coordination_signal": "no_direct_public_link_observed",
-      "shared_people": [],
-      "references": [],
-      "comments_source": 0,
-      "comments_target": 0,
-      "new_collaboration_confirmed": false,
-      "requires_human_review": true
-    },
-    {
       "id": "match:github:OpenEuroLLM/Taskboard#339->github:LAION-AI/CLIP_benchmark#19",
       "source": "https://github.com/OpenEuroLLM/Taskboard/issues/339",
       "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/19",
@@ -758,21 +793,6 @@
       "references": [],
       "comments_source": 2,
       "comments_target": 9,
-      "new_collaboration_confirmed": false,
-      "requires_human_review": true
-    },
-    {
-      "id": "match:github:OpenEuroLLM/Taskboard#465->github:LAION-AI/CLIP_benchmark#148",
-      "source": "https://github.com/OpenEuroLLM/Taskboard/issues/465",
-      "target": "https://github.com/LAION-AI/CLIP_benchmark/pull/148",
-      "technical_terms": [
-        "tokenizer"
-      ],
-      "public_coordination_signal": "no_direct_public_link_observed",
-      "shared_people": [],
-      "references": [],
-      "comments_source": 0,
-      "comments_target": 6,
       "new_collaboration_confirmed": false,
       "requires_human_review": true
     }
