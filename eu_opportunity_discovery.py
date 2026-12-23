@@ -18,6 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 from http_util import get_json as shared_get_json
+from opportunity_feedback import DEFAULT_LOG, read_feedback
 from opportunity_state import LinkedPullRequestLimitExceeded, classify, related_pull_requests
 from opportunity_quality_review import (annotate as annotate_quality,
                                         fetch_code_heads, markdown as quality_markdown)
@@ -145,8 +146,10 @@ def issue_comments(fetch, repo, item):
     return comments
 
 
-def build(config, fetch=get_json, *, now=None, allow_single_owner=False):
+def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedback_path=DEFAULT_LOG):
     validate(config, allow_single_owner=allow_single_owner)
+    feedback = read_feedback(feedback_path)
+    handled = []
     actor = config["actor"]
     now = now or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
@@ -161,7 +164,16 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False):
             errors.append({"repository": repo, "stage": "list", "error": type(exc).__name__})
             continue
         examined += len(issues)
-        pool = sorted(issues, key=lambda i: (-preliminary_score(i, now=now), i["number"]))
+        pool = []
+        for item in issues:
+            number = item["number"]
+            status = feedback.get(f"github:{repo}#{number}:contribution")
+            if status in {"dismissed", "proposal_prepared", "published", "response_received", "resolved"}:
+                handled.append({"issue": f"{repo}#{number}", "issue_url": item["html_url"],
+                                "status": status})
+            else:
+                pool.append(item)
+        pool.sort(key=lambda i: (-preliminary_score(i, now=now), i["number"]))
         for item in pool[:config["candidate_checks_per_repo"]]:
             url = item["html_url"]
             try:
@@ -229,7 +241,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False):
         "candidate_count": len(records), "state_counts": dict(Counter(
             c["state"]["status"] for c in records)),
         "new_top5": suggestions, "same_source_title_baseline_urls": baseline_new,
-        "all_reviewed": records, "errors": errors,
+        "already_handled": handled, "all_reviewed": records, "errors": errors,
         "limitations": [
             "Curated, latest-updated issue sampling, not an exhaustive EU AI index.",
             "Scores are lexical heuristics, not demonstrated impact or graph advantage.",
@@ -255,6 +267,11 @@ def markdown(result):
         lines.extend([f"- [{c['repository']}#{c['issue_number']}: {c['title']}]({c['issue_url']})",
                       f"  - Area: {c['area']}; reason: {c['state']['reason']}; "
                       "confirm maintainer needs before contributing"])
+    lines += ["", "## Already handled", ""]
+    for item in result.get("already_handled", []):
+        lines.append(f"- [{item['issue']}]({item['issue_url']}) — {item['status']}")
+    if not result.get("already_handled"):
+        lines.append("None in this sample.")
     lines += ["", "## Same-source plain-title baseline", ""]
     lines += [f"- {url}" for url in result["same_source_title_baseline_urls"]]
     lines += ["", "## Status counts", ""]

@@ -1,10 +1,14 @@
 """Offline tests for multi-organization EU AI discovery and conservative states."""
 
 import copy
+import datetime as dt
+from pathlib import Path
+import tempfile
 import unittest
 from urllib.parse import urlparse
 
 import eu_opportunity_discovery as d
+import opportunity_feedback as feedback
 
 
 def registry():
@@ -68,6 +72,56 @@ class GitHubFixture:
                 raise ValueError("unavailable timeline")
             return []
         raise ValueError(f"Unexpected URL: {url}")
+
+
+class FeedbackTests(unittest.TestCase):
+    key = "github:OpenEuroLLM/oellm-eval#1:contribution"
+    reference = "https://github.com/OpenEuroLLM/oellm-eval/issues/1"
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.log = Path(directory.name) / "feedback.jsonl"
+
+    def discover(self):
+        config = registry()
+        config["candidate_checks_per_repo"] = 1
+        return d.build(config, GitHubFixture(), feedback_path=self.log,
+                       now=dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc))
+
+    def test_mixed_log_and_unknown_project(self):
+        old = "github:OpenEuroLLM/Taskboard#7:open_question"
+        feedback.record(self.log, old, "reviewed", "alice")
+        feedback.record(self.log, self.key, "dismissed", "alice")
+        with self.assertRaisesRegex(ValueError, "Invalid opportunity ID"):
+            feedback.record(self.log, "github:unknown/project#1:contribution", "reviewed", "alice")
+        self.assertEqual(feedback.read_feedback(self.log), {old: "reviewed", self.key: "dismissed"})
+
+    def test_missing_log_and_replayed_decisions_before_check_limit(self):
+        self.assertIn(self.reference, [item["issue_url"] for item in self.discover()["new_top5"]])
+        for status in ("dismissed", "reviewed", "proposal_prepared", "published",
+                       "response_received", "resolved"):
+            with self.subTest(status=status):
+                feedback.record(self.log, self.key, status, "alice", self.reference)
+                result = self.discover()
+                urls = [item["issue_url"] for item in result["new_top5"]]
+                if status == "reviewed":
+                    self.assertIn(self.reference, urls)
+                    self.assertFalse(result["already_handled"])
+                    continue
+                self.assertNotIn(self.reference, urls)
+                self.assertIn("https://github.com/OpenEuroLLM/oellm-eval/issues/2", urls)
+                self.assertNotIn(self.reference, result["same_source_title_baseline_urls"])
+                section = d.markdown(result).split("## Already handled")[1].split("##")[0]
+                self.assertIn("OpenEuroLLM/oellm-eval#1", section)
+                self.assertIn(status, section)
+
+    def test_broken_log_reports_line(self):
+        feedback.record(self.log, self.key, "reviewed", "alice")
+        with self.log.open("a", encoding="utf-8") as log:
+            log.write("{broken")
+        with self.assertRaisesRegex(ValueError, "feedback event on line 2"):
+            self.discover()
 
 
 class ReviewedSourceExpansionTests(unittest.TestCase):

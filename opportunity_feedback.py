@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+from functools import cache
 import json
 import re
 import sys
@@ -12,6 +13,8 @@ from pathlib import Path
 STATES = ("reviewed", "proposal_prepared", "published", "response_received", "resolved", "dismissed")
 URL = re.compile(r"^https://github\.com/[\w.-]+/[\w.-]+/(?:issues|pull)/\d+(?:#\S+)?$")
 ID = re.compile(r"^github:OpenEuroLLM/Taskboard#\d+:(?:reported_memory_issue|performance_mention|open_question|declared_dependency)$")
+CONTRIBUTION = re.compile(r"github:([\w.-]+/[\w.-]+)#[1-9][0-9]*:contribution")
+DEFAULT_LOG = Path("results/opportunity_feedback.jsonl")
 LOGIN = re.compile(r"^[A-Za-z\d](?:[A-Za-z\d-]{0,37}[A-Za-z\d])?$")
 ALLOWED = {
     "new": {"reviewed", "dismissed"},
@@ -23,6 +26,22 @@ ALLOWED = {
 }
 
 
+@cache
+def registered_repositories():
+    path = Path(__file__).with_name("eu_opportunity_sources.json")
+    config = json.loads(path.read_text(encoding="utf-8"))
+    return frozenset(source["repo"] for source in config["repositories"])
+
+
+def valid_id(key):
+    if not isinstance(key, str):
+        return False
+    if ID.fullmatch(key):
+        return True
+    match = CONTRIBUTION.fullmatch(key)
+    return match is not None and match[1] in registered_repositories()
+
+
 def read_feedback(path: Path) -> dict[str, str]:
     """Replay all events; preserve decisions across changing weekly samples."""
     state: dict[str, str] = {}
@@ -31,15 +50,19 @@ def read_feedback(path: Path) -> dict[str, str]:
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             raise ValueError(f"Blank feedback log line {n}")
-        entry = json.loads(line)
-        key, new = entry["opportunity_id"], entry["status"]
-        if not ID.fullmatch(key) or new not in STATES:
+        try:
+            entry = json.loads(line)
+            key, new = entry["opportunity_id"], entry["status"]
+        except (json.JSONDecodeError, KeyError, TypeError) as exc:
+            raise ValueError(f"Invalid feedback event on line {n}: {exc}") from exc
+        if not valid_id(key) or new not in STATES:
             raise ValueError(f"Invalid feedback event on line {n}")
         if new not in ALLOWED.get(state.get(key, "new"), set()):
             raise ValueError(f"Invalid feedback transition on line {n}")
         if not isinstance(entry.get("actor"), str) or not LOGIN.fullmatch(entry["actor"]):
             raise ValueError(f"Invalid reviewer on line {n}")
-        if new in ("published", "response_received", "resolved") and not URL.fullmatch(entry.get("reference_url", "")):
+        if new in ("published", "response_received", "resolved") and (
+                not isinstance(entry.get("reference_url"), str) or not URL.fullmatch(entry["reference_url"])):
             raise ValueError(f"A GitHub issue/PR reference is required on line {n}")
         state[key] = new
     return state
@@ -47,7 +70,7 @@ def read_feedback(path: Path) -> dict[str, str]:
 
 def record(path: Path, opportunity_id: str, status: str, actor: str, reference_url="", note=""):
     state = read_feedback(path)
-    if not ID.fullmatch(opportunity_id) or status not in ALLOWED.get(state.get(opportunity_id, "new"), set()):
+    if not valid_id(opportunity_id) or status not in ALLOWED.get(state.get(opportunity_id, "new"), set()):
         raise ValueError("Invalid opportunity ID or state transition")
     if not LOGIN.fullmatch(actor):
         raise ValueError("Invalid GitHub reviewer name")
@@ -69,7 +92,7 @@ def record(path: Path, opportunity_id: str, status: str, actor: str, reference_u
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--log", default="results/opportunity_feedback.jsonl")
+    parser.add_argument("--log", default=DEFAULT_LOG)
     parser.add_argument("--issue-id", required=True)
     parser.add_argument("--status", required=True, choices=STATES)
     parser.add_argument("--actor", required=True)
