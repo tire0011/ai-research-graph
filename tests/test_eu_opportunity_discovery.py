@@ -336,5 +336,158 @@ class PartialDiscoveryTests(unittest.TestCase):
             "errors": [{"error": "HTTP 503"}]}))
 
 
+GOOD_TITLE = "Evaluation script crashes with ValueError on CPU"
+GOOD_BODY = ("Steps to reproduce: run eval.py on a laptop. It crashes with a traceback: ValueError: unknown metric. "
+             "Expected behavior: the evaluation finishes. Acceptance criteria: exit code 0 and the test suite passes.")
+GOOD2_TITLE = "Metadata harvester ignores deleted records"
+GOOD2_BODY = ("Steps to reproduce: run the harvester on the fixture set. It fails with an exception: KeyError 'deleted'. "
+              "Expected behavior: deleted records are skipped. Acceptance criteria: exit code 0.")
+UNCLEAR_TITLE = "Improve the documentation structure"
+UNCLEAR_BODY = ("The documentation pages are hard to navigate for new contributors. It would be good to reorganize "
+                "the sections and add a short overview page near the top of the index.")
+HARDWARE_TITLE = "Training run fails on the full model"
+HARDWARE_BODY = ("This bug only appears when training the full model. It needs a TPU to reproduce, and a GPU cluster "
+                 "is required to verify the fix. The dataset is gated data that requires special access.")
+RFC_TITLE = "RFC: evaluation metrics design"
+RFC_BODY = ("Request for comments: should we change how the default metric is weighted? This is an open design "
+            "discussion and we would like feedback before anyone implements anything new.")
+
+
+class SolvabilityTests(unittest.TestCase):
+    """Fixtures for the CPU-solvability triage of candidates with state 'new'."""
+
+    NOW = dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc)
+    REPO_A = "openaire/iis"
+    REPO_B = "kyutai-labs/moshi"
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.log = Path(directory.name) / "feedback.jsonl"
+
+    def issue(self, repo, number, title, body):
+        return {"number": number, "state": "open", "title": title, "body": body,
+                "updated_at": "2026-11-21T00:00:00Z", "comments": 0, "assignees": [],
+                "labels": [], "user": {"login": "maintainer"},
+                "html_url": f"https://github.com/{repo}/issues/{number}"}
+
+    def build_with(self, issues):
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 5,
+                  "candidate_checks_per_repo": 5, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "test", "region": "EU"} for r in issues]}
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "issues" and len(path) == 5:
+                return [copy.deepcopy(item) for item in issues[repo]]
+            number = int(path[5])
+            item = next(i for i in issues[repo] if i["number"] == number)
+            if len(path) == 6:
+                return copy.deepcopy(item)
+            if path[6] in {"comments", "timeline"}:
+                return []
+            raise ValueError(f"Unexpected URL: {url}")
+
+        return d.build(config, fetch, feedback_path=self.log, now=self.NOW)
+
+    def card(self, result, repo, number):
+        return next(c for c in result["all_reviewed"]
+                    if c["repository"] == repo and c["issue_number"] == number)
+
+    def assert_excluded(self, title, body, reason):
+        result = self.build_with({
+            self.REPO_A: [self.issue(self.REPO_A, 1, title, body)],
+            self.REPO_B: [self.issue(self.REPO_B, 1, GOOD_TITLE, GOOD_BODY)],
+        })
+        card = self.card(result, self.REPO_A, 1)
+        self.assertEqual(card["state"]["status"], "new")
+        self.assertEqual(card["solvability"]["status"], "excluded")
+        self.assertEqual(card["solvability"]["reasons"], [reason])
+        self.assertEqual(result["solvability_counts"]["excluded_reasons"], {reason: 1})
+        self.assertNotIn(card["issue_url"], [c["issue_url"] for c in result["solvable"]])
+        return card, result
+
+    def test_excludes_special_hardware_or_access(self):
+        card, result = self.assert_excluded(HARDWARE_TITLE, HARDWARE_BODY,
+                                            "special_hardware_or_access")
+        self.assertTrue(card["solvability"]["evidence"])
+        self.assertEqual([c["repository"] for c in result["solvable"]], [self.REPO_B])
+
+    def test_excludes_too_little_text(self):
+        self.assert_excluded("TSS", None, "too_little_text")
+
+    def test_excludes_question_or_design_discussion(self):
+        self.assert_excluded(RFC_TITLE, RFC_BODY, "question_or_design_discussion")
+
+    def test_good_issue_is_listed_with_literal_evidence(self):
+        result = self.build_with({
+            self.REPO_A: [self.issue(self.REPO_A, 7, GOOD_TITLE, GOOD_BODY)],
+            self.REPO_B: [self.issue(self.REPO_B, 3, GOOD2_TITLE, GOOD2_BODY)],
+        })
+        card = self.card(result, self.REPO_A, 7)
+        self.assertEqual(card["solvability"]["status"], "solvable")
+        self.assertEqual(len(result["solvable"]), 2)
+        selected = next(c for c in result["solvable"] if c["issue_url"] == card["issue_url"])
+        self.assertEqual((selected["repository"], selected["issue_number"],
+                          selected["title"]), (self.REPO_A, 7, GOOD_TITLE))
+        self.assertIn("CPU", selected["why"])
+        self.assertIn("Steps to reproduce", selected["evidence"])
+        text = d.markdown(result)
+        self.assertLess(text.index("## Solvable tasks"),
+                        text.index("## Up to five new tasks"))
+        section = text.split("## Solvable tasks")[1].split("##")[0]
+        self.assertIn(f"{self.REPO_A}#7: {GOOD_TITLE}", section)
+        self.assertIn("Why:", section)
+        self.assertIn('"Steps to reproduce"', section)
+        self.assertIn("Excluded as not solvable: 0", section)
+
+    def test_unclear_issue_is_never_counted_as_solvable(self):
+        result = self.build_with({
+            self.REPO_A: [self.issue(self.REPO_A, 1, UNCLEAR_TITLE, UNCLEAR_BODY)],
+            self.REPO_B: [self.issue(self.REPO_B, 1, GOOD_TITLE, GOOD_BODY)],
+        })
+        card = self.card(result, self.REPO_A, 1)
+        self.assertEqual(card["state"]["status"], "new")
+        self.assertEqual(card["solvability"]["status"], "unclear")
+        self.assertEqual(card["solvability"]["reasons"], ["no_actionable_evidence"])
+        self.assertNotIn(card["issue_url"], [c["issue_url"] for c in result["solvable"]])
+        counts = result["solvability_counts"]
+        self.assertEqual((counts["unclear"], counts["solvable"], counts["selected"]),
+                         (1, 1, 1))
+
+    def test_at_most_one_solvable_issue_per_project(self):
+        result = self.build_with({
+            self.REPO_A: [self.issue(self.REPO_A, 1, GOOD_TITLE, GOOD_BODY),
+                          self.issue(self.REPO_A, 2, GOOD2_TITLE, GOOD2_BODY)],
+            self.REPO_B: [self.issue(self.REPO_B, 1, GOOD_TITLE, GOOD_BODY)],
+        })
+        repositories = [c["repository"] for c in result["solvable"]]
+        self.assertEqual(repositories.count(self.REPO_A), 1)
+        self.assertEqual(len(repositories), 2)
+        counts = result["solvability_counts"]
+        self.assertEqual((counts["solvable"], counts["selected"]), (3, 2))
+
+    def test_no_solvable_issue_at_all(self):
+        result = self.build_with({
+            self.REPO_A: [self.issue(self.REPO_A, 1, HARDWARE_TITLE, HARDWARE_BODY)],
+            self.REPO_B: [self.issue(self.REPO_B, 1, UNCLEAR_TITLE, UNCLEAR_BODY)],
+        })
+        self.assertEqual(result["solvable"], [])
+        counts = result["solvability_counts"]
+        self.assertEqual((counts["new_assessed"], counts["excluded"], counts["unclear"],
+                          counts["selected"]), (2, 1, 1, 0))
+        text = d.markdown(result)
+        section = text.split("## Solvable tasks")[1].split("##")[0]
+        self.assertIn("No new candidate in this sample was judged solvable", section)
+        self.assertIn("Excluded as not solvable: 1 (special_hardware_or_access: 1)", section)
+        self.assertIn("Unclear: 1", section)
+        # The existing lists and the baseline are kept for comparison.
+        self.assertIn("## Up to five new tasks for human review", text)
+        self.assertIn("## Same-source plain-title baseline", text)
+        self.assertTrue(result["new_top5"])
+        self.assertTrue(result["same_source_title_baseline_urls"])
+
+
 if __name__ == "__main__":
     unittest.main()
