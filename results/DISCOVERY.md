@@ -10,22 +10,20 @@ Found **2** source-linked review cards with **3** signals. No automatic impact r
 
 ## Up to five new or stale assigned review candidates
 
-- **Stale assignment** — [#438: Qwen3.5 35B-A3B hybrid MoE weak and strong scaling](https://github.com/OpenEuroLLM/Taskboard/issues/438) — performance_mention, reported_memory_issue; inspect the evidence before volunteering.
 - **Stale assignment** — [#450: HF vs vLLM on oellm-eval](https://github.com/OpenEuroLLM/Taskboard/issues/450) — performance_mention; inspect the evidence before volunteering.
 
 ## All source-backed candidates and dispositions
 
 ## [438: Qwen3.5 35B-A3B hybrid MoE weak and strong scaling](https://github.com/OpenEuroLLM/Taskboard/issues/438)
 
-- Opportunity state: **in_progress** (assigned_stale)
-- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241
+- Opportunity state: **follow_up** (actor_commented)
+- State evidence: https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-7984138485
 - Suggested contact (not notified): @ibaucells (github_assignee)
-- Last observed assignee activity (30-day window): 2026-10-19T07:48:35+00:00
 - Signal: performance_mention — literal source mention; claim not independently verified
   - Required verification: Reported performance phrase, not an independently reproduced gain; request comparable measurements.
   - Manual feedback state: new
   - Stable ID: github:OpenEuroLLM/Taskboard#438:performance_mention
-  - Evidence kind: measured_result
+  - Evidence kind: measured_result, summary_fragment
 - Signal: reported_memory_issue — literal source mention; claim not independently verified
   - Required verification: Reported memory difficulty; reproduce it and locate the failure phase.
   - Manual feedback state: new
@@ -34,6 +32,7 @@ Found **2** source-linked review cards with **3** signals. No automatic impact r
 - Source excerpts:
   - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241): x loss, coefficient 1e-3), throughput is 115.0 TFLOP/s/GPU and 6,016 tokens/s/GPU (mean over iterations 11–40). That is −14% compared with for (SHA256 6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f)
   - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981): -A3B, 8 nodes, GBS 4096, forced balancing) our stack reaches **7,239 tokens/s/GPU (141.0 TFLOP/s/GPU, 14.3 % MFU)**, +4 % over 6,971. With **r (SHA256 97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc)
+  - [issue_comment](https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-7984138485): ports here are from Oct 19 (best strong scaling at 8 nodes with ~7k tokens/s/GPU; open: mHC-4 OOM on PP stage 0 at 8k, coarser recompute and (SHA256 1e73f2213e25c8131ba7f83dce32f373ddd0303b9f588727564d92f3907e133e)
 
 ## [450: HF vs vLLM on oellm-eval](https://github.com/OpenEuroLLM/Taskboard/issues/450)
 
