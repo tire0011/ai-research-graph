@@ -36,6 +36,25 @@ EVIDENCE_TERMS = re.compile(r"\b(?:reproduc\w*|steps to reproduce|expected behav
 VOLUNTEER_LABELS = {"good first issue", "help wanted", "up for grabs", "contributions welcome"}
 QUESTION_LABELS = {"question", "support", "discussion", "help"}
 FRESHNESS_DAYS = 365
+MIN_SOLVABLE_TEXT_CHARS = 120
+MAX_SOLVABLE_TASKS = 5
+HARDWARE_NOUN = (r"(?:gpus?|tpus?|cuda|quantum (?:computers?|hardware|processors?|machines?)|"
+                 r"gpu clusters?|compute clusters?|supercomputers?|hpc clusters?)")
+SPECIAL_ACCESS_RE = re.compile(
+    r"\b(?:needs?|requires?|uses?|using|running|run|trains?|training|executes?|execution|"
+    r"depends on|only works on|only runs on)\b[^.\n]{0,80}?\b" + HARDWARE_NOUN + r"\b"
+    r"|\b" + HARDWARE_NOUN + r"\b[^.\n]{0,40}?\b(?:required|needed|necessary|only)\b"
+    r"|\b(?:gated|private|internal|confidential)[ -](?:data|datasets?|models?|weights|"
+    r"checkpoints?|repositories|repos?)\b"
+    r"|\b(?:requires?|needs?|requests?|apply for) (?:special |exclusive |early |prior )?access\b"
+    r"|\baccess to (?:the )?(?:private|gated|internal|confidential)\b", re.I)
+DESIGN_DISCUSSION_RE = re.compile(
+    r"\b(?:rfc|requests? for comments?|design discussions?|open design|design proposals?|"
+    r"should we|what do (?:you|we) think|open questions?|let['’]?s discuss)\b", re.I)
+ACTIONABLE_EVIDENCE_RE = re.compile(
+    r"\b(?:reproduc\w*|steps? to reproduce|expected behaviou?r|actual behaviou?r|"
+    r"acceptance criteria|test cases?|failing tests?|tracebacks?|stack traces?|"
+    r"error messages?|exceptions?|crash(?:es|ed|ing)?)\b", re.I)
 
 
 def get_json(url):
@@ -129,6 +148,104 @@ def is_stale(updated_at, *, now=None):
     return current - stamp > dt.timedelta(days=FRESHNESS_DAYS)
 
 
+def _literals(matches):
+    """Deduplicate matched strings case-insensitively, keeping the literals."""
+    unique = {}
+    for text in matches:
+        unique.setdefault(text.casefold(), text)
+    return sorted(unique.values(), key=str.casefold)
+
+
+def assess_solvability(title, body, labels=()):
+    """Rule-based triage: solvable on an ordinary CPU machine without special access?
+
+    Conservative: any exclusion reason makes the candidate 'excluded'; without
+    actionable evidence it stays 'unclear', never counted as solvable. Reasons
+    are machine-readable codes with literal evidence.
+    """
+    title = title if isinstance(title, str) else ""
+    text = title + "\n" + (body if isinstance(body, str) else "")
+    stripped = text.strip()
+    label_names = {str(name).casefold() for name in labels}
+    reasons, evidence = [], []
+    if len(stripped) < MIN_SOLVABLE_TEXT_CHARS:
+        reasons.append("too_little_text")
+    discussion = DESIGN_DISCUSSION_RE.search(text)
+    if label_names & QUESTION_LABELS or discussion or title.strip().endswith("?"):
+        reasons.append("question_or_design_discussion")
+        if discussion:
+            evidence.append(discussion.group(0))
+        elif title.strip().endswith("?"):
+            evidence.append(title.strip())
+    hardware = [m.group(0) for m in SPECIAL_ACCESS_RE.finditer(text)]
+    if hardware:
+        reasons.append("special_hardware_or_access")
+        evidence.extend(hardware)
+    assessment = {"status": "excluded" if reasons else "unclear",
+                  "reasons": reasons, "evidence": _literals(evidence),
+                  "text_chars": len(stripped)}
+    if reasons:
+        return assessment
+    hits = [m.group(0) for m in ACTIONABLE_EVIDENCE_RE.finditer(text)]
+    if not hits:
+        assessment["reasons"] = ["no_actionable_evidence"]
+        return assessment
+    assessment["status"] = "solvable"
+    assessment["evidence"] = _literals(hits)
+    return assessment
+
+
+def solvable_why(assessment):
+    """One human-readable line on why a candidate was judged solvable."""
+    evidence = " ".join(assessment["evidence"]).casefold()
+    kinds = [label for pattern, label in (
+        (r"reproduc|steps? to reproduce", "reproduction steps"),
+        (r"traceback|stack trace|error message|exception|crash", "an error message"),
+        (r"acceptance criteria|expected behaviou?r|test cases?|failing tests?",
+         "acceptance criteria"),
+    ) if re.search(pattern, evidence)]
+    detail = ", ".join(kinds) if kinds else "actionable detail"
+    return ("Solvable on an ordinary CPU machine without special hardware or access; "
+            f"the issue text includes {detail}.")
+
+
+def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
+    """Select solvable 'new' candidates: at most `limit`, at most one per project.
+
+    A project is one registry repository; ranking prefers more literal
+    actionable evidence. Also returns counts of what was excluded and why.
+    """
+    assessed = [c for c in records
+                if c["state"]["status"] == "new" and c.get("solvability")]
+    status_counts = Counter(c["solvability"]["status"] for c in assessed)
+    reason_counts = Counter(
+        reason for c in assessed if c["solvability"]["status"] == "excluded"
+        for reason in c["solvability"]["reasons"])
+    pool = sorted((c for c in assessed if c["solvability"]["status"] == "solvable"),
+                  key=lambda c: (-len(c["solvability"]["evidence"]), -c["score"],
+                                 c["repository"], c["issue_number"]))
+    chosen, seen = [], set()
+    for card in pool:
+        if card["repository"] not in seen:
+            seen.add(card["repository"])
+            chosen.append(card)
+            if len(chosen) == limit:
+                break
+    solvable = [{"repository": c["repository"], "area": c["area"],
+                 "issue_number": c["issue_number"], "issue_url": c["issue_url"],
+                 "title": c["title"], "why": solvable_why(c["solvability"]),
+                 "evidence": c["solvability"]["evidence"]} for c in chosen]
+    counts = {"new_assessed": len(assessed),
+              "solvable": status_counts.get("solvable", 0),
+              "selected": len(solvable),
+              "excluded": status_counts.get("excluded", 0),
+              "unclear": status_counts.get("unclear", 0),
+              "excluded_reasons": dict(sorted(reason_counts.items())),
+              "rule": "ordinary CPU machine, no special hardware or access; "
+                      "reproduction, error message or acceptance criteria required"}
+    return solvable, counts
+
+
 def issue_comments(fetch, repo, item):
     """No partial lists: if comments are too many, abstain, not 'new'."""
     count = item.get("comments")
@@ -213,6 +330,8 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 related = []
             labels = [x.get("name") for x in item.get("labels", [])
                       if isinstance(x, dict) and isinstance(x.get("name"), str)]
+            solvability = (assess_solvability(item["title"], item.get("body"), labels)
+                           if disposition["status"] == "new" else None)
             records.append({
                 "repository": repo, "area": source["area"], "issue_number": item["number"],
                 "issue_url": url, "title": item["title"], "updated_at": item["updated_at"],
@@ -224,8 +343,10 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 "labels": labels, "assignees": [v.get("login") for v in item.get("assignees", [])
                                                  if isinstance(v, dict)],
                 "state": disposition, "related_prs": related, "review_only": True,
+                "solvability": solvability,
             })
     records.sort(key=lambda c: (-c["score"], c["repository"], c["issue_number"]))
+    solvable, solvability_counts = pick_solvable(records)
     suggestions = [c for c in records if c["state"]["status"] == "new"][
         :config["max_new_suggestions"]]
     # Transparent baseline: identical items, title-only keyword score, no graph.
@@ -241,6 +362,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         "candidate_count": len(records), "state_counts": dict(Counter(
             c["state"]["status"] for c in records)),
         "new_top5": suggestions, "same_source_title_baseline_urls": baseline_new,
+        "solvable": solvable, "solvability_counts": solvability_counts,
         "already_handled": handled, "all_reviewed": records, "errors": errors,
         "limitations": [
             "Curated, latest-updated issue sampling, not an exhaustive EU AI index.",
@@ -248,6 +370,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "Both rankings use exactly the same collected issue pool and state checks.",
             "A cross-referenced PR or assignment does not prove work is complete.",
             "Support questions and issues unchanged for over a year require maintainer reconfirmation.",
+            "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
         ],
     }
@@ -259,8 +382,26 @@ def markdown(result):
         f"Sources: **{result['sources']} repositories**, sampled **{result['sampled_issues']}** "
         f"open issues; **{result['fully_checked']}** candidates fully checked.",
         f"Contributor: {result['actor']}. Errors: **{len(result['errors'])}**.", "",
-        "## Up to five new tasks for human review", "",
     ]
+    counts = result["solvability_counts"]
+    lines += ["## Solvable tasks", ""]
+    if not result["solvable"]:
+        lines.append("No new candidate in this sample was judged solvable on an ordinary "
+                     "CPU machine under these rules; this does not mean none exist.")
+    for card in result["solvable"]:
+        lines += [f"- [{card['repository']}#{card['issue_number']}: {card['title']}]"
+                  f"({card['issue_url']})",
+                  f"  - Why: {card['why']}",
+                  "  - Evidence: " + ", ".join(json.dumps(v, ensure_ascii=False)
+                                               for v in card["evidence"])]
+    reasons = ", ".join(f"{k}: {v}" for k, v in counts["excluded_reasons"].items()) or "none"
+    lines += ["",
+              f"New candidates assessed: {counts['new_assessed']}; judged solvable: "
+              f"{counts['solvable']}; selected: {counts['selected']} "
+              "(at most five, at most one per project).",
+              f"Excluded as not solvable: {counts['excluded']} ({reasons}). "
+              f"Unclear: {counts['unclear']} (never counted as solvable).", "",
+              "## Up to five new tasks for human review", ""]
     if not result["new_top5"]:
         lines.append("No verified new tasks in the bounded sample; this does not mean none exist.")
     for c in result["new_top5"]:
@@ -337,7 +478,8 @@ def main(argv=None):
                 json.dumps(reviewed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             (out / "QUALITY_REVIEW.md").write_text(quality_markdown(reviewed), encoding="utf-8")
         print(f"EU AI: {result['sampled_issues']} sampled, {result['candidate_count']} "
-              f"triaged, {len(result['new_top5'])} new, {len(result['errors'])} errors")
+              f"triaged, {len(result['new_top5'])} new, {len(result['solvable'])} solvable, "
+              f"{len(result['errors'])} errors")
         return 0 if not result["errors"] and source_usable else 2
     except (ValueError, OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
         print(f"EU discovery failed: {type(exc).__name__}: {exc}", file=sys.stderr)
