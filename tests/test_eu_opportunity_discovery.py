@@ -1,7 +1,9 @@
 """Offline tests for multi-organization EU AI discovery and conservative states."""
 
+import base64
 import copy
 import datetime as dt
+import re
 from collections import Counter
 from pathlib import Path
 import tempfile
@@ -693,6 +695,201 @@ class FreeAndSolvableTests(unittest.TestCase):
         self.assertEqual(len([u for u in self.calls if "labels=" in u]),
                          len(self.REPOS) * len(d.LABELLED_ISSUE_LABELS))
         self.assertTrue(all(u.startswith("https://api.github.com/") for u in self.calls))
+
+
+def file_row(repo, path, text):
+    """Fixture row usable both as a contents listing entry and as a file body."""
+    return {"name": path.rsplit("/", 1)[-1], "path": path, "type": "file",
+            "encoding": "base64", "html_url": f"https://github.com/{repo}/blob/main/{path}",
+            "content": base64.b64encode(text.encode()).decode()}
+
+
+def dir_row(path):
+    return {"name": path.rsplit("/", 1)[-1], "path": path, "type": "dir"}
+
+
+def project_responses(repo, *, meta=None, root=(), dotgithub=None, workflows=None,
+                      files=None):
+    base = f"https://api.github.com/repos/{repo}"
+    responses = {base: meta or {"license": {"spdx_id": "Apache-2.0", "name": "Apache 2.0"},
+                                "language": "Python", "archived": False,
+                                "pushed_at": "2026-12-20T00:00:00Z"},
+                 base + "/contents": list(root)}
+    if dotgithub is not None:
+        responses[base + "/contents/.github"] = list(dotgithub)
+    if workflows is not None:
+        responses[base + "/contents/.github/workflows"] = list(workflows)
+    for path, text in (files or {}).items():
+        responses[f"{base}/contents/{path}"] = file_row(repo, path, text)
+    return responses
+
+
+def full_project(repo, contributing="Thanks for contributing. Please run the tests.",
+                 readme="# Project\n\nA small European AI project.\n"):
+    return project_responses(
+        repo, root=[dir_row("tests"), dir_row(".github"),
+                    file_row(repo, "CONTRIBUTING.md", contributing),
+                    file_row(repo, "README.md", readme)],
+        dotgithub=[dir_row("workflows")],
+        workflows=[file_row(repo, ".github/workflows/ci.yml", "pytest\n")],
+        files={".github/workflows/ci.yml": "python -m pytest tests/\n",
+               "CONTRIBUTING.md": contributing, "README.md": readme})
+
+
+def run_facts(responses, repos):
+    """Run add_project_facts against fixtures; return (result, requested URLs)."""
+    result = {"free_and_solvable": [{"repository": r} for r in repos],
+              "solvable": [], "new_top5": [], "errors": [], "limitations": []}
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        if url not in responses:
+            raise ValueError(f"No fixture for {url}")
+        value = responses[url]
+        if isinstance(value, Exception):
+            raise value
+        return copy.deepcopy(value)
+    d.add_project_facts(result, fetch)
+    return result, calls
+
+
+class ProjectFactsTests(unittest.TestCase):
+    """Fixtures for the per-project contribution facts: license, language,
+    archived, last push, tests, CI and test tool, CONTRIBUTING, CLA/DCO and
+    the literal AI-contribution passage."""
+
+    REPO_A = "openaire/iis"
+    REPO_B = "kyutai-labs/moshi"
+
+    def test_full_project(self):
+        result, calls = run_facts(full_project(self.REPO_A), [self.REPO_A])
+        self.assertEqual(result["errors"], [])
+        facts = result["project_facts"][0]
+        self.assertEqual((facts["license"], facts["language"], facts["archived"],
+                          facts["last_push_at"]),
+                         ("Apache-2.0", "Python", False, "2026-12-20T00:00:00Z"))
+        self.assertEqual((facts["tests"], facts["ci"], facts["test_tool"]),
+                         ("present", "present", "pytest"))
+        self.assertEqual(facts["contributing"], "present")
+        self.assertEqual(facts["contributing_url"],
+                         f"https://github.com/{self.REPO_A}/blob/main/CONTRIBUTING.md")
+        self.assertEqual((facts["cla_or_dco"], facts["ai_contributions"]),
+                         ("not_stated", "not_stated"))
+        self.assertIsNone(facts["ai_passage"])
+        self.assertTrue(all(u.startswith("https://api.github.com/repos/") for u in calls))
+
+    def test_no_license(self):
+        responses = full_project(self.REPO_A)
+        responses[f"https://api.github.com/repos/{self.REPO_A}"] = {
+            "license": None, "language": None, "archived": False,
+            "pushed_at": "2026-12-20T00:00:00Z"}
+        facts = run_facts(responses, [self.REPO_A])[0]["project_facts"][0]
+        self.assertEqual((facts["license"], facts["language"]), ("none", "none"))
+
+    def test_archived(self):
+        responses = full_project(self.REPO_A)
+        responses[f"https://api.github.com/repos/{self.REPO_A}"] = {
+            "license": {"spdx_id": "MIT", "name": "MIT"}, "language": "Python",
+            "archived": True, "pushed_at": "2024-01-01T00:00:00Z"}
+        facts = run_facts(responses, [self.REPO_A])[0]["project_facts"][0]
+        self.assertIs(facts["archived"], True)
+        self.assertEqual(facts["last_push_at"], "2024-01-01T00:00:00Z")
+
+    def test_ai_contributions_forbidden(self):
+        text = "We do not accept AI-generated contributions. Submit original work.\n"
+        facts = run_facts(full_project(self.REPO_A, contributing=text),
+                          [self.REPO_A])[0]["project_facts"][0]
+        self.assertEqual(facts["ai_contributions"], "not_allowed")
+        self.assertIn("AI-generated", facts["ai_passage"])
+
+    def test_ai_passage_without_prohibition_is_stated_never_allowed(self):
+        text = "AI-assisted contributions are welcome if you disclose them.\n"
+        facts = run_facts(full_project(self.REPO_A, contributing=text),
+                          [self.REPO_A])[0]["project_facts"][0]
+        self.assertEqual(facts["ai_contributions"], "stated")
+        self.assertNotEqual(facts["ai_contributions"], "allowed")
+        self.assertIn("AI-assisted", facts["ai_passage"])
+
+    def test_project_without_ci_or_contributing(self):
+        responses = project_responses(
+            self.REPO_A, root=[file_row(self.REPO_A, "README.md", "# Project\n")],
+            files={"README.md": "# Project\n"})
+        result, _ = run_facts(responses, [self.REPO_A])
+        facts = result["project_facts"][0]
+        self.assertEqual([facts[k] for k in ("tests", "ci", "test_tool", "contributing",
+                                             "cla_or_dco", "ai_contributions")],
+                         ["absent", "absent", "none_named", "absent",
+                          "not_stated", "not_stated"])
+        self.assertEqual(result["errors"], [])
+
+    def test_failed_request_marks_unknown_and_keeps_other_projects(self):
+        responses = full_project(self.REPO_A)
+        responses.update(full_project(self.REPO_B))
+        base = f"https://api.github.com/repos/{self.REPO_A}"
+        responses[base] = ValueError("boom")
+        responses[base + "/contents"] = ValueError("boom")
+        result, _ = run_facts(responses, [self.REPO_A, self.REPO_B])
+        failed, ok = result["project_facts"]
+        for key in ("license", "language", "archived", "last_push_at", "tests", "ci",
+                    "test_tool", "contributing", "cla_or_dco", "ai_contributions"):
+            self.assertEqual(failed[key], "unknown", key)
+        self.assertEqual((ok["license"], ok["ai_contributions"]),
+                         ("Apache-2.0", "not_stated"))
+        self.assertEqual({e["stage"] for e in result["errors"]},
+                         {"project_facts:repo", "project_facts:contents"})
+        self.assertTrue(all(e["repository"] == self.REPO_A for e in result["errors"]))
+        # A single failed file request leaves the other facts of that project intact.
+        responses = full_project(self.REPO_A)
+        responses[base + "/contents/CONTRIBUTING.md"] = ValueError("boom")
+        result, _ = run_facts(responses, [self.REPO_A])
+        facts = result["project_facts"][0]
+        self.assertEqual((facts["license"], facts["tests"], facts["contributing"]),
+                         ("Apache-2.0", "present", "unknown"))
+        self.assertEqual((facts["cla_or_dco"], facts["ai_contributions"]),
+                         ("unknown", "unknown"))
+        self.assertEqual([e["stage"] for e in result["errors"]],
+                         ["project_facts:contributing"])
+
+    def test_request_budget_is_bounded(self):
+        repos = [f"org{i}/project{i}" for i in range(7)]
+        responses = {}
+        for repo in repos:
+            responses.update(full_project(repo))
+        result, calls = run_facts(responses, repos)
+        self.assertEqual([f["repository"] for f in result["project_facts"]],
+                         repos[:d.MAX_FACT_PROJECTS])
+        # meta, root, .github, workflows, at most two CI files, CONTRIBUTING, README
+        self.assertLessEqual(len(calls), d.MAX_FACT_PROJECTS * 8)
+        self.assertTrue(all(u.startswith("https://api.github.com/repos/") for u in calls))
+
+    def test_facts_attach_to_discovery_report(self):
+        gh = GitHubFixture()
+        responses = {}
+        for repo in ("openaire/iis", "OpenEuroLLM/oellm-eval", "kyutai-labs/moshi"):
+            responses.update(full_project(repo))
+
+        def fetch(url):
+            path = urlparse(url).path
+            if "/contents" in path or re.fullmatch(r"/repos/[^/]+/[^/]+", path):
+                if url not in responses:
+                    raise ValueError(f"No fixture for {url}")
+                return copy.deepcopy(responses[url])
+            return gh(url)
+
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        result = d.build(registry(), fetch, feedback_path=Path(directory.name) / "log",
+                         now=dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc))
+        d.add_project_facts(result, fetch)
+        repos = [f["repository"] for f in result["project_facts"]]
+        self.assertTrue(repos)
+        self.assertLessEqual(len(repos), d.MAX_FACT_PROJECTS)
+        self.assertEqual(result["errors"], [])
+        text = d.markdown(result)
+        self.assertIn("## Project contribution facts", text)
+        self.assertIn("test tool: pytest", text)
+        self.assertIn("AI-generated contributions: not_stated", text)
 
 
 if __name__ == "__main__":
