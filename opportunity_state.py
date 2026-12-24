@@ -49,6 +49,22 @@ CLAIMING_OFFER = re.compile(
     r"|\bassign\s+me\s+to\s+(?:this|it|the\s+issue)\b", re.I
 )
 
+# Claims that work is already done or reserved, which the offer patterns above
+# miss: readiness claims ("I already have a fix and a test ready"), bare
+# assignment requests ("please assign me", "asking it to be assigned"), slash
+# commands ("/take") and announced pull requests ("I'll open a PR"). The issue
+# body and every comment are scanned below, whoever wrote them.
+WORK_CLAIM = re.compile(
+    r"(?:^|[\s(>])/take\b"
+    r"|\b(?:please\s+)?assign\s+me\b"
+    r"|\b(?:asking|requesting|waiting)\s+(?:this\s+|it\s+|the\s+issue\s+)?to\s+be\s+assigned\b"
+    r"|\bI\s+already\s+(?:have|got|'ve\s+got)\b[^\n.!?]{0,60}"
+    r"\b(?:fix|patch|PR|pull\s+request|solution|tests?)\w*\b"
+    r"|\b(?:fix|patch|PR|pull\s+request)\w*\s+and\s+(?:a\s+)?tests?\b[^\n.!?]{0,20}\bready\b"
+    r"|\bI['’]ll\s+open\s+(?:a\s+)?(?:PR|pull\s+request)\b",
+    re.I
+)
+
 
 class TimelineTruncated(ValueError):
     """The bounded timeline may omit more recent events."""
@@ -252,14 +268,21 @@ def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
         return verdict("needs_review", "closed_cross_referenced_pr_not_proof_of_fix",
                        [pr["url"] for pr in same_repo_prs])
     # An explicit offer still requires coordination on a silent assignment.
+    # A work claim (fix already written, assignment requested, "/take") makes
+    # the issue not free as well, including when the issue author wrote it.
     offer_sources = [(issue.get("body"), url)]
     for comment in comments:
         offer_sources.append((comment.get("body"), comment.get("html_url")))
     for statement, proof in offer_sources:
-        if isinstance(statement, str) and (IMPLEMENTATION_OFFER.search(statement)
-                                           or CLAIMING_OFFER.search(statement)):
+        if not isinstance(statement, str):
+            continue
+        proof_urls = [proof] if isinstance(proof, str) and proof.startswith(
+            "https://github.com/") else [url]
+        if IMPLEMENTATION_OFFER.search(statement) or CLAIMING_OFFER.search(statement):
             return verdict("needs_review", "implementation_offer_requires_coordination",
-                           [proof] if isinstance(proof, str) and proof.startswith("https://github.com/") else [url])
+                           proof_urls)
+        if WORK_CLAIM.search(statement):
+            return verdict("needs_review", "work_claim_requires_coordination", proof_urls)
     if assigned:
         return verdict("in_progress", "assigned_stale", [source]) | evidence
     return verdict("new", "open_unassigned_no_observed_actor_or_pr_activity")

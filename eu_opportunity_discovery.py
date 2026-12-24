@@ -37,6 +37,8 @@ EVIDENCE_TERMS = re.compile(r"\b(?:reproduc\w*|steps to reproduce|expected behav
 VOLUNTEER_LABELS = {"good first issue", "help wanted", "up for grabs", "contributions welcome"}
 QUESTION_LABELS = {"question", "support", "discussion", "help"}
 FRESHNESS_DAYS = 365
+ACTIVITY_WINDOW_DAYS = 365
+ACTIVITY_CHECK_PULLS = 100
 MIN_SOLVABLE_TEXT_CHARS = 120
 MAX_SOLVABLE_TASKS = 5
 MAX_FREE_AND_SOLVABLE = 10
@@ -83,6 +85,10 @@ def validate(config, *, allow_single_owner=False):
     for x in sources:
         if not isinstance(x.get("area"), str) or not x["area"].strip() or not x.get("region"):
             raise ValueError("Missing source rationale")
+        rules = x.get("contribution_rules")
+        if rules is not None and (not isinstance(rules, dict) or set(rules) != {
+                "maintainer_agreement_before_pr", "ai_disclosure_or_human_written_texts"}):
+            raise ValueError("Invalid contribution rules")
     for key, low, high in (("max_issues_per_repo", 1, 30),
                            ("candidate_checks_per_repo", 1, 10),
                            ("max_labelled_issues_per_repo", 0, 10),
@@ -138,6 +144,54 @@ def list_labelled(fetch, repo, limit):
                 seen.add(item["number"])
                 issues.append(item)
     return issues[:limit]
+
+
+def merged_within(fetch, repo, since):
+    """True when any of the ACTIVITY_CHECK_PULLS most recently updated closed pull
+    requests was merged at/after `since`; older hidden merges are not seen."""
+    query = urllib.parse.urlencode({"state": "closed", "sort": "updated",
+                                    "direction": "desc", "per_page": ACTIVITY_CHECK_PULLS})
+    rows = fetch(f"{API}/repos/{repo}/pulls?{query}")
+    if not isinstance(rows, list):
+        raise ValueError(f"Invalid pull request listing for {repo}")
+    for pr in rows:
+        if not isinstance(pr, dict):
+            raise ValueError(f"Invalid pull request row in {repo}")
+        merged = _parse_timestamp(pr.get("merged_at"))
+        if merged is not None and merged >= since:
+            return True
+    return False
+
+
+def drop_dormant_sources(config, fetch=get_json, *, now=None,
+                         max_age_days=ACTIVITY_WINDOW_DAYS):
+    """Split the registry into repositories kept and dropped for the weekly check.
+
+    A repository is dropped when no recent closed pull request was merged within
+    `max_age_days` (default 12 months). A failed check keeps the repository and
+    is reported in `errors`. Returns (kept, dropped, errors).
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("Current date must be timezone-aware")
+    since = now - dt.timedelta(days=max_age_days)
+    kept, dropped, errors = [], [], []
+    for source in config["repositories"]:
+        repo = source["repo"]
+        try:
+            active = merged_within(fetch, repo, since)
+        except (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError) as exc:
+            errors.append({"repository": repo, "stage": "activity_check",
+                           "error": type(exc).__name__})
+            kept.append(source)
+            continue
+        if active:
+            kept.append(source)
+        else:
+            dropped.append({"repository": repo,
+                            "reason": "no_merged_pull_request_within_12_months",
+                            "checked_on": now.date().isoformat()})
+    return kept, dropped, errors
 
 
 def preliminary_score(item, *, now=None):
@@ -372,11 +426,13 @@ def last_human_activity(issue, comments):
 
 
 def pick_free_and_solvable(records, *, now=None, limit=MAX_FREE_AND_SOLVABLE,
-                           per_project=MAX_FREE_PER_PROJECT):
+                           per_project=MAX_FREE_PER_PROJECT, project_rules=None):
     """At most `limit` free and solvable issues, at most `per_project` per project.
 
     "Free" reuses the conservative state check (status "new"), "solvable" the
-    rule-based triage; ranking prefers more literal evidence.
+    rule-based triage; ranking prefers more literal evidence. `project_rules`
+    maps repository names to their registry contribution rules, shown next to
+    each selected entry.
     """
     pool = sorted((c for c in records if c["state"]["status"] == "new"
                    and (c.get("solvability") or {}).get("status") == "solvable"),
@@ -388,17 +444,21 @@ def pick_free_and_solvable(records, *, now=None, limit=MAX_FREE_AND_SOLVABLE,
         if age is None or per_repo[card["repository"]] >= per_project:
             continue
         per_repo[card["repository"]] += 1
-        chosen.append({
+        entry = {
             "repository": card["repository"], "area": card["area"],
             "issue_number": card["issue_number"], "issue_url": card["issue_url"],
             "title": card["title"], "age_days": age,
             "last_activity_at": (card.get("last_human_activity_at")
                                  or card["updated_at"]),
             "why_free": ("Open, no assignee, no linked open pull request and no comment "
-                         "offering to work on it (state check: "
+                         "offering to work on it or claiming it (state check: "
                          f"{card['state']['reason']})."),
             "why_solvable": solvable_why(card["solvability"]),
-        })
+        }
+        rules = (project_rules or {}).get(card["repository"])
+        if rules is not None:
+            entry["project_rules"] = rules
+        chosen.append(entry)
         if len(chosen) == limit:
             break
     return chosen
@@ -524,7 +584,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             })
     records.sort(key=lambda c: (-c["score"], c["repository"], c["issue_number"]))
     solvable, solvability_counts = pick_solvable(records)
-    free_and_solvable = pick_free_and_solvable(records, now=now)
+    project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
+                     if isinstance(s.get("contribution_rules"), dict)}
+    free_and_solvable = pick_free_and_solvable(records, now=now, project_rules=project_rules)
     suggestions = [c for c in records if c["state"]["status"] == "new"][
         :config["max_new_suggestions"]]
     # Transparent baseline: identical items, title-only keyword score, no graph.
@@ -550,7 +612,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "A cross-referenced PR or assignment does not prove work is complete.",
             "Support questions and issues unchanged for over a year require maintainer reconfirmation.",
             "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
-            "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation.",
+            "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
         ],
     }
@@ -836,9 +898,32 @@ def markdown(result):
                      f"({card['issue_url']}) — age {card['age_days']} days, last activity "
                      f"{card['last_activity_at']}; why free and solvable: {card['why_free']} "
                      f"{card['why_solvable']}")
+        rules = card.get("project_rules")
+        if isinstance(rules, dict):
+            for key, label in (("maintainer_agreement_before_pr",
+                                "maintainer agreement before a pull request"),
+                               ("ai_disclosure_or_human_written_texts",
+                                "AI use disclosed or texts written by a person")):
+                rule = rules.get(key)
+                if not isinstance(rule, dict):
+                    continue
+                state = {True: "required", False: "not required"}.get(
+                    rule.get("required"), "no hard rule stated")
+                quote = (f"; docs: {json.dumps(rule['quote'], ensure_ascii=False)}"
+                         if rule.get("quote") else "")
+                lines.append(f"  - Project rule, {label}: {state}{quote} "
+                             f"({rule.get('source_url')})")
     if not result["free_and_solvable"]:
         lines.append("No checked issue was both free and solvable under these rules; "
                      "this does not mean none exist.")
+    dropped = result.get("dropped_sources") or []
+    if dropped:
+        lines += ["", "## Dropped from this week's check", "",
+                  "No merged pull request within the last 12 months when checked; "
+                  "kept in the registry for a later re-check.", ""]
+        for item in dropped:
+            lines.append(f"- {item['repository']} — {item['reason']} "
+                         f"(checked {item['checked_on']})")
     if "project_facts" in result:
         lines += ["", "## Project contribution facts", ""]
         facts = result["project_facts"]
@@ -905,6 +990,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         config = json.loads(Path(args.sources).read_text(encoding="utf-8"))
+        kept, dropped, activity_errors = drop_dormant_sources(config)
+        config = {**config, "repositories": kept}
         source_errors = []
         source_usable = True
         if args.discover_sources:
@@ -921,6 +1008,13 @@ def main(argv=None):
             if not source_usable:
                 print("Source discovery has no fresh successful retrieval", file=sys.stderr)
         result = build(config)
+        result["dropped_sources"] = dropped
+        result["errors"].extend(activity_errors)
+        result.setdefault("limitations", []).append(
+            "Repositories with no merged pull request within the last 12 months are "
+            "dropped from this run (bounded check of the 100 most recently updated closed "
+            "pull requests per repository); a failed activity check keeps the repository "
+            "and is listed under errors.")
         add_project_facts(result)
         out = Path(args.output)
         out.mkdir(parents=True, exist_ok=True)
@@ -938,11 +1032,13 @@ def main(argv=None):
               f"triaged, {len(result['new_top5'])} new, {len(result['solvable'])} solvable, "
               f"{len(result['free_and_solvable'])} free and solvable, "
               f"{len(result['project_facts'])} project fact sheets, "
+              f"{len(dropped)} dropped (no merge in 12 months), "
               f"{len(result['errors'])} errors")
         # Fact requests are supplementary: their errors are listed in the report
         # but never fail the whole run.
         report_errors = [e for e in result["errors"]
-                         if not str(e.get("stage", "")).startswith("project_facts")]
+                         if not str(e.get("stage", "")).startswith(
+                             ("project_facts", "activity_check"))]
         return 0 if not report_errors and source_usable else 2
     except (ValueError, OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
         print(f"EU discovery failed: {type(exc).__name__}: {exc}", file=sys.stderr)
