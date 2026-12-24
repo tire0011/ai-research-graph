@@ -294,6 +294,83 @@ def age_days(created_at, *, now=None):
         return None
 
 
+STALE_COMMENT_RE = re.compile(r"\bstale\b", re.I)
+
+
+def _is_bot_author(user):
+    """True when the GitHub author is a bot, not a human."""
+    if not isinstance(user, dict):
+        return False
+    login = user.get("login")
+    if isinstance(login, str) and login.casefold().endswith("[bot]"):
+        return True
+    return user.get("type") == "Bot"
+
+
+def _parse_timestamp(value):
+    """Timezone-aware datetime from a GitHub ISO string; None when unusable."""
+    if not isinstance(value, str):
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo else None
+
+
+def last_human_activity(issue, comments):
+    """Last activity by a human and whether a bot marked the issue stale.
+
+    Returns (timestamp, stale_marked): the ISO timestamp of the most recent
+    human activity (issue creation, a human comment, or an issue update not
+    explained by a bot comment), or None when no usable human timestamp
+    exists; and True when a bot marked the issue stale (a stale label or a
+    bot comment mentioning stale) and no human has replied since. Bot
+    comments (login ending in [bot] or type Bot) never count as activity.
+    """
+    human_stamps = []
+    created = _parse_timestamp(issue.get("created_at"))
+    if created is not None:
+        human_stamps.append(created)
+    bot_stamps = []
+    bot_stale_stamps = []
+    human_comment_count = 0
+    for comment in comments:
+        if not isinstance(comment, dict):
+            continue
+        stamp = _parse_timestamp(comment.get("created_at"))
+        if stamp is None:
+            continue
+        if _is_bot_author(comment.get("user")):
+            bot_stamps.append(stamp)
+            body = comment.get("body")
+            if isinstance(body, str) and STALE_COMMENT_RE.search(body):
+                bot_stale_stamps.append(stamp)
+        else:
+            human_stamps.append(stamp)
+            human_comment_count += 1
+    # updated_at counts as human activity unless a bot comment explains it.
+    updated = _parse_timestamp(issue.get("updated_at"))
+    if updated is not None:
+        latest_bot = max(bot_stamps) if bot_stamps else None
+        if latest_bot is None or updated > latest_bot:
+            human_stamps.append(updated)
+    last_human = max(human_stamps) if human_stamps else None
+    labels = {str(x.get("name", "")).casefold() for x in issue.get("labels", [])
+              if isinstance(x, dict) and isinstance(x.get("name"), str)}
+    stale_marked = False
+    if bot_stale_stamps:
+        last_bot_stale = max(bot_stale_stamps)
+        stale_marked = last_human is None or last_human < last_bot_stale
+    elif "stale" in labels:
+        # No label timestamp in the listing; conservatively treat as stale
+        # only when no human comment exists at all.
+        stale_marked = human_comment_count == 0
+    timestamp = (last_human.isoformat().replace("+00:00", "Z")
+                 if last_human is not None else None)
+    return timestamp, stale_marked
+
+
 def pick_free_and_solvable(records, *, now=None, limit=MAX_FREE_AND_SOLVABLE,
                            per_project=MAX_FREE_PER_PROJECT):
     """At most `limit` free and solvable issues, at most `per_project` per project.
@@ -315,7 +392,8 @@ def pick_free_and_solvable(records, *, now=None, limit=MAX_FREE_AND_SOLVABLE,
             "repository": card["repository"], "area": card["area"],
             "issue_number": card["issue_number"], "issue_url": card["issue_url"],
             "title": card["title"], "age_days": age,
-            "last_activity_at": card["updated_at"],
+            "last_activity_at": (card.get("last_human_activity_at")
+                                 or card["updated_at"]),
             "why_free": ("Open, no assignee, no linked open pull request and no comment "
                          "offering to work on it (state check: "
                          f"{card['state']['reason']})."),
@@ -420,6 +498,15 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                       if isinstance(x, dict) and isinstance(x.get("name"), str)]
             solvability = (assess_solvability(item["title"], item.get("body"), labels)
                            if disposition["status"] == "new" else None)
+            human_activity_at = None
+            if disposition["status"] == "new" and solvability is not None:
+                human_activity_at, stale_marked = last_human_activity(fresh, comments)
+                if stale_marked:
+                    reasons = list(solvability["reasons"])
+                    if "stale_needs_reconfirmation" not in reasons:
+                        reasons.append("stale_needs_reconfirmation")
+                    solvability = {**solvability, "status": "excluded",
+                                   "reasons": reasons}
             records.append({
                 "repository": repo, "area": source["area"], "issue_number": item["number"],
                 "issue_url": url, "title": item["title"], "updated_at": item["updated_at"],
@@ -433,6 +520,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                                                  if isinstance(v, dict)],
                 "state": disposition, "related_prs": related, "review_only": True,
                 "solvability": solvability,
+                "last_human_activity_at": human_activity_at,
             })
     records.sort(key=lambda c: (-c["score"], c["repository"], c["issue_number"]))
     solvable, solvability_counts = pick_solvable(records)
@@ -462,7 +550,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "A cross-referenced PR or assignment does not prove work is complete.",
             "Support questions and issues unchanged for over a year require maintainer reconfirmation.",
             "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
-            "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing.",
+            "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
         ],
     }
