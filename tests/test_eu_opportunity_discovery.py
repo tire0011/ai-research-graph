@@ -2,10 +2,11 @@
 
 import copy
 import datetime as dt
+from collections import Counter
 from pathlib import Path
 import tempfile
 import unittest
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import eu_opportunity_discovery as d
 import opportunity_feedback as feedback
@@ -487,6 +488,211 @@ class SolvabilityTests(unittest.TestCase):
         self.assertIn("## Same-source plain-title baseline", text)
         self.assertTrue(result["new_top5"])
         self.assertTrue(result["same_source_title_baseline_urls"])
+
+
+def free_issue(repo, number, title, body, *, created="2026-12-01T00:00:00Z",
+               updated="2026-12-20T00:00:00Z", labels=(), comments=0):
+    return {"number": number, "state": "open", "title": title, "body": body,
+            "created_at": created, "updated_at": updated, "comments": comments,
+            "assignees": [], "labels": [{"name": v} for v in labels],
+            "user": {"login": "maintainer"},
+            "html_url": f"https://github.com/{repo}/issues/{number}"}
+
+
+class FreeAndSolvableTests(unittest.TestCase):
+    """Fixtures for the free-and-solvable section, modelled on real issues read
+    on 2026-12-24 (kyutai-labs/pocket-tts#447, shap/shap#3926, sktime/sktime#5280,
+    kyutai-labs/moshi#429); shortened synthetic copies, not the live issues."""
+
+    NOW = dt.datetime(2026, 12, 24, tzinfo=dt.timezone.utc)
+    REPOS = ("kyutai-labs/pocket-tts", "shap/shap", "sktime/sktime",
+             "kyutai-labs/moshi", "pgmpy/pgmpy", "Helsinki-NLP/OpusFilter")
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.log = Path(directory.name) / "feedback.jsonl"
+        self.calls = []
+
+    def build_with(self, recent, labelled=(), comments=(), timelines=(), pulls=()):
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "max_labelled_issues_per_repo": 10, "candidate_checks_per_repo": 10,
+                  "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "test", "region": "EU"}
+                                   for r in self.REPOS]}
+        comments, timelines, pulls = dict(comments), dict(timelines), dict(pulls)
+
+        def fetch(url):
+            self.calls.append(url)
+            parsed = urlparse(url)
+            path = parsed.path.split("/")
+            repo = "/".join(path[2:4])
+            prefix = f"https://github.com/{repo}/"
+            if path[4] == "issues" and len(path) == 5:
+                rows = labelled if parse_qs(parsed.query).get("labels") else recent
+                return copy.deepcopy([r for r in rows if r["html_url"].startswith(prefix)])
+            if path[4] == "pulls":
+                return copy.deepcopy(pulls[(repo, int(path[5]))])
+            number = int(path[5])
+            if len(path) == 6:
+                return copy.deepcopy(next(
+                    r for r in list(recent) + list(labelled)
+                    if r["number"] == number and r["html_url"].startswith(prefix)))
+            if path[6] in {"comments", "timeline"}:
+                table = comments if path[6] == "comments" else timelines
+                return copy.deepcopy(table.get((repo, number), []))
+            raise ValueError(f"Unexpected URL: {url}")
+
+        return d.build(config, fetch, feedback_path=self.log, now=self.NOW)
+
+    def card(self, result, repo, number):
+        return next(c for c in result["all_reviewed"]
+                    if c["repository"] == repo and c["issue_number"] == number)
+
+    def test_labelled_older_issue_is_listed_and_checked(self):
+        repo = self.REPOS[0]
+        older = free_issue(repo, 9, GOOD_TITLE, GOOD_BODY,
+                           created="2026-05-02T00:00:00Z", updated="2026-06-01T00:00:00Z",
+                           labels=("good first issue",))
+        recent = [free_issue(repo, 1, GOOD_TITLE, GOOD_BODY),
+                  free_issue(self.REPOS[4], 1, GOOD2_TITLE, GOOD2_BODY)]
+        result = self.build_with(recent, labelled=[older])
+        card = self.card(result, repo, 9)
+        self.assertEqual(card["state"]["status"], "new")
+        self.assertEqual(result["errors"], [])
+        self.assertTrue(any("labels=" in u for u in self.calls))
+        entry = next(c for c in result["free_and_solvable"] if c["issue_number"] == 9)
+        self.assertEqual(entry["age_days"],
+                         (self.NOW - dt.datetime(2026, 5, 2, tzinfo=dt.timezone.utc)).days)
+        self.assertEqual(entry["last_activity_at"], "2026-06-01T00:00:00Z")
+
+    def test_problem_cases_are_not_solvable(self):
+        # Modelled on real issues read on 2026-12-24: shap/shap#3926 (hardware
+        # named only in the title, body headings alone look actionable),
+        # kyutai-labs/pocket-tts#447 (title "TSS"; "reproduce" in a
+        # non-reproduction sense, no expected result), kyutai-labs/moshi#429
+        # (support question under a "### Question" heading).
+        cases = [
+            (self.REPOS[1], 3926, "BUG: TPU ",
+             "### Issue Description\n\nInstalling shap in kaggle TPU fails with this error: "
+             "NewConnectionError, temporary failure in name resolution.\n\n### Traceback\n\n"
+             "_No response_\n\n### Expected Behavior\n\n_No response_\n",
+             "excluded", ["special_hardware_or_access"], "new"),
+            (self.REPOS[0], 447, "TSS",
+             "Feedback on Pocket TTS voice cloning quality. Hello Kyutai team, I have been "
+             "testing Pocket TTS with several voice samples and the generated voices sound "
+             "considerably different from the original recordings, with a strong Spanish "
+             "accent. I would like to know whether these limitations are already known. "
+             "Improving this would help users who want to reproduce voices with different "
+             "regional accents accurately. Thank you for your work on Pocket TTS.\n",
+             "unclear", ["no_visible_expected_result"], "new"),
+            (self.REPOS[3], 429, "PyTorch 2.10+ support for the official STT path",
+             "### Due diligence\n\n- [x] I checked the FAQ.\n\n### Question\n\nIs there a "
+             "supported Moshi revision for the official STT PyTorch path using PyTorch 2.10 "
+             "or later, and could the dependency range be updated once compatibility is "
+             "validated? Could you clarify which revision you recommend for a reproducible "
+             "reference? This is a dependency/support question about a published advisory.\n",
+             "excluded", ["question_or_design_discussion"], "new"),
+        ]
+        for repo, number, title, body, status, reasons, state in cases:
+            with self.subTest(issue=f"{repo}#{number}"):
+                row = free_issue(repo, number, title, body)
+                result = self.build_with(
+                    [row, free_issue(self.REPOS[4], 1, GOOD_TITLE, GOOD_BODY)])
+                card = self.card(result, repo, number)
+                self.assertEqual(card["state"]["status"], state)
+                self.assertEqual(card["solvability"]["status"], status)
+                self.assertEqual(card["solvability"]["reasons"], reasons)
+                self.assertNotIn(card["issue_url"],
+                                 [c["issue_url"] for c in result["free_and_solvable"]])
+
+    def test_claimed_issue_with_offer_comment_is_not_free(self):
+        # Modelled on sktime/sktime#5280: a genuine bug report that a commenter
+        # already offered to take.
+        repo = self.REPOS[2]
+        body = ("**Describe the bug**\nThe split of `gen_y_X_train_test` is wrong when `cv_X` "
+                "is not specified.\n\n**To Reproduce**\n```python\nfor y_train, y_test, x_train, "
+                "x_test in gen_y_X_train_test(y, X, cv, None):\n    print(y_train.shape, "
+                "x_test.shape)\n```\nThe output shows y_test and X_test dimensions differ.\n\n"
+                "**Expected behavior**\nI assumed the dimensions of y_test and X_test are equal.\n")
+        row = free_issue(repo, 5280, "[BUG] Wrong split from nested `gen_y_X_train_test`",
+                         body, comments=1)
+        comment = {"user": {"login": "contributor"}, "author_association": "NONE",
+                   "body": "Hi, I'd like to take this if it's still wanted.",
+                   "html_url": f"https://github.com/{repo}/issues/5280#issuecomment-1"}
+        result = self.build_with([row, free_issue(self.REPOS[4], 1, GOOD_TITLE, GOOD_BODY)],
+                                 comments={(repo, 5280): [comment]})
+        card = self.card(result, repo, 5280)
+        self.assertEqual(card["state"]["status"], "needs_review")
+        self.assertEqual(card["state"]["reason"], "implementation_offer_requires_coordination")
+        self.assertNotIn(card["issue_url"], [c["issue_url"] for c in result["free_and_solvable"]])
+
+    def test_offer_phrases_in_comment_are_not_free(self):
+        repo = self.REPOS[0]
+        for text in ("I'd like to work on this", "Can I take this?",
+                     "I am working on a fix for this",
+                     "Please assign this issue to me if nobody is working on it"):
+            with self.subTest(text=text):
+                row = free_issue(repo, 7, GOOD_TITLE, GOOD_BODY, comments=1)
+                comment = {"user": {"login": "contributor"}, "body": text,
+                           "html_url": f"https://github.com/{repo}/issues/7#issuecomment-1"}
+                result = self.build_with(
+                    [row, free_issue(self.REPOS[4], 1, GOOD2_TITLE, GOOD2_BODY)],
+                    comments={(repo, 7): [comment]})
+                card = self.card(result, repo, 7)
+                self.assertEqual(card["state"]["status"], "needs_review")
+                self.assertEqual(card["state"]["reason"],
+                                 "implementation_offer_requires_coordination")
+
+    def test_linked_open_pull_request_is_not_free(self):
+        repo = self.REPOS[0]
+        row = free_issue(repo, 7, GOOD_TITLE, GOOD_BODY)
+        timeline = [{"event": "cross-referenced", "source": {"issue": {"pull_request": {
+            "url": f"https://api.github.com/repos/{repo}/pulls/30"}}}}]
+        pull = {"html_url": f"https://github.com/{repo}/pull/30", "state": "open",
+                "merged_at": None, "user": {"login": "someone"},
+                "created_at": "2026-12-22T00:00:00Z"}
+        result = self.build_with([row, free_issue(self.REPOS[4], 1, GOOD2_TITLE, GOOD2_BODY)],
+                                 timelines={(repo, 7): timeline}, pulls={(repo, 30): pull})
+        card = self.card(result, repo, 7)
+        self.assertEqual(card["state"]["status"], "in_progress")
+        self.assertIn("open_cross_referenced_pr", card["state"]["reason"])
+        self.assertNotIn(card["issue_url"], [c["issue_url"] for c in result["free_and_solvable"]])
+
+    def test_free_and_solvable_caps_and_fields(self):
+        rows = [free_issue(repo, n, GOOD_TITLE, GOOD_BODY)
+                for repo in self.REPOS for n in (1, 2, 3)]
+        result = self.build_with(rows)
+        entries = result["free_and_solvable"]
+        self.assertEqual(len(entries), 10)
+        self.assertTrue(all(v <= 2 for v in Counter(
+            c["repository"] for c in entries).values()))
+        for card in entries:
+            self.assertTrue(card["issue_url"].startswith("https://github.com/"))
+            self.assertIsInstance(card["age_days"], int)
+            self.assertTrue(card["last_activity_at"])
+            self.assertIn("no assignee", card["why_free"])
+            self.assertIn("CPU", card["why_solvable"])
+        section = d.markdown(result).split("## Free and solvable")[1].split("##")[0]
+        self.assertIn(entries[0]["issue_url"], section)
+        self.assertIn(" days, last activity ", section)
+        self.assertIn("why free and solvable:", section)
+
+    def test_request_budget_is_bounded(self):
+        from opportunity_state import MAX_LINKED_PRS, MAX_TIMELINE_PAGES
+        rows = [free_issue(repo, n, GOOD_TITLE, GOOD_BODY, comments=1)
+                for repo in self.REPOS for n in (1, 2, 3)]
+        comments = {(repo, n): [{"user": {"login": "c"}, "body": "Thanks",
+                                 "html_url": f"https://github.com/{repo}/issues/{n}#c1"}]
+                    for repo in self.REPOS for n in (1, 2, 3)}
+        result = self.build_with(rows, comments=comments)
+        self.assertEqual(result["errors"], [])
+        per_repo_max = (1 + len(d.LABELLED_ISSUE_LABELS)
+                        + 10 * (2 + MAX_TIMELINE_PAGES + MAX_LINKED_PRS))
+        self.assertLessEqual(len(self.calls), len(self.REPOS) * per_repo_max)
+        self.assertEqual(len([u for u in self.calls if "labels=" in u]),
+                         len(self.REPOS) * len(d.LABELLED_ISSUE_LABELS))
+        self.assertTrue(all(u.startswith("https://api.github.com/") for u in self.calls))
 
 
 if __name__ == "__main__":

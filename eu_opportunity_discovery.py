@@ -38,6 +38,9 @@ QUESTION_LABELS = {"question", "support", "discussion", "help"}
 FRESHNESS_DAYS = 365
 MIN_SOLVABLE_TEXT_CHARS = 120
 MAX_SOLVABLE_TASKS = 5
+MAX_FREE_AND_SOLVABLE = 10
+MAX_FREE_PER_PROJECT = 2
+LABELLED_ISSUE_LABELS = ("good first issue", "help wanted")
 HARDWARE_NOUN = (r"(?:gpus?|tpus?|cuda|quantum (?:computers?|hardware|processors?|machines?)|"
                  r"gpu clusters?|compute clusters?|supercomputers?|hpc clusters?)")
 SPECIAL_ACCESS_RE = re.compile(
@@ -48,13 +51,16 @@ SPECIAL_ACCESS_RE = re.compile(
     r"checkpoints?|repositories|repos?)\b"
     r"|\b(?:requires?|needs?|requests?|apply for) (?:special |exclusive |early |prior )?access\b"
     r"|\baccess to (?:the )?(?:private|gated|internal|confidential)\b", re.I)
+HARDWARE_TITLE_RE = re.compile(r"\b" + HARDWARE_NOUN + r"\b", re.I)
 DESIGN_DISCUSSION_RE = re.compile(
     r"\b(?:rfc|requests? for comments?|design discussions?|open design|design proposals?|"
     r"should we|what do (?:you|we) think|open questions?|let['’]?s discuss)\b", re.I)
-ACTIONABLE_EVIDENCE_RE = re.compile(
-    r"\b(?:reproduc\w*|steps? to reproduce|expected behaviou?r|actual behaviou?r|"
-    r"acceptance criteria|test cases?|failing tests?|tracebacks?|stack traces?|"
-    r"error messages?|exceptions?|crash(?:es|ed|ing)?)\b", re.I)
+PROBLEM_EVIDENCE_RE = re.compile(
+    r"\b(?:reproduc\w*|steps? to reproduce|actual behaviou?r|failing tests?|"
+    r"tracebacks?|stack traces?|error messages?|exceptions?|crash(?:es|ed|ing)?)\b", re.I)
+EXPECTED_RESULT_RE = re.compile(
+    r"\b(?:expected behaviou?r|expected results?|acceptance criteria|test cases?)\b", re.I)
+QUESTION_HEADING_RE = re.compile(r"#{1,6}\s*questions?\b", re.I)
 
 
 def get_json(url):
@@ -77,9 +83,10 @@ def validate(config, *, allow_single_owner=False):
         if not isinstance(x.get("area"), str) or not x["area"].strip() or not x.get("region"):
             raise ValueError("Missing source rationale")
     for key, low, high in (("max_issues_per_repo", 1, 30),
-                           ("candidate_checks_per_repo", 1, 5),
+                           ("candidate_checks_per_repo", 1, 10),
+                           ("max_labelled_issues_per_repo", 0, 10),
                            ("max_new_suggestions", 1, 10)):
-        n = config.get(key)
+        n = config.get(key, 0)
         if type(n) is not int or not low <= n <= high:
             raise ValueError(f"Invalid bound: {key}")
     actor = config.get("actor")
@@ -87,11 +94,8 @@ def validate(config, *, allow_single_owner=False):
         raise ValueError("Invalid contributor login")
 
 
-def list_recent(fetch, repo, limit):
-    """Latest updated open issues, explicitly not exhaustive coverage."""
-    query = urllib.parse.urlencode({"state": "open", "sort": "updated",
-                                    "direction": "desc", "per_page": 100, "page": 1})
-    rows = fetch(f"{API}/repos/{repo}/issues?{query}")
+def _checked_listing(rows, repo, limit):
+    """Validate one GitHub issue listing; pull requests are skipped."""
     if not isinstance(rows, list):
         raise ValueError(f"Invalid GitHub issue listing for {repo}")
     issues = []
@@ -109,6 +113,30 @@ def list_recent(fetch, repo, limit):
         if len(issues) == limit:
             break
     return issues
+
+
+def list_recent(fetch, repo, limit):
+    """Latest updated open issues, explicitly not exhaustive coverage."""
+    query = urllib.parse.urlencode({"state": "open", "sort": "updated",
+                                    "direction": "desc", "per_page": 100, "page": 1})
+    return _checked_listing(fetch(f"{API}/repos/{repo}/issues?{query}"), repo, limit)
+
+
+def list_labelled(fetch, repo, limit):
+    """Open issues labelled for volunteers, including older ones; bounded per label."""
+    issues, seen = [], set()
+    for label in LABELLED_ISSUE_LABELS:
+        if len(issues) >= limit:
+            break
+        query = urllib.parse.urlencode({"state": "open", "labels": label, "sort": "updated",
+                                        "direction": "desc", "per_page": 100, "page": 1})
+        rows = _checked_listing(fetch(f"{API}/repos/{repo}/issues?{query}"), repo,
+                                limit - len(issues))
+        for item in rows:
+            if item["number"] not in seen:
+                seen.add(item["number"])
+                issues.append(item)
+    return issues[:limit]
 
 
 def preliminary_score(item, *, now=None):
@@ -160,8 +188,9 @@ def assess_solvability(title, body, labels=()):
     """Rule-based triage: solvable on an ordinary CPU machine without special access?
 
     Conservative: any exclusion reason makes the candidate 'excluded'; without
-    actionable evidence it stays 'unclear', never counted as solvable. Reasons
-    are machine-readable codes with literal evidence.
+    both a described problem and a visible expected result it stays 'unclear',
+    never counted as solvable. Reasons are machine-readable codes with literal
+    evidence.
     """
     title = title if isinstance(title, str) else ""
     text = title + "\n" + (body if isinstance(body, str) else "")
@@ -170,14 +199,17 @@ def assess_solvability(title, body, labels=()):
     reasons, evidence = [], []
     if len(stripped) < MIN_SOLVABLE_TEXT_CHARS:
         reasons.append("too_little_text")
-    discussion = DESIGN_DISCUSSION_RE.search(text)
-    if label_names & QUESTION_LABELS or discussion or title.strip().endswith("?"):
+    discussion = (DESIGN_DISCUSSION_RE.search(text)
+                  or QUESTION_HEADING_RE.search(text))
+    if (label_names & QUESTION_LABELS or discussion
+            or title.strip().endswith("?")):
         reasons.append("question_or_design_discussion")
         if discussion:
             evidence.append(discussion.group(0))
         elif title.strip().endswith("?"):
             evidence.append(title.strip())
     hardware = [m.group(0) for m in SPECIAL_ACCESS_RE.finditer(text)]
+    hardware += [m.group(0) for m in HARDWARE_TITLE_RE.finditer(title)]
     if hardware:
         reasons.append("special_hardware_or_access")
         evidence.extend(hardware)
@@ -186,12 +218,15 @@ def assess_solvability(title, body, labels=()):
                   "text_chars": len(stripped)}
     if reasons:
         return assessment
-    hits = [m.group(0) for m in ACTIONABLE_EVIDENCE_RE.finditer(text)]
-    if not hits:
-        assessment["reasons"] = ["no_actionable_evidence"]
+    problem = [m.group(0) for m in PROBLEM_EVIDENCE_RE.finditer(text)]
+    expected = [m.group(0) for m in EXPECTED_RESULT_RE.finditer(text)]
+    if not problem or not expected:
+        assessment["reasons"] = ["no_actionable_evidence" if not problem
+                                 else "no_visible_expected_result"]
+        assessment["evidence"] = _literals(problem)
         return assessment
     assessment["status"] = "solvable"
-    assessment["evidence"] = _literals(hits)
+    assessment["evidence"] = _literals(problem + expected)
     return assessment
 
 
@@ -242,8 +277,52 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
               "unclear": status_counts.get("unclear", 0),
               "excluded_reasons": dict(sorted(reason_counts.items())),
               "rule": "ordinary CPU machine, no special hardware or access; "
-                      "reproduction, error message or acceptance criteria required"}
+                      "described problem and visible expected result required"}
     return solvable, counts
+
+
+def age_days(created_at, *, now=None):
+    """Whole days since the issue was opened; None when the date is unusable."""
+    try:
+        stamp = dt.datetime.fromisoformat(str(created_at).replace("Z", "+00:00"))
+        current = now or dt.datetime.now(dt.timezone.utc)
+        if stamp.tzinfo is None or current.tzinfo is None or stamp > current:
+            return None
+        return (current - stamp).days
+    except ValueError:
+        return None
+
+
+def pick_free_and_solvable(records, *, now=None, limit=MAX_FREE_AND_SOLVABLE,
+                           per_project=MAX_FREE_PER_PROJECT):
+    """At most `limit` free and solvable issues, at most `per_project` per project.
+
+    "Free" reuses the conservative state check (status "new"), "solvable" the
+    rule-based triage; ranking prefers more literal evidence.
+    """
+    pool = sorted((c for c in records if c["state"]["status"] == "new"
+                   and (c.get("solvability") or {}).get("status") == "solvable"),
+                  key=lambda c: (-len(c["solvability"]["evidence"]), -c["score"],
+                                 c["repository"], c["issue_number"]))
+    chosen, per_repo = [], Counter()
+    for card in pool:
+        age = age_days(card.get("created_at"), now=now)
+        if age is None or per_repo[card["repository"]] >= per_project:
+            continue
+        per_repo[card["repository"]] += 1
+        chosen.append({
+            "repository": card["repository"], "area": card["area"],
+            "issue_number": card["issue_number"], "issue_url": card["issue_url"],
+            "title": card["title"], "age_days": age,
+            "last_activity_at": card["updated_at"],
+            "why_free": ("Open, no assignee, no linked open pull request and no comment "
+                         "offering to work on it (state check: "
+                         f"{card['state']['reason']})."),
+            "why_solvable": solvable_why(card["solvability"]),
+        })
+        if len(chosen) == limit:
+            break
+    return chosen
 
 
 def issue_comments(fetch, repo, item):
@@ -280,6 +359,14 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         except (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError) as exc:
             errors.append({"repository": repo, "stage": "list", "error": type(exc).__name__})
             continue
+        try:
+            for item in list_labelled(fetch, repo,
+                                      config.get("max_labelled_issues_per_repo", 0)):
+                if all(row["number"] != item["number"] for row in issues):
+                    issues.append(item)
+        except (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError) as exc:
+            errors.append({"repository": repo, "stage": "list_labelled",
+                           "error": type(exc).__name__})
         examined += len(issues)
         pool = []
         for item in issues:
@@ -335,6 +422,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             records.append({
                 "repository": repo, "area": source["area"], "issue_number": item["number"],
                 "issue_url": url, "title": item["title"], "updated_at": item["updated_at"],
+                "created_at": item.get("created_at"),
                 "comment_count": item.get("comments"),
                 "body_sha256": hashlib.sha256((item.get("body") or "").encode("utf-8")).hexdigest(),
                 "evidence_terms": sorted({m.group(0).casefold() for m in EVIDENCE_TERMS.finditer(item["title"] + "\n" + (item.get("body") or ""))}),
@@ -347,6 +435,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             })
     records.sort(key=lambda c: (-c["score"], c["repository"], c["issue_number"]))
     solvable, solvability_counts = pick_solvable(records)
+    free_and_solvable = pick_free_and_solvable(records, now=now)
     suggestions = [c for c in records if c["state"]["status"] == "new"][
         :config["max_new_suggestions"]]
     # Transparent baseline: identical items, title-only keyword score, no graph.
@@ -363,6 +452,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             c["state"]["status"] for c in records)),
         "new_top5": suggestions, "same_source_title_baseline_urls": baseline_new,
         "solvable": solvable, "solvability_counts": solvability_counts,
+        "free_and_solvable": free_and_solvable,
         "already_handled": handled, "all_reviewed": records, "errors": errors,
         "limitations": [
             "Curated, latest-updated issue sampling, not an exhaustive EU AI index.",
@@ -371,6 +461,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "A cross-referenced PR or assignment does not prove work is complete.",
             "Support questions and issues unchanged for over a year require maintainer reconfirmation.",
             "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
+            "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
         ],
     }
@@ -401,7 +492,18 @@ def markdown(result):
               "(at most five, at most one per project).",
               f"Excluded as not solvable: {counts['excluded']} ({reasons}). "
               f"Unclear: {counts['unclear']} (never counted as solvable).", "",
-              "## Up to five new tasks for human review", ""]
+              "## Free and solvable", "",
+              "At most ten entries, at most two per project; each was re-checked against "
+              "the live issue, its comments and its linked pull requests.", ""]
+    for card in result["free_and_solvable"]:
+        lines.append(f"- [{card['repository']}#{card['issue_number']}: {card['title']}]"
+                     f"({card['issue_url']}) — age {card['age_days']} days, last activity "
+                     f"{card['last_activity_at']}; why free and solvable: {card['why_free']} "
+                     f"{card['why_solvable']}")
+    if not result["free_and_solvable"]:
+        lines.append("No checked issue was both free and solvable under these rules; "
+                     "this does not mean none exist.")
+    lines += ["", "## Up to five new tasks for human review", ""]
     if not result["new_top5"]:
         lines.append("No verified new tasks in the bounded sample; this does not mean none exist.")
     for c in result["new_top5"]:
@@ -479,6 +581,7 @@ def main(argv=None):
             (out / "QUALITY_REVIEW.md").write_text(quality_markdown(reviewed), encoding="utf-8")
         print(f"EU AI: {result['sampled_issues']} sampled, {result['candidate_count']} "
               f"triaged, {len(result['new_top5'])} new, {len(result['solvable'])} solvable, "
+              f"{len(result['free_and_solvable'])} free and solvable, "
               f"{len(result['errors'])} errors")
         return 0 if not result["errors"] and source_usable else 2
     except (ValueError, OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
