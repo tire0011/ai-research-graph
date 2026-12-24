@@ -696,6 +696,123 @@ class FreeAndSolvableTests(unittest.TestCase):
                          len(self.REPOS) * len(d.LABELLED_ISSUE_LABELS))
         self.assertTrue(all(u.startswith("https://api.github.com/") for u in self.calls))
 
+    def test_bot_stale_comment_excludes_as_stale_needs_reconfirmation(self):
+        # Modelled on shap/shap#3918 read on 2026-12-24: the only recent event
+        # is a github-actions[bot] stale comment; the last human comment is
+        # from 2024-12. The report must not rank it as fresh.
+        repo = self.REPOS[1]  # shap/shap
+        row = free_issue(repo, 3918, GOOD_TITLE, GOOD_BODY,
+                         created="2024-12-20T00:00:00Z",
+                         updated="2026-12-24T09:05:37Z", comments=2)
+        comments = [
+            {"user": {"login": "collaborator"}, "author_association": "COLLABORATOR",
+             "body": "Design thoughts: custom modules need a wrapper.",
+             "created_at": "2024-12-23T00:00:00Z",
+             "html_url": f"https://github.com/{repo}/issues/3918#issuecomment-1"},
+            {"user": {"login": "github-actions[bot]", "type": "Bot"},
+             "body": "This issue has been automatically marked as stale because "
+                     "it has not had recent activity.",
+             "created_at": "2026-12-24T09:05:37Z",
+             "html_url": f"https://github.com/{repo}/issues/3918#issuecomment-2"},
+        ]
+        result = self.build_with(
+            [row, free_issue(self.REPOS[4], 1, GOOD_TITLE, GOOD_BODY)],
+            comments={(repo, 3918): comments})
+        card = self.card(result, repo, 3918)
+        self.assertEqual(card["state"]["status"], "new")
+        self.assertEqual(card["solvability"]["status"], "excluded")
+        self.assertIn("stale_needs_reconfirmation", card["solvability"]["reasons"])
+        self.assertEqual(card["last_human_activity_at"], "2024-12-23T00:00:00Z")
+        self.assertNotIn(card["issue_url"],
+                         [c["issue_url"] for c in result["free_and_solvable"]])
+        counts = result["solvability_counts"]
+        self.assertIn("stale_needs_reconfirmation", counts["excluded_reasons"])
+        section = d.markdown(result).split("## Solvable tasks")[1].split("##")[0]
+        self.assertIn("stale_needs_reconfirmation", section)
+
+    def test_human_reply_after_bot_stale_comment_stays_eligible(self):
+        repo = self.REPOS[1]  # shap/shap
+        row = free_issue(repo, 3918, GOOD_TITLE, GOOD_BODY,
+                         created="2024-12-20T00:00:00Z",
+                         updated="2026-12-25T00:00:00Z", comments=3)
+        comments = [
+            {"user": {"login": "collaborator"}, "author_association": "COLLABORATOR",
+             "body": "Design thoughts: custom modules need a wrapper.",
+             "created_at": "2024-12-23T00:00:00Z",
+             "html_url": f"https://github.com/{repo}/issues/3918#issuecomment-1"},
+            {"user": {"login": "github-actions[bot]", "type": "Bot"},
+             "body": "This issue has been automatically marked as stale.",
+             "created_at": "2026-12-24T09:05:37Z",
+             "html_url": f"https://github.com/{repo}/issues/3918#issuecomment-2"},
+            {"user": {"login": "maintainer"}, "author_association": "OWNER",
+             "body": "Still wanted; thanks for the ping.",
+             "created_at": "2026-12-25T00:00:00Z",
+             "html_url": f"https://github.com/{repo}/issues/3918#issuecomment-3"},
+        ]
+        result = self.build_with(
+            [row, free_issue(self.REPOS[4], 1, GOOD2_TITLE, GOOD2_BODY)],
+            comments={(repo, 3918): comments})
+        card = self.card(result, repo, 3918)
+        self.assertEqual(card["state"]["status"], "new")
+        self.assertEqual(card["solvability"]["status"], "solvable")
+        self.assertNotIn("stale_needs_reconfirmation",
+                         card["solvability"]["reasons"])
+        self.assertEqual(card["last_human_activity_at"], "2026-12-25T00:00:00Z")
+        self.assertIn(card["issue_url"],
+                      [c["issue_url"] for c in result["free_and_solvable"]])
+
+    def test_no_bot_comments_behaves_as_before(self):
+        repo = self.REPOS[0]
+        row = free_issue(repo, 7, GOOD_TITLE, GOOD_BODY, comments=1)
+        comment = {"user": {"login": "contributor"}, "body": "Thanks for the report.",
+                   "created_at": "2026-12-22T00:00:00Z",
+                   "html_url": f"https://github.com/{repo}/issues/7#issuecomment-1"}
+        result = self.build_with(
+            [row, free_issue(self.REPOS[4], 1, GOOD2_TITLE, GOOD2_BODY)],
+            comments={(repo, 7): [comment]})
+        card = self.card(result, repo, 7)
+        self.assertEqual(card["state"]["status"], "new")
+        self.assertEqual(card["solvability"]["status"], "solvable")
+        self.assertNotIn("stale_needs_reconfirmation",
+                         card["solvability"]["reasons"])
+        entry = next(c for c in result["free_and_solvable"]
+                     if c["issue_number"] == 7)
+        # Human comment is the last activity; updated_at matches it here.
+        self.assertEqual(entry["last_activity_at"], "2026-12-22T00:00:00Z")
+
+    def test_last_human_activity_pure_function(self):
+        issue = {"created_at": "2024-12-20T00:00:00Z",
+                 "updated_at": "2026-12-24T09:05:37Z", "labels": []}
+        # Bot comment is latest: human timestamp wins, stale marked.
+        ts, stale = d.last_human_activity(issue, [
+            {"user": {"login": "human"}, "created_at": "2024-12-23T00:00:00Z",
+             "body": "thoughts"},
+            {"user": {"login": "github-actions[bot]"},
+             "created_at": "2026-12-24T09:05:37Z", "body": "marked as stale"},
+        ])
+        self.assertEqual(ts, "2024-12-23T00:00:00Z")
+        self.assertTrue(stale)
+        # Human reply after the bot comment: not stale.
+        ts, stale = d.last_human_activity(issue, [
+            {"user": {"login": "github-actions[bot]"},
+             "created_at": "2026-12-24T09:05:37Z", "body": "marked as stale"},
+            {"user": {"login": "human"}, "created_at": "2026-12-25T00:00:00Z",
+             "body": "still wanted"},
+        ])
+        self.assertEqual(ts, "2026-12-25T00:00:00Z")
+        self.assertFalse(stale)
+        # No comments at all: updated_at counts, not stale.
+        ts, stale = d.last_human_activity(issue, [])
+        self.assertEqual(ts, "2026-12-24T09:05:37Z")
+        self.assertFalse(stale)
+        # Bot detected by type, not only by [bot] login suffix.
+        ts, stale = d.last_human_activity(issue, [
+            {"user": {"login": "actions", "type": "Bot"},
+             "created_at": "2026-12-24T09:05:37Z", "body": "stale"},
+        ])
+        self.assertEqual(ts, "2024-12-20T00:00:00Z")
+        self.assertTrue(stale)
+
 
 def file_row(repo, path, text):
     """Fixture row usable both as a contents listing entry and as a file body."""
