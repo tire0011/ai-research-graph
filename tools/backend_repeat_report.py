@@ -66,10 +66,15 @@ def parse_run(path):
             continue  # 0.4.12 also lists group aggregates under "results"
         values = {}
         for key, value in metrics.items():
-            metric, number = str(key).split(",")[0], _num(value)
+            metric, _, filt = str(key).partition(",")
+            number = _num(value)
             if number is not None and metric not in SKIP_METRIC_KEYS \
                     and not metric.endswith("_stderr"):
-                values[metric] = number
+                # lm-eval writes one key per filter ("<metric>,<filter>"); keep
+                # them apart so e.g. gsm8k strict-match and flexible-extract
+                # do not overwrite each other
+                name = metric if filt in ("", "none") else f"{metric} ({filt})"
+                values[name] = number
         gen = _dict(_dict(configs.get(task)).get("generation_kwargs"))
         count = _dict(nsamples.get(task))
         tasks[task] = {"metrics": values, "max_gen_toks": _norm(gen.get("max_gen_toks")),
@@ -105,13 +110,18 @@ def compare_cell(model, task, settings, metric, records):
                              "time_not_attributable": multi, "metric": _stats(values),
                              "metric_missing": len(items) - len(values)}
     hf, vllm = backends.get("hf"), backends.get("vllm")
-    speedup = acc_diff_pp = None
+    speedup = acc_diff = acc_unit = None
     verdict, reason = "not comparable", "no hf/vllm pair of runs in this cell"
     if hf and vllm:
         if hf["time"]["mean"] is not None and vllm["time"]["mean"]:
             speedup = hf["time"]["mean"] / vllm["time"]["mean"]
         if hf["metric"]["mean"] is not None and vllm["metric"]["mean"] is not None:
-            acc_diff_pp = 100.0 * (vllm["metric"]["mean"] - hf["metric"]["mean"])
+            diff = vllm["metric"]["mean"] - hf["metric"]["mean"]
+            # percentage points are only meaningful for fraction-scale metrics
+            if 0.0 <= hf["metric"]["mean"] <= 1.0 and 0.0 <= vllm["metric"]["mean"] <= 1.0:
+                acc_diff, acc_unit = 100.0 * diff, "pp"
+            else:
+                acc_diff, acc_unit = diff, "metric units"
         if min(hf["repeats"], vllm["repeats"]) < MIN_REPEATS:
             verdict, reason = "too few repeats", f"fewer than {MIN_REPEATS} repeats per backend"
         elif min(hf["time"]["n"], vllm["time"]["n"]) < MIN_REPEATS:
@@ -124,7 +134,7 @@ def compare_cell(model, task, settings, metric, records):
             verdict, reason = "HF faster", "time ranges do not overlap"
     return {"model": model, "task": task, "metric": metric, "settings": settings,
             "backends": backends, "speedup_hf_over_vllm": speedup,
-            "accuracy_diff_pp_vllm_minus_hf": acc_diff_pp,
+            "accuracy_diff_vllm_minus_hf": acc_diff, "accuracy_diff_unit": acc_unit,
             "verdict": verdict, "verdict_reason": reason}
 
 
@@ -205,9 +215,10 @@ def render_markdown(report):
         notes = []
         if cell["speedup_hf_over_vllm"] is not None:
             notes.append(f"speedup (HF time / vLLM time) = {_fmt(cell['speedup_hf_over_vllm'])}")
-        if cell["accuracy_diff_pp_vllm_minus_hf"] is not None:
+        if cell["accuracy_diff_vllm_minus_hf"] is not None:
+            unit = " pp" if cell["accuracy_diff_unit"] == "pp" else ""
             notes.append(f"accuracy difference (vLLM - HF) = "
-                         f"{_fmt(cell['accuracy_diff_pp_vllm_minus_hf'])} pp")
+                         f"{_fmt(cell['accuracy_diff_vllm_minus_hf'])}{unit}")
         multi = sum(b["time_not_attributable"] for b in cell["backends"].values())
         if multi:
             notes.append(f"{multi} multi-task run(s): total time per run in the JSON output")
