@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import statistics
 import sys
 import time
 import urllib.error
@@ -166,7 +167,8 @@ def verify_source(issue: dict, proof: dict, fetch=get_json):
         raise ValueError(f"Changed or invalid supporting text at {proof['source_url']}")
 
 
-def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None, now=None, activity_days=30):
+def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None, now=None,
+          activity_days=30, ledger=None):
     """Fail closed on stale or incomplete sources before writing reports."""
     if activity_days < 1:
         raise ValueError("Activity window must be positive")
@@ -264,7 +266,7 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
     cards.sort(key=lambda c: (c["issue_number"], c["kind"]))
     new_top5 = review_queue(cards)
     states_by_issue = {c["issue_number"]: c["opportunity_state"]["status"] for c in cards}
-    return {
+    result = {
         "schema": 1, "status": "review_only", "seed": seed, "repo": REPO,
         "generated_at_utc": (now or dt.datetime.now(dt.timezone.utc)).isoformat(),
         "population_open": len(population), "excluded_preselected": sorted(excluded),
@@ -280,6 +282,12 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
                        "New means unclaimed in observed public evidence, not maintainer-approved. "
                        "Human review required before communication; no posts sent.",
     }
+    if ledger is not None:
+        updated = update_ledger(ledger, seed, selected, {c["issue_number"] for c in cards})
+        eligible_open = [i["number"] for i in population if i["number"] not in excluded]
+        result["coverage"] = coverage_summary(updated, eligible_open, seed)
+        result["coverage_ledger"] = updated
+    return result
 
 
 def review_queue(cards):
@@ -341,6 +349,133 @@ def reported_numbers(metrics: list[Metric]) -> str:
                       for m in metrics if m.unit == unit)
 
 
+WEEK = re.compile(r"^(\d{4})-W(\d{2})$")
+LEDGER_SCHEMA = 1
+LEDGER_NAME = "discovery_coverage.json"
+LEDGER_FIELDS = {"first_week", "last_week", "samples", "produced_card", "first_card_week"}
+
+
+def week_ordinal(week: str) -> int:
+    """Ordinal of the Monday of an ISO week, so gaps compare across year boundaries."""
+    match = WEEK.fullmatch(week)
+    if not match:
+        raise ValueError(f"Invalid ISO week {week!r}")
+    try:
+        monday = dt.date.fromisocalendar(int(match[1]), int(match[2]), 1)
+    except ValueError:
+        raise ValueError(f"Invalid ISO week {week!r}") from None
+    return monday.toordinal()
+
+
+def empty_ledger() -> dict:
+    return {"schema": LEDGER_SCHEMA, "repo": REPO, "weeks": [], "issues": {}}
+
+
+def load_ledger(path) -> dict:
+    """Read the sample-coverage ledger; a missing file means no week was recorded yet."""
+    path = Path(path)
+    if not path.exists():
+        return empty_ledger()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid coverage ledger JSON: {exc}") from exc
+    if (not isinstance(data, dict) or data.get("schema") != LEDGER_SCHEMA
+            or data.get("repo") != REPO
+            or not isinstance(data.get("weeks"), list)
+            or not all(isinstance(w, str) for w in data["weeks"])
+            or not isinstance(data.get("issues"), dict)):
+        raise ValueError("Unsupported coverage ledger schema")
+    for week in data["weeks"]:
+        week_ordinal(week)
+    for key, entry in data["issues"].items():
+        if not isinstance(key, str) or not key.isdigit() or not isinstance(entry, dict) \
+                or set(entry) != LEDGER_FIELDS:
+            raise ValueError(f"Invalid coverage ledger entry for issue {key!r}")
+        week_ordinal(entry["first_week"])
+        week_ordinal(entry["last_week"])
+        first_card = entry["first_card_week"]
+        if first_card is not None:
+            week_ordinal(first_card)
+        if (not isinstance(entry["samples"], int) or isinstance(entry["samples"], bool)
+                or entry["samples"] < 1 or not isinstance(entry["produced_card"], bool)
+                or entry["produced_card"] != (first_card is not None)):
+            raise ValueError(f"Invalid coverage ledger entry for issue {key!r}")
+    return data
+
+
+def save_ledger(path, ledger: dict) -> None:
+    ordered = {
+        "schema": ledger["schema"], "repo": ledger["repo"], "weeks": ledger["weeks"],
+        "issues": {key: ledger["issues"][key] for key in sorted(ledger["issues"], key=int)},
+    }
+    Path(path).write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n",
+                          encoding="utf-8")
+
+
+def update_ledger(ledger: dict, week: str, sampled, card_issues) -> dict:
+    """Record one weekly sample; re-running an already recorded week changes nothing."""
+    week_ordinal(week)
+    if week in ledger["weeks"]:
+        return ledger
+    cards = set(card_issues)
+    issues = {key: dict(entry) for key, entry in ledger["issues"].items()}
+    for number in sampled:
+        key = str(number)
+        produced = number in cards
+        entry = issues.get(key)
+        if entry is None:
+            issues[key] = {
+                "first_week": week, "last_week": week, "samples": 1,
+                "produced_card": produced, "first_card_week": week if produced else None,
+            }
+        else:
+            entry["last_week"] = week
+            entry["samples"] += 1
+            if produced and not entry["produced_card"]:
+                entry["produced_card"] = True
+                entry["first_card_week"] = week
+    return {"schema": ledger["schema"], "repo": ledger["repo"],
+            "weeks": [*ledger["weeks"], week], "issues": issues}
+
+
+def coverage_summary(ledger: dict, open_numbers, week: str) -> dict:
+    """Coverage of the currently open issues eligible for sampling; closed issues drop out.
+
+    open_numbers must already exclude the original preselected cases, which the
+    rotation never samples. The median gap covers checked issues only.
+    """
+    now = week_ordinal(week)
+    issues = ledger["issues"]
+    open_numbers = sorted(set(open_numbers))
+    checked = [n for n in open_numbers if str(n) in issues]
+    gaps = sorted((now - week_ordinal(issues[str(n)]["last_week"])) // 7 for n in checked)
+    median = statistics.median(gaps) if gaps else None
+    if median is not None and float(median).is_integer():
+        median = int(median)
+    total = len(open_numbers)
+    return {
+        "week": week,
+        "open_eligible": total,
+        "ever_checked": len(checked),
+        "never_checked": total - len(checked),
+        "percent": round(100 * len(checked) / total, 1) if total else None,
+        "median_weeks_since_last_check": median,
+    }
+
+
+def coverage_line(coverage: dict) -> str:
+    """One report line under 'Sample'; definitions live in docs/DISCOVERY_COVERAGE.md."""
+    percent = coverage["percent"]
+    median = coverage["median_weeks_since_last_check"]
+    pct = "n/a" if percent is None else f"{percent:.1f}"
+    gap = "n/a" if median is None else str(median)
+    return (f"Ever checked: **{coverage['ever_checked']}** of **{coverage['open_eligible']}** "
+            f"currently open issues eligible for sampling (**{pct}** %); "
+            f"never checked: **{coverage['never_checked']}**; "
+            f"median weeks since last check: **{gap}**.")
+
+
 def markdown(data):
     # A discovery snapshot covers one repository. Keep stable IDs per signal.
     groups = {}
@@ -356,7 +491,12 @@ def markdown(data):
         f"Sample: **{data['sampled']}** ID-selected open issues out of "
         f"**{data['population_open']}** open issues, excluding "
         f"**{len(data['excluded_preselected'])}** original cases. Seed: {data['seed']}. "
-        f"Source re-reads: **{data['verified_issue_reads']}**.", "",
+        f"Source re-reads: **{data['verified_issue_reads']}**.",
+    ]
+    if data.get("coverage"):
+        lines.append(coverage_line(data["coverage"]))
+    lines += [
+        "",
         f"Found **{len(groups)}** source-linked review cards with "
         f"**{len(data['candidates'])}** signals. "
         "No automatic impact ranking.", "",
@@ -444,17 +584,24 @@ def main(argv=None):
     parser.add_argument("--seed", default=None)
     parser.add_argument("--activity-days", type=int, default=30)
     parser.add_argument("--actor", default=None, help="GitHub login for personal follow-up detection")
+    parser.add_argument("--coverage-ledger", default=None,
+                        help=f"Sample-coverage ledger path (default: <output>/{LEDGER_NAME})")
     args = parser.parse_args(argv)
     try:
         case_data = json.loads(Path(args.impact_cases).read_text(encoding="utf-8"))
         excluded = {int(c["number"]) for c in case_data["cases"] if c["repo"] == REPO}
         if len(excluded) != 10:
             raise ValueError("Expected original ten-case exclusion list")
+        out = Path(args.output)
+        ledger_path = Path(args.coverage_ledger) if args.coverage_ledger else out / LEDGER_NAME
         result = build(excluded=excluded, seed=args.seed,
                        feedback=read_feedback(Path(args.feedback)), actor=args.actor,
-                       activity_days=args.activity_days)
-        out = Path(args.output)
+                       activity_days=args.activity_days,
+                       ledger=load_ledger(ledger_path))
         out.mkdir(parents=True, exist_ok=True)
+        ledger = result.pop("coverage_ledger", None)
+        if ledger is not None:
+            save_ledger(ledger_path, ledger)
         (out / "discovery.json").write_text(
             json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )

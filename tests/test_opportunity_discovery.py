@@ -1,5 +1,6 @@
 """Offline tests of rotating issue selection, source parity and manual status tracking."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -294,6 +295,124 @@ class DiscoveryTests(unittest.TestCase):
     def test_population_pagination_cap_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "page cap"):
             od.list_population(lambda _: [{"number": i} for i in range(100)])
+
+
+class CoverageLedgerTests(unittest.TestCase):
+    """Offline tests of the sample-coverage ledger over three fake weeks."""
+
+    def three_week_ledger(self):
+        ledger = od.empty_ledger()
+        ledger = od.update_ledger(ledger, "2026-W51", [1, 2, 3], {2})
+        ledger = od.update_ledger(ledger, "2026-W52", [2, 3, 4], set())
+        ledger = od.update_ledger(ledger, "2026-W53", [3, 4, 5], {5})
+        return ledger
+
+    def test_ledger_records_first_last_count_and_card_per_issue(self):
+        ledger = self.three_week_ledger()
+        self.assertEqual(ledger["weeks"], ["2026-W51", "2026-W52", "2026-W53"])
+        self.assertEqual(ledger["issues"]["1"], {
+            "first_week": "2026-W51", "last_week": "2026-W51", "samples": 1,
+            "produced_card": False, "first_card_week": None})
+        self.assertEqual(ledger["issues"]["2"], {
+            "first_week": "2026-W51", "last_week": "2026-W52", "samples": 2,
+            "produced_card": True, "first_card_week": "2026-W51"})
+        self.assertEqual(ledger["issues"]["3"], {
+            "first_week": "2026-W51", "last_week": "2026-W53", "samples": 3,
+            "produced_card": False, "first_card_week": None})
+        self.assertEqual(ledger["issues"]["5"], {
+            "first_week": "2026-W53", "last_week": "2026-W53", "samples": 1,
+            "produced_card": True, "first_card_week": "2026-W53"})
+
+    def test_same_week_rerun_is_idempotent(self):
+        ledger = self.three_week_ledger()
+        # Same week again, even with a different sample or cards: first run wins.
+        self.assertEqual(od.update_ledger(ledger, "2026-W52", [2, 3, 4], {4}), ledger)
+        self.assertEqual(od.update_ledger(ledger, "2026-W53", [9], {9}), ledger)
+        self.assertEqual(ledger["weeks"], ["2026-W51", "2026-W52", "2026-W53"])
+
+    def test_update_does_not_mutate_the_input_ledger(self):
+        ledger = od.empty_ledger()
+        updated = od.update_ledger(ledger, "2026-W51", [1], set())
+        self.assertEqual(ledger, od.empty_ledger())
+        self.assertEqual(updated["issues"]["1"]["samples"], 1)
+
+    def test_coverage_counts_only_currently_open_issues(self):
+        ledger = self.three_week_ledger()
+        # Issue 1 has closed since; issue 6 is open but was never sampled.
+        coverage = od.coverage_summary(ledger, [2, 3, 4, 5, 6], "2026-W53")
+        self.assertEqual(coverage["open_eligible"], 5)
+        self.assertEqual(coverage["ever_checked"], 4)
+        self.assertEqual(coverage["never_checked"], 1)
+        self.assertEqual(coverage["percent"], 80.0)
+        # Last checks: 2 -> W52 (1 week ago), 3/4/5 -> W53 (0); median of [0, 0, 0, 1].
+        self.assertEqual(coverage["median_weeks_since_last_check"], 0)
+
+    def test_coverage_median_weeks_since_last_check(self):
+        ledger = self.three_week_ledger()
+        # Gaps at W53: 1 -> 2, 2 -> 1, 3/4/5 -> 0; sorted [0, 0, 0, 1, 2].
+        self.assertEqual(od.coverage_summary(ledger, [1, 2, 3, 4, 5], "2026-W53")
+                         ["median_weeks_since_last_check"], 0)
+        # Gaps at 2027-W02: 1 -> 4, 2 -> 3, 3/4/5 -> 2; sorted [2, 2, 2, 3, 4].
+        self.assertEqual(od.coverage_summary(ledger, [1, 2, 3, 4, 5], "2027-W02")
+                         ["median_weeks_since_last_check"], 2)
+
+    def test_week_gaps_cross_year_boundaries(self):
+        # 2026 has 53 ISO weeks, so W53 -> 2027-W01 is one week, W52 -> 2027-W01 two.
+        ledger = od.update_ledger(od.empty_ledger(), "2026-W53", [1], set())
+        self.assertEqual(od.coverage_summary(ledger, [1], "2027-W01")
+                         ["median_weeks_since_last_check"], 1)
+        ledger = od.update_ledger(od.empty_ledger(), "2026-W52", [1], set())
+        self.assertEqual(od.coverage_summary(ledger, [1], "2027-W01")
+                         ["median_weeks_since_last_check"], 2)
+
+    def test_invalid_weeks_fail_closed(self):
+        for week in ("W51", "2026-W5", "2026-W54", "2026-52", ""):
+            with self.assertRaises(ValueError):
+                od.week_ordinal(week)
+        with self.assertRaises(ValueError):
+            od.update_ledger(od.empty_ledger(), "2026-W54", [1], set())
+
+    def test_coverage_line_renders_expected_numbers(self):
+        ledger = self.three_week_ledger()
+        coverage = od.coverage_summary(ledger, [2, 3, 4, 5, 6], "2026-W53")
+        self.assertEqual(
+            od.coverage_line(coverage),
+            "Ever checked: **4** of **5** currently open issues eligible for sampling "
+            "(**80.0** %); never checked: **1**; median weeks since last check: **0**.")
+
+    def test_build_with_ledger_adds_coverage_line(self):
+        result = od.build(FakeGitHub(), excluded=set(range(1, 19)), seed="2026-W51",
+                          ledger=od.empty_ledger())
+        coverage = result["coverage"]
+        self.assertEqual(coverage["open_eligible"], 62)
+        self.assertEqual(coverage["ever_checked"], 50)
+        self.assertEqual(coverage["never_checked"], 12)
+        self.assertEqual(coverage["percent"], 80.6)
+        self.assertEqual(result["coverage_ledger"]["weeks"], ["2026-W51"])
+        self.assertIn(
+            "Ever checked: **50** of **62** currently open issues eligible for sampling "
+            "(**80.6** %); never checked: **12**; median weeks since last check: **0**.",
+            od.markdown(result))
+
+    def test_markdown_without_ledger_has_no_coverage_line(self):
+        result = od.build(FakeGitHub(), excluded=set(range(1, 19)), seed="2026-W51")
+        self.assertNotIn("coverage", result)
+        self.assertNotIn("Ever checked", od.markdown(result))
+
+    def test_ledger_roundtrip_and_bad_file_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.json"
+            self.assertEqual(od.load_ledger(path), od.empty_ledger())
+            ledger = self.three_week_ledger()
+            od.save_ledger(path, ledger)
+            self.assertEqual(od.load_ledger(path), ledger)
+            path.write_text("not json\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                od.load_ledger(path)
+            path.write_text(json.dumps({"schema": 1, "repo": od.REPO, "weeks": [],
+                                        "issues": {"1": {"samples": 1}}}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                od.load_ledger(path)
 
 
 class FeedbackTests(unittest.TestCase):
