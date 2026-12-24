@@ -4,9 +4,13 @@
 lm-eval result files into one comparison table per model, task, metric and
 settings: repeats per backend, mean, sample standard deviation, min and max of
 the total evaluation time and of the metric, the speedup (HF time / vLLM time),
-the accuracy difference in percentage points (vLLM minus HF) and a cautious
-verdict. Written as a possible contribution to `OpenEuroLLM/oellm-eval` for
-Taskboard issue 450; the owner reviews it before anything is offered there.
+the accuracy difference (`accuracy_diff_vllm_minus_hf`, vLLM minus HF) and a
+cautious verdict. The accuracy difference is in percentage points
+(`accuracy_diff_unit` = `pp`) only when both backend means are between 0 and 1;
+for metrics on another scale (e.g. BLEU) it is the plain difference in metric
+units (`accuracy_diff_unit` = `metric units`), shown without "pp". Written as a
+possible contribution to `OpenEuroLLM/oellm-eval` for Taskboard issue 450; the
+owner reviews it before anything is offered there.
 
 ## Usage
 
@@ -23,8 +27,12 @@ evaluation_tracker.py`, `evaluator.py`, `evaluator_utils.py`, `result_schema.py`
 `api/task.py`; oellm-eval pins `lm_eval[hf,vllm]>=0.4.12`): backend = top-level
 `model_source` (the `--model` value, `hf`/`vllm`), model = `model_name`, time =
 `total_evaluation_time_seconds` (a string), metrics =
-`results[task]["<metric>,<filter>"]` (numeric; `_stderr`/`name`/`alias`/
-`sample_len`/group aggregates skipped), sample counts = `n-samples[task]`,
+`results[task]["<metric>,<filter>"]` (numeric; one key per filter, kept apart
+as `metric (filter)` in the report — e.g. gsm8k `exact_match (strict-match)`
+and `exact_match (flexible-extract)` are separate rows; the filter is left out
+when it is `none`, so other tasks look as before; `_stderr`/`name`/`alias`/
+`sample_len`/group aggregates skipped, also with a filter), sample counts =
+`n-samples[task]`,
 limit/batch size = `config.limit`/`config.batch_size`, generation length =
 `configs[task].generation_kwargs.max_gen_toks`.
 
@@ -44,5 +52,6 @@ limit/batch size = `config.limit`/`config.batch_size`, generation length =
   a recorded time); else "no clear difference" when time ranges overlap, else
   "vLLM faster"/"HF faster". No statistical claim beyond that; speedup and
   accuracy difference are descriptive ratios of means. The pp difference
-  assumes fraction-scale metrics (0..1). Group aggregates are skipped; only
+  assumes fraction-scale metrics (0..1); above that scale the plain difference
+  in metric units is shown instead. Group aggregates are skipped; only
   leaf tasks are compared, and only `hf` vs `vllm`.

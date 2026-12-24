@@ -20,7 +20,8 @@ import backend_repeat_report as brr
 def synthetic_run(backend, time_s, task_metrics, **overrides):
     """One SYNTHETIC lm-eval 0.4.12-style result dict (hand-written, not real).
 
-    task_metrics: {task: {metric: value}}; a None value omits that metric
+    task_metrics: {task: {metric: value}}; a metric key may carry a filter
+    ("exact_match,strict-match"); a None value omits that metric
     (missing, not 0); time_s None omits total_evaluation_time_seconds.
     """
     opt = {"model": "org/model", "limit": 100, "batch_size": 8, "max_gen_toks": 256,
@@ -30,7 +31,9 @@ def synthetic_run(backend, time_s, task_metrics, **overrides):
         entry = {"name": task, "alias": task, "sample_len": opt["n_effective"]}
         for metric, value in metrics.items():
             if value is not None:
-                entry[f"{metric},none"], entry[f"{metric}_stderr,none"] = value, 0.01
+                base, _, filt = metric.partition(",")
+                filt = filt or "none"
+                entry[f"{base},{filt}"], entry[f"{base}_stderr,{filt}"] = value, 0.01
         results[task] = entry
         configs[task] = {"task": task, "output_type": "generate_until",
                          "generation_kwargs": {"max_gen_toks": opt["max_gen_toks"]}}
@@ -79,7 +82,8 @@ class ReportTests(unittest.TestCase):
         self.assertEqual((hf["time"]["min"], hf["time"]["max"]), (100.0, 115.0))
         self.assertAlmostEqual(vllm["time"]["mean"], 83.75)
         self.assertAlmostEqual(c["speedup_hf_over_vllm"], 107.5 / 83.75)
-        self.assertAlmostEqual(c["accuracy_diff_pp_vllm_minus_hf"], -0.5)
+        self.assertAlmostEqual(c["accuracy_diff_vllm_minus_hf"], -0.5)
+        self.assertEqual(c["accuracy_diff_unit"], "pp")
         self.assertEqual(c["verdict"], "vLLM faster")
 
     def test_overlapping_times(self):
@@ -130,6 +134,52 @@ class ReportTests(unittest.TestCase):
         hf = cells["acc_norm"]["backends"]["hf"]
         self.assertEqual((hf["repeats"], hf["metric"]["n"], hf["metric_missing"]), (4, 3, 1))
         self.assertAlmostEqual(hf["metric"]["mean"], (.71 + .73 + .74) / 3)
+
+    def test_gsm8k_keeps_both_filters(self):
+        """SYNTHETIC gsm8k runs: strict-match and flexible-extract stay apart."""
+        def gsm8k_runs(backend, times, strict, flexible):
+            return [synthetic_run(backend, t, {"gsm8k": {
+                "exact_match,strict-match": s, "exact_match,flexible-extract": f}})
+                    for t, s, f in zip(times, strict, flexible)]
+        runs = gsm8k_runs("hf", [100, 110, 105, 115], [.30] * 4, [.55] * 4)
+        runs += gsm8k_runs("vllm", [80, 85, 82, 88], [.32] * 4, [.57] * 4)
+        report = self.build(runs)
+        cells = {c["metric"]: c for c in report["comparisons"]}
+        # both filters kept as separate rows; filtered _stderr keys still skipped
+        self.assertEqual(set(cells),
+                         {"exact_match (strict-match)", "exact_match (flexible-extract)"})
+        strict = cells["exact_match (strict-match)"]["backends"]
+        flexible = cells["exact_match (flexible-extract)"]["backends"]
+        self.assertAlmostEqual(strict["hf"]["metric"]["mean"], 0.30)
+        self.assertAlmostEqual(strict["vllm"]["metric"]["mean"], 0.32)
+        self.assertAlmostEqual(flexible["hf"]["metric"]["mean"], 0.55)
+        self.assertAlmostEqual(flexible["vllm"]["metric"]["mean"], 0.57)
+        md = brr.render_markdown(report)
+        self.assertIn("metric `exact_match (strict-match)`", md)
+        self.assertIn("metric `exact_match (flexible-extract)`", md)
+        note = next(s for s in md.replace("\n", " ").split("; ")
+                    if s.startswith("accuracy difference"))
+        self.assertTrue(note.endswith("pp"))  # fraction-scale metrics keep pp
+
+    def test_none_filter_keeps_plain_metric_name(self):
+        report = self.build([synthetic_run("hf", 100, {"task_a": {"acc": .70}})])
+        self.assertEqual([c["metric"] for c in report["comparisons"]], ["acc"])
+
+    def test_metric_above_one_shows_plain_difference(self):
+        """SYNTHETIC BLEU-scale metric: means above 1 get no 'pp'."""
+        runs = [synthetic_run("hf", t, {"task_a": {"bleu": b}})
+                for t, b in zip([100, 110, 105, 115], [20.0, 22.0, 21.0, 23.0])]
+        runs += [synthetic_run("vllm", t, {"task_a": {"bleu": b}})
+                 for t, b in zip([80, 85, 82, 88], [25.0, 26.0, 24.0, 27.0])]
+        report = self.build(runs)
+        c = self.cell(report)
+        self.assertEqual(c["metric"], "bleu")
+        self.assertEqual(c["accuracy_diff_unit"], "metric units")
+        self.assertAlmostEqual(c["accuracy_diff_vllm_minus_hf"], 25.5 - 21.5)
+        md = brr.render_markdown(report)
+        note = next(s for s in md.replace("\n", " ").split("; ")
+                    if s.startswith("accuracy difference"))
+        self.assertNotIn("pp", note)
 
     def test_multi_task_run_time_stays_per_run(self):
         run = synthetic_run("hf", 500, {"task_a": {"acc": .70}, "task_b": {"acc": .60}})
