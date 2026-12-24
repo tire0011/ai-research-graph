@@ -29,7 +29,8 @@
   "scope": "Curated EU-based open AI research and enabling infrastructure; verified source registry expanded 2026-11-21. This is not a census; historical pilot cohorts must remain separately identified.",
   "selection": "Each source must have a directly inspected public GitHub repository. Expand via reviewed PRs; do not imply these are all EU AI initiatives.",
   "max_issues_per_repo": 15,
-  "candidate_checks_per_repo": 3,
+  "max_labelled_issues_per_repo": 10,
+  "candidate_checks_per_repo": 9,
   "max_new_suggestions": 5,
   "actor": "tire0011",
   "repositories": [

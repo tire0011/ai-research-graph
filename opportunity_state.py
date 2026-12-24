@@ -36,6 +36,19 @@ IMPLEMENTATION_OFFER = re.compile(
     r"\b[^\n.!?]{0,80}\b(?:PR|pull\s+request|patch|this|it|fix)\b", re.I
 )
 
+# Offers the narrow pattern above misses: contractions ("I'd like to work on
+# this"), questions ("can I take this"), progressive forms ("working on a fix")
+# and assignment requests ("please assign this issue to me"). Same verdict.
+CLAIMING_OFFER = re.compile(
+    r"\b(?:I['’]d\s+like\s+to|(?:can|could|may)\s+I)\s+"
+    r"(?:take|work\s+on|handle|fix|implement|pick\s+up|look\s+into)"
+    r"\b[^\n.!?]{0,80}\b(?:PR|pull\s+request|patch|this|it|fix|issue)\b"
+    r"|\bworking\s+on\s+(?:a\s+|the\s+)?"
+    r"(?:fix|patch|PR|pull\s+request|this|it|issue)\b"
+    r"|\b(?:please\s+)?assign\s+(?:this\s+issue|the\s+issue|this|it)\s+to\s+me\b"
+    r"|\bassign\s+me\s+to\s+(?:this|it|the\s+issue)\b", re.I
+)
+
 
 class TimelineTruncated(ValueError):
     """The bounded timeline may omit more recent events."""
@@ -243,7 +256,8 @@ def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
     for comment in comments:
         offer_sources.append((comment.get("body"), comment.get("html_url")))
     for statement, proof in offer_sources:
-        if isinstance(statement, str) and IMPLEMENTATION_OFFER.search(statement):
+        if isinstance(statement, str) and (IMPLEMENTATION_OFFER.search(statement)
+                                           or CLAIMING_OFFER.search(statement)):
             return verdict("needs_review", "implementation_offer_requires_coordination",
                            [proof] if isinstance(proof, str) and proof.startswith("https://github.com/") else [url])
     if assigned:
