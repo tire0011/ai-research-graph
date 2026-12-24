@@ -7,6 +7,7 @@ The shortlist is not a claim of project impact or maintainer approval.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import json
 import hashlib
@@ -467,6 +468,253 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     }
 
 
+MAX_FACT_PROJECTS = 5
+MAX_CI_FILES = 2
+MAX_DOC_CHARS = 20000
+CONTRIBUTING_NAME_RE = re.compile(r"(?i)^contributing(?:\.[a-z0-9]+)?$")
+README_NAME_RE = re.compile(r"(?i)^readme(?:\.[a-z0-9]+)?$")
+TEST_DIR_NAME_RE = re.compile(r"(?i)^(?:tests?|testing|specs?)$")
+TEST_FILE_NAME_RE = re.compile(r"(?i)^(?:test_[^/]+|[^/]+[._](?:tests?|specs?)\.[a-z0-9]+)$")
+CI_ROOT_NAME_RE = re.compile(r"(?i)^(?:\.gitlab-ci\.yml|\.travis\.yml|azure-pipelines\.yml|"
+                             r"jenkinsfile|bitbucket-pipelines\.yml)$")
+WORKFLOW_NAME_RE = re.compile(r"(?i)\.ya?ml$")
+GENERATIVE_AI_RE = re.compile(
+    r"(?i)\b(?:AI[ -]?(?:generated|assisted|written|produced|created|tools?|assistants?)|"
+    r"LLM[ -]?(?:generated|written|produced|created)|"
+    r"generated (?:by|with|using) (?:an? )?(?:AI|LLMs?|chatbots?|large language models?|"
+    r"ChatGPT|Claude|Copilot)|"
+    r"(?:AI|LLMs?|ChatGPT|Claude|Copilot|large language models?)[ -]?"
+    r"(?:code|content|contributions?|pull requests?|patches?|commits?))\b")
+CONTRIBUTION_CONTEXT_RE = re.compile(
+    r"(?i)\b(?:contribut\w*|pull requests?|PRs?|patches?|commits?|code)\b")
+AI_FORBID_RE = re.compile(
+    r"(?i)\b(?:do not|don't|not accept\w*|not allowed|prohibited|forbidden|must not|"
+    r"will be rejected|rejected|not permit\w*|no AI)\b")
+CLA_DCO_RE = re.compile(r"(?i)\b(?:contributor license agreement|CLA|DCO|"
+                        r"developer certificate of origin|signed-off-by|sign[- ]off)\b")
+TEST_TOOL_PATTERNS = [(re.compile(p, re.I), n) for p, n in (
+    (r"\bpytest\b", "pytest"), (r"\bunittest\b", "unittest"), (r"\btox\b", "tox"),
+    (r"\bnox\b", "nox"), (r"\b(?:npm|yarn|pnpm)\b[^.\n]{0,20}\btest\b", "npm"),
+    (r"\bcargo test\b", "cargo"), (r"\bgo test\b", "go"), (r"\bphpunit\b", "phpunit"),
+    (r"\b(?:mvn|mvnw|maven)\b[^.\n]{0,20}\btest\b", "maven"),
+    (r"\bgradle\w*\b[^.\n]{0,20}\btest\b", "gradle"))]
+FACT_ERROR_TYPES = (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError)
+
+
+def _unknown_facts(repo):
+    """All-unknown fact sheet, used when a request fails."""
+    facts = dict.fromkeys(("license", "language", "archived", "last_push_at", "tests",
+                           "ci", "test_tool", "contributing", "cla_or_dco",
+                           "ai_contributions"), "unknown")
+    facts.update(repository=repo, contributing_url=None, ai_passage=None)
+    return facts
+
+
+def _file_text(response):
+    """Decode a GitHub contents-API file response; None when undecodable."""
+    if (not isinstance(response, dict) or response.get("type") != "file"
+            or response.get("encoding") != "base64"
+            or not isinstance(response.get("content"), str)):
+        return None
+    try:
+        return base64.b64decode(response["content"]).decode("utf-8", "replace")
+    except ValueError:
+        return None
+
+
+def find_ai_passage(texts):
+    """First literal sentence about AI-generated contributions, if any."""
+    for text in texts:
+        if not isinstance(text, str):
+            continue
+        for sentence in re.split(r"(?<=[.!?])\s+|[\r\n]+", text[:MAX_DOC_CHARS]):
+            sentence = sentence.strip(" \t-*#")
+            if (GENERATIVE_AI_RE.search(sentence)
+                    and CONTRIBUTION_CONTEXT_RE.search(sentence)):
+                return sentence[:400]
+    return None
+
+
+def fetch_project_facts(fetch, repo, errors):
+    """Read-only contribution facts for one project from the public GitHub API.
+
+    Every request is motivated by a listing already read; a failed request marks
+    only its own facts "unknown" and appends an errors entry, never failing the
+    whole report.
+    """
+    facts = _unknown_facts(repo)
+
+    def fail(stage, exc):
+        errors.append({"repository": repo, "stage": f"project_facts:{stage}",
+                       "error": type(exc).__name__})
+
+    def listing(url):
+        rows = fetch(url)
+        if not isinstance(rows, list) or any(
+                not isinstance(x, dict) or not isinstance(x.get("name"), str)
+                or not isinstance(x.get("path"), str) for x in rows):
+            raise ValueError(f"Invalid contents listing for {repo}")
+        return rows
+
+    def file_text(url):
+        text = _file_text(fetch(url))
+        if text is None:
+            raise ValueError(f"Undecodable file for {repo}")
+        return text[:MAX_DOC_CHARS]
+
+    try:
+        meta = fetch(f"{API}/repos/{repo}")
+        if not isinstance(meta, dict):
+            raise ValueError("Invalid repository metadata")
+        info = meta.get("license")
+        if info is None:
+            facts["license"] = "none"
+        elif isinstance(info, dict):
+            spdx = info.get("spdx_id")
+            facts["license"] = (info.get("name") if spdx == "NOASSERTION"
+                                else spdx or info.get("name") or "unknown")
+        else:
+            raise ValueError("Invalid license field")
+        facts["language"] = meta.get("language") or "none"
+        if type(meta.get("archived")) is bool:
+            facts["archived"] = meta["archived"]
+        if isinstance(meta.get("pushed_at"), str):
+            facts["last_push_at"] = meta["pushed_at"]
+    except FACT_ERROR_TYPES as exc:
+        fail("repo", exc)
+
+    root = None
+    try:
+        root = listing(f"{API}/repos/{repo}/contents")
+    except FACT_ERROR_TYPES as exc:
+        fail("contents", exc)
+    gh_rows, gh_known = [], False
+    if root is not None:
+        facts["tests"] = "present" if any(
+            (x.get("type") == "dir" and TEST_DIR_NAME_RE.match(x["name"]))
+            or (x.get("type") == "file" and TEST_FILE_NAME_RE.match(x["name"]))
+            for x in root) else "absent"
+        if any(x.get("type") == "dir" and x["name"] == ".github" for x in root):
+            try:
+                gh_rows = listing(f"{API}/repos/{repo}/contents/.github")
+                gh_known = True
+            except FACT_ERROR_TYPES as exc:
+                fail("dotgithub", exc)
+        else:
+            gh_known = True
+    ci_root = [x for x in root or [] if x.get("type") == "file"
+               and CI_ROOT_NAME_RE.match(x["name"])]
+    ci_seen = bool(ci_root) or any(
+        x.get("type") == "dir" and x["name"] == ".circleci" for x in root or []) \
+        or any(x.get("type") == "dir" and x["name"] == "workflows" for x in gh_rows)
+    if root is None or (not ci_seen and not gh_known):
+        facts["ci"] = "unknown"
+    else:
+        facts["ci"] = "present" if ci_seen else "absent"
+
+    ci_failed, ci_texts, ci_entries = False, [], list(ci_root)
+    if any(x.get("type") == "dir" and x["name"] == "workflows" for x in gh_rows):
+        try:
+            ci_entries = [x for x in listing(
+                f"{API}/repos/{repo}/contents/.github/workflows")
+                if x.get("type") == "file" and WORKFLOW_NAME_RE.search(x["name"])] + ci_root
+        except FACT_ERROR_TYPES as exc:
+            fail("workflows", exc)
+            ci_failed = True
+    for entry in ci_entries[:MAX_CI_FILES]:
+        try:
+            ci_texts.append(file_text(f"{API}/repos/{repo}/contents/{entry['path']}"))
+        except FACT_ERROR_TYPES as exc:
+            fail("ci_file", exc)
+            ci_failed = True
+    tools = sorted({n for t in ci_texts for p, n in TEST_TOOL_PATTERNS if p.search(t)})
+    facts["test_tool"] = (", ".join(tools) if tools else "unknown"
+                          if facts["ci"] == "unknown" or ci_failed else "none_named")
+
+    doc_texts = []
+    docs_complete = root is not None and gh_known
+    if root is not None:
+        contributing = next((x for rows in (root, gh_rows) for x in rows
+                             if x.get("type") == "file"
+                             and CONTRIBUTING_NAME_RE.match(x["name"])), None)
+        if contributing is not None:
+            try:
+                response = fetch(f"{API}/repos/{repo}/contents/{contributing['path']}")
+                text = _file_text(response)
+                if text is None:
+                    raise ValueError("Undecodable CONTRIBUTING file")
+                facts["contributing"] = "present"
+                facts["contributing_url"] = (
+                    (response.get("html_url") if isinstance(response, dict) else None)
+                    or contributing.get("html_url")
+                    or f"https://github.com/{repo}/blob/HEAD/{contributing['path']}")
+                doc_texts.append(text[:MAX_DOC_CHARS])
+            except FACT_ERROR_TYPES as exc:
+                fail("contributing", exc)
+                docs_complete = False
+        elif gh_known:
+            facts["contributing"] = "absent"
+        readme = next((x for x in root if x.get("type") == "file"
+                       and README_NAME_RE.match(x["name"])), None)
+        if readme is not None:
+            try:
+                doc_texts.append(file_text(
+                    f"{API}/repos/{repo}/contents/{readme['path']}"))
+            except FACT_ERROR_TYPES as exc:
+                fail("readme", exc)
+                docs_complete = False
+    if CLA_DCO_RE.search("\n".join(doc_texts)):
+        facts["cla_or_dco"] = "required"
+    elif docs_complete:
+        facts["cla_or_dco"] = "not_stated"
+    passage = find_ai_passage(doc_texts)
+    if passage:
+        facts["ai_passage"] = passage
+        facts["ai_contributions"] = ("not_allowed" if AI_FORBID_RE.search(passage)
+                                     else "stated")
+    elif docs_complete:
+        facts["ai_contributions"] = "not_stated"
+    return facts
+
+
+def add_project_facts(result, fetch=get_json, *, limit=MAX_FACT_PROJECTS):
+    """Add read-only contribution facts for the projects of the top candidates.
+
+    At most `limit` projects from the free-and-solvable, solvable and new top
+    lists. A failed request marks its facts "unknown" and adds an errors entry,
+    never failing the whole report. AI-generated contributions are marked
+    not_allowed, not_stated or stated, never allowed.
+    """
+    repos = []
+    for key in ("free_and_solvable", "solvable", "new_top5"):
+        for card in result.get(key) or []:
+            repo = card.get("repository") if isinstance(card, dict) else None
+            if (isinstance(repo, str) and REPO_RE.fullmatch(repo)
+                    and repo not in repos):
+                repos.append(repo)
+            if len(repos) == limit:
+                break
+        if len(repos) == limit:
+            break
+    errors, facts = [], []
+    for repo in repos:
+        try:
+            facts.append(fetch_project_facts(fetch, repo, errors))
+        except FACT_ERROR_TYPES as exc:
+            errors.append({"repository": repo, "stage": "project_facts",
+                           "error": type(exc).__name__})
+            facts.append(_unknown_facts(repo))
+    result["project_facts"] = facts
+    result.setdefault("errors", []).extend(errors)
+    result.setdefault("limitations", []).append(
+        "Project contribution facts cover at most five top-candidate projects, read from "
+        "the public GitHub API; 'unknown' means a request failed, 'none'/'absent' means "
+        "confirmed not present, the named test tool comes from fetched CI files only, and "
+        "AI-generated contributions are marked not_allowed, not_stated or stated, never "
+        "allowed.")
+    return result
+
+
 def markdown(result):
     lines = [
         "# European open AI contributor opportunities — read-only pilot", "",
@@ -503,6 +751,24 @@ def markdown(result):
     if not result["free_and_solvable"]:
         lines.append("No checked issue was both free and solvable under these rules; "
                      "this does not mean none exist.")
+    if "project_facts" in result:
+        lines += ["", "## Project contribution facts", ""]
+        facts = result["project_facts"]
+        if not facts:
+            lines.append("No top-candidate project was checked in this run; this does not "
+                         "mean the facts are the same for every project.")
+        for f in facts:
+            archived = {True: "yes", False: "no"}.get(f["archived"], f["archived"])
+            url = f" ({f['contributing_url']})" if f.get("contributing_url") else ""
+            passage = (f"; passage: {json.dumps(f['ai_passage'], ensure_ascii=False)}"
+                       if f.get("ai_passage") else "")
+            lines += [f"- **{f['repository']}** — license: {f['license']}; language: "
+                      f"{f['language']}; archived: {archived}; last push: "
+                      f"{f['last_push_at']}; tests: {f['tests']}; CI: {f['ci']}; test tool: "
+                      f"{f['test_tool']}",
+                      f"  - CONTRIBUTING: {f['contributing']}{url}; CLA or DCO: "
+                      f"{f['cla_or_dco']}; AI-generated contributions: "
+                      f"{f['ai_contributions']}{passage}"]
     lines += ["", "## Up to five new tasks for human review", ""]
     if not result["new_top5"]:
         lines.append("No verified new tasks in the bounded sample; this does not mean none exist.")
@@ -567,6 +833,7 @@ def main(argv=None):
             if not source_usable:
                 print("Source discovery has no fresh successful retrieval", file=sys.stderr)
         result = build(config)
+        add_project_facts(result)
         out = Path(args.output)
         out.mkdir(parents=True, exist_ok=True)
         (out / "opportunities.json").write_text(
@@ -582,8 +849,13 @@ def main(argv=None):
         print(f"EU AI: {result['sampled_issues']} sampled, {result['candidate_count']} "
               f"triaged, {len(result['new_top5'])} new, {len(result['solvable'])} solvable, "
               f"{len(result['free_and_solvable'])} free and solvable, "
+              f"{len(result['project_facts'])} project fact sheets, "
               f"{len(result['errors'])} errors")
-        return 0 if not result["errors"] and source_usable else 2
+        # Fact requests are supplementary: their errors are listed in the report
+        # but never fail the whole run.
+        report_errors = [e for e in result["errors"]
+                         if not str(e.get("stage", "")).startswith("project_facts")]
+        return 0 if not report_errors and source_usable else 2
     except (ValueError, OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
         print(f"EU discovery failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
