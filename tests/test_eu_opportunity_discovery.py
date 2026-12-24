@@ -516,12 +516,15 @@ class FreeAndSolvableTests(unittest.TestCase):
         self.log = Path(directory.name) / "feedback.jsonl"
         self.calls = []
 
-    def build_with(self, recent, labelled=(), comments=(), timelines=(), pulls=()):
+    def build_with(self, recent, labelled=(), comments=(), timelines=(), pulls=(),
+                  rules=None):
         config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
                   "max_labelled_issues_per_repo": 10, "candidate_checks_per_repo": 10,
                   "max_new_suggestions": 5,
                   "repositories": [{"repo": r, "area": "test", "region": "EU"}
                                    for r in self.REPOS]}
+        if rules:
+            config["repositories"][0]["contribution_rules"] = rules
         comments, timelines, pulls = dict(comments), dict(timelines), dict(pulls)
 
         def fetch(url):
@@ -645,6 +648,48 @@ class FreeAndSolvableTests(unittest.TestCase):
                 self.assertEqual(card["state"]["status"], "needs_review")
                 self.assertEqual(card["state"]["reason"],
                                  "implementation_offer_requires_coordination")
+
+    def test_work_claim_by_issue_author_is_not_free(self):
+        # Modelled on pgmpy/pgmpy#3767 read on 2026-12-24: the issue author
+        # commented "Asking it to be assigned. I already have a fix and a test
+        # ready."; the issue must not be listed as free.
+        repo = self.REPOS[4]
+        row = free_issue(repo, 3767, GOOD_TITLE, GOOD_BODY, comments=1)
+        comment = {"user": {"login": "maintainer"},
+                   "body": "Asking it to be assigned. I already have a fix and a test ready.",
+                   "html_url": f"https://github.com/{repo}/issues/3767#issuecomment-1"}
+        result = self.build_with(
+            [row, free_issue(self.REPOS[0], 1, GOOD2_TITLE, GOOD2_BODY)],
+            comments={(repo, 3767): [comment]})
+        card = self.card(result, repo, 3767)
+        self.assertEqual(card["state"]["status"], "needs_review")
+        self.assertEqual(card["state"]["reason"], "work_claim_requires_coordination")
+        self.assertNotIn(card["issue_url"],
+                         [c["issue_url"] for c in result["free_and_solvable"]])
+
+    def test_project_rules_shown_next_to_free_and_solvable_entries(self):
+        rules = ProjectRulesTests.RULES
+        result = self.build_with(
+            [free_issue(self.REPOS[0], 1, GOOD_TITLE, GOOD_BODY),
+             free_issue(self.REPOS[4], 1, GOOD2_TITLE, GOOD2_BODY)], rules=rules)
+        entry = next(c for c in result["free_and_solvable"]
+                     if c["repository"] == self.REPOS[0])
+        self.assertEqual(entry["project_rules"], rules)
+        other = next(c for c in result["free_and_solvable"]
+                     if c["repository"] == self.REPOS[4])
+        self.assertNotIn("project_rules", other)
+        result["dropped_sources"] = [{"repository": "org/dormant",
+                                      "reason": "no_merged_pull_request_within_12_months",
+                                      "checked_on": "2026-12-24"}]
+        text = d.markdown(result)
+        section = text.split("## Free and solvable")[1].split("##")[0]
+        self.assertIn("maintainer agreement before a pull request: required", section)
+        self.assertIn("PRs that are opened without prior agreement", section)
+        self.assertIn("AI use disclosed or texts written by a person: no hard rule stated",
+                      section)
+        self.assertIn("blob/HEAD/CONTRIBUTING.rst", section)
+        self.assertIn("## Dropped from this week's check", text)
+        self.assertIn("org/dormant", text)
 
     def test_linked_open_pull_request_is_not_free(self):
         repo = self.REPOS[0]
@@ -1007,6 +1052,83 @@ class ProjectFactsTests(unittest.TestCase):
         self.assertIn("## Project contribution facts", text)
         self.assertIn("test tool: pytest", text)
         self.assertIn("AI-generated contributions: not_stated", text)
+
+
+class DropDormantSourcesTests(unittest.TestCase):
+    """The weekly check drops repositories without a merged PR in 12 months."""
+
+    NOW = dt.datetime(2026, 12, 24, tzinfo=dt.timezone.utc)
+    CONFIG = {"schema": 1, "actor": "tire0011", "repositories": [
+        {"repo": "org/active", "area": "test", "region": "EU"},
+        {"repo": "org/dormant", "area": "test", "region": "EU"}]}
+
+    def test_recent_merge_keeps_and_dormant_is_dropped(self):
+        def fetch(url):
+            repo = url.split("/repos/")[1].split("/pulls")[0]
+            if repo == "org/active":
+                return [{"merged_at": "2026-12-01T00:00:00Z"}, {"merged_at": None}]
+            return [{"merged_at": None}, {"merged_at": "2025-06-01T00:00:00Z"}]
+        kept, dropped, errors = d.drop_dormant_sources(self.CONFIG, fetch, now=self.NOW)
+        self.assertEqual([s["repo"] for s in kept], ["org/active"])
+        self.assertEqual(errors, [])
+        self.assertEqual(dropped, [{"repository": "org/dormant",
+                                    "reason": "no_merged_pull_request_within_12_months",
+                                    "checked_on": "2026-12-24"}])
+
+    def test_edge_merge_and_failed_checks_keep_repositories(self):
+        # A merge exactly at the 12-month edge counts as active.
+        kept, dropped, _ = d.drop_dormant_sources(
+            self.CONFIG, lambda url: [{"merged_at": "2025-12-24T00:00:00Z"}], now=self.NOW)
+        self.assertEqual((len(kept), dropped), (2, []))
+        # A failed or invalid check keeps the repository and reports an error,
+        # so a transient failure never silently reduces coverage.
+        import urllib.error
+
+        def failing(url):
+            raise urllib.error.URLError("offline")
+        for fetch in (failing, lambda url: {"message": "Not Found"}):
+            kept, dropped, errors = d.drop_dormant_sources(self.CONFIG, fetch, now=self.NOW)
+            self.assertEqual((len(kept), dropped), (2, []))
+            self.assertEqual([e["stage"] for e in errors], ["activity_check"] * 2)
+        with self.assertRaisesRegex(ValueError, "timezone-aware"):
+            d.drop_dormant_sources(self.CONFIG, lambda url: [],
+                                   now=dt.datetime(2026, 12, 24))
+
+
+class ProjectRulesTests(unittest.TestCase):
+    """Registry contribution rules are shown next to free-and-solvable entries."""
+
+    NOW = dt.datetime(2026, 12, 24, tzinfo=dt.timezone.utc)
+    RULES = {
+        "maintainer_agreement_before_pr": {
+            "required": True,
+            "quote": "PRs that are opened without prior agreement with the maintainers will be closed.",
+            "source_url": "https://github.com/skrub-data/skrub/blob/HEAD/CONTRIBUTING.rst"},
+        "ai_disclosure_or_human_written_texts": {
+            "required": None, "quote": None,
+            "source_url": "https://github.com/skrub-data/skrub/blob/HEAD/CONTRIBUTING.rst"}}
+
+    def record(self):
+        return {"repository": "skrub-data/skrub", "area": "test", "issue_number": 1,
+                "issue_url": "https://github.com/skrub-data/skrub/issues/1", "title": "t",
+                "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-20T00:00:00Z",
+                "score": 1, "state": {"status": "new", "reason": "r"},
+                "solvability": {"status": "solvable", "evidence": ["e"]}}
+
+    def test_rules_attach_to_cards_only_when_stored(self):
+        cards = d.pick_free_and_solvable([self.record()], now=self.NOW,
+                                         project_rules={"skrub-data/skrub": self.RULES})
+        self.assertEqual(cards[0]["project_rules"], self.RULES)
+        cards = d.pick_free_and_solvable([self.record()], now=self.NOW)
+        self.assertNotIn("project_rules", cards[0])
+
+    def test_validate_rejects_incomplete_rules(self):
+        config = {"schema": 1, "actor": "tire0011", "repositories": [
+            {"repo": "a/b", "area": "t", "region": "EU",
+             "contribution_rules": {"maintainer_agreement_before_pr": {}}},
+            {"repo": "c/d", "area": "t", "region": "EU"}]}
+        with self.assertRaisesRegex(ValueError, "Invalid contribution rules"):
+            d.validate(config)
 
 
 if __name__ == "__main__":

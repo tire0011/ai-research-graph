@@ -213,5 +213,51 @@ class StateSafetyTests(unittest.TestCase):
             related_pull_requests(fake_fetch, self.task["html_url"])
 
 
+class ClaimDetectionTests(unittest.TestCase):
+    """Work claims make an issue not free, also when the issue author wrote them.
+
+    Fixtures modelled on real comments read on 2026-12-24: pgmpy/pgmpy#3767
+    (author ShivenduShivu: "Asking it to be assigned. I already have a fix and
+    a test ready."), shortened copies, not the live comments.
+    """
+
+    def setUp(self):
+        self.task = issue("pgmpy/pgmpy", 3767, creator="ShivenduShivu")
+
+    def comment(self, body, login="ShivenduShivu"):
+        return {"user": {"login": login}, "body": body,
+                "html_url": "https://github.com/pgmpy/pgmpy/issues/3767#issuecomment-1"}
+
+    def test_claim_phrases_are_not_free(self):
+        # Includes the pgmpy#3767 author comment (login defaults to the author).
+        for text, login in (("Asking it to be assigned. I already have a fix and a test ready.",
+                             "ShivenduShivu"),
+                            ("/take", "contributor"), ("please assign me", "contributor"),
+                            ("fix and test is ready", "contributor")):
+            with self.subTest(text=text):
+                observed = status(self.task, [self.comment(text, login=login)])
+                self.assertEqual(observed["status"], "needs_review")
+                self.assertEqual(observed["reason"], "work_claim_requires_coordination")
+                self.assertIn("issuecomment-1", observed["evidence_urls"][0])
+
+    def test_announced_pull_request_is_not_free(self):
+        observed = status(self.task, [self.comment("I'll open a PR for this", login="contributor")])
+        self.assertEqual(observed["status"], "needs_review")
+        self.assertEqual(observed["reason"], "implementation_offer_requires_coordination")
+
+    def test_claim_in_issue_body_by_author_is_not_free(self):
+        task = issue("pgmpy/pgmpy", 3768, creator="ShivenduShivu")
+        task["body"] = "Asking it to be assigned. I already have a fix and a test ready."
+        observed = status(task)
+        self.assertEqual(observed["status"], "needs_review")
+        self.assertEqual(observed["reason"], "work_claim_requires_coordination")
+
+    def test_ordinary_question_is_still_free(self):
+        observed = status(self.task, [self.comment(
+            "Could you clarify whether this behavior is expected? "
+            "Thanks for maintaining this project.", login="contributor")])
+        self.assertEqual(observed["status"], "new")
+
+
 if __name__ == "__main__":
     unittest.main()
