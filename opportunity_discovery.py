@@ -23,7 +23,8 @@ from pathlib import Path
 from http_util import get_json as fetch_json
 
 from opportunity_feedback import read_feedback
-from opportunity_state import TimelineTruncated, classify, related_pull_requests
+from opportunity_state import (TimelineTruncated, classify, related_pull_requests,
+                               recheck_targets)
 
 REPO = "OpenEuroLLM/Taskboard"
 LIMIT = 50
@@ -168,7 +169,7 @@ def verify_source(issue: dict, proof: dict, fetch=get_json):
 
 
 def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None, now=None,
-          activity_days=30, ledger=None):
+          activity_days=30, ledger=None, targets=None):
     """Fail closed on stale or incomplete sources before writing reports."""
     if activity_days < 1:
         raise ValueError("Activity window must be positive")
@@ -282,6 +283,17 @@ def build(fetch=get_json, *, excluded=None, seed=None, feedback=None, actor=None
                        "New means unclaimed in observed public evidence, not maintainer-approved. "
                        "Human review required before communication; no posts sent.",
     }
+    if targets:
+        # Re-check proposed targets (Nexus-maintained list) for new claims.
+        # A target that cannot be re-read is recorded as an error, never as
+        # still free.
+        checked, target_errors = [], []
+        for target in targets:
+            try:
+                checked += recheck_targets([target], fetch)
+            except (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError) as exc:
+                target_errors.append({"target": str(target), "error": type(exc).__name__})
+        result["target_recheck"] = {"targets": checked, "errors": target_errors}
     if ledger is not None:
         updated = update_ledger(ledger, seed, selected, {c["issue_number"] for c in cards})
         eligible_open = [i["number"] for i in population if i["number"] not in excluded]
@@ -493,6 +505,29 @@ def markdown(data):
         f"**{len(data['excluded_preselected'])}** original cases. Seed: {data['seed']}. "
         f"Source re-reads: **{data['verified_issue_reads']}**.",
     ]
+    recheck = data.get("target_recheck")
+    if recheck:
+        lines += ["", "## Proposed targets that are no longer free", ""]
+        flagged = [r for r in recheck["targets"] if r["state"] != "still_free"]
+        for record in flagged:
+            link = f"[{record['target']}]({record['issue_url']})"
+            if record["state"] == "claimed":
+                lines.append(f"- {link} — claimed by @{record['author'] or 'unknown'} on "
+                             f"{record['date'] or 'unknown date'}: "
+                             f"{json.dumps(record['quote'], ensure_ascii=False)} ({record['url']})")
+            elif record["state"] == "linked_pr":
+                lines.append(f"- {link} — linked pull request: "
+                             + ", ".join(p["url"] for p in record["prs"]))
+            else:
+                lines.append(f"- {link} — issue closed")
+        if not flagged:
+            lines.append(f"None: {len(recheck['targets'])} proposed target(s) re-checked, no work "
+                         "claim, linked pull request or closure observed. This is not proof "
+                         "that no work exists.")
+        for error in recheck["errors"]:
+            lines.append(f"- {error['target']}: could not be re-checked ({error['error']}), "
+                         "not counted as still free.")
+        lines.append("")
     if data.get("coverage"):
         lines.append(coverage_line(data["coverage"]))
     lines += [
@@ -593,11 +628,18 @@ def main(argv=None):
         if len(excluded) != 10:
             raise ValueError("Expected original ten-case exclusion list")
         out = Path(args.output)
+        targets = None
+        targets_path = out / "open_targets.json"
+        if targets_path.exists():
+            listing = json.loads(targets_path.read_text(encoding="utf-8"))
+            targets = listing.get("targets") if isinstance(listing, dict) else None
+            if not isinstance(targets, list) or any(not isinstance(t, str) for t in targets):
+                raise ValueError("Invalid open targets listing")
         ledger_path = Path(args.coverage_ledger) if args.coverage_ledger else out / LEDGER_NAME
         result = build(excluded=excluded, seed=args.seed,
                        feedback=read_feedback(Path(args.feedback)), actor=args.actor,
                        activity_days=args.activity_days,
-                       ledger=load_ledger(ledger_path))
+                       ledger=load_ledger(ledger_path), targets=targets)
         out.mkdir(parents=True, exist_ok=True)
         ledger = result.pop("coverage_ledger", None)
         if ledger is not None:
