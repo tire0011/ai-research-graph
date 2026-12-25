@@ -6,7 +6,7 @@ examples, not promises that live task status remains unchanged.
 
 import unittest
 
-from opportunity_state import classify, related_pull_requests
+from opportunity_state import WORK_CLAIM, classify, recheck_targets, related_pull_requests
 
 ACTOR = "tire0011"
 
@@ -257,6 +257,135 @@ class ClaimDetectionTests(unittest.TestCase):
             "Could you clarify whether this behavior is expected? "
             "Thanks for maintaining this project.", login="contributor")])
         self.assertEqual(observed["status"], "new")
+
+
+# Real comments read on 2026-12-25, shortened copies with the claim sentences
+# verbatim: Boulea7 on deepset-ai/haystack#14451 (issuecomment-8068478342) and
+# Rishitha2628 on DLR-RM/stable-baselines3#2185 (issuecomment-5457186966), both
+# missed by the earlier pattern list.
+BOULEA7_BODY = ("I prepared a focused fix for this report. ... "
+                "I will open a PR with the patch and regression test.")
+RISHITHA_BODY = ("Since there hasn't been a PR for this, I'd be happy to take it. ... "
+                 "Does that sound like the right direction?")
+
+
+class OfferedFixClaimTests(unittest.TestCase):
+    """Offered or ready fixes are work claims too; questions are not."""
+
+    def comment(self, body, login):
+        return {"user": {"login": login}, "body": body, "created_at": "2026-12-25T14:16:52Z",
+                "html_url": f"https://example.org/{login}"}
+
+    def test_real_offered_fix_comments_are_claims(self):
+        cases = (
+            ("deepset-ai/haystack", 14451, "Boulea7", BOULEA7_BODY,
+             "implementation_offer_requires_coordination"),
+            ("DLR-RM/stable-baselines3", 2185, "Rishitha2628", RISHITHA_BODY,
+             "work_claim_requires_coordination"),
+        )
+        for repo, number, login, body, reason in cases:
+            with self.subTest(login=login):
+                self.assertIsNotNone(WORK_CLAIM.search(body))
+                observed = status(issue(repo, number, creator="reporter"),
+                                  [self.comment(body, login)])
+                self.assertEqual(observed["status"], "needs_review")
+                self.assertEqual(observed["reason"], reason)
+
+    def test_offered_fix_pattern_variants_are_claims(self):
+        for text in ("I have prepared a fix for this.", "I wrote a patch.", "I made a PR.",
+                     "I drafted a small fix.", "I'm happy to work on this.",
+                     "Happy to pick up this.", "I'd like to work on this.", "Can I take this?"):
+            with self.subTest(text=text):
+                self.assertIsNotNone(WORK_CLAIM.search(text))
+
+    def test_questions_that_are_not_claims_stay_free(self):
+        task = issue("DLR-RM/stable-baselines3", 2185, creator="reporter")
+        negatives = (
+            ("Has anyone found a fix for this?", "contributor"),
+            # Real maintainer question (araffin) and co-worker maybe (LarryLiZimo),
+            # both on stable-baselines3#2185; neither claims the issue.
+            ("Do you have a proposed fix?", "araffin"),
+            ("Maybe I'll ask one of my experienced co-worker to improve on `RaplayBuffer` "
+             "and make a PR.", "LarryLiZimo"),
+        )
+        for body, login in negatives:
+            with self.subTest(login=login):
+                self.assertIsNone(WORK_CLAIM.search(body))
+                self.assertEqual(status(task, [self.comment(body, login)])["status"], "new")
+
+
+class RecheckTargetsTests(unittest.TestCase):
+    """recheck_targets with an injected fake fetch; no network."""
+
+    def fetch(self, url):
+        def issue(repo, number, state="open", comments=0):
+            return {"html_url": f"https://github.com/{repo}/issues/{number}", "state": state,
+                    "body": "Report body", "comments": comments,
+                    "user": {"login": "reporter"}, "created_at": "2026-12-01T00:00:00Z"}
+
+        def pr(repo, number):
+            return {"html_url": f"https://github.com/{repo}/pull/{number}", "state": "open",
+                    "merged_at": None, "user": {"login": "dev"},
+                    "created_at": "2026-12-20T00:00:00Z"}
+
+        def cross(repo, number):
+            return [{"event": "cross-referenced", "source": {"issue": {"pull_request": {
+                "url": f"https://api.github.com/repos/{repo}/pulls/{number}"}}}}]
+
+        routes = {
+            "https://api.github.com/repos/deepset-ai/haystack/issues/14451":
+                issue("deepset-ai/haystack", 14451, comments=1),
+            "https://api.github.com/repos/deepset-ai/haystack/issues/14451/comments?per_page=100&page=1":
+                [{"user": {"login": "Boulea7"}, "body": BOULEA7_BODY,
+                  "created_at": "2026-12-25T14:16:52Z",
+                  "html_url": "https://github.com/deepset-ai/haystack/issues/14451#issuecomment-8068478342"}],
+            "https://api.github.com/repos/acme/free/issues/1": issue("acme/free", 1),
+            "https://api.github.com/repos/acme/work/issues/2": issue("acme/work", 2),
+            "https://api.github.com/repos/acme/work/pulls/7": pr("acme/work", 7),
+            "https://api.github.com/repos/acme/other/issues/4": issue("acme/other", 4),
+            "https://api.github.com/repos/elsewhere/project/pulls/9": pr("elsewhere/project", 9),
+            "https://api.github.com/repos/acme/done/issues/3": issue("acme/done", 3, state="closed"),
+            "https://api.github.com/repos/acme/partial/issues/5": issue("acme/partial", 5, comments=2),
+            "https://api.github.com/repos/acme/partial/issues/5/comments?per_page=100&page=1":
+                [{"user": {"login": "someone"}, "body": "hello"}],  # count mismatch
+        }
+        timelines = {"/issues/1/timeline?": [],
+                     "/issues/2/timeline?": cross("acme/work", 7),
+                     "/issues/4/timeline?": cross("elsewhere/project", 9)}
+        for suffix, value in timelines.items():
+            if suffix in url:
+                return value
+        if url in routes:
+            return routes[url]
+        raise AssertionError(f"unexpected fetch: {url}")
+
+    def test_four_states(self):
+        records = recheck_targets(
+            ["deepset-ai/haystack#14451", "acme/free#1", "acme/work#2", "acme/done#3"],
+            self.fetch)
+        by_target = {r["target"]: r for r in records}
+        claimed = by_target["deepset-ai/haystack#14451"]
+        self.assertEqual(claimed["state"], "claimed")
+        self.assertEqual((claimed["author"], claimed["date"]),
+                         ("Boulea7", "2026-12-25T14:16:52Z"))
+        self.assertIn("I prepared a focused fix for this report.", claimed["quote"])
+        self.assertIn("issuecomment-8068478342", claimed["url"])
+        self.assertEqual(by_target["acme/free#1"]["state"], "still_free")
+        self.assertEqual(by_target["acme/work#2"]["state"], "linked_pr")
+        self.assertEqual(by_target["acme/work#2"]["prs"][0]["url"],
+                         "https://github.com/acme/work/pull/7")
+        self.assertEqual(by_target["acme/done#3"]["state"], "closed")
+
+    def test_cross_repo_pr_is_not_a_linked_pr(self):
+        self.assertEqual(recheck_targets(["acme/other#4"], self.fetch)[0]["state"], "still_free")
+
+    def test_invalid_target_raises(self):
+        with self.assertRaisesRegex(ValueError, "Invalid proposal target"):
+            recheck_targets(["not-a-target"], self.fetch)
+
+    def test_partial_comment_listing_raises_not_still_free(self):
+        with self.assertRaisesRegex(ValueError, "Incomplete target comment fetch"):
+            recheck_targets(["acme/partial#5"], self.fetch)
 
 
 if __name__ == "__main__":

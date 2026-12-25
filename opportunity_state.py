@@ -52,8 +52,11 @@ CLAIMING_OFFER = re.compile(
 # Claims that work is already done or reserved, which the offer patterns above
 # miss: readiness claims ("I already have a fix and a test ready"), bare
 # assignment requests ("please assign me", "asking it to be assigned"), slash
-# commands ("/take") and announced pull requests ("I'll open a PR"). The issue
-# body and every comment are scanned below, whoever wrote them.
+# commands ("/take"), announced pull requests ("I'll open a PR") and offered or
+# ready fixes ("I prepared a focused fix", "I'd be happy to take it", "I'd like
+# to work on this", "can I take this"). The issue body and every comment are
+# scanned below, whoever wrote them. Questions that are not claims ("has anyone
+# found a fix?") must not match.
 WORK_CLAIM = re.compile(
     r"(?:^|[\s(>])/take\b"
     r"|\b(?:please\s+)?assign\s+me\b"
@@ -61,7 +64,12 @@ WORK_CLAIM = re.compile(
     r"|\bI\s+already\s+(?:have|got|'ve\s+got)\b[^\n.!?]{0,60}"
     r"\b(?:fix|patch|PR|pull\s+request|solution|tests?)\w*\b"
     r"|\b(?:fix|patch|PR|pull\s+request)\w*\s+and\s+(?:a\s+)?tests?\b[^\n.!?]{0,20}\bready\b"
-    r"|\bI['’]ll\s+open\s+(?:a\s+)?(?:PR|pull\s+request)\b",
+    r"|\bI['’]ll\s+open\s+(?:a\s+)?(?:PR|pull\s+request)\b"
+    r"|\bI\s+(?:have\s+)?(?:prepared|wrote|made|drafted)\s+(?:a\s+)?"
+    r"(?:focused\s+|small\s+)?(?:fix|patch|PR|pull\s+request)\b"
+    r"|\bhappy\s+to\s+(?:take|work\s+on|pick\s+up)\s+(?:it|this)\b"
+    r"|\bI['’]d\s+like\s+to\s+work\s+on\s+(?:this|it)\b"
+    r"|\bcan\s+I\s+take\s+(?:this|it)\b",
     re.I
 )
 
@@ -145,6 +153,89 @@ def related_pull_requests(fetch, issue_url: str) -> list[dict]:
     if truncated:
         raise TimelineTruncated(result)
     return result
+
+
+TARGET_RE = re.compile(r"^([\w.-]+)/([\w.-]+)#([1-9]\d*)$")
+
+
+def claim_quote(text: str, match: re.Match, limit: int = 200) -> str:
+    """Sentence-level quote around a claim match, for human review."""
+    start = match.start()
+    while start > 0 and text[start - 1] not in ".!?\n":
+        start -= 1
+    end = match.end()
+    while end < len(text) and text[end] not in ".!?\n":
+        end += 1
+    if end < len(text) and text[end] in ".!?":
+        end += 1
+    return " ".join(text[start:end].split())[:limit]
+
+
+def recheck_targets(targets, fetch):
+    """Re-check proposed targets ("owner/repo#number") for new claims.
+
+    `fetch(url)` returns parsed GitHub JSON; network happens only through it.
+    Returns one record per target with state "still_free", "claimed" (with
+    quote, author, date and url), "linked_pr" or "closed". Invalid or
+    incomplete reads raise ValueError, so a target is never reported still
+    free on partial evidence.
+    """
+    records = []
+    for target in targets:
+        match = TARGET_RE.fullmatch(target) if isinstance(target, str) else None
+        if match is None:
+            raise ValueError("Invalid proposal target")
+        owner, repo, number = match.groups()
+        api = f"https://api.github.com/repos/{owner}/{repo}/issues/{number}"
+        issue_url = f"https://github.com/{owner}/{repo}/issues/{number}"
+        issue = fetch(api)
+        if (not isinstance(issue, dict) or issue.get("html_url") != issue_url
+                or issue.get("state") not in {"open", "closed"}):
+            raise ValueError("Invalid target issue re-read")
+        record = {"target": target, "issue_url": issue_url}
+        if issue["state"] == "closed":
+            records.append(record | {"state": "closed"})
+            continue
+        count = issue.get("comments")
+        if type(count) is not int or not 0 <= count <= 100:
+            raise ValueError("Unknown or excessive target comment count")
+        texts = [(issue.get("body"), (issue.get("user") or {}).get("login"),
+                  issue.get("created_at"), issue_url)]
+        if count:
+            comments = fetch(f"{api}/comments?per_page=100&page=1")
+            if (not isinstance(comments, list) or len(comments) != count
+                    or any(not isinstance(c, dict) for c in comments)):
+                raise ValueError("Incomplete target comment fetch")
+            texts += [(c.get("body"), (c.get("user") or {}).get("login"),
+                       c.get("created_at"), c.get("html_url")) for c in comments]
+        claimed = None
+        for body, author, date, url in texts:
+            if not isinstance(body, str):
+                continue
+            found = WORK_CLAIM.search(body)
+            if found:
+                claimed = {
+                    "state": "claimed", "quote": claim_quote(body, found),
+                    "author": author if isinstance(author, str) else None,
+                    "date": date if isinstance(date, str) else None,
+                    "url": url if isinstance(url, str) else issue_url,
+                }
+                break
+        if claimed is not None:
+            records.append(record | claimed)
+            continue
+        target_repo = (owner.casefold(), repo.casefold())
+        linked = []
+        for pr in related_pull_requests(fetch, issue_url):
+            parts = PR_URL.fullmatch(pr["url"])
+            if parts and tuple(p.casefold() for p in parts.groups()[:2]) == target_repo:
+                linked.append({"url": pr["url"], "state": pr["state"],
+                               "merged": pr["merged"]})
+        if linked:
+            records.append(record | {"state": "linked_pr", "prs": linked})
+        else:
+            records.append(record | {"state": "still_free"})
+    return records
 
 
 def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,

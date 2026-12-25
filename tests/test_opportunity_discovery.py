@@ -296,6 +296,33 @@ class DiscoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "page cap"):
             od.list_population(lambda _: [{"number": i} for i in range(100)])
 
+    def test_target_recheck_section_at_top_of_report(self):
+        gh = FakeGitHub()
+
+        def fetch(url):
+            if "deepset-ai/haystack" not in url:
+                return gh(url)
+            if url.endswith("/issues/14451"):
+                return {"html_url": "https://github.com/deepset-ai/haystack/issues/14451",
+                        "state": "open", "body": None, "comments": 1,
+                        "user": {"login": "reporter"}, "created_at": "2026-12-01T00:00:00Z"}
+            return [{"user": {"login": "Boulea7"}, "created_at": "2026-12-25T14:16:52Z",
+                     "html_url": "https://github.com/deepset-ai/haystack/issues/14451#issuecomment-8068478342",
+                     "body": "I prepared a focused fix for this report."}]
+
+        result = od.build(fetch, excluded=set(range(1, 19)), seed="2026-W51",
+                          targets=["deepset-ai/haystack#14451", "acme/broken#9"])
+        recheck = result["target_recheck"]
+        self.assertEqual([(r["state"], r.get("author")) for r in recheck["targets"]],
+                         [("claimed", "Boulea7")])
+        self.assertEqual([e["target"] for e in recheck["errors"]], ["acme/broken#9"])
+        report = od.markdown(result)
+        self.assertIn("## Proposed targets that are no longer free", report)
+        self.assertIn("claimed by @Boulea7", report)
+        self.assertLess(report.index("## Proposed targets"), report.index("## Up to five"))
+        without = od.build(gh, excluded=set(range(1, 19)), seed="2026-W51")
+        self.assertNotIn("Proposed targets", od.markdown(without))
+
 
 class CoverageLedgerTests(unittest.TestCase):
     """Offline tests of the sample-coverage ledger over three fake weeks."""
