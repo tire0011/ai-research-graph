@@ -3,7 +3,7 @@
   "status": "review_only",
   "seed": "2026-W52",
   "repo": "OpenEuroLLM/Taskboard",
-  "generated_at_utc": "2026-12-24T22:08:43.871505+00:00",
+  "generated_at_utc": "2026-12-25T16:59:59.906999+00:00",
   "population_open": 214,
   "excluded_preselected": [
     207,
@@ -231,6 +231,29 @@
     "reported_memory_issue": 1
   },
   "limitations": "Deterministic, weekly rotating 50-issue sample of currently open tasks; heuristic text triage only, not verified impact or a project-wide ranking. Cross-referenced PRs and assignees indicate possible activity, not a fix. Only a bounded timeline is checked; absence of a PR is not proof none exists. New means unclaimed in observed public evidence, not maintainer-approved. Human review required before communication; no posts sent.",
+  "target_recheck": {
+    "targets": [
+      {
+        "target": "deepset-ai/haystack#14451",
+        "issue_url": "https://github.com/deepset-ai/haystack/issues/14451",
+        "state": "claimed",
+        "quote": "I prepared a focused fix for this report.",
+        "author": "Boulea7",
+        "date": "2026-12-25T14:16:52Z",
+        "url": "https://github.com/deepset-ai/haystack/issues/14451#issuecomment-8068478342"
+      },
+      {
+        "target": "DLR-RM/stable-baselines3#2185",
+        "issue_url": "https://github.com/DLR-RM/stable-baselines3/issues/2185",
+        "state": "claimed",
+        "quote": "Since there hasn't been a PR for this, I'd be happy to take it.",
+        "author": "Rishitha2628",
+        "date": "2026-08-28T20:02:24Z",
+        "url": "https://github.com/DLR-RM/stable-baselines3/issues/2185#issuecomment-5457186966"
+      }
+    ],
+    "errors": []
+  },
   "coverage": {
     "week": "2026-W52",
     "open_eligible": 207,

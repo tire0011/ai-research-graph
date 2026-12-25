@@ -3,6 +3,12 @@
 **Read-only experiment. No messages were sent.** Mentions are evidence for triage, not proof of a performance gain, confirmed blocker, or available contributor.
 
 Sample: **50** ID-selected open issues out of **214** open issues, excluding **10** original cases. Seed: 2026-W52. Source re-reads: **50**.
+
+## Proposed targets that are no longer free
+
+- [deepset-ai/haystack#14451](https://github.com/deepset-ai/haystack/issues/14451) — claimed by @Boulea7 on 2026-12-25T14:16:52Z: "I prepared a focused fix for this report." (https://github.com/deepset-ai/haystack/issues/14451#issuecomment-8068478342)
+- [DLR-RM/stable-baselines3#2185](https://github.com/DLR-RM/stable-baselines3/issues/2185) — claimed by @Rishitha2628 on 2026-08-28T20:02:24Z: "Since there hasn't been a PR for this, I'd be happy to take it." (https://github.com/DLR-RM/stable-baselines3/issues/2185#issuecomment-5457186966)
+
 Ever checked: **167** of **207** currently open issues eligible for sampling (**80.7** %); never checked: **40**; median weeks since last check: **2**.
 
 Found **2** source-linked review cards with **3** signals. No automatic impact ranking.
