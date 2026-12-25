@@ -1131,5 +1131,118 @@ class ProjectRulesTests(unittest.TestCase):
             d.validate(config)
 
 
+class HoldupTests(unittest.TestCase):
+    """Hold-up re-read fixtures modelled on real issues read on 2026-12-24
+    (shap/shap#3918, pgmpy/pgmpy#3767, mne-tools/mne-python#14780); shortened copies."""
+
+    def entry(self, repo="shap/shap", number=3918, **kw):
+        return {**{"repository": repo, "issue_number": number, "title": "t", "age_days": 30,
+                   "issue_url": f"https://github.com/{repo}/issues/{number}", "why_free": "w",
+                   "why_solvable": "s", "last_activity_at": "2026-12-20T00:00:00Z"}, **kw}
+
+    def issue(self, repo="shap/shap", number=3918, **kw):
+        return {**{"number": number, "state": "open", "title": "t", "assignees": [], "labels": [],
+                   "comments": 0, "body": "Steps to reproduce and expected behavior are described.",
+                   "html_url": f"https://github.com/{repo}/issues/{number}"}, **kw}
+
+    def comment(self, body, login="user", association="NONE"):
+        return {"user": {"login": login}, "author_association": association, "body": body,
+                "created_at": "2026-12-20T00:00:00Z"}
+
+    def test_shap_3918_stale_bot_and_large_rework_fails(self):
+        bot = self.comment("Automatically marked as stale: no recent activity.", login="github-actions[bot]")
+        issue = self.issue(body="Large rework discussed; expected behavior follows the rework.")
+        ok, reasons = d.holdup(self.entry(), issue, [bot], [])
+        self.assertEqual((ok, "bot_stale_comment" in reasons), (False, True))
+
+    def test_pgmpy_3767_claim_fails(self):
+        claim = self.comment("Asking it to be assigned. I already have a fix and a test ready.")
+        ok, reasons = d.holdup(self.entry(repo="pgmpy/pgmpy", number=3767),
+                               self.issue(repo="pgmpy/pgmpy", number=3767), [claim], [])
+        self.assertEqual((ok, "work_claim" in reasons), (False, True))
+
+    def test_assigned_issue_fails(self):
+        ok, reasons = d.holdup(self.entry(), self.issue(assignees=[{"login": "someone"}]), [], [])
+        self.assertEqual((ok, "assigned" in reasons), (False, True))
+
+    def test_cross_referenced_open_or_merged_pr_fails(self):
+        def tl(state, merged):
+            return [{"event": "cross-referenced", "source": {"issue": {"state": state,
+                    "pull_request": {"merged_at": merged}}}}]
+        for state, merged, code in (("open", None, "cross_referenced_open_pr"),
+                                    ("closed", "2026-12-01T00:00:00Z", "cross_referenced_merged_pr")):
+            with self.subTest(state=state):
+                ok, reasons = d.holdup(self.entry(), self.issue(), [], tl(state, merged))
+                self.assertEqual((ok, code in reasons), (False, True))
+        self.assertTrue(d.holdup(self.entry(), self.issue(), [], tl("closed", None))[0])
+
+    def test_clean_issue_holds_up(self):
+        # Modelled on mne-tools/mne-python#14780: no comments, no PR, clear expected result.
+        self.assertEqual(d.holdup(self.entry(repo="mne-tools/mne-python", number=14780),
+                                  self.issue(repo="mne-tools/mne-python", number=14780), [], []),
+                         (True, []))
+
+    def test_last_maintainer_comment_verdict_fails(self):
+        for body, code in (("Closing as wontfix.", "maintainer_wontfix"),
+                           ("This needs discussion first.", "maintainer_needs_discussion"),
+                           ("Duplicate of #3917.", "maintainer_duplicate")):
+            with self.subTest(body=body):
+                c = [self.comment(body, login="maintainer", association="OWNER")]
+                ok, reasons = d.holdup(self.entry(), self.issue(), c, [])
+                self.assertEqual((ok, code in reasons), (False, True))
+        # The same words from a non-maintainer do not fail the entry.
+        self.assertTrue(d.holdup(self.entry(), self.issue(), [self.comment("Closing as wontfix.")], [])[0])
+
+    def test_maintainer_agreement_rule(self):
+        rules = {"maintainer_agreement_before_pr": {"required": True},
+                 "ai_disclosure_or_human_written_texts": {"required": None}}
+        entry = self.entry(project_rules=rules)
+        self.assertIn("maintainer_agreement_required", d.holdup(entry, self.issue(), [], [])[1])
+        agreed = [self.comment("Looks good, please go ahead.", login="maintainer", association="MEMBER")]
+        self.assertTrue(d.holdup(entry, self.issue(), agreed, [])[0])
+        self.assertTrue(d.holdup(self.entry(), self.issue(), [], [])[0])  # no rule stored
+
+    def test_add_holdup_check_moves_failures_and_reports_count(self):
+        clean = self.entry(repo="mne-tools/mne-python", number=14780)
+        claimed = self.entry(repo="pgmpy/pgmpy", number=3767)
+        counts = dict.fromkeys(("new_assessed", "solvable", "selected", "excluded", "unclear"), 0) | {"excluded_reasons": {}}
+        result = {"sources": 2, "sampled_issues": 2, "fully_checked": 2, "actor": "t", "solvable": [],
+                  "new_top5": [], "same_source_title_baseline_urls": [], "state_counts": {},
+                  "all_reviewed": [], "errors": [], "limitations": [], "solvability_counts": counts,
+                  "free_and_solvable": [clean, claimed]}
+        claim = [self.comment("I already have a fix and a test ready.", login="author")]
+        tables = {("mne-tools/mne-python", 14780): (self.issue("mne-tools/mne-python", 14780), [], []),
+                  ("pgmpy/pgmpy", 3767): (self.issue("pgmpy/pgmpy", 3767, comments=1), claim, [])}
+
+        def fetch(url):
+            parts = urlparse(url).path.split("/")
+            issue, comments, timeline = tables[("/".join(parts[2:4]), int(parts[5]))]
+            return copy.deepcopy(issue if len(parts) == 6 else comments if parts[6] == "comments" else timeline)
+
+        d.add_holdup_check(result, fetch)
+        self.assertEqual([c["issue_number"] for c in result["free_and_solvable"]], [14780])
+        self.assertEqual([c["issue_number"] for c in result["did_not_hold_up"]], [3767])
+        self.assertIn("work_claim", result["did_not_hold_up"][0]["holdup_reasons"])
+        self.assertEqual((result["holdup"]["holding_up"], result["holdup"]["checked"]), (1, 2))
+        self.assertEqual(result["errors"], [])
+        section = d.markdown(result).split("## Free and solvable")[1]
+        self.assertIn("Hold-up: 1 of 2", section)
+        self.assertIn("Did not hold up", section)
+
+    def test_unreadable_entry_is_listed_without_failing_the_run(self):
+        result = {"free_and_solvable": [self.entry()], "errors": [], "limitations": []}
+
+        def fetch(url):
+            raise ValueError("offline")
+
+        d.add_holdup_check(result, fetch)
+        self.assertEqual(result["free_and_solvable"], [])
+        self.assertEqual(result["did_not_hold_up"][0]["holdup_reasons"], ["unreadable_during_holdup_check"])
+        self.assertEqual([e["stage"] for e in result["errors"]], ["holdup_check"])
+        self.assertEqual(d.report_errors(result), [])  # listed under errors, but no exit code 2
+        result["errors"].append({"repository": "o/r", "stage": "verify", "error": "ValueError"})
+        self.assertEqual(len(d.report_errors(result)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

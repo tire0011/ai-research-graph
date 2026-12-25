@@ -20,7 +20,8 @@ from pathlib import Path
 
 from http_util import get_json as shared_get_json
 from opportunity_feedback import DEFAULT_LOG, read_feedback
-from opportunity_state import LinkedPullRequestLimitExceeded, classify, related_pull_requests
+from opportunity_state import (MAINTAINER_ASSOCIATIONS, WORK_CLAIM, LinkedPullRequestLimitExceeded,
+                               classify, related_pull_requests)
 from opportunity_quality_review import (annotate as annotate_quality,
                                         fetch_code_heads, markdown as quality_markdown)
 
@@ -481,6 +482,71 @@ def issue_comments(fetch, repo, item):
     return comments
 
 
+MAINTAINER_VERDICT_RE = re.compile(r"\b(?:wontfix|won['’]t\s+fix|needs?\s+(?:a\s+)?discussion|duplicates?)\b", re.I)
+MAINTAINER_AGREEMENT_RE = re.compile(
+    r"\b(?:i|we)\s+agree\b|\bagreed\b|\blooks?\s+good\b|\blgtm\b|\bplease\s+go\s+ahead\b|"
+    r"\bprs?\s+welcome\b|\bpull\s+requests?\s+welcome\b", re.I)
+BOT_CLOSE_RE = re.compile(
+    r"\bclos(?:e|es|ed|ing)\b[^.\n]{0,60}\b(?:stale|inactive|inactivity|no\s+(?:recent\s+)?activity)\b"
+    r"|\bautomatically\s+clos(?:e|es|ed|ing)\b", re.I)
+
+
+def holdup(entry, issue_json, comments_json, timeline_json):
+    """Pure re-read of one 'Free and solvable' entry; returns (ok, reasons). Fails on an
+    assignee, a cross-referenced open or merged PR, a #1245 work claim, a stale or
+    bot-close label or comment, a last maintainer comment saying wontfix / needs
+    discussion / duplicate, or an unmet maintainer-agreement-before-PR project rule."""
+    reasons = []
+    if issue_json.get("assignees"):
+        reasons.append("assigned")
+    for event in timeline_json:
+        if not isinstance(event, dict) or event.get("event") != "cross-referenced":
+            continue
+        source = event.get("source")
+        item = source.get("issue") if isinstance(source, dict) else {}
+        pr = item.get("pull_request") if isinstance(item, dict) else None
+        if not isinstance(pr, dict):
+            continue
+        if pr.get("merged_at"):
+            reasons.append("cross_referenced_merged_pr")
+        elif item.get("state") == "open":
+            reasons.append("cross_referenced_open_pr")
+        elif item.get("state") != "closed":
+            reasons.append("cross_referenced_pr_state_unknown")
+    texts = [issue_json.get("body")] + [c.get("body") for c in comments_json if isinstance(c, dict)]
+    if any(isinstance(t, str) and WORK_CLAIM.search(t) for t in texts):
+        reasons.append("work_claim")
+    labels = {str(x.get("name", "")).casefold() for x in issue_json.get("labels", []) if isinstance(x, dict)}
+    for word, code in (("stale", "stale_label"), ("close", "bot_close_label")):
+        if any(word in n for n in labels):
+            reasons.append(code)
+    maintainers = []
+    for comment in comments_json:
+        if not isinstance(comment, dict):
+            continue
+        body = comment.get("body")
+        if isinstance(body, str):
+            bot = _is_bot_author(comment.get("user"))
+            if STALE_COMMENT_RE.search(body):
+                reasons.append("bot_stale_comment" if bot else "stale_comment")
+            if bot and BOT_CLOSE_RE.search(body):
+                reasons.append("bot_close_comment")
+        if comment.get("author_association") in MAINTAINER_ASSOCIATIONS:
+            maintainers.append(comment)
+    if maintainers:
+        last = max(maintainers, key=lambda c: c.get("created_at") or "")  # ISO-Z strings order
+        verdict = MAINTAINER_VERDICT_RE.search(last.get("body") or "")
+        if verdict:
+            word = verdict.group(0).casefold()
+            reasons.append("maintainer_wontfix" if word.startswith(("wontfix", "won")) else
+                           "maintainer_needs_discussion" if "discussion" in word else "maintainer_duplicate")
+    rules = entry.get("project_rules") if isinstance(entry, dict) else {}
+    agreement = rules.get("maintainer_agreement_before_pr") if isinstance(rules, dict) else {}
+    if agreement.get("required") is True and not any(MAINTAINER_AGREEMENT_RE.search(c.get("body") or "") for c in maintainers):
+        reasons.append("maintainer_agreement_required")
+    return (not reasons, list(dict.fromkeys(reasons)))
+
+
 def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedback_path=DEFAULT_LOG):
     validate(config, allow_single_owner=allow_single_owner)
     feedback = read_feedback(feedback_path)
@@ -865,6 +931,46 @@ def add_project_facts(result, fetch=get_json, *, limit=MAX_FACT_PROJECTS):
     return result
 
 
+def add_holdup_check(result, fetch=get_json):
+    """Re-read each 'Free and solvable' entry (issue, comments, timeline; network only at
+    runtime). Failures move to did_not_hold_up with reasons; holdup records the N of M
+    count. Unreadable entries are listed under errors (stage holdup_check), never failing
+    the run."""
+    entries = result.get("free_and_solvable") or []
+    survivors, failed = [], []
+    for entry in entries:
+        repo, number, url = entry["repository"], entry["issue_number"], entry["issue_url"]
+        try:
+            issue = fetch(f"{API}/repos/{repo}/issues/{number}")
+            if not isinstance(issue, dict):
+                raise ValueError("Invalid hold-up issue re-read")
+            comments = issue_comments(fetch, repo, issue)
+            timeline = []
+            for page in (1, 2, 3):
+                batch = fetch(f"{API}/repos/{repo}/issues/{number}/timeline?per_page=100&page={page}")
+                if not isinstance(batch, list):
+                    raise ValueError("Invalid hold-up timeline re-read")
+                timeline += batch
+                if len(batch) < 100:
+                    break
+            else:
+                raise ValueError("Hold-up timeline re-read exceeds its page budget")
+        except FACT_ERROR_TYPES as exc:
+            result.setdefault("errors", []).append({"repository": repo, "issue_url": url, "stage": "holdup_check", "error": type(exc).__name__})
+            failed.append({**entry, "holdup_reasons": ["unreadable_during_holdup_check"]})
+            continue
+        ok, reasons = holdup(entry, issue, comments, timeline)
+        (survivors if ok else failed).append(
+            entry if ok else {**entry, "holdup_reasons": reasons})
+    result["free_and_solvable"] = survivors
+    result["did_not_hold_up"] = failed
+    result["holdup"] = {"checked": len(entries), "holding_up": len(survivors)}
+    result.setdefault("limitations", []).append(
+        "Hold-up re-read of each entry (issue, comments, timeline); failures move to 'Did "
+        "not hold up'; unreadable entries are listed under errors, never failing the run.")
+    return result
+
+
 def markdown(result):
     lines = [
         "# European open AI contributor opportunities — read-only pilot", "",
@@ -893,6 +999,9 @@ def markdown(result):
               "## Free and solvable", "",
               "At most ten entries, at most two per project; each was re-checked against "
               "the live issue, its comments and its linked pull requests.", ""]
+    summary = result.get("holdup")
+    if summary:
+        lines += [f"Hold-up: {summary['holding_up']} of {summary['checked']} entries still hold up when the full issue text, all comments and timeline are re-read.", ""]
     for card in result["free_and_solvable"]:
         lines.append(f"- [{card['repository']}#{card['issue_number']}: {card['title']}]"
                      f"({card['issue_url']}) — age {card['age_days']} days, last activity "
@@ -916,6 +1025,12 @@ def markdown(result):
     if not result["free_and_solvable"]:
         lines.append("No checked issue was both free and solvable under these rules; "
                      "this does not mean none exist.")
+    failed = result.get("did_not_hold_up") or []
+    if failed:
+        lines += ["", "### Did not hold up", ""]
+    for card in failed:
+        lines.append(f"- [{card['repository']}#{card['issue_number']}: {card['title']}]({card['issue_url']})"
+                     f" — did not hold up: " + ", ".join(card.get("holdup_reasons") or []))
     dropped = result.get("dropped_sources") or []
     if dropped:
         lines += ["", "## Dropped from this week's check", "",
@@ -979,6 +1094,12 @@ def source_discovery_usable(expansion):
         for item in expansion["detail_checks"]))
 
 
+def report_errors(result):
+    """Errors that fail the run (exit 2); supplementary check errors never do."""
+    return [e for e in result["errors"] if not str(e.get("stage", "")).startswith(
+        ("project_facts", "activity_check", "holdup_check"))]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sources", default="eu_opportunity_sources.json")
@@ -1015,6 +1136,7 @@ def main(argv=None):
             "dropped from this run (bounded check of the 100 most recently updated closed "
             "pull requests per repository); a failed activity check keeps the repository "
             "and is listed under errors.")
+        add_holdup_check(result)
         add_project_facts(result)
         out = Path(args.output)
         out.mkdir(parents=True, exist_ok=True)
@@ -1034,12 +1156,9 @@ def main(argv=None):
               f"{len(result['project_facts'])} project fact sheets, "
               f"{len(dropped)} dropped (no merge in 12 months), "
               f"{len(result['errors'])} errors")
-        # Fact requests are supplementary: their errors are listed in the report
-        # but never fail the whole run.
-        report_errors = [e for e in result["errors"]
-                         if not str(e.get("stage", "")).startswith(
-                             ("project_facts", "activity_check"))]
-        return 0 if not report_errors and source_usable else 2
+        # Supplementary checks (project facts, activity check, hold-up re-read)
+        # list errors in the report but never fail the whole run.
+        return 0 if not report_errors(result) and source_usable else 2
     except (ValueError, OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
         print(f"EU discovery failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
