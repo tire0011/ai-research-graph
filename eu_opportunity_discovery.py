@@ -489,14 +489,49 @@ MAINTAINER_AGREEMENT_RE = re.compile(
 BOT_CLOSE_RE = re.compile(
     r"\bclos(?:e|es|ed|ing)\b[^.\n]{0,60}\b(?:stale|inactive|inactivity|no\s+(?:recent\s+)?activity)\b"
     r"|\bautomatically\s+clos(?:e|es|ed|ing)\b", re.I)
+# Comments offering a fix or test, wider than the #1245/#1278 claim patterns so the
+# hold-up re-read matches the full comment text, not a cut-off preview. Each match is
+# reported as fix_offered_in_comment with the comment URL. Case-insensitive; questions
+# that are not offers ("has anyone found a fix?") must not match.
+FIX_OFFER_RE = re.compile(
+    r"\bI\s+have\s+a\s+(?:\w+\s+){0,2}fix\b"
+    r"|\bfix\w*\s+(?:and|with)\s+(?:a\s+)?tests?\b"
+    r"|\bhappy\s+to\s+(?:open|submit)\s+a\s+(?:PR|pull\s+request)\b"
+    r"|\bpatch\s+(?:is\s+)?ready\b"
+    r"|\bI\s+can\s+send\s+a\s+(?:PR|pull\s+request)\b"
+    r"|\bdraft\s+PR\b",
+    re.I)
+# A comment declaring itself AI-written. Deliberately narrow: disclosure by a human
+# account ("Written by Codex on behalf of ...", "ChatGPT assisted with ...") does not
+# match, and neither do questions about AI tools.
+AI_WRITTEN_RE = re.compile(
+    r"\bLLM[ -]generated\b"
+    r"|\bAI[ -]assisted\b"
+    r"|\bgenerated\s+by\s+(?:Claude|GPT|Codex)\b"
+    r"|\bproduced\s+by\s+AI\s+systems?\b",
+    re.I)
+# The comment reproduces or confirms the reported bug.
+REPRODUCES_BUG_RE = re.compile(
+    r"\b(?:reproduc\w*|still\s+happens?|happens\s+on\s+main|persists?\b|"
+    r"confirm\w*|can\s+confirm|tracebacks?|stack\s+traces?|"
+    r"raises?\s+\S*(?:error|exception))\b",
+    re.I)
+CODE_BLOCK_RE = re.compile(r"```")
+AGENT_ACTIVITY_DAYS = 14
 
 
-def holdup(entry, issue_json, comments_json, timeline_json):
-    """Pure re-read of one 'Free and solvable' entry; returns (ok, reasons). Fails on an
-    assignee, a cross-referenced open or merged PR, a #1245 work claim, a stale or
-    bot-close label or comment, a last maintainer comment saying wontfix / needs
-    discussion / duplicate, or an unmet maintainer-agreement-before-PR project rule."""
+def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
+    """Pure re-read of one 'Free and solvable' entry; returns (ok, reasons, evidence).
+
+    Fails on an assignee, a cross-referenced open or merged PR, a #1245 work claim, a
+    stale or bot-close label or comment, a last maintainer comment saying wontfix /
+    needs discussion / duplicate, an unmet maintainer-agreement-before-PR project rule,
+    a comment offering a fix or test (fix_offered_in_comment), or a comment from the
+    last AGENT_ACTIVITY_DAYS days that declares itself AI-written and reproduces the bug
+    or contains a code block (agent_activity_recent). `evidence` lists the comment URLs
+    behind the two comment reasons, quoted in the report."""
     reasons = []
+    evidence = []
     if issue_json.get("assignees"):
         reasons.append("assigned")
     for event in timeline_json:
@@ -544,7 +579,30 @@ def holdup(entry, issue_json, comments_json, timeline_json):
     agreement = rules.get("maintainer_agreement_before_pr") if isinstance(rules, dict) else {}
     if agreement.get("required") is True and not any(MAINTAINER_AGREEMENT_RE.search(c.get("body") or "") for c in maintainers):
         reasons.append("maintainer_agreement_required")
-    return (not reasons, list(dict.fromkeys(reasons)))
+    current = now or dt.datetime.now(dt.timezone.utc)
+    if current.tzinfo is None:
+        raise ValueError("Current date must be timezone-aware")
+    for comment in comments_json:
+        if not isinstance(comment, dict):
+            continue
+        body = comment.get("body")
+        if not isinstance(body, str):
+            continue
+        url = comment.get("html_url")
+        link = url if isinstance(url, str) else None
+        if FIX_OFFER_RE.search(body):
+            reasons.append("fix_offered_in_comment")
+            if link is not None:
+                evidence.append(link)
+        stamp = _parse_timestamp(comment.get("created_at"))
+        if (stamp is not None
+                and dt.timedelta(0) <= current - stamp <= dt.timedelta(days=AGENT_ACTIVITY_DAYS)
+                and AI_WRITTEN_RE.search(body)
+                and (REPRODUCES_BUG_RE.search(body) or CODE_BLOCK_RE.search(body))):
+            reasons.append("agent_activity_recent")
+            if link is not None:
+                evidence.append(link)
+    return (not reasons, list(dict.fromkeys(reasons)), list(dict.fromkeys(evidence)))
 
 
 def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedback_path=DEFAULT_LOG):
@@ -931,11 +989,11 @@ def add_project_facts(result, fetch=get_json, *, limit=MAX_FACT_PROJECTS):
     return result
 
 
-def add_holdup_check(result, fetch=get_json):
+def add_holdup_check(result, fetch=get_json, *, now=None):
     """Re-read each 'Free and solvable' entry (issue, comments, timeline; network only at
-    runtime). Failures move to did_not_hold_up with reasons; holdup records the N of M
-    count. Unreadable entries are listed under errors (stage holdup_check), never failing
-    the run."""
+    runtime). Failures move to did_not_hold_up with reasons and the comment links behind
+    them; holdup records the N of M count. Unreadable entries are listed under errors
+    (stage holdup_check), never failing the run."""
     entries = result.get("free_and_solvable") or []
     survivors, failed = [], []
     for entry in entries:
@@ -959,15 +1017,20 @@ def add_holdup_check(result, fetch=get_json):
             result.setdefault("errors", []).append({"repository": repo, "issue_url": url, "stage": "holdup_check", "error": type(exc).__name__})
             failed.append({**entry, "holdup_reasons": ["unreadable_during_holdup_check"]})
             continue
-        ok, reasons = holdup(entry, issue, comments, timeline)
+        ok, reasons, evidence = holdup(entry, issue, comments, timeline, now=now)
         (survivors if ok else failed).append(
-            entry if ok else {**entry, "holdup_reasons": reasons})
+            entry if ok else {**entry, "holdup_reasons": reasons,
+                              "holdup_evidence": evidence})
     result["free_and_solvable"] = survivors
     result["did_not_hold_up"] = failed
     result["holdup"] = {"checked": len(entries), "holding_up": len(survivors)}
     result.setdefault("limitations", []).append(
         "Hold-up re-read of each entry (issue, comments, timeline); failures move to 'Did "
-        "not hold up'; unreadable entries are listed under errors, never failing the run.")
+        "not hold up' with the comment links quoted; unreadable entries are listed under "
+        "errors, never failing the run. A comment offering a fix or test "
+        "(fix_offered_in_comment) or an AI-written comment from the last 14 days that "
+        "reproduces the bug or contains a code block (agent_activity_recent) also moves "
+        "the entry out of 'Free and solvable'.")
     return result
 
 
@@ -1029,8 +1092,12 @@ def markdown(result):
     if failed:
         lines += ["", "### Did not hold up", ""]
     for card in failed:
-        lines.append(f"- [{card['repository']}#{card['issue_number']}: {card['title']}]({card['issue_url']})"
-                     f" — did not hold up: " + ", ".join(card.get("holdup_reasons") or []))
+        line = (f"- [{card['repository']}#{card['issue_number']}: {card['title']}]({card['issue_url']})"
+                f" — did not hold up: " + ", ".join(card.get("holdup_reasons") or []))
+        links = card.get("holdup_evidence") or []
+        if links:
+            line += " (comment: " + ", ".join(links) + ")"
+        lines.append(line)
     dropped = result.get("dropped_sources") or []
     if dropped:
         lines += ["", "## Dropped from this week's check", "",
