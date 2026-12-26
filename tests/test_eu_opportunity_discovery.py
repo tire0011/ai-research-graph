@@ -1133,7 +1133,11 @@ class ProjectRulesTests(unittest.TestCase):
 
 class HoldupTests(unittest.TestCase):
     """Hold-up re-read fixtures modelled on real issues read on 2026-12-24
-    (shap/shap#3918, pgmpy/pgmpy#3767, mne-tools/mne-python#14780); shortened copies."""
+    (shap/shap#3918, pgmpy/pgmpy#3767, mne-tools/mne-python#14780) and real comments
+    read on 2026-12-26 (sktime/sktime#3787, deepset-ai/haystack#14467,
+    QuTech-Delft/quantuminspire#556, kornia/kornia#7166); shortened copies."""
+
+    NOW = dt.datetime(2026, 12, 26, 18, tzinfo=dt.timezone.utc)
 
     def entry(self, repo="shap/shap", number=3918, **kw):
         return {**{"repository": repo, "issue_number": number, "title": "t", "age_days": 30,
@@ -1145,24 +1149,25 @@ class HoldupTests(unittest.TestCase):
                    "comments": 0, "body": "Steps to reproduce and expected behavior are described.",
                    "html_url": f"https://github.com/{repo}/issues/{number}"}, **kw}
 
-    def comment(self, body, login="user", association="NONE"):
+    def comment(self, body, login="user", association="NONE", url=None,
+                created_at="2026-12-20T00:00:00Z"):
         return {"user": {"login": login}, "author_association": association, "body": body,
-                "created_at": "2026-12-20T00:00:00Z"}
+                "created_at": created_at, "html_url": url}
 
     def test_shap_3918_stale_bot_and_large_rework_fails(self):
         bot = self.comment("Automatically marked as stale: no recent activity.", login="github-actions[bot]")
         issue = self.issue(body="Large rework discussed; expected behavior follows the rework.")
-        ok, reasons = d.holdup(self.entry(), issue, [bot], [])
+        ok, reasons, _ = d.holdup(self.entry(), issue, [bot], [])
         self.assertEqual((ok, "bot_stale_comment" in reasons), (False, True))
 
     def test_pgmpy_3767_claim_fails(self):
         claim = self.comment("Asking it to be assigned. I already have a fix and a test ready.")
-        ok, reasons = d.holdup(self.entry(repo="pgmpy/pgmpy", number=3767),
-                               self.issue(repo="pgmpy/pgmpy", number=3767), [claim], [])
+        ok, reasons, _ = d.holdup(self.entry(repo="pgmpy/pgmpy", number=3767),
+                                  self.issue(repo="pgmpy/pgmpy", number=3767), [claim], [])
         self.assertEqual((ok, "work_claim" in reasons), (False, True))
 
     def test_assigned_issue_fails(self):
-        ok, reasons = d.holdup(self.entry(), self.issue(assignees=[{"login": "someone"}]), [], [])
+        ok, reasons, _ = d.holdup(self.entry(), self.issue(assignees=[{"login": "someone"}]), [], [])
         self.assertEqual((ok, "assigned" in reasons), (False, True))
 
     def test_cross_referenced_open_or_merged_pr_fails(self):
@@ -1172,7 +1177,7 @@ class HoldupTests(unittest.TestCase):
         for state, merged, code in (("open", None, "cross_referenced_open_pr"),
                                     ("closed", "2026-12-01T00:00:00Z", "cross_referenced_merged_pr")):
             with self.subTest(state=state):
-                ok, reasons = d.holdup(self.entry(), self.issue(), [], tl(state, merged))
+                ok, reasons, _ = d.holdup(self.entry(), self.issue(), [], tl(state, merged))
                 self.assertEqual((ok, code in reasons), (False, True))
         self.assertTrue(d.holdup(self.entry(), self.issue(), [], tl("closed", None))[0])
 
@@ -1180,7 +1185,7 @@ class HoldupTests(unittest.TestCase):
         # Modelled on mne-tools/mne-python#14780: no comments, no PR, clear expected result.
         self.assertEqual(d.holdup(self.entry(repo="mne-tools/mne-python", number=14780),
                                   self.issue(repo="mne-tools/mne-python", number=14780), [], []),
-                         (True, []))
+                         (True, [], []))
 
     def test_last_maintainer_comment_verdict_fails(self):
         for body, code in (("Closing as wontfix.", "maintainer_wontfix"),
@@ -1188,7 +1193,7 @@ class HoldupTests(unittest.TestCase):
                            ("Duplicate of #3917.", "maintainer_duplicate")):
             with self.subTest(body=body):
                 c = [self.comment(body, login="maintainer", association="OWNER")]
-                ok, reasons = d.holdup(self.entry(), self.issue(), c, [])
+                ok, reasons, _ = d.holdup(self.entry(), self.issue(), c, [])
                 self.assertEqual((ok, code in reasons), (False, True))
         # The same words from a non-maintainer do not fail the entry.
         self.assertTrue(d.holdup(self.entry(), self.issue(), [self.comment("Closing as wontfix.")], [])[0])
@@ -1201,6 +1206,163 @@ class HoldupTests(unittest.TestCase):
         agreed = [self.comment("Looks good, please go ahead.", login="maintainer", association="MEMBER")]
         self.assertTrue(d.holdup(entry, self.issue(), agreed, [])[0])
         self.assertTrue(d.holdup(self.entry(), self.issue(), [], [])[0])  # no rule stored
+
+    def test_sktime_3787_ai_comment_with_fix_offer_fails_with_both_reasons(self):
+        # Real comment by chammiose on sktime/sktime#3787, 2026-12-26 (shortened): declares
+        # itself LLM-generated, reproduces the bug on main, then offers a fix with a test.
+        url = "https://github.com/sktime/sktime/issues/3787#issuecomment-8092104329"
+        body = ("LLM generated content, by Claude Sonnet 5.6\n\n"
+                "This still happens on main (`a1bf0ac`): `ColumnEnsembleTransformer` raises "
+                "`TypeError` if the column selector is a callable. Should callables be "
+                "supported? I have a small fix with a test ready if so.")
+        comment = self.comment(body, login="chammiose", url=url,
+                               created_at="2026-12-26T11:42:35Z")
+        ok, reasons, evidence = d.holdup(
+            self.entry(repo="sktime/sktime", number=3787),
+            self.issue(repo="sktime/sktime", number=3787), [comment], [], now=self.NOW)
+        self.assertFalse(ok)
+        self.assertEqual(set(reasons), {"fix_offered_in_comment", "agent_activity_recent"})
+        self.assertEqual(evidence, [url])
+
+    def test_haystack_14467_ai_assisted_reproduction_fails_as_agent_activity(self):
+        # Real comment by saditya93 on deepset-ai/haystack#14467, 2026-12-26 (shortened):
+        # an AI-assisted baseline experiment that reproduced the reported cost.
+        url = "https://github.com/deepset-ai/haystack/issues/14467#issuecomment-8085598283"
+        body = ("Thanks for the detailed benchmark. An AI-assisted independent baseline "
+                "experiment on official commit `604d296` reproduced the prefix-count cost. "
+                "This confirms the baseline bottleneck only; we did not run the proposed "
+                "optimization or measure its speedup.")
+        comment = self.comment(body, login="saditya93", url=url,
+                               created_at="2026-12-26T05:31:23Z")
+        ok, reasons, evidence = d.holdup(
+            self.entry(repo="deepset-ai/haystack", number=14467),
+            self.issue(repo="deepset-ai/haystack", number=14467), [comment], [], now=self.NOW)
+        self.assertEqual((ok, reasons, evidence), (False, ["agent_activity_recent"], [url]))
+
+    def test_quantuminspire_556_ai_comment_only_counts_within_14_days(self):
+        # Real comment by nachube on QuTech-Delft/quantuminspire#556, 2026-12-04 (shortened):
+        # "produced by AI systems" and "The observation persists".
+        url = "https://github.com/QuTech-Delft/quantuminspire/issues/556#issuecomment-7408523667"
+        body = ("Follow-up with new data (41 jobs of 4096 shots on Tuna-17, 4 December 2026). "
+                "Same caveat as before: experiments, analysis and text were produced by AI "
+                "systems (Claude, by Anthropic; draft reviewed by Codex, by OpenAI) in a "
+                "personal project.\n\n**1. The observation persists.** Three days later, q4 "
+                "does not read 1 in 20.2 % of shots.")
+        comment = self.comment(body, login="nachube", url=url,
+                               created_at="2026-12-04T10:18:35Z")
+        entry = self.entry(repo="QuTech-Delft/quantuminspire", number=556)
+        issue = self.issue(repo="QuTech-Delft/quantuminspire", number=556)
+        # Inside the 14-day window the AI-written reproduction marks the issue as taken.
+        ok, reasons, evidence = d.holdup(
+            entry, issue, [comment], [],
+            now=dt.datetime(2026, 12, 10, tzinfo=dt.timezone.utc))
+        self.assertEqual((ok, reasons, evidence), (False, ["agent_activity_recent"], [url]))
+        # On 2026-12-26 the comment is 22 days old, outside the window: no reason.
+        self.assertEqual(d.holdup(entry, issue, [comment], [], now=self.NOW), (True, [], []))
+
+    def test_kornia_7166_maintainer_comment_does_not_trigger(self):
+        # Real comments on kornia/kornia#7166, 2026-12-26 (shortened). The maintainer
+        # reproduces the bug and discloses "Written by Codex ... on behalf of", and the
+        # reporter discloses "ChatGPT assisted"; none of the narrow AI-declaration or
+        # fix-offer phrases match, so the entry still holds up.
+        maintainer_url = "https://github.com/kornia/kornia/issues/7166#issuecomment-8093812992"
+        maintainer = self.comment(
+            "@NIKHILSAI4, I reproduced the NaN and zero Hessians at identity on `d0a261095` "
+            "with PyTorch 2.15. Before opening a PR, could you show a concrete optimization "
+            "workflow that needs the second derivative at identity? Please keep the scope "
+            "open until we have that evidence.\n\nWritten by Codex (gpt-6.3-astra) on "
+            "behalf of @ducha-aiki",
+            login="ducha-aiki", association="MEMBER", url=maintainer_url,
+            created_at="2026-12-26T13:09:21Z")
+        reporter_url = "https://github.com/kornia/kornia/issues/7166#issuecomment-8097218282"
+        reporter = self.comment(
+            "I tested a synthetic Newton-based rotation optimization workflow on upstream "
+            "revision `d0a26109`. The alternative therefore works for this optimization "
+            "example. I'll keep the scope open for now.\n\nChatGPT assisted with designing "
+            "the experiment, and I ran it locally.",
+            login="NIKHILSAI4", association="CONTRIBUTOR", url=reporter_url,
+            created_at="2026-12-26T15:59:56Z")
+        ok, reasons, evidence = d.holdup(
+            self.entry(repo="kornia/kornia", number=7166),
+            self.issue(repo="kornia/kornia", number=7166), [maintainer, reporter], [],
+            now=self.NOW)
+        self.assertEqual((ok, reasons, evidence), (True, [], []))
+
+    def test_plain_human_still_happens_comment_does_not_trigger(self):
+        # A human reproduction report with no offer and no AI declaration is not a claim.
+        comment = self.comment(
+            "Still happens on main for me too, same TypeError with a callable selector.",
+            login="humanuser",
+            url="https://github.com/sktime/sktime/issues/3787#issuecomment-1",
+            created_at="2026-12-26T09:00:00Z")
+        ok, reasons, evidence = d.holdup(
+            self.entry(repo="sktime/sktime", number=3787),
+            self.issue(repo="sktime/sktime", number=3787), [comment], [], now=self.NOW)
+        self.assertEqual((ok, reasons, evidence), (True, [], []))
+
+    def test_fix_offer_phrases_fail_with_comment_url(self):
+        url = "https://github.com/sktime/sktime/issues/3787#issuecomment-9"
+        for phrase in ("I have a fix for this.", "I have a small fix ready.",
+                       "I prepared a fix and a test.", "a fix and test are ready",
+                       "I am happy to open a PR tomorrow.", "happy to submit a PR",
+                       "The patch is ready.", "patch ready for review",
+                       "I can send a PR with the fix.", "I have a draft PR open.",
+                       "I HAVE A FIX AND A TEST READY."):
+            with self.subTest(phrase=phrase):
+                comment = self.comment(phrase, url=url, created_at="2026-12-26T08:00:00Z")
+                ok, reasons, evidence = d.holdup(self.entry(), self.issue(), [comment], [],
+                                                now=self.NOW)
+                self.assertFalse(ok)
+                self.assertIn("fix_offered_in_comment", reasons)
+                self.assertEqual(evidence, [url])
+        # A question that is not an offer must not match.
+        comment = self.comment("Has anyone found a fix for this?", url=url,
+                               created_at="2026-12-26T08:00:00Z")
+        self.assertEqual(d.holdup(self.entry(), self.issue(), [comment], [], now=self.NOW),
+                         (True, [], []))
+
+    def test_ai_comment_with_code_block_and_no_reproduction_words_fails(self):
+        url = "https://github.com/sktime/sktime/issues/3787#issuecomment-10"
+        body = ("LLM generated content, by Claude Sonnet 5.6\n\n"
+                "```python\n"
+                "from sktime.transformer import ColumnEnsembleTransformer\n"
+                "```\n"
+                "This script triggers the problem on main.")
+        comment = self.comment(body, login="agent", url=url, created_at="2026-12-26T08:00:00Z")
+        ok, reasons, evidence = d.holdup(self.entry(), self.issue(), [comment], [], now=self.NOW)
+        self.assertEqual((ok, reasons, evidence), (False, ["agent_activity_recent"], [url]))
+
+    def test_add_holdup_check_quotes_comment_link_for_new_reasons(self):
+        url = "https://github.com/sktime/sktime/issues/3787#issuecomment-8092104329"
+        body = ("LLM generated content, by Claude Sonnet 5.6\n\nThis still happens on main. "
+                "I have a small fix with a test ready if so.")
+        entry = self.entry(repo="sktime/sktime", number=3787)
+        issue = self.issue(repo="sktime/sktime", number=3787, comments=1)
+        comment = self.comment(body, login="chammiose", url=url,
+                               created_at="2026-12-26T11:42:35Z")
+        counts = dict.fromkeys(("new_assessed", "solvable", "selected", "excluded", "unclear"), 0) \
+            | {"excluded_reasons": {}}
+        result = {"sources": 1, "sampled_issues": 1, "fully_checked": 1, "actor": "t",
+                  "solvable": [], "new_top5": [], "same_source_title_baseline_urls": [],
+                  "state_counts": {}, "all_reviewed": [], "errors": [], "limitations": [],
+                  "solvability_counts": counts, "free_and_solvable": [entry]}
+
+        def fetch(u):
+            if "/comments?" in u:
+                return [copy.deepcopy(comment)]
+            if "/timeline?" in u:
+                return []
+            return copy.deepcopy(issue)
+
+        d.add_holdup_check(result, fetch, now=self.NOW)
+        self.assertEqual(result["free_and_solvable"], [])
+        failed = result["did_not_hold_up"][0]
+        self.assertEqual(failed["holdup_reasons"],
+                         ["fix_offered_in_comment", "agent_activity_recent"])
+        self.assertEqual(failed["holdup_evidence"], [url])
+        section = d.markdown(result).split("## Free and solvable")[1]
+        self.assertIn("Did not hold up", section)
+        self.assertIn(url, section)
 
     def test_add_holdup_check_moves_failures_and_reports_count(self):
         clean = self.entry(repo="mne-tools/mne-python", number=14780)
