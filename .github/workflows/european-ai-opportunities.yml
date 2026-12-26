@@ -3,7 +3,7 @@ name: European open AI opportunity pilot
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 6 * * 2'
+    - cron: '43 4 * * *'
   push:
     branches: [main]
     paths:
