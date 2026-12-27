@@ -575,8 +575,9 @@ class FreeAndSolvableTests(unittest.TestCase):
         # Modelled on real issues read on 2026-12-24: shap/shap#3926 (hardware
         # named only in the title, body headings alone look actionable),
         # kyutai-labs/pocket-tts#447 (title "TSS"; "reproduce" in a
-        # non-reproduction sense, no expected result), kyutai-labs/moshi#429
-        # (support question under a "### Question" heading).
+        # non-reproduction sense, no expected result; since #1315 the text that
+        # calls itself feedback is triaged as not_solvable/feedback_only),
+        # kyutai-labs/moshi#429 (support question under a "### Question" heading).
         cases = [
             (self.REPOS[1], 3926, "BUG: TPU ",
              "### Issue Description\n\nInstalling shap in kaggle TPU fails with this error: "
@@ -590,7 +591,7 @@ class FreeAndSolvableTests(unittest.TestCase):
              "accent. I would like to know whether these limitations are already known. "
              "Improving this would help users who want to reproduce voices with different "
              "regional accents accurately. Thank you for your work on Pocket TTS.\n",
-             "unclear", ["no_visible_expected_result"], "new"),
+             "not_solvable", ["feedback_only"], "new"),
             (self.REPOS[3], 429, "PyTorch 2.10+ support for the official STT path",
              "### Due diligence\n\n- [x] I checked the FAQ.\n\n### Question\n\nIs there a "
              "supported Moshi revision for the official STT PyTorch path using PyTorch 2.10 "
@@ -777,12 +778,13 @@ class FreeAndSolvableTests(unittest.TestCase):
 
     def test_human_reply_after_bot_stale_comment_is_prefiltered_before_selection(self):
         # Modelled on shap/shap#3918: a human reply after the bot stale comment
-        # still clears the #1243 stale marking (solvability and last activity
-        # below are unchanged), but the rule-based hold-up filters now run
-        # before ranking and capping (#1304), and the hold-up stale rule flags
-        # the bot stale comment itself — the same reason the post-selection
-        # re-read already gave — so the issue is listed as pre-filtered instead
-        # of taking a place on the list.
+        # still clears the #1243 stale marking (last activity below is
+        # unchanged), but the rule-based hold-up filters now run before ranking
+        # and capping (#1304), and the hold-up stale rule flags the bot stale
+        # comment itself — the same reason the post-selection re-read already
+        # gave — so the issue is listed as pre-filtered instead of taking a
+        # place on the list. Since #1315 its solvability status is 'not_free':
+        # a dropped candidate must not keep a quotable status in all_reviewed.
         repo = self.REPOS[1]  # shap/shap
         row = free_issue(repo, 3918, GOOD_TITLE, GOOD_BODY,
                          created="2024-12-20T00:00:00Z",
@@ -806,7 +808,7 @@ class FreeAndSolvableTests(unittest.TestCase):
             comments={(repo, 3918): comments})
         card = self.card(result, repo, 3918)
         self.assertEqual(card["state"]["status"], "new")
-        self.assertEqual(card["solvability"]["status"], "solvable")
+        self.assertEqual(card["solvability"]["status"], "not_free")
         self.assertNotIn("stale_needs_reconfirmation",
                          card["solvability"]["reasons"])
         self.assertEqual(card["last_human_activity_at"], "2026-12-25T00:00:00Z")
@@ -1505,8 +1507,11 @@ class PreFilterSelectionTests(unittest.TestCase):
     def test_cap_picks_survivors_not_taken_issues(self):
         issues, comments, offer_url = self.taken_fixtures()
         result = self.build_with(issues, comments)
-        # All three are judged solvable; the two taken ones rank first.
-        self.assertEqual(result["solvability_counts"]["solvable"], 3)
+        # All three are judged solvable by the text triage; since #1315 the two
+        # taken ones carry status 'not_free' (a hold-up drop must not keep a
+        # quotable status), so only the clean issue counts as solvable.
+        self.assertEqual(result["solvability_counts"]["solvable"], 1)
+        self.assertEqual(result["solvability_counts"]["not_free"], 2)
         # After the change: the pre-filter runs first, so the cap of 2 fills
         # from the survivors and the clean issue is selected.
         solvable, counts = d.pick_solvable(result["all_reviewed"], limit=2)
@@ -1514,11 +1519,16 @@ class PreFilterSelectionTests(unittest.TestCase):
         self.assertEqual(counts["prefiltered"], 2)
         self.assertEqual(counts["prefiltered_reasons"],
                          {"stale": 1, "fix offered": 1})
-        # Before the change (pre-filter reasons stripped): the cap of 2 picked
-        # the two taken ones, which the hold-up check then threw out.
-        stripped = [{k: v for k, v in c.items() if not k.startswith("prefilter")}
-                    for c in result["all_reviewed"]]
-        before, _ = d.pick_solvable(stripped, limit=2)
+        # Before the change (pre-filter reasons stripped and the quotable
+        # status restored): the cap of 2 picked the two taken ones, which the
+        # hold-up check then threw out.
+        def old_behavior(card):
+            card = {k: v for k, v in card.items() if not k.startswith("prefilter")}
+            if (card.get("solvability") or {}).get("status") == "not_free":
+                card["solvability"] = {**card["solvability"], "status": "solvable"}
+            return card
+        before, _ = d.pick_solvable([old_behavior(c) for c in result["all_reviewed"]],
+                                    limit=2)
         self.assertEqual([c["issue_number"] for c in before], [3918, 3787])
         # The build-level lists draw only from survivors as well.
         self.assertEqual([c["issue_number"] for c in result["solvable"]], [14780])
@@ -1565,12 +1575,15 @@ class PreFilterSelectionTests(unittest.TestCase):
         patch_ready = self.comment("mne-tools/mne-python", 303, "The patch is ready.",
                                    "contributor")
         result = self.build_with(issues, {("mne-tools/mne-python", 303): [patch_ready]})
-        # All three stay 'new' and 'unclear'; the patch-ready comment is a fix
-        # offer the state check does not catch, so the pre-filter drops it.
-        for number in (101, 202, 303):
+        # All three stay 'new'; 101 and 202 stay 'unclear'. The patch-ready
+        # comment is a fix offer the state check does not catch, so the
+        # pre-filter drops 303, which since #1315 carries status 'not_free'.
+        for number in (101, 202):
             card = next(c for c in result["all_reviewed"] if c["issue_number"] == number)
             self.assertEqual(card["state"]["status"], "new")
             self.assertEqual(card["solvability"]["status"], "unclear")
+        dropped = next(c for c in result["all_reviewed"] if c["issue_number"] == 303)
+        self.assertEqual(dropped["solvability"]["status"], "not_free")
         queue = result["solvability_judge_queue"]
         self.assertEqual([q["issue_number"] for q in queue], [101, 202])
         self.assertEqual(queue[0]["issue_url"],
@@ -1579,6 +1592,215 @@ class PreFilterSelectionTests(unittest.TestCase):
         self.assertEqual(prefiltered["holdup_reasons"], ["fix_offered_in_comment"])
         self.assertIn("queued for the local solvability judge, best ranked first: 2",
                       d.markdown(result))
+
+
+class UnclearTriageTests(unittest.TestCase):
+    """Triage of 'unclear' candidates (#1315); shortened texts of the seven cases
+    from the 2026-12-27 report: quantuminspire#559/#556 (Tuna-9/Tuna-17 quantum
+    backends), pocket-tts#447 ('TSS' feedback), CodeGraphContext#614 (agree
+    first), darts#2489 (new issue), kornia#7134 (handed over), sktime#3787
+    (hold-up drop). Synthetic copies, no network."""
+
+    NOW = dt.datetime(2026, 12, 27, 9, tzinfo=dt.timezone.utc)
+    REPOS = ("QuTech-Delft/quantuminspire", "kyutai-labs/pocket-tts",
+             "CodeGraphContext/CodeGraphContext", "unit8co/darts", "kornia/kornia",
+             "sktime/sktime", "mne-tools/mne-python", "Helsinki-NLP/OpusFilter")
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.log = Path(directory.name) / "feedback.jsonl"
+
+    def issue(self, repo, number, title, body, *, labels=(), comments=0):
+        return {"number": number, "state": "open", "title": title, "body": body,
+                "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-20T00:00:00Z",
+                "comments": comments, "assignees": [], "labels": [{"name": v} for v in labels],
+                "user": {"login": "reporter"},
+                "html_url": f"https://github.com/{repo}/issues/{number}"}
+
+    def comment(self, repo, number, body, login, association="NONE"):
+        return {"user": {"login": login}, "author_association": association, "body": body,
+                "created_at": "2026-12-26T08:00:00Z",
+                "html_url": f"https://github.com/{repo}/issues/{number}#issuecomment-1"}
+
+    def triage_cases(self):
+        """The six text cases: (issue, comments, expected reason, quote substring)."""
+        qi, cg, kornia = ("QuTech-Delft/quantuminspire",
+                          "CodeGraphContext/CodeGraphContext", "kornia/kornia")
+        return [
+            (self.issue(qi, 559, "Measurements on the Tuna-9 quantum backend",
+                        "We ran measurements on the Tuna-9 quantum backend (41 jobs of "
+                        "4096 shots). The observation persists across three days."),
+             [], "needs_hardware", "Tuna-9"),
+            (self.issue(qi, 556, "Follow-up measurements on the Tuna-17 quantum backend",
+                        "41 jobs of 4096 shots on the Tuna-17 quantum backend, "
+                        "4 December 2026. The observation persists."),
+             [], "needs_hardware", "Tuna-17"),
+            (self.issue("kyutai-labs/pocket-tts", 447, "TSS",
+                        "Feedback on Pocket TTS voice cloning quality. Hello Kyutai team, "
+                        "I have been testing Pocket TTS with several voice samples and the "
+                        "generated voices sound considerably different from the original "
+                        "recordings. Thank you for your work on Pocket TTS."),
+             [], "feedback_only", "Feedback"),
+            (self.issue(cg, 614, "Add a memory graph endpoint",
+                        "Add an endpoint that returns the memory graph of a repository. "
+                        "The current API only exposes commit lists and branches.", comments=1),
+             [self.comment(cg, 614, "Agree endpoint identity and the response shape "
+                                    "before adding anything new.", "maintainer", "MEMBER")],
+             "maintainer_redirected", "Agree endpoint identity"),
+            (self.issue("unit8co/darts", 2489, "Window parameter for fit",
+                        "The fit method should accept a window parameter for the hierarchy. "
+                        "Currently only the predict path uses it, which limits the API.",
+                        comments=1),
+             [self.comment("unit8co/darts", 2489, "Could you open a new issue for this "
+                                                  "instead?", "maintainer", "OWNER")],
+             "maintainer_redirected", "open a new issue"),
+            (self.issue(kornia, 7134, "Rotation conversion loses precision",
+                        "The rotation conversion loses precision for large angles. A "
+                        "normalized quaternion path would avoid the drift.", comments=2),
+             [self.comment(kornia, 7134, "Before opening a PR, could you show evidence "
+                                          "that the fix helps?", "maintainer", "MEMBER"),
+              self.comment(kornia, 7134, "Feel free to take it over, @alice — I won't have "
+                                         "time this month.", "bob", "CONTRIBUTOR")],
+             "handed_over", "Feel free to take it over"),
+        ]
+
+    def test_pure_triage_reasons(self):
+        for issue, comments, reason, quote in self.triage_cases():
+            with self.subTest(issue=issue["html_url"]):
+                result = d.triage_unclear(issue, comments)
+                self.assertEqual(result["reason"], reason)
+                self.assertIn(quote, result["quote"])
+
+    def test_no_reason_for_clean_or_non_maintainer_text(self):
+        repo = "mne-tools/mne-python"
+        issue = self.issue(repo, 14780, "Improve the documentation",
+                           "The documentation pages are hard to navigate for new "
+                           "contributors. It would be good to reorganize the sections.")
+        self.assertIsNone(d.triage_unclear(issue, []))
+        for comment in (self.comment(repo, 14780, "Could you open a new issue for this?",
+                                     "user", "NONE"),          # not a maintainer
+                        self.comment(repo, 14780, "I'm going to step back from this.",
+                                     "bob", "CONTRIBUTOR")):   # no @-mention
+            self.assertIsNone(d.triage_unclear(issue, [comment]))
+        coded = self.issue(repo, 14781, "TSS", "Feedback on the API:\n```\nprint(run(x))\n```")
+        self.assertIsNone(d.triage_unclear(coded, []))          # code block present
+        # A step-back remark addressed to another user is a handover.
+        stepback = self.comment(repo, 14780, "I'm going to step back; @alice can take it "
+                                             "from here.", "bob", "CONTRIBUTOR")
+        result = d.triage_unclear(issue, [stepback])
+        self.assertEqual(result["reason"], "handed_over")
+        self.assertIn("step back", result["quote"])
+
+    def build_with(self, issues, comments=()):
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "test", "region": "EU"}
+                                   for r in self.REPOS]}
+        comments = dict(comments)
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "issues" and len(path) == 5:
+                return copy.deepcopy([i for i in issues
+                                      if i["html_url"].startswith(f"https://github.com/{repo}/")])
+            number = int(path[5])
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["number"] == number
+                                          and f"/{repo}/" in i["html_url"]))
+            if path[6] == "comments":
+                return copy.deepcopy(comments.get((repo, number), []))
+            if path[6] == "timeline":
+                return []
+            raise ValueError(f"Unexpected URL: {url}")
+
+        return d.build(config, fetch, feedback_path=self.log, now=self.NOW)
+
+    def test_build_triages_the_seven_cases(self):
+        cases = self.triage_cases()
+        issues = [c[0] for c in cases] + [
+            self.issue("sktime/sktime", 3787, "Evaluation script crashes on CPU",
+                       "Steps to reproduce: run eval.py on a laptop. It crashes with a "
+                       "traceback. Expected behavior: the evaluation finishes.", comments=1),
+            self.issue("mne-tools/mne-python", 14780, "Improve the documentation structure",
+                       UNCLEAR_BODY, labels=("help wanted",)),
+            self.issue("Helsinki-NLP/OpusFilter", 12, "Eval output comparison",
+                       "```\nprint(run(eval_set))\n```\nExpected behavior: the output "
+                       "matches the stored fixture file for the small eval set."),
+        ]
+        comments = {("sktime/sktime", 3787): [self.comment(
+            "sktime/sktime", 3787, "I have a small fix with a test ready if so.", "chammiose")]}
+        for issue, cs, _, _ in cases:
+            if cs:
+                repo = "/".join(issue["html_url"].split("/")[3:5])
+                comments[(repo, issue["number"])] = cs
+        result = self.build_with(issues, comments)
+        status = {c["issue_number"]: (c.get("solvability") or {}).get("status")
+                  for c in result["all_reviewed"]}
+        for number in (559, 556, 447, 614, 2489, 7134):
+            self.assertEqual(status[number], "not_solvable")
+        self.assertEqual(status[3787], "not_free")    # dropped by the hold-up check
+        self.assertEqual((status[14780], status[12]), ("unclear", "unclear"))  # survivors
+        triaged = {t["issue_number"]: t for t in result["unclear_triaged"]}
+        self.assertEqual({n: t["reason"] for n, t in triaged.items()},
+                         {c[0]["number"]: c[2] for c in cases})
+        self.assertIn("Tuna-9", triaged[559]["quote"])
+        self.assertIn("Feel free to take it over", triaged[7134]["quote"])
+        for c in result["all_reviewed"]:  # no triaged or dropped candidate stays quotable
+            if c["issue_number"] in triaged or c["issue_number"] == 3787:
+                self.assertNotIn(status[c["issue_number"]], ("solvable", "unclear"))
+        text = d.markdown(result)
+        self.assertIn("Unclear triaged: 6 (needs_hardware: 2, feedback_only: 1, "
+                      "maintainer_redirected: 2, handed_over: 1).", text)
+        self.assertIn("not solvable (handed_over)", text)
+        self.assertIn("Tuna-9 quantum backend", text)
+        # Remaining unclear ordered: code block + expected result first (#12), then
+        # the rest (#14780), although #14780 scores higher.
+        order = [c["issue_number"] for c in result["all_reviewed"]
+                 if (c.get("solvability") or {}).get("status") == "unclear"]
+        self.assertEqual(order, [12, 14780])
+
+    def test_order_unclear_entries_deals_one_per_project(self):
+        def card(repo, number, status):
+            return {"repository": repo, "issue_number": number, "issue_url":
+                    f"https://github.com/{repo}/issues/{number}",
+                    "solvability": {"status": status}}
+        records = [card("org/a", 1, "unclear"), card("org/b", 1, "unclear"),
+                   card("org/a", 2, "unclear"), card("org/b", 2, "unclear"),
+                   card("org/c", 1, "solvable"), card("org/a", 3, "unclear")]
+        groups = {c["issue_url"]: g for c, g in zip(records, (1, 0, 0, 1, 0, 0))
+                  if c["solvability"]["status"] == "unclear"}
+        ordered = d.order_unclear_entries(records, groups)
+        self.assertEqual([(c["repository"], c["issue_number"]) for c in ordered],
+                         [("org/b", 1), ("org/a", 2), ("org/a", 3), ("org/a", 1),
+                          ("org/c", 1), ("org/b", 2)])
+
+    def test_add_holdup_check_marks_dropped_entries_not_free(self):
+        url = "https://github.com/sktime/sktime/issues/3787"
+        entry = {"repository": "sktime/sktime", "issue_number": 3787, "issue_url": url,
+                 "title": "t", "age_days": 30, "last_activity_at": "2026-12-20T00:00:00Z",
+                 "why_free": "w", "why_solvable": "s"}
+        record = {"repository": "sktime/sktime", "issue_number": 3787, "issue_url": url,
+                  "title": "t", "solvability": {"status": "solvable", "reasons": [],
+                                                "evidence": []}}
+        result = {"free_and_solvable": [entry], "all_reviewed": [record],
+                  "errors": [], "limitations": []}
+        issue = {"number": 3787, "state": "open", "title": "t", "assignees": [],
+                 "labels": [], "comments": 1, "body": "b", "html_url": url}
+        comment = self.comment("sktime/sktime", 3787,
+                               "I have a small fix with a test ready if so.", "chammiose")
+
+        def fetch(u):
+            if "/comments?" in u:
+                return [copy.deepcopy(comment)]
+            return [] if "/timeline?" in u else copy.deepcopy(issue)
+
+        d.add_holdup_check(result, fetch, now=self.NOW)
+        self.assertEqual(result["free_and_solvable"], [])
+        self.assertEqual(result["did_not_hold_up"][0]["holdup_reasons"],
+                         ["fix_offered_in_comment"])
+        self.assertEqual(record["solvability"]["status"], "not_free")
 
 
 if __name__ == "__main__":
