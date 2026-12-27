@@ -300,11 +300,58 @@ def solvable_why(assessment):
             f"the issue text includes {detail}.")
 
 
+# Count-line categories for the hold-up pre-filter, in report order. Each
+# pre-filtered candidate is counted once per category its reasons hit.
+PREFILTER_CATEGORIES = (
+    ("stale", ("stale_label", "bot_stale_comment", "stale_comment",
+               "bot_close_label", "bot_close_comment")),
+    ("claimed", ("assigned", "work_claim")),
+    ("fix offered", ("fix_offered_in_comment",)),
+    ("linked PR", ("cross_referenced_open_pr", "cross_referenced_merged_pr",
+                   "cross_referenced_pr_state_unknown")),
+    ("maintainer asked to wait", ("maintainer_wontfix", "maintainer_needs_discussion",
+                                  "maintainer_duplicate")),
+    ("recent agent activity", ("agent_activity_recent",)),
+)
+PREFILTER_CATEGORY_BY_REASON = {reason: category
+                                for category, reasons in PREFILTER_CATEGORIES
+                                for reason in reasons}
+
+
+def prefilter_counts(records):
+    """Count pre-filtered candidates and their reason categories, in report order."""
+    prefiltered = [c for c in records if c.get("prefilter_reasons")]
+    categories = Counter()
+    for card in prefiltered:
+        for category in {PREFILTER_CATEGORY_BY_REASON[r]
+                         for r in card["prefilter_reasons"]
+                         if r in PREFILTER_CATEGORY_BY_REASON}:
+            categories[category] += 1
+    return len(prefiltered), {category: categories[category]
+                             for category, _ in PREFILTER_CATEGORIES
+                             if categories[category]}
+
+
+def prefilter_count_line(counts):
+    """'Pre-filtered: N (stale: a, claimed: b, ...)' from solvability_counts."""
+    total = counts.get("prefiltered") or 0
+    if not total:
+        return None
+    parts = ", ".join(f"{category}: {n}"
+                      for category, n in (counts.get("prefiltered_reasons") or {}).items())
+    return f"Pre-filtered: {total} ({parts})." if parts else f"Pre-filtered: {total}."
+
+
 def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
     """Select solvable 'new' candidates: at most `limit`, at most one per project.
 
-    A project is one registry repository; ranking prefers more literal
-    actionable evidence. Also returns counts of what was excluded and why.
+    The rule-based hold-up pre-filter runs first: candidates carrying
+    `prefilter_reasons` (set by build) are never ranked, so taken issues do not
+    use up the few places on the list; the survivors fill the list going down
+    the ranked order until `limit` places are filled or the list runs out. A
+    project is one registry repository; ranking prefers more literal actionable
+    evidence. Also returns counts of what was excluded and why, including the
+    pre-filtered candidates.
     """
     assessed = [c for c in records
                 if c["state"]["status"] == "new" and c.get("solvability")]
@@ -312,7 +359,9 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
     reason_counts = Counter(
         reason for c in assessed if c["solvability"]["status"] == "excluded"
         for reason in c["solvability"]["reasons"])
-    pool = sorted((c for c in assessed if c["solvability"]["status"] == "solvable"),
+    prefiltered_total, prefiltered_reasons = prefilter_counts(assessed)
+    pool = sorted((c for c in assessed if c["solvability"]["status"] == "solvable"
+                   and not c.get("prefilter_reasons")),
                   key=lambda c: (-len(c["solvability"]["evidence"]), -c["score"],
                                  c["repository"], c["issue_number"]))
     chosen, seen = [], set()
@@ -332,6 +381,8 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
               "excluded": status_counts.get("excluded", 0),
               "unclear": status_counts.get("unclear", 0),
               "excluded_reasons": dict(sorted(reason_counts.items())),
+              "prefiltered": prefiltered_total,
+              "prefiltered_reasons": prefiltered_reasons,
               "rule": "ordinary CPU machine, no special hardware or access; "
                       "described problem and visible expected result required"}
     return solvable, counts
@@ -431,12 +482,14 @@ def pick_free_and_solvable(records, *, now=None, limit=MAX_FREE_AND_SOLVABLE,
     """At most `limit` free and solvable issues, at most `per_project` per project.
 
     "Free" reuses the conservative state check (status "new"), "solvable" the
-    rule-based triage; ranking prefers more literal evidence. `project_rules`
-    maps repository names to their registry contribution rules, shown next to
-    each selected entry.
+    rule-based triage; candidates the hold-up pre-filter dropped
+    (`prefilter_reasons`) are never ranked. Ranking prefers more literal
+    evidence. `project_rules` maps repository names to their registry
+    contribution rules, shown next to each selected entry.
     """
     pool = sorted((c for c in records if c["state"]["status"] == "new"
-                   and (c.get("solvability") or {}).get("status") == "solvable"),
+                   and (c.get("solvability") or {}).get("status") == "solvable"
+                   and not c.get("prefilter_reasons")),
                   key=lambda c: (-len(c["solvability"]["evidence"]), -c["score"],
                                  c["repository"], c["issue_number"]))
     chosen, per_repo = [], Counter()
@@ -614,6 +667,8 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     if now.tzinfo is None:
         raise ValueError("Current date must be timezone-aware")
     records, errors, examined, fully_checked = [], [], 0, 0
+    project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
+                     if isinstance(s.get("contribution_rules"), dict)}
     for source in config["repositories"]:
         repo = source["repo"]
         # Fail per source rather than erase other verified results.
@@ -691,7 +746,22 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                         reasons.append("stale_needs_reconfirmation")
                     solvability = {**solvability, "status": "excluded",
                                    "reasons": reasons}
-            records.append({
+            prefilter_reasons, prefilter_evidence = [], []
+            if disposition["status"] == "new":
+                # Rule-based hold-up filters run on every candidate before
+                # ranking and capping, using the issue, comments and linked
+                # pull requests already read above (no extra requests), so
+                # taken issues never use up a place on the list. Registry
+                # project rules stay part of the post-selection hold-up
+                # re-read, so the entry passed here carries none.
+                timeline = [{"event": "cross-referenced", "source": {"issue": {
+                    "state": pr.get("state"),
+                    "pull_request": {"merged_at": (pr.get("created_at")
+                                                   if pr.get("merged") else None)}}}}
+                    for pr in related]
+                _, prefilter_reasons, prefilter_evidence = holdup(
+                    {}, fresh, comments, timeline, now=now)
+            record = {
                 "repository": repo, "area": source["area"], "issue_number": item["number"],
                 "issue_url": url, "title": item["title"], "updated_at": item["updated_at"],
                 "created_at": item.get("created_at"),
@@ -705,12 +775,26 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 "state": disposition, "related_prs": related, "review_only": True,
                 "solvability": solvability,
                 "last_human_activity_at": human_activity_at,
-            })
+            }
+            if prefilter_reasons:
+                record["prefilter_reasons"] = prefilter_reasons
+                record["prefilter_evidence"] = prefilter_evidence
+            records.append(record)
     records.sort(key=lambda c: (-c["score"], c["repository"], c["issue_number"]))
     solvable, solvability_counts = pick_solvable(records)
-    project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
-                     if isinstance(s.get("contribution_rules"), dict)}
     free_and_solvable = pick_free_and_solvable(records, now=now, project_rules=project_rules)
+    prefiltered = [{"repository": c["repository"], "area": c["area"],
+                    "issue_number": c["issue_number"], "issue_url": c["issue_url"],
+                    "title": c["title"], "holdup_reasons": c["prefilter_reasons"],
+                    "holdup_evidence": c.get("prefilter_evidence") or []}
+                   for c in records if c.get("prefilter_reasons")]
+    # Unclear survivors go to the front of the queue for the local solvability
+    # judge, best ranked first (same ranking as the solvable selection).
+    judge_queue = sorted((c for c in records if c["state"]["status"] == "new"
+                          and (c.get("solvability") or {}).get("status") == "unclear"
+                          and not c.get("prefilter_reasons")),
+                         key=lambda c: (-len(c["solvability"]["evidence"]), -c["score"],
+                                        c["repository"], c["issue_number"]))
     suggestions = [c for c in records if c["state"]["status"] == "new"][
         :config["max_new_suggestions"]]
     # Transparent baseline: identical items, title-only keyword score, no graph.
@@ -728,6 +812,11 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         "new_top5": suggestions, "same_source_title_baseline_urls": baseline_new,
         "solvable": solvable, "solvability_counts": solvability_counts,
         "free_and_solvable": free_and_solvable,
+        "prefiltered": prefiltered,
+        "solvability_judge_queue": [
+            {"repository": c["repository"], "issue_number": c["issue_number"],
+             "issue_url": c["issue_url"], "title": c["title"], "score": c["score"]}
+            for c in judge_queue],
         "already_handled": handled, "all_reviewed": records, "errors": errors,
         "limitations": [
             "Curated, latest-updated issue sampling, not an exhaustive EU AI index.",
@@ -738,6 +827,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
             "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
+            "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
         ],
     }
 
@@ -1058,7 +1148,12 @@ def markdown(result):
               f"{counts['solvable']}; selected: {counts['selected']} "
               "(at most five, at most one per project).",
               f"Excluded as not solvable: {counts['excluded']} ({reasons}). "
-              f"Unclear: {counts['unclear']} (never counted as solvable).", "",
+              f"Unclear: {counts['unclear']} (never counted as solvable)."]
+    queue = result.get("solvability_judge_queue") or []
+    if queue:
+        lines.append(f"Unclear candidates that passed the pre-filter are queued for the "
+                     f"local solvability judge, best ranked first: {len(queue)}.")
+    lines += ["",
               "## Free and solvable", "",
               "At most ten entries, at most two per project; each was re-checked against "
               "the live issue, its comments and its linked pull requests.", ""]
@@ -1088,9 +1183,21 @@ def markdown(result):
     if not result["free_and_solvable"]:
         lines.append("No checked issue was both free and solvable under these rules; "
                      "this does not mean none exist.")
+    prefiltered = result.get("prefiltered") or []
     failed = result.get("did_not_hold_up") or []
-    if failed:
+    if prefiltered or failed:
         lines += ["", "### Did not hold up", ""]
+    count_line = prefilter_count_line(result.get("solvability_counts") or {})
+    if prefiltered and count_line:
+        lines += [count_line, ""]
+    for card in prefiltered:
+        line = (f"- [{card['repository']}#{card['issue_number']}: {card['title']}]"
+                f"({card['issue_url']}) — did not hold up (pre-filtered before "
+                "selection): " + ", ".join(card.get("holdup_reasons") or []))
+        links = card.get("holdup_evidence") or []
+        if links:
+            line += " (comment: " + ", ".join(links) + ")"
+        lines.append(line)
     for card in failed:
         line = (f"- [{card['repository']}#{card['issue_number']}: {card['title']}]({card['issue_url']})"
                 f" — did not hold up: " + ", ".join(card.get("holdup_reasons") or []))
@@ -1220,6 +1327,7 @@ def main(argv=None):
         print(f"EU AI: {result['sampled_issues']} sampled, {result['candidate_count']} "
               f"triaged, {len(result['new_top5'])} new, {len(result['solvable'])} solvable, "
               f"{len(result['free_and_solvable'])} free and solvable, "
+              f"{len(result['prefiltered'])} pre-filtered, "
               f"{len(result['project_facts'])} project fact sheets, "
               f"{len(dropped)} dropped (no merge in 12 months), "
               f"{len(result['errors'])} errors")

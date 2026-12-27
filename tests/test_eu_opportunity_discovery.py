@@ -775,7 +775,14 @@ class FreeAndSolvableTests(unittest.TestCase):
         section = d.markdown(result).split("## Solvable tasks")[1].split("##")[0]
         self.assertIn("stale_needs_reconfirmation", section)
 
-    def test_human_reply_after_bot_stale_comment_stays_eligible(self):
+    def test_human_reply_after_bot_stale_comment_is_prefiltered_before_selection(self):
+        # Modelled on shap/shap#3918: a human reply after the bot stale comment
+        # still clears the #1243 stale marking (solvability and last activity
+        # below are unchanged), but the rule-based hold-up filters now run
+        # before ranking and capping (#1304), and the hold-up stale rule flags
+        # the bot stale comment itself — the same reason the post-selection
+        # re-read already gave — so the issue is listed as pre-filtered instead
+        # of taking a place on the list.
         repo = self.REPOS[1]  # shap/shap
         row = free_issue(repo, 3918, GOOD_TITLE, GOOD_BODY,
                          created="2024-12-20T00:00:00Z",
@@ -803,8 +810,11 @@ class FreeAndSolvableTests(unittest.TestCase):
         self.assertNotIn("stale_needs_reconfirmation",
                          card["solvability"]["reasons"])
         self.assertEqual(card["last_human_activity_at"], "2026-12-25T00:00:00Z")
-        self.assertIn(card["issue_url"],
-                      [c["issue_url"] for c in result["free_and_solvable"]])
+        self.assertNotIn(card["issue_url"],
+                         [c["issue_url"] for c in result["free_and_solvable"]])
+        prefiltered = next(c for c in result["prefiltered"]
+                           if c["issue_number"] == 3918)
+        self.assertIn("bot_stale_comment", prefiltered["holdup_reasons"])
 
     def test_no_bot_comments_behaves_as_before(self):
         repo = self.REPOS[0]
@@ -1404,6 +1414,171 @@ class HoldupTests(unittest.TestCase):
         self.assertEqual(d.report_errors(result), [])  # listed under errors, but no exit code 2
         result["errors"].append({"repository": "o/r", "stage": "verify", "error": "ValueError"})
         self.assertEqual(len(d.report_errors(result)), 1)
+
+
+class PreFilterSelectionTests(unittest.TestCase):
+    """The rule-based hold-up filters run on every candidate before ranking and
+    capping (#1304), so taken issues never use up a place on the list. Fixtures
+    modelled on the 2026-12-27 run: shap/shap#3918 (stale label and bot stale
+    comment), sktime/sktime#3787 (fix offered in a comment) and one clean issue;
+    shortened synthetic copies, deterministic order, no network."""
+
+    NOW = dt.datetime(2026, 12, 27, 9, tzinfo=dt.timezone.utc)
+    REPOS = ("shap/shap", "sktime/sktime", "mne-tools/mne-python")
+    TITLE = "Evaluation script crashes on CPU"
+    RICH_BODY = (GOOD_BODY + " Error message: ValueError. Failing tests: test_eval.")
+    CLEAN_BODY = ("Steps to reproduce: run eval.py on a laptop. It crashes with a "
+                  "traceback. Expected behavior: the evaluation finishes.")
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.log = Path(directory.name) / "feedback.jsonl"
+        self.calls = []
+
+    def issue(self, repo, number, body, *, labels=(), comments=0,
+              updated="2026-12-20T00:00:00Z"):
+        return {"number": number, "state": "open", "title": self.TITLE, "body": body,
+                "created_at": "2026-12-01T00:00:00Z", "updated_at": updated,
+                "comments": comments, "assignees": [],
+                "labels": [{"name": v} for v in labels],
+                "user": {"login": "reporter"},
+                "html_url": f"https://github.com/{repo}/issues/{number}"}
+
+    def comment(self, repo, number, body, login, *, created="2026-12-26T08:00:00Z"):
+        return {"user": {"login": login}, "author_association": "NONE", "body": body,
+                "created_at": created,
+                "html_url": f"https://github.com/{repo}/issues/{number}#issuecomment-1"}
+
+    def build_with(self, issues, comments=()):
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "test", "region": "EU"}
+                                   for r in self.REPOS]}
+        comments = dict(comments)
+
+        def fetch(url):
+            self.calls.append(url)
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            prefix = f"https://github.com/{repo}/"
+            if path[4] == "issues" and len(path) == 5:
+                return copy.deepcopy([i for i in issues
+                                      if i["html_url"].startswith(prefix)])
+            number = int(path[5])
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["number"] == number
+                                          and i["html_url"].startswith(prefix)))
+            if path[6] == "comments":
+                return copy.deepcopy(comments.get((repo, number), []))
+            if path[6] == "timeline":
+                return []
+            raise ValueError(f"Unexpected URL: {url}")
+
+        return d.build(config, fetch, feedback_path=self.log, now=self.NOW)
+
+    def taken_fixtures(self):
+        """shap#3918-like (stale label + bot stale comment, human reply after),
+        sktime#3787-like (fix offered in a comment) and one clean issue; the two
+        taken ones carry more literal evidence, so they rank first."""
+        shap_bot = self.comment("shap/shap", 3918,
+                                "This issue has been automatically marked as stale "
+                                "because it has not had recent activity.",
+                                "github-actions[bot]")
+        shap_human = self.comment("shap/shap", 3918,
+                                  "Still reproducible on main, any help welcome.",
+                                  "helper", created="2026-12-26T10:00:00Z")
+        sktime_offer = self.comment("sktime/sktime", 3787,
+                                    "I have a small fix with a test ready if so.",
+                                    "chammiose", created="2026-12-26T11:42:35Z")
+        issues = [
+            self.issue("shap/shap", 3918, self.RICH_BODY, labels=("stale",),
+                       comments=2, updated="2026-12-26T10:00:00Z"),
+            self.issue("sktime/sktime", 3787, self.RICH_BODY, comments=1,
+                       updated="2026-12-26T11:42:35Z"),
+            self.issue("mne-tools/mne-python", 14780, self.CLEAN_BODY),
+        ]
+        comments = {("shap/shap", 3918): [shap_bot, shap_human],
+                    ("sktime/sktime", 3787): [sktime_offer]}
+        return issues, comments, sktime_offer["html_url"]
+
+    def test_cap_picks_survivors_not_taken_issues(self):
+        issues, comments, offer_url = self.taken_fixtures()
+        result = self.build_with(issues, comments)
+        # All three are judged solvable; the two taken ones rank first.
+        self.assertEqual(result["solvability_counts"]["solvable"], 3)
+        # After the change: the pre-filter runs first, so the cap of 2 fills
+        # from the survivors and the clean issue is selected.
+        solvable, counts = d.pick_solvable(result["all_reviewed"], limit=2)
+        self.assertEqual([c["issue_number"] for c in solvable], [14780])
+        self.assertEqual(counts["prefiltered"], 2)
+        self.assertEqual(counts["prefiltered_reasons"],
+                         {"stale": 1, "fix offered": 1})
+        # Before the change (pre-filter reasons stripped): the cap of 2 picked
+        # the two taken ones, which the hold-up check then threw out.
+        stripped = [{k: v for k, v in c.items() if not k.startswith("prefilter")}
+                    for c in result["all_reviewed"]]
+        before, _ = d.pick_solvable(stripped, limit=2)
+        self.assertEqual([c["issue_number"] for c in before], [3918, 3787])
+        # The build-level lists draw only from survivors as well.
+        self.assertEqual([c["issue_number"] for c in result["solvable"]], [14780])
+        self.assertEqual([c["issue_number"] for c in result["free_and_solvable"]],
+                         [14780])
+
+    def test_taken_issues_are_listed_as_prefiltered_with_reasons(self):
+        issues, comments, offer_url = self.taken_fixtures()
+        result = self.build_with(issues, comments)
+        prefiltered = result["prefiltered"]
+        self.assertEqual([c["issue_number"] for c in prefiltered], [3918, 3787])
+        shap, sktime = prefiltered
+        self.assertEqual(shap["holdup_reasons"], ["stale_label", "bot_stale_comment"])
+        self.assertEqual(sktime["holdup_reasons"], ["fix_offered_in_comment"])
+        self.assertEqual(sktime["holdup_evidence"], [offer_url])
+        text = d.markdown(result)
+        self.assertIn("### Did not hold up", text)
+        self.assertIn("Pre-filtered: 2 (stale: 1, fix offered: 1).", text)
+        self.assertIn("pre-filtered before selection", text)
+        self.assertIn("stale_label, bot_stale_comment", text)
+        self.assertIn(offer_url, text)
+
+    def test_order_is_deterministic_and_no_network_is_used(self):
+        issues, comments, _ = self.taken_fixtures()
+        first = self.build_with(issues, comments)
+        second = self.build_with(issues, comments)
+        for key in ("solvable", "free_and_solvable", "prefiltered"):
+            self.assertEqual([c["issue_url"] for c in first[key]],
+                             [c["issue_url"] for c in second[key]])
+        again, _ = d.pick_solvable(first["all_reviewed"], limit=2)
+        self.assertEqual([c["issue_url"] for c in again],
+                         [c["issue_url"] for c in
+                          d.pick_solvable(first["all_reviewed"], limit=2)[0]])
+        self.assertTrue(self.calls)
+        self.assertTrue(all(u.startswith("https://api.github.com/")
+                            for u in self.calls))
+
+    def test_unclear_survivors_queue_for_the_local_solvability_judge(self):
+        issues = [
+            self.issue("shap/shap", 101, UNCLEAR_BODY, labels=("help wanted",)),
+            self.issue("sktime/sktime", 202, UNCLEAR_BODY),
+            self.issue("mne-tools/mne-python", 303, UNCLEAR_BODY, comments=1),
+        ]
+        patch_ready = self.comment("mne-tools/mne-python", 303, "The patch is ready.",
+                                   "contributor")
+        result = self.build_with(issues, {("mne-tools/mne-python", 303): [patch_ready]})
+        # All three stay 'new' and 'unclear'; the patch-ready comment is a fix
+        # offer the state check does not catch, so the pre-filter drops it.
+        for number in (101, 202, 303):
+            card = next(c for c in result["all_reviewed"] if c["issue_number"] == number)
+            self.assertEqual(card["state"]["status"], "new")
+            self.assertEqual(card["solvability"]["status"], "unclear")
+        queue = result["solvability_judge_queue"]
+        self.assertEqual([q["issue_number"] for q in queue], [101, 202])
+        self.assertEqual(queue[0]["issue_url"],
+                         "https://github.com/shap/shap/issues/101")
+        prefiltered = next(c for c in result["prefiltered"] if c["issue_number"] == 303)
+        self.assertEqual(prefiltered["holdup_reasons"], ["fix_offered_in_comment"])
+        self.assertIn("queued for the local solvability judge, best ranked first: 2",
+                      d.markdown(result))
 
 
 if __name__ == "__main__":
