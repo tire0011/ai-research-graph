@@ -342,6 +342,22 @@ def prefilter_count_line(counts):
     return f"Pre-filtered: {total} ({parts})." if parts else f"Pre-filtered: {total}."
 
 
+# Triage reasons for 'unclear' candidates, in report order (#1315).
+TRIAGE_REASONS = ("needs_hardware", "feedback_only", "maintainer_redirected", "handed_over")
+
+
+def triage_count_line(triaged):
+    """'Unclear triaged: N (needs_hardware: a, ...)' for the triaged entries."""
+    if not triaged:
+        return None
+    counts = Counter(card.get("reason") for card in triaged)
+    order = [r for r in TRIAGE_REASONS if counts[r]] + sorted(
+        r for r in counts if r not in TRIAGE_REASONS)
+    parts = ", ".join(f"{r}: {counts[r]}" for r in order)
+    return f"Unclear triaged: {len(triaged)} ({parts})." if parts else \
+        f"Unclear triaged: {len(triaged)}."
+
+
 def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
     """Select solvable 'new' candidates: at most `limit`, at most one per project.
 
@@ -380,6 +396,8 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
               "selected": len(solvable),
               "excluded": status_counts.get("excluded", 0),
               "unclear": status_counts.get("unclear", 0),
+              "not_solvable": status_counts.get("not_solvable", 0),
+              "not_free": status_counts.get("not_free", 0),
               "excluded_reasons": dict(sorted(reason_counts.items())),
               "prefiltered": prefiltered_total,
               "prefiltered_reasons": prefiltered_reasons,
@@ -658,6 +676,137 @@ def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
     return (not reasons, list(dict.fromkeys(reasons)), list(dict.fromkeys(evidence)))
 
 
+# Rule-based triage of the candidates assess_solvability left 'unclear' (#1315).
+# Narrow patterns that return the literal matched quote, so a wrong exclusion is
+# easy to spot in the report. A named quantum backend or device is an identifier
+# with a digit (Tuna-9, Tuna-17); plain hardware nouns are already excluded by
+# assess_solvability as special_hardware_or_access.
+NAMED_QUANTUM_DEVICE_RE = re.compile(
+    r"\b[\w.+-]*\d[\w.+-]*\b[^.\n]{0,30}?\bquantum\s+(?:backends?|devices?)\b"
+    r"|\bquantum\s+(?:backends?|devices?)\b[^.\n]{0,30}?\b[\w.+-]*\d[\w.+-]*\b", re.I)
+RUNS_ON_DEVICE_RE = re.compile(
+    r"\b(?:run|ran|runs|running|jobs?|shots?|measurements?|measured|tests?|tested|"
+    r"testing|benchmarks?|benchmarked|experiments?|executed|execution)\b", re.I)
+FEEDBACK_SELF_RE = re.compile(
+    r"\b(?:my|our|some|general|brief|quick|just|only|pure)\s+feedback\b"
+    r"|\bthis\s+is\s+(?:just\s+)?feedback\b|\bfeedback\s*(?::|on|about|for)\b", re.I)
+TRACEBACK_RE = re.compile(r"\b(?:tracebacks?|stack\s+traces?)\b", re.I)
+# Handing the issue to another user. The imperative forms address the reader
+# directly; a first-person step-back remark counts only when the comment
+# @-mentions a user other than its author.
+HANDOVER_IMPERATIVE_RE = re.compile(
+    r"\bfeel\s+free\s+to\s+(?:take|pick|grab)\s+(?:it|this|the\s+issue)\s+over\b"
+    r"|\b(?:all\s+yours|over\s+to\s+you)\b"
+    r"|\b(?:please|you\s+can|happy\s+for\s+you\s+to)\s+(?:take|pick|grab)\s+"
+    r"(?:it|this|the\s+issue)\s+over\b", re.I)
+HANDOVER_STEPBACK_RE = re.compile(
+    r"\bI['’]?m\s+going\s+to\s+step\s+back\b|\bI['’]?ll\s+step\s+back\b"
+    r"|\bI\s+am\s+stepping\s+back\b|\bstep(?:ping)?\s+back\s+from\s+"
+    r"(?:this|it|the\s+issue)\b", re.I)
+MENTION_RE = re.compile(r"(?<![\w.+-])@([A-Za-z\d](?:[A-Za-z\d-]{0,37}[A-Za-z\d])?)")
+# A MEMBER, OWNER or COLLABORATOR redirecting the work: a new issue, evidence
+# before a pull request, or agreement on the design first.
+REDIRECT_NEW_ISSUE_RE = re.compile(
+    r"\b(?:could|can|would)\s+you\s+(?:please\s+)?(?:open|file|create)\s+"
+    r"(?:a\s+)?(?:new|separate|fresh)\s+issue\b"
+    r"|\bplease\s+(?:open|file|create)\s+(?:a\s+)?(?:new|separate)\s+issue\b", re.I)
+REDIRECT_AGREE_RE = re.compile(
+    r"\bagree\w*\b[^.\n]{0,80}?\bbefore\b[^.\n]{0,40}?\b(?:adding|merg\w*|opening|"
+    r"submitting|implement\w*|a\s+pr|pull\s+request)\b", re.I)
+EVIDENCE_RE = re.compile(r"\b(?:evidence|proof)\b", re.I)
+BEFORE_PR_RE = re.compile(
+    r"\b(?:before|prior\s+to)\b[^.\n]{0,60}?\b(?:prs?|pull\s+requests?)\b", re.I)
+
+
+def _addressed_to_other(comment, body):
+    """True when the comment @-mentions a user other than its author."""
+    author = (comment.get("user") or {}).get("login")
+    mentions = MENTION_RE.findall(body)
+    return bool(mentions) and (not isinstance(author, str)
+                               or any(m.casefold() != author.casefold() for m in mentions))
+
+
+def triage_unclear(issue, comments):
+    """Rule-based triage of one candidate assess_solvability left 'unclear' (#1315).
+
+    Pure function of the issue JSON and its comments; returns {"reason": code,
+    "quote": literal matched text} for the first matching reason, or None.
+    Precedence: needs_hardware (title or body reports runs on a named quantum
+    backend or device), feedback_only (no code block, traceback or expected
+    result, and the text calls itself feedback), handed_over (a comment hands
+    the issue to another user; wins over maintainer_redirected), then
+    maintainer_redirected (a MEMBER/OWNER/COLLABORATOR comment asks for a new
+    issue, for evidence before a PR, or for agreement on the design first).
+    """
+    if not isinstance(issue, dict):
+        return None
+    title, body = issue.get("title"), issue.get("body")
+    text = (title if isinstance(title, str) else "") + "\n" + (
+        body if isinstance(body, str) else "")
+    hardware = NAMED_QUANTUM_DEVICE_RE.search(text)
+    if hardware and RUNS_ON_DEVICE_RE.search(text):
+        return {"reason": "needs_hardware", "quote": hardware.group(0)}
+    feedback = FEEDBACK_SELF_RE.search(text)
+    if (feedback and not CODE_BLOCK_RE.search(text) and not TRACEBACK_RE.search(text)
+            and not EXPECTED_RESULT_RE.search(text)):
+        return {"reason": "feedback_only", "quote": feedback.group(0)}
+    rows = [c for c in (comments if isinstance(comments, list) else [])
+            if isinstance(c, dict)]
+
+    def bodies():
+        for c in rows:
+            body = c.get("body")
+            if isinstance(body, str) and not _is_bot_author(c.get("user")):
+                yield c, body
+    for comment, body in bodies():  # handed_over is checked before maintainer_redirected
+        handover = HANDOVER_IMPERATIVE_RE.search(body)
+        if handover is None and _addressed_to_other(comment, body):
+            handover = HANDOVER_STEPBACK_RE.search(body)
+        if handover:
+            return {"reason": "handed_over", "quote": handover.group(0)}
+    for comment, body in bodies():
+        if comment.get("author_association") not in MAINTAINER_ASSOCIATIONS:
+            continue
+        redirect = (REDIRECT_NEW_ISSUE_RE.search(body) or REDIRECT_AGREE_RE.search(body))
+        if redirect is None and EVIDENCE_RE.search(body) and BEFORE_PR_RE.search(body):
+            redirect = BEFORE_PR_RE.search(body)
+        if redirect:
+            return {"reason": "maintainer_redirected", "quote": redirect.group(0)}
+    return None
+
+
+def unclear_group(title, body):
+    """0 when the text has both a code block and a stated expected result, else 1."""
+    text = (title if isinstance(title, str) else "") + "\n" + (
+        body if isinstance(body, str) else "")
+    return 0 if CODE_BLOCK_RE.search(text) and EXPECTED_RESULT_RE.search(text) else 1
+
+
+def order_unclear_entries(records, groups):
+    """Reorder the remaining 'unclear' entries of all_reviewed (#1315): group 0
+    (both a code block and a stated expected result) first, then group 1; within
+    each group one entry per project in turn, projects in the order their first
+    entry appears. Other statuses keep their positions. `groups` maps issue_url
+    to 0 or 1. Returns a new list.
+    """
+    def unclear(card):
+        return (card.get("solvability") or {}).get("status") == "unclear"
+    pending = [c for c in records if unclear(c)]
+    position = {id(c): i for i, c in enumerate(records)}
+    ordered = []
+    for group in (0, 1):
+        by_project = {}
+        for card in pending:
+            if groups.get(card.get("issue_url"), 1) == group:
+                by_project.setdefault(card["repository"], []).append(card)
+        projects = sorted(by_project, key=lambda r: position[id(by_project[r][0])])
+        for round_no in range(max((len(v) for v in by_project.values()), default=0)):
+            ordered.extend(by_project[r][round_no] for r in projects
+                           if round_no < len(by_project[r]))
+    deal = iter(ordered)
+    return [next(deal) if unclear(c) else c for c in records]
+
+
 def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedback_path=DEFAULT_LOG):
     validate(config, allow_single_owner=allow_single_owner)
     feedback = read_feedback(feedback_path)
@@ -667,6 +816,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     if now.tzinfo is None:
         raise ValueError("Current date must be timezone-aware")
     records, errors, examined, fully_checked = [], [], 0, 0
+    unclear_groups = {}
     project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
                      if isinstance(s.get("contribution_rules"), dict)}
     for source in config["repositories"]:
@@ -761,6 +911,22 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                     for pr in related]
                 _, prefilter_reasons, prefilter_evidence = holdup(
                     {}, fresh, comments, timeline, now=now)
+            if disposition["status"] == "new" and solvability is not None:
+                # #1315: the agent-lab reader quotes all_reviewed entries whose
+                # status is 'solvable' or 'unclear', so a hold-up drop must not
+                # keep a quotable status, and a triaged 'unclear' candidate gets
+                # 'not_solvable' with its reason and literal quote. Entries
+                # already 'excluded' keep that status (never quoted either way).
+                if prefilter_reasons and solvability["status"] in {"solvable", "unclear"}:
+                    solvability = {**solvability, "status": "not_free"}
+                elif solvability["status"] == "unclear":
+                    triage = triage_unclear(fresh, comments)
+                    if triage is not None:
+                        solvability = {**solvability, "status": "not_solvable",
+                                       "reasons": [triage["reason"]],
+                                       "evidence": [triage["quote"]]}
+                if solvability["status"] == "unclear":
+                    unclear_groups[url] = unclear_group(item["title"], item.get("body"))
             record = {
                 "repository": repo, "area": source["area"], "issue_number": item["number"],
                 "issue_url": url, "title": item["title"], "updated_at": item["updated_at"],
@@ -817,7 +983,16 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             {"repository": c["repository"], "issue_number": c["issue_number"],
              "issue_url": c["issue_url"], "title": c["title"], "score": c["score"]}
             for c in judge_queue],
-        "already_handled": handled, "all_reviewed": records, "errors": errors,
+        "already_handled": handled,
+        "all_reviewed": order_unclear_entries(records, unclear_groups),
+        "unclear_triaged": [
+            {"repository": c["repository"], "issue_number": c["issue_number"],
+             "issue_url": c["issue_url"], "title": c["title"],
+             "reason": (c["solvability"].get("reasons") or [""])[0],
+             "quote": (c["solvability"].get("evidence") or [""])[0]}
+            for c in records
+            if (c.get("solvability") or {}).get("status") == "not_solvable"],
+        "errors": errors,
         "limitations": [
             "Curated, latest-updated issue sampling, not an exhaustive EU AI index.",
             "Scores are lexical heuristics, not demonstrated impact or graph advantage.",
@@ -828,6 +1003,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
+            "Unclear candidates are also triaged by rule (#1315): runs on a named quantum backend or device (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, or for agreement on the design first (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free. Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn.",
         ],
     }
 
@@ -1113,6 +1289,15 @@ def add_holdup_check(result, fetch=get_json, *, now=None):
                               "holdup_evidence": evidence})
     result["free_and_solvable"] = survivors
     result["did_not_hold_up"] = failed
+    # #1315: an entry this re-read dropped must not keep a quotable status in
+    # all_reviewed (the agent-lab reader quotes 'solvable' and 'unclear').
+    by_url = {c.get("issue_url"): c for c in result.get("all_reviewed") or []
+              if isinstance(c, dict)}
+    for entry in failed:
+        card = by_url.get(entry.get("issue_url"))
+        current = (card or {}).get("solvability")
+        if isinstance(current, dict) and current.get("status") in {"solvable", "unclear"}:
+            card["solvability"] = {**current, "status": "not_free"}
     result["holdup"] = {"checked": len(entries), "holding_up": len(survivors)}
     result.setdefault("limitations", []).append(
         "Hold-up re-read of each entry (issue, comments, timeline); failures move to 'Did "
@@ -1149,6 +1334,14 @@ def markdown(result):
               "(at most five, at most one per project).",
               f"Excluded as not solvable: {counts['excluded']} ({reasons}). "
               f"Unclear: {counts['unclear']} (never counted as solvable)."]
+    triaged = result.get("unclear_triaged") or []
+    count_line = triage_count_line(triaged)
+    if count_line:
+        lines.append(count_line)
+        for card in triaged:
+            lines.append(f"- [{card['repository']}#{card['issue_number']}: {card['title']}]"
+                         f"({card['issue_url']}) — not solvable ({card['reason']}): "
+                         f"{json.dumps(card['quote'], ensure_ascii=False)}")
     queue = result.get("solvability_judge_queue") or []
     if queue:
         lines.append(f"Unclear candidates that passed the pre-filter are queued for the "
