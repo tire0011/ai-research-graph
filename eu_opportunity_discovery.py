@@ -64,6 +64,9 @@ PROBLEM_EVIDENCE_RE = re.compile(
     r"tracebacks?|stack traces?|error messages?|exceptions?|crash(?:es|ed|ing)?)\b", re.I)
 EXPECTED_RESULT_RE = re.compile(
     r"\b(?:expected behaviou?r|expected results?|acceptance criteria|test cases?)\b", re.I)
+# A shown Python crash: what should happen instead is clear without being written down.
+CRASH_RE = re.compile(r"Traceback \(most recent call last\)|"
+                      r"^[ \t>]*(?:E[ \t]+)?(?:\w+\.)*[A-Z]\w*(?:Error|Exception):[ \t]*\S[^\n]{0,80}", re.M)
 QUESTION_HEADING_RE = re.compile(r"#{1,6}\s*questions?\b", re.I)
 
 
@@ -244,8 +247,8 @@ def assess_solvability(title, body, labels=()):
     """Rule-based triage: solvable on an ordinary CPU machine without special access?
 
     Conservative: any exclusion reason makes the candidate 'excluded'; without
-    both a described problem and a visible expected result it stays 'unclear',
-    never counted as solvable. Reasons are machine-readable codes with literal
+    both a described problem and a visible expected result, or a shown Python
+    crash, it stays 'unclear', never counted as solvable. Reasons are machine-readable codes with literal
     evidence.
     """
     title = title if isinstance(title, str) else ""
@@ -276,13 +279,14 @@ def assess_solvability(title, body, labels=()):
         return assessment
     problem = [m.group(0) for m in PROBLEM_EVIDENCE_RE.finditer(text)]
     expected = [m.group(0) for m in EXPECTED_RESULT_RE.finditer(text)]
-    if not problem or not expected:
+    crash = [m.group(0).strip() for m in CRASH_RE.finditer(text)][:3]
+    if not crash and (not problem or not expected):
         assessment["reasons"] = ["no_actionable_evidence" if not problem
                                  else "no_visible_expected_result"]
         assessment["evidence"] = _literals(problem)
         return assessment
     assessment["status"] = "solvable"
-    assessment["evidence"] = _literals(problem + expected)
+    assessment["evidence"] = _literals(problem + expected + crash)
     return assessment
 
 
@@ -291,7 +295,7 @@ def solvable_why(assessment):
     evidence = " ".join(assessment["evidence"]).casefold()
     kinds = [label for pattern, label in (
         (r"reproduc|steps? to reproduce", "reproduction steps"),
-        (r"traceback|stack trace|error message|exception|crash", "an error message"),
+        (r"traceback|stack trace|error message|exception|crash|error:", "an error message"),
         (r"acceptance criteria|expected behaviou?r|test cases?|failing tests?",
          "acceptance criteria"),
     ) if re.search(pattern, evidence)]
@@ -309,6 +313,8 @@ def missing_evidence(title, body):
     """
     text = (title if isinstance(title, str) else "") + "\n" + (
         body if isinstance(body, str) else "")
+    if CRASH_RE.search(text):
+        return []
     missing = []
     if not PROBLEM_EVIDENCE_RE.search(text):
         missing += ["reproduction", "error_message"]
@@ -323,7 +329,7 @@ PREFILTER_CATEGORIES = (
     ("stale", ("stale_label", "bot_stale_comment", "stale_comment",
                "bot_close_label", "bot_close_comment")),
     ("claimed", ("assigned", "work_claim")),
-    ("fix offered", ("fix_offered_in_comment",)),
+    ("fix offered", ("fix_offered_in_comment", "fixed_in_comment")),
     ("linked PR", ("cross_referenced_open_pr", "cross_referenced_merged_pr",
                    "cross_referenced_pr_state_unknown")),
     ("maintainer asked to wait", ("maintainer_wontfix", "maintainer_needs_discussion",
@@ -420,7 +426,7 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
               "prefiltered": prefiltered_total,
               "prefiltered_reasons": prefiltered_reasons,
               "rule": "ordinary CPU machine, no special hardware or access; "
-                      "described problem and visible expected result required"}
+                      "described problem and visible expected result, or a shown Python crash, required"}
     return solvable, counts
 
 
@@ -609,13 +615,20 @@ CODE_BLOCK_RE = re.compile(r"```")
 AGENT_ACTIVITY_DAYS = 14
 
 
+# "Fixed now in d3e863c": already repaired, only not closed yet.
+FIXED_IN_COMMIT_RE = re.compile(
+    r"(?<!not )\b(?:fixed|resolved)\b[^.\n]{0,30}?\b(?:in|by|with)\s+(?:commit\s+)?"
+    r"(?:https?://\S+/commit/)?`?(?=[a-f]*\d)[0-9a-f]{7,40}\b", re.I)
+
+
 def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
     """Pure re-read of one 'Free and solvable' entry; returns (ok, reasons, evidence).
 
     Fails on an assignee, a cross-referenced open or merged PR, a #1245 work claim, a
     stale or bot-close label or comment, a last maintainer comment saying wontfix /
     needs discussion / duplicate, an unmet maintainer-agreement-before-PR project rule,
-    a comment offering a fix or test (fix_offered_in_comment), or a comment from the
+    a comment offering a fix or test (fix_offered_in_comment) or naming the commit that
+    already fixed it (fixed_in_comment), or a comment from the
     last AGENT_ACTIVITY_DAYS days that declares itself AI-written and reproduces the bug
     or contains a code block (agent_activity_recent). `evidence` lists the comment URLs
     behind the two comment reasons, quoted in the report."""
@@ -679,8 +692,9 @@ def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
             continue
         url = comment.get("html_url")
         link = url if isinstance(url, str) else None
-        if FIX_OFFER_RE.search(body):
-            reasons.append("fix_offered_in_comment")
+        fixed = FIXED_IN_COMMIT_RE.search(body)
+        if fixed or FIX_OFFER_RE.search(body):
+            reasons.append("fixed_in_comment" if fixed else "fix_offered_in_comment")
             if link is not None:
                 evidence.append(link)
         stamp = _parse_timestamp(comment.get("created_at"))

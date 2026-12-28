@@ -18,7 +18,7 @@ def config(count=12):
 
 
 def repo(name, issues=10):
-    return {"full_name": name, "owner": {"login": name.split("/")[0]}, "description": "Tool", "open_issues_count": issues}
+    return {"full_name": name, "owner": {"login": name.split("/")[0]}, "description": "Tool", "topics": ["llm"], "open_issues_count": issues}
 
 
 def pull(association="CONTRIBUTOR", merged="2026-12-20T00:00:00Z", login="guest", kind="User"):
@@ -141,6 +141,19 @@ class SearchTests(unittest.TestCase):
         api.files = {"AI_POLICY.md": "PRs from new contributors are **only reviewed live**."}
         run(api, state)
         self.assertEqual((state["added"], state["rejected"]["lab/tool"]["reason"]), ([], "ai_rules"))
+
+    def test_only_ai_projects_and_never_an_excluded_one(self):
+        for topics, text, expected in ((["data-science", "pyqt6"], "Modular Data Acquisition with Python", False),
+                                       (["data-science"], "DataFrame for Python, ML and exploration", True),
+                                       (["machine-learning", "neuroimaging"], "Clinical studies", True),
+                                       ([], "Send e-mail", False), ([], None, False)):
+            self.assertEqual(s.is_ai_project({"topics": topics, "description": text}), expected, text)
+        state = s.empty_state()
+        run(Api([{**repo("lab/daq"), "topics": ["data-science"]}, repo("old/out")], {"lab": "Vienna", "old": "Paris"}),
+            state, {**config(), "excluded": ["Old/Out"]})
+        self.assertEqual((state["added"], list(state["rejected"])), ([], ["lab/daq"]))
+        state["added"] = [{"repo": "old/out", "area": "a", "region": "EU"}]
+        self.assertNotIn("old/out", [x["repo"] for x in s.all_sources({**config(), "excluded": ["Old/Out"]}, state)])
 
     def test_unreadable_rules_never_add_a_project_and_are_tried_again(self):
         state = s.empty_state()
