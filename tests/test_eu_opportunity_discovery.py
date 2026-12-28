@@ -1168,6 +1168,15 @@ class HoldupTests(unittest.TestCase):
         return {"user": {"login": login}, "author_association": association, "body": body,
                 "created_at": created_at, "html_url": url}
 
+    def test_a_named_fixing_commit_means_done(self):
+        # asreview/asreview#2563, read on 2026-12-28.
+        for body, done in (("Fixed now in d3e863c", True),
+                           ("Resolved with commit https://github.com/a/b/commit/d3e863c1f0", True),
+                           ("Not fixed in d3e863c", False), ("I hope this is fixed in defaced copies", False),
+                           ("This was fixed in the last release?", False)):
+            _, reasons, _ = d.holdup(self.entry(), self.issue(), [self.comment(body)], [])
+            self.assertEqual("fixed_in_comment" in reasons, done, body)
+
     def test_shap_3918_stale_bot_and_large_rework_fails(self):
         bot = self.comment("Automatically marked as stale: no recent activity.", login="github-actions[bot]")
         issue = self.issue(body="Large rework discussed; expected behavior follows the rework.")
@@ -1892,6 +1901,19 @@ class UnclearTriageExtensionTests(unittest.TestCase):
         # Not a maintainer, or considering without a doing word, does not count.
         self.assertIsNone(self.triage(title, body, [self.comment(handling, "NONE")]))
         self.assertIsNone(self.triage(title, body, [self.comment("We will consider it.", "MEMBER")]))
+
+    def test_a_shown_python_crash_is_solvable_without_a_stated_result(self):
+        story = "Loading any new dataset stops the program before screening can start, tested with csv, ris and xlsx files. "
+        for crash in ("Traceback (most recent call last):\n  File \"x.py\", line 1",
+                      "```\nValueError: invalid literal for int() with base 10\n```", "E   pkg.errors.LoadError: no index"):
+            result = d.assess_solvability("Load fails", story + "\n" + crash)
+            self.assertEqual((result["status"], d.missing_evidence("Load fails", story + "\n" + crash)), ("solvable", []), crash)
+            self.assertIn("an error message", d.solvable_why(result))
+        # asreview/asreview#2407: only a message in the browser; and a word is no crash.
+        for text in ("Steps to reproduce: upload the file. It crashes with 'Whoops, something went wrong'.",
+                     "An exception or a ValueError: rare, see reports."):
+            self.assertEqual(d.assess_solvability("Import", story + text)["status"], "unclear", text)
+        self.assertEqual(d.assess_solvability("Load", story + "\nIt needs a GPU.\nValueError: x")["status"], "excluded")
 
     def test_missing_evidence_uses_the_solvable_rules_own_checks(self):
         # vaex#2503, shortened: 'Expected: that ...' is not the literal pattern.

@@ -22,6 +22,10 @@ import eu_opportunity_discovery as d
 TOPICS = ("machine-learning", "deep-learning", "llm", "nlp", "data-science", "pytorch",
           "artificial-intelligence", "computer-vision", "reinforcement-learning", "scikit-learn",
           "generative-ai", "speech-recognition", "federated-learning", "neuroimaging")
+# These two also hold laboratory and statistics tools, so they do not prove AI on their own.
+BROAD_TOPICS = {"data-science", "neuroimaging"}
+AI_RE = re.compile(r"(?<!\w)(?:AI|ML|LLMs?|NLP|artificial intelligence|(?:machine|deep|reinforcement|federated|active|"
+                   r"self-supervised) learning|neural networks?|language models?|computer vision)(?!\w)", re.I)
 MIN_STARS = 100
 PUSHED_WITHIN_DAYS = 30
 MAX_NEW_PER_SEARCH = 5
@@ -67,6 +71,12 @@ def country_of(location):
     return next((name for name, rule in COUNTRY_RES.items() if rule.search(location)), None)
 
 
+def is_ai_project(repo):
+    """An AI topic or an AI term in the description; a topic like data-science is not enough."""
+    return bool(set(repo.get("topics") or []) & (set(TOPICS) - BROAD_TOPICS)
+                or AI_RE.search(repo.get("description") or ""))
+
+
 def empty_state():
     return {"schema": 1, "added": [], "paused": {}, "last_useful": {}, "rejected": {}, "last_search": None}
 
@@ -86,9 +96,9 @@ def save_state(path, state):
 
 
 def all_sources(config, state):
-    """Reviewed core plus automatically added projects, each once."""
+    """Reviewed core plus automatically added projects, each once, without the excluded ones."""
     core = config["repositories"]
-    known = {s["repo"].lower() for s in core}
+    known = {s["repo"].lower() for s in core} | {r.lower() for r in config.get("excluded", [])}
     return core + [s for s in state["added"] if s["repo"].lower() not in known]
 
 
@@ -171,7 +181,7 @@ def search(config, state, fetch=d.get_json, *, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     today = now.date()
     report = {"found": 0, "european": 0, "reviewed": 0, "added": [], "rejected": {}, "errors": []}
-    known = {s["repo"].lower() for s in all_sources(config, state)}
+    known = {s["repo"].lower() for s in all_sources(config, state)} | {r.lower() for r in config.get("excluded", [])}
     state["rejected"] = {r: v for r, v in state["rejected"].items()
                          if _days(v["checked_on"], today) < RETRY_AFTER_DAYS}
     found = {}
@@ -196,6 +206,9 @@ def search(config, state, fetch=d.get_json, *, now=None):
             break
         login = repo["owner"]["login"]
         if name.lower() in known or name in state["rejected"] or login in owners_added:
+            continue
+        if not is_ai_project(repo):
+            state["rejected"][name] = {"reason": "not_ai", "checked_on": today.isoformat()}
             continue
         try:
             if login not in owners:
