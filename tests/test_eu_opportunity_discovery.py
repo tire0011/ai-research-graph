@@ -1803,5 +1803,150 @@ class UnclearTriageTests(unittest.TestCase):
         self.assertEqual(record["solvability"]["status"], "not_free")
 
 
+class UnclearTriageExtensionTests(unittest.TestCase):
+    """#1329: the misses of the 2026-12-28 report as shortened real texts
+    (synthetic, no network): quantuminspire#559 names Tuna-9 without the words
+    'quantum backend', moshi#435 fails on Apple Silicon with mlx, CLIP_benchmark#152
+    asks the team a question, JudgeArena#128 asks feedback on a design,
+    guidelines#51's maintainer handles it themselves, vaex#2503 lacks only an
+    expected result."""
+
+    def triage(self, title, body, comments=()):
+        return d.triage_unclear({"title": title, "body": body}, list(comments))
+
+    def comment(self, body, association):
+        return {"user": {"login": "maintainer"}, "author_association": association,
+                "body": body, "created_at": "2026-12-26T08:00:00Z"}
+
+    def test_named_device_without_quantum_backend_wording(self):
+        # quantuminspire#559, shortened: 'Tuna-9' with run words, no 'quantum backend'.
+        result = self.triage(
+            "Tuna-9: Quantify RuntimeError on back-to-back repeated mid-circuit measure",
+            "While characterizing mid-circuit measurement (MCM) backaction in raw cQASM 3.0 "
+            "on live `Tuna-9` (86 completed jobs x 16,384 shots), we encountered a backend "
+            "execution RuntimeError; consecutive measurements fail during Tuna-9 Quantify "
+            "execution.")
+        self.assertEqual(result["reason"], "needs_hardware")
+        self.assertIn("Tuna-9", result["quote"])
+
+    def test_digit_named_device_needs_quantum_context(self):
+        # The same wording without quantum-computing vocabulary is not hardware.
+        result = self.triage(
+            "Tuna-9 results",
+            "We ran measurements on the Tuna-9 backend (41 jobs of 4096 shots). "
+            "The observation persists across three days.")
+        self.assertIsNone(result)
+
+    def test_apple_silicon_failure_reported_on_it(self):
+        # moshi#435, shortened: the title reports the failure on Apple Silicon.
+        result = self.triage(
+            "moshika-mlx-q4 cannot be started as published on Apple Silicon: missing config.json",
+            "Environment: macOS 15.6.1, Apple M2, 16 GB memory. Python 3.13.3, mlx and "
+            "mlx-metal 0.26.5. The q4 weights take 5.0 GB on disk.")
+        self.assertEqual(result["reason"], "needs_hardware")
+
+    def test_plain_macos_environment_block_is_not_enough(self):
+        result = self.triage(
+            "Installer script fails",
+            "Environment: macOS 15.6.1, Apple M2, 16 GB memory. Python 3.13.3, mlx 0.26.5.\n\n"
+            "The setup script fails with a confusing message and exits early.")
+        self.assertIsNone(result)
+
+    def test_question_addressed_to_the_team(self):
+        # CLIP_benchmark#152, shortened.
+        result = self.triage(
+            "CTMinfo",
+            "Question to LAION team.\n\nScaling open datasets is powerful, but does it "
+            "resolve ambiguity in data? What if the real step is eliminating ambiguity "
+            "at the data level?")
+        self.assertEqual(result["reason"], "question_or_design_discussion")
+        self.assertIn("Question to LAION team", result["quote"])
+
+    def test_question_reason_guards_traceback_and_repro_steps(self):
+        body = "Question to LAION team.\n\nDoes scaling resolve ambiguity in data?"
+        self.assertIsNone(self.triage("CTMinfo", body + "\n\nTraceback (most recent call last):"))
+        self.assertIsNone(self.triage("CTMinfo", body + "\n\nSteps to reproduce: run the script."))
+
+    def test_feedback_asked_on_a_design(self):
+        # JudgeArena#128, shortened: design walkthrough with code blocks, no
+        # traceback and no steps to reproduce.
+        result = self.triage(
+            "Cache design: content-addressed local SQLite store",
+            "# Context\n\nI would like to walk through the current approach and get feedback.\n\n"
+            "```text\n{store_root}/completions/{task}/{provider}/{model}/\n```")
+        self.assertEqual(result["reason"], "question_or_design_discussion")
+        self.assertIn("get feedback", result["quote"])
+
+    def test_maintainer_handling_it_themselves(self):
+        # guidelines#51, shortened: the MEMBER answer says 'we are now updating'.
+        title = "Add DataCite new relationType values to the Related Identifier property"
+        body = ("DataCite 4.6 includes relationType values that are not included in the "
+                "controlled list of OpenAIRE's Related Identifier property.")
+        handling = ("Thanks for the remark and the suggestion. We will consider as we "
+                    "are now updating the guidelines ASAP.")
+        result = self.triage(title, body, [self.comment(handling, "MEMBER")])
+        self.assertEqual(result["reason"], "maintainer_redirected")
+        self.assertIn("updating", result["quote"])
+        # Not a maintainer, or considering without a doing word, does not count.
+        self.assertIsNone(self.triage(title, body, [self.comment(handling, "NONE")]))
+        self.assertIsNone(self.triage(title, body, [self.comment("We will consider it.", "MEMBER")]))
+
+    def test_missing_evidence_uses_the_solvable_rules_own_checks(self):
+        # vaex#2503, shortened: 'Expected: that ...' is not the literal pattern.
+        self.assertEqual(d.missing_evidence(
+            "a forked child process hangs forever",
+            "Steps to reproduce: run the script. Expected: that a forked child does not "
+            "hang silently."), ["expected_result"])
+        self.assertEqual(d.missing_evidence("CTMinfo", "Does scaling resolve ambiguity?"),
+                         ["reproduction", "error_message", "expected_result"])
+        self.assertEqual(d.missing_evidence(
+            "Crash on startup", "Traceback: ValueError. Expected behavior: exit code 0."), [])
+
+    def build_issue(self, repo, number, title, body):
+        return {"number": number, "state": "open", "title": title, "body": body,
+                "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-20T00:00:00Z",
+                "comments": 0, "assignees": [], "labels": [], "user": {"login": "reporter"},
+                "html_url": f"https://github.com/{repo}/issues/{number}"}
+
+    def test_build_records_missing_and_report_lists_nearly(self):
+        issues = [
+            self.build_issue("vaexio/vaex", 2503, "a forked child process hangs",
+                             "Steps to reproduce: run the script with blake3 on large data. "
+                             "Expected: that a forked child does not hang silently and the "
+                             "parent waits for workers that answer."),
+            self.build_issue("LAION-AI/CLIP_benchmark", 152, "Improve the documentation structure",
+                             "The documentation pages are hard to navigate for new contributors "
+                             "and the sections should be reorganized with a short overview page "
+                             "near the top of the index."),
+        ]
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "test", "region": "EU"}
+                                   for r in ("vaexio/vaex", "LAION-AI/CLIP_benchmark")]}
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "issues" and len(path) == 5:
+                return copy.deepcopy([i for i in issues if f"/{repo}/" in i["html_url"]])
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if f"/{repo}/" in i["html_url"]))
+            return []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = d.build(config, fetch, feedback_path=Path(tmp) / "feedback.jsonl",
+                             now=dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc))
+        solv = {c["issue_number"]: c["solvability"] for c in result["all_reviewed"]}
+        self.assertEqual(solv[2503]["status"], "unclear")
+        self.assertEqual(solv[2503]["missing"], ["expected_result"])
+        self.assertEqual(solv[152]["missing"], ["reproduction", "error_message", "expected_result"])
+        text = d.markdown(result)
+        self.assertIn("Unclear because of: expected_result 2, error_message 1, reproduction 1.",
+                      text)
+        self.assertIn("Nearly solvable", text)
+        self.assertEqual(text.count("— missing: "), 1)  # only the one-item candidate
+        self.assertIn("https://github.com/vaexio/vaex/issues/2503", text)
+
+
 if __name__ == "__main__":
     unittest.main()
