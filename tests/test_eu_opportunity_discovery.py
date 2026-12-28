@@ -145,7 +145,6 @@ class ReviewedSourceExpansionTests(unittest.TestCase):
             "gc-os-ai/mentoring-projects",
             "CodeGraphContext/CodeGraphContext",
             "sktime/sktime",
-            "pgmpy/pgmpy",
             "shap/shap",
             "QuTech-Delft/quantuminspire",
         }
@@ -681,7 +680,9 @@ class FreeAndSolvableTests(unittest.TestCase):
         self.assertNotIn("project_rules", other)
         result["dropped_sources"] = [{"repository": "org/dormant",
                                       "reason": "no_merged_pull_request_within_12_months",
-                                      "checked_on": "2026-12-24"}]
+                                      "checked_on": "2026-12-24"},
+                                     {"repository": "org/rules", "reason": "ai_rules",
+                                      "quote": "PRs are only reviewed live.", "checked_on": "2026-12-24"}]
         text = d.markdown(result)
         section = text.split("## Free and solvable")[1].split("##")[0]
         self.assertIn("maintainer agreement before a pull request: required", section)
@@ -691,6 +692,7 @@ class FreeAndSolvableTests(unittest.TestCase):
         self.assertIn("blob/HEAD/CONTRIBUTING.rst", section)
         self.assertIn("## Dropped from this week's check", text)
         self.assertIn("org/dormant", text)
+        self.assertIn("org/rules — ai_rules (checked 2026-12-24): `PRs are only reviewed live.`", text)
 
     def test_linked_open_pull_request_is_not_free(self):
         repo = self.REPOS[0]
