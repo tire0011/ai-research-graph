@@ -300,6 +300,23 @@ def solvable_why(assessment):
             f"the issue text includes {detail}.")
 
 
+def missing_evidence(title, body):
+    """What the solvable rule's checks did not find in this text (#1329): the same
+    regexes assess_solvability uses, never a second set of rules. When its
+    problem-evidence check fails, both groups are missing (reproduction,
+    error_message); when its expected-result check fails, expected_result is.
+    An unclear candidate never 'lacks' an item its problem evidence satisfied.
+    """
+    text = (title if isinstance(title, str) else "") + "\n" + (
+        body if isinstance(body, str) else "")
+    missing = []
+    if not PROBLEM_EVIDENCE_RE.search(text):
+        missing += ["reproduction", "error_message"]
+    if not EXPECTED_RESULT_RE.search(text):
+        missing.append("expected_result")
+    return missing
+
+
 # Count-line categories for the hold-up pre-filter, in report order. Each
 # pre-filtered candidate is counted once per category its reasons hit.
 PREFILTER_CATEGORIES = (
@@ -342,8 +359,9 @@ def prefilter_count_line(counts):
     return f"Pre-filtered: {total} ({parts})." if parts else f"Pre-filtered: {total}."
 
 
-# Triage reasons for 'unclear' candidates, in report order (#1315).
-TRIAGE_REASONS = ("needs_hardware", "feedback_only", "maintainer_redirected", "handed_over")
+# Triage reasons for 'unclear' candidates, in report order (#1315, #1329).
+TRIAGE_REASONS = ("needs_hardware", "feedback_only", "question_or_design_discussion",
+                  "maintainer_redirected", "handed_over")
 
 
 def triage_count_line(triaged):
@@ -684,13 +702,36 @@ def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
 NAMED_QUANTUM_DEVICE_RE = re.compile(
     r"\b[\w.+-]*\d[\w.+-]*\b[^.\n]{0,30}?\bquantum\s+(?:backends?|devices?)\b"
     r"|\bquantum\s+(?:backends?|devices?)\b[^.\n]{0,30}?\b[\w.+-]*\d[\w.+-]*\b", re.I)
-RUNS_ON_DEVICE_RE = re.compile(
-    r"\b(?:run|ran|runs|running|jobs?|shots?|measurements?|measured|tests?|tested|"
-    r"testing|benchmarks?|benchmarked|experiments?|executed|execution)\b", re.I)
+RUN_DEVICE_WORDS = (r"run|ran|runs|running|jobs?|shots?|measurements?|measured|tests?|tested|"
+                    r"testing|benchmarks?|benchmarked|experiments?|executed|execution")
+RUNS_ON_DEVICE_RE = re.compile(r"\b(?:" + RUN_DEVICE_WORDS + r")\b", re.I)
+# #1329: a digit-named device reported as run on also counts when the text shows
+# quantum-computing vocabulary (the issue may not say "quantum backend"), and
+# Apple Silicon or mlx count when a failure is reported on them (a plain macOS
+# version in an environment block is not enough).
+QUANTUM_CONTEXT_RE = re.compile(r"\b(?:quantum|qubits?|cqasm|mid-circuit)\b", re.I)
+NAMED_DEVICE_RUN_RE = re.compile(
+    r"\b[A-Za-z][\w.+-]*\d[\w.+-]*\b[^.\n]{0,60}?\b(?:" + RUN_DEVICE_WORDS + r")\b"
+    r"|\b(?:" + RUN_DEVICE_WORDS + r")\b[^.\n]{0,60}?\b[A-Za-z][\w.+-]*\d[\w.+-]*\b", re.I)
+APPLE_TERM = r"(?:Apple\s+Silicon|Apple\s+M\d[\w-]*|mlx(?:-metal)?)"
+FAILURE_WORDS = (r"fail\w*|cannot|can't|could\s+not|does\s+not|doesn't|broken|errors?|"
+                 r"rais\w*|crash\w*|hang\w*|wrong|missing|not\s+work\w*")
+APPLE_FAILURE_RE = re.compile(
+    r"\b" + APPLE_TERM + r"\b[^.\n]{0,60}?\b(?:" + FAILURE_WORDS + r")\b"
+    r"|\b(?:" + FAILURE_WORDS + r")\b[^.\n]{0,60}?\b" + APPLE_TERM + r"\b", re.I)
 FEEDBACK_SELF_RE = re.compile(
     r"\b(?:my|our|some|general|brief|quick|just|only|pure)\s+feedback\b"
     r"|\bthis\s+is\s+(?:just\s+)?feedback\b|\bfeedback\s*(?::|on|about|for)\b", re.I)
 TRACEBACK_RE = re.compile(r"\b(?:tracebacks?|stack\s+traces?)\b", re.I)
+# #1329: a question addressed to the team, or feedback asked on a design.
+QUESTION_TO_TEAM_RE = re.compile(
+    r"\bquestions?\s+to\s+(?:the\s+)?(?:[\w.-]+\s+)?team\b", re.I)
+ASK_FEEDBACK_WORDS = r"(?:ask\w*\s+for|get|receiv\w*|hear|welcome\w*|appreciat\w*)"
+DESIGN_WORDS = r"(?:design|walk\s*through|walkthrough|proposal|approach)"
+ASK_FEEDBACK_DESIGN_RE = re.compile(
+    r"\b" + DESIGN_WORDS + r"\b[^.\n]{0,80}?\b" + ASK_FEEDBACK_WORDS + r"\s+feedback\b"
+    r"|\b" + ASK_FEEDBACK_WORDS + r"\s+feedback\b[^.\n]{0,80}?\b" + DESIGN_WORDS + r"\b", re.I)
+REPRO_STEPS_RE = re.compile(r"\b(?:reproduc\w*|steps?\s+to\s+reproduce)\b", re.I)
 # Handing the issue to another user. The imperative forms address the reader
 # directly; a first-person step-back remark counts only when the comment
 # @-mentions a user other than its author.
@@ -716,6 +757,12 @@ REDIRECT_AGREE_RE = re.compile(
 EVIDENCE_RE = re.compile(r"\b(?:evidence|proof)\b", re.I)
 BEFORE_PR_RE = re.compile(
     r"\b(?:before|prior\s+to)\b[^.\n]{0,60}?\b(?:prs?|pull\s+requests?)\b", re.I)
+# #1329: a maintainer saying the maintainers are handling it themselves; a doing
+# word is required, "we will consider it" alone does not count.
+MAINTAINER_HANDLING_RE = re.compile(
+    r"\bwe\s+(?:will|would|['’]ll|are|['’]re|can|could|shall)\b[^.\n]{0,60}?"
+    r"\b(?:updat\w+|work\w*\s+on|handl\w+|fix\w*|implement\w+|add\w+|tak\w+\s+care|"
+    r"cover\w*|includ\w+|address\w+|publish\w*|release\w*|look\w*\s+into)\b", re.I)
 
 
 def _addressed_to_other(comment, body):
@@ -731,12 +778,15 @@ def triage_unclear(issue, comments):
 
     Pure function of the issue JSON and its comments; returns {"reason": code,
     "quote": literal matched text} for the first matching reason, or None.
-    Precedence: needs_hardware (title or body reports runs on a named quantum
-    backend or device), feedback_only (no code block, traceback or expected
-    result, and the text calls itself feedback), handed_over (a comment hands
-    the issue to another user; wins over maintainer_redirected), then
+    Precedence: needs_hardware (runs on a named quantum backend or device, on a
+    digit-named device in quantum-computing text, or a failure on Apple Silicon
+    or mlx), feedback_only (text calls itself feedback, no code block, traceback
+    or expected result), question_or_design_discussion (a question to the team or
+    feedback asked on a design, no traceback or steps to reproduce), handed_over
+    (a comment hands the issue over; wins over maintainer_redirected), then
     maintainer_redirected (a MEMBER/OWNER/COLLABORATOR comment asks for a new
-    issue, for evidence before a PR, or for agreement on the design first).
+    issue, evidence before a PR, design agreement first, or says the maintainers
+    are handling it themselves).
     """
     if not isinstance(issue, dict):
         return None
@@ -744,12 +794,20 @@ def triage_unclear(issue, comments):
     text = (title if isinstance(title, str) else "") + "\n" + (
         body if isinstance(body, str) else "")
     hardware = NAMED_QUANTUM_DEVICE_RE.search(text)
+    if hardware is None and QUANTUM_CONTEXT_RE.search(text):
+        hardware = NAMED_DEVICE_RUN_RE.search(text)
     if hardware and RUNS_ON_DEVICE_RE.search(text):
         return {"reason": "needs_hardware", "quote": hardware.group(0)}
+    apple = APPLE_FAILURE_RE.search(text)
+    if apple is not None:
+        return {"reason": "needs_hardware", "quote": apple.group(0)}
     feedback = FEEDBACK_SELF_RE.search(text)
     if (feedback and not CODE_BLOCK_RE.search(text) and not TRACEBACK_RE.search(text)
             and not EXPECTED_RESULT_RE.search(text)):
         return {"reason": "feedback_only", "quote": feedback.group(0)}
+    question = QUESTION_TO_TEAM_RE.search(text) or ASK_FEEDBACK_DESIGN_RE.search(text)
+    if question and not TRACEBACK_RE.search(text) and not REPRO_STEPS_RE.search(text):
+        return {"reason": "question_or_design_discussion", "quote": question.group(0)}
     rows = [c for c in (comments if isinstance(comments, list) else [])
             if isinstance(c, dict)]
 
@@ -767,7 +825,8 @@ def triage_unclear(issue, comments):
     for comment, body in bodies():
         if comment.get("author_association") not in MAINTAINER_ASSOCIATIONS:
             continue
-        redirect = (REDIRECT_NEW_ISSUE_RE.search(body) or REDIRECT_AGREE_RE.search(body))
+        redirect = (REDIRECT_NEW_ISSUE_RE.search(body) or REDIRECT_AGREE_RE.search(body)
+                    or MAINTAINER_HANDLING_RE.search(body))
         if redirect is None and EVIDENCE_RE.search(body) and BEFORE_PR_RE.search(body):
             redirect = BEFORE_PR_RE.search(body)
         if redirect:
@@ -927,6 +986,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                                        "evidence": [triage["quote"]]}
                 if solvability["status"] == "unclear":
                     unclear_groups[url] = unclear_group(item["title"], item.get("body"))
+                    # #1329: record what the solvable rule's checks did not find.
+                    solvability = {**solvability, "missing": missing_evidence(
+                        item["title"], item.get("body"))}
             record = {
                 "repository": repo, "area": source["area"], "issue_number": item["number"],
                 "issue_url": url, "title": item["title"], "updated_at": item["updated_at"],
@@ -1003,7 +1065,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
-            "Unclear candidates are also triaged by rule (#1315): runs on a named quantum backend or device (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, or for agreement on the design first (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free. Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn.",
+            "Unclear candidates are also triaged by rule (#1315, #1329): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, or saying the maintainers are handling it themselves (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free. Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
         ],
     }
 
@@ -1342,6 +1404,23 @@ def markdown(result):
             lines.append(f"- [{card['repository']}#{card['issue_number']}: {card['title']}]"
                          f"({card['issue_url']}) — not solvable ({card['reason']}): "
                          f"{json.dumps(card['quote'], ensure_ascii=False)}")
+    # #1329: what the remaining unclear candidates lack, and the near-misses.
+    unclear = [c for c in result.get("all_reviewed") or []
+               if (c.get("solvability") or {}).get("status") == "unclear"]
+    missing_counts = Counter(item for c in unclear
+                             for item in (c["solvability"].get("missing") or []))
+    if missing_counts:
+        parts = ", ".join(f"{name} {n}" for name, n in sorted(
+            missing_counts.items(), key=lambda kv: (-kv[1], kv[0])))
+        lines.append(f"Unclear because of: {parts}.")
+        nearly = [c for c in unclear
+                  if len(c["solvability"].get("missing") or []) == 1][:5]
+        if nearly:
+            lines.append("Nearly solvable (unclear candidates that lack exactly one item):")
+            for c in nearly:
+                lines.append(f"- [{c['repository']}#{c['issue_number']}: {c['title']}]"
+                             f"({c['issue_url']}) — missing: "
+                             f"{c['solvability']['missing'][0]}")
     queue = result.get("solvability_judge_queue") or []
     if queue:
         lines.append(f"Unclear candidates that passed the pre-filter are queued for the "
