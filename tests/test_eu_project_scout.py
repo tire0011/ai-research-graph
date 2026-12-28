@@ -51,7 +51,7 @@ class LocationTests(unittest.TestCase):
     def test_only_european_places_count(self):
         for text, country in (("Berlin, Germany", "Germany"), ("Paris, FR", "France"), ("Zürich", "Switzerland"),
                               ("Europe", "European Union"), ("Athens, GA", None), ("Paris, Texas", None),
-                              ("Dublin, OH", None), ("San Francisco", None), ("", None), (None, None)):
+                              ("Dublin, OH", None), ("NYC + Paris", None), ("San Francisco", None), ("", None), (None, None)):
             self.assertEqual(s.country_of(text), country, text)
 
 

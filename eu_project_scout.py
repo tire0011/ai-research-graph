@@ -19,8 +19,10 @@ from pathlib import Path
 
 import eu_opportunity_discovery as d
 
-TOPICS = ("machine-learning", "deep-learning", "llm", "nlp", "data-science", "pytorch")
-MIN_STARS = 300
+TOPICS = ("machine-learning", "deep-learning", "llm", "nlp", "data-science", "pytorch",
+          "artificial-intelligence", "computer-vision", "reinforcement-learning", "scikit-learn",
+          "generative-ai", "speech-recognition", "federated-learning", "neuroimaging")
+MIN_STARS = 100
 PUSHED_WITHIN_DAYS = 30
 MAX_NEW_PER_SEARCH = 5
 MAX_REVIEWS = 25            # projects read in full per search (about ten requests each)
@@ -53,7 +55,7 @@ COUNTRIES = {
 COUNTRY_RES = {name: re.compile(rf"(?<!\w)(?:{words})(?!\w)", re.I) for name, words in COUNTRIES.items()}
 # "Athens, GA", "Dublin, OH", "Paris, Texas": American towns with European names.
 NOT_EUROPE_RE = re.compile(r"(?<!\w)(?:USA?|U\.S\.A?\.?|United States|America|Canada|Ontario|Texas|"
-                           r"Ohio|Georgia|California|Illinois|Kentucky|Tennessee)(?!\w)|,\s*"
+                           r"NYC|New York|San Francisco|Bay Area|Boston|Seattle|Ohio|Georgia|California|Illinois|Kentucky|Tennessee)(?!\w)|,\s*"
                            r"(?!(?:AT|BE|CH|CZ|DE|DK|ES|EU|FI|FR|GR|IE|IT|NL|NO|PL|PT|SE)\b)[A-Z]{2}\s*$")
 ERRORS = (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError)
 
@@ -175,7 +177,7 @@ def search(config, state, fetch=d.get_json, *, now=None):
     for topic in TOPICS:
         query = urllib.parse.urlencode({"per_page": 100, "sort": "updated", "q": (
             f"topic:{topic} language:python stars:>{MIN_STARS} pushed:>{pushed} "
-            "archived:false good-first-issues:>1")})
+            "archived:false good-first-issues:>0")})
         try:
             for repo in fetch(f"{d.API}/search/repositories?{query}")["items"]:
                 found[repo["full_name"]] = repo
