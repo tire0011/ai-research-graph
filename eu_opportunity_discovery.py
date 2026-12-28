@@ -841,12 +841,14 @@ def unclear_group(title, body):
     return 0 if CODE_BLOCK_RE.search(text) and EXPECTED_RESULT_RE.search(text) else 1
 
 
-def order_unclear_entries(records, groups):
+def order_unclear_entries(records, groups, patch_ranks=None):
     """Reorder the remaining 'unclear' entries of all_reviewed (#1315): group 0
     (both a code block and a stated expected result) first, then group 1; within
     each group one entry per project in turn, projects in the order their first
-    entry appears. Other statuses keep their positions. `groups` maps issue_url
-    to 0 or 1. Returns a new list.
+    entry appears. `groups` maps issue_url to 0 or 1; `patch_ranks` maps issue_url
+    to 0 (patch-checkable), 1 (unknown), 2 (not) and stably partitions the unclear
+    entries by rank, order kept inside each rank (#1331). Other statuses keep
+    their positions. Returns a new list.
     """
     def unclear(card):
         return (card.get("solvability") or {}).get("status") == "unclear"
@@ -862,8 +864,130 @@ def order_unclear_entries(records, groups):
         for round_no in range(max((len(v) for v in by_project.values()), default=0)):
             ordered.extend(by_project[r][round_no] for r in projects
                            if round_no < len(by_project[r]))
+    if patch_ranks:
+        ranks = ([], [], [])
+        for card in ordered:
+            ranks[patch_ranks.get(card.get("issue_url"), 2)].append(card)
+        ordered = ranks[0] + ranks[1] + ranks[2]
     deal = iter(ordered)
     return [next(deal) if unclear(c) else c for c in records]
+
+
+PATCH_TEST_FILE_RE = re.compile(r"(?:^|/)(?:test_[^/]*\.py|[^/]*_test\.py)$")
+INSTALL_FILE_NAMES = ("pyproject.toml", "setup.py")
+NOT_SOURCE_NAMES = ("setup.py", "conftest.py", "__init__.py")
+REQUIRES_PYTHON_RE = re.compile(r"requires-python\s*=\s*[\"']([^\"']+)[\"']")
+SPECIFIER_RE = re.compile(r"(===|==|!=|<=|>=|~=|<|>)\s*(\d+(?:\.\d+)*)(\.\*)?")
+
+
+def _specifier_allows(op, version, star, target=(3, 12)):
+    """Whether target satisfies one requires-python clause; None if unparseable."""
+    if star and op not in ("==", "!="):
+        return None
+    n = max(len(target), len(version))
+    a, b = target + (0,) * (n - len(target)), version + (0,) * (n - len(version))
+    cmp = (a > b) - (a < b)
+    if op == "~=":
+        return None if len(version) < 2 else cmp >= 0 and a[:len(version) - 1] == version[:-1]
+    equal = a[:len(version)] == version if star else cmp == 0
+    return {"==": equal, "===": equal, "!=": not equal, ">=": cmp >= 0,
+            "<=": cmp <= 0, ">": cmp > 0, "<": cmp < 0}.get(op)
+
+
+def _python_allowed(pyproject_text):
+    """True when the root requires-python allows Python 3.12; unparseable passes."""
+    match = REQUIRES_PYTHON_RE.search(pyproject_text if isinstance(pyproject_text, str) else "")
+    if not match:
+        return True
+    for clause in match.group(1).split(","):
+        found = SPECIFIER_RE.fullmatch(clause.strip())
+        if found and _specifier_allows(found.group(1), tuple(map(int, found.group(2).split("."))),
+                                       bool(found.group(3))) is False:
+            return False
+    return True
+
+
+def patch_checkable(paths, pyproject_text):
+    """Whether the Nexus patch check can test a patch in one project (#1331).
+
+    Pure function of the file list and the root pyproject.toml text (None when
+    absent); returns (status, paths) — the status and the paths that led to it:
+    "unknown" (paths is None: request failed or tree truncated),
+    "no_python_tests" (no test_*.py or *_test.py), "python_version" (root
+    requires-python excludes 3.12), "yes" (every test file has a nearest
+    installable folder — pyproject.toml or setup.py — above it that also holds
+    package source: a non-test .py file, not setup.py/conftest.py/__init__.py,
+    in a directory with __init__.py, outside any nested installable folder),
+    else "tests_outside_package" with the offending test files in paths.
+    """
+    if paths is None:
+        return "unknown", []
+    paths = {p for p in paths if isinstance(p, str)}
+
+    def dirname(path):
+        return path.rsplit("/", 1)[0] if "/" in path else ""
+
+    installable = {dirname(p) for p in paths
+                   if p.rsplit("/", 1)[-1] in INSTALL_FILE_NAMES}
+    tests = sorted(p for p in paths if PATCH_TEST_FILE_RE.search(p))
+    if not tests:
+        return "no_python_tests", []
+    if not _python_allowed(pyproject_text):
+        return "python_version", ["pyproject.toml"]
+
+    def nearest_installable(test):
+        folder = dirname(test)
+        while folder and folder not in installable:
+            folder = dirname(folder)
+        return folder if folder in installable else None
+
+    def has_source(folder):
+        for path in paths:
+            if (not path.endswith(".py") or PATCH_TEST_FILE_RE.search(path)
+                    or path.rsplit("/", 1)[-1] in NOT_SOURCE_NAMES
+                    or folder and not path.startswith(folder + "/")):
+                continue
+            inner = dirname(path)
+            while inner and inner != folder:
+                if inner in installable:
+                    break
+                inner = dirname(inner)
+            parent = dirname(path)
+            if inner == folder and (f"{parent}/__init__.py" if parent
+                                    else "__init__.py") in paths:
+                return True
+        return False
+
+    def checkable(test):
+        folder = nearest_installable(test)
+        return folder is not None and has_source(folder)
+
+    outside = [t for t in tests if not checkable(t)]
+    return ("tests_outside_package", outside) if outside else ("yes", tests)
+
+
+def fetch_patch_check(fetch, repo):
+    """Patch-check status for one project from one git-tree request (#1331);
+    a failed or truncated request, or an undecodable root pyproject.toml, marks
+    the project "unknown" in patch_checks; the run never fails.
+    """
+    try:
+        tree = fetch(f"{API}/repos/{repo}/git/trees/HEAD?recursive=1")
+        if (not isinstance(tree, dict) or not isinstance(tree.get("tree"), list)
+                or tree.get("truncated")):
+            raise ValueError(f"Invalid or truncated git tree for {repo}")
+        paths = [row["path"] for row in tree["tree"] if isinstance(row, dict)
+                 and row.get("type") == "blob" and isinstance(row.get("path"), str)]
+        pyproject_text = None
+        if "pyproject.toml" in paths:
+            pyproject_text = _file_text(fetch(f"{API}/repos/{repo}/contents/pyproject.toml"))
+            if pyproject_text is None:
+                raise ValueError(f"Undecodable pyproject.toml for {repo}")
+        status, led = patch_checkable(paths, pyproject_text)
+        return {"status": status, "paths": led}
+    except (ValueError, TypeError, KeyError, AttributeError,
+            urllib.error.URLError, TimeoutError):
+        return {"status": "unknown", "paths": []}
 
 
 RULE_FILE_RE = re.compile(
@@ -931,10 +1055,12 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         raise ValueError("Current date must be timezone-aware")
     records, errors, examined, fully_checked = [], [], 0, 0
     unclear_groups = {}
+    patch_checks = {}
     project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
                      if isinstance(s.get("contribution_rules"), dict)}
     for source in config["repositories"]:
         repo = source["repo"]
+        patch_checks[repo] = fetch_patch_check(fetch, repo)
         # Fail per source rather than erase other verified results.
         try:
             issues = list_recent(fetch, repo, config["max_issues_per_repo"])
@@ -1090,6 +1216,11 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         c["repository"], c["issue_number"]))
     baseline_new = [c["issue_url"] for c in baseline if c["state"]["status"] == "new"][
         :config["max_new_suggestions"]]
+    # #1331: unclear candidates of patch-checkable projects first, then unknown,
+    # then the rest; existing order kept inside each group.
+    patch_ranks = {c["issue_url"]: {"yes": 0, "unknown": 1}.get(
+        patch_checks.get(c["repository"], {}).get("status"), 2)
+        for c in records if (c.get("solvability") or {}).get("status") == "unclear"}
     return {
         "schema": 1, "created_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "actor": actor, "sources": len(config["repositories"]), "sampled_issues": examined,
@@ -1105,7 +1236,8 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
              "issue_url": c["issue_url"], "title": c["title"], "score": c["score"]}
             for c in judge_queue],
         "already_handled": handled,
-        "all_reviewed": order_unclear_entries(records, unclear_groups),
+        "all_reviewed": order_unclear_entries(records, unclear_groups, patch_ranks),
+        "patch_checks": patch_checks,
         "unclear_triaged": [
             {"repository": c["repository"], "issue_number": c["issue_number"],
              "issue_url": c["issue_url"], "title": c["title"],
@@ -1125,6 +1257,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
             "Unclear candidates are also triaged by rule (#1315, #1329): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, or saying the maintainers are handling it themselves (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free. Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
+            "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated. In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
         ],
     }
 
