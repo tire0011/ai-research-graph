@@ -1950,5 +1950,113 @@ class UnclearTriageExtensionTests(unittest.TestCase):
         self.assertIn("https://github.com/vaexio/vaex/issues/2503", text)
 
 
+class PatchCheckableTests(unittest.TestCase):
+    """#1331: patch-check value per project from the file list (no network)."""
+
+    def test_statuses_from_file_lists(self):
+        yes = ["pyproject.toml", "pkg/__init__.py", "pkg/mod.py", "tests/test_mod.py"]
+        self.assertEqual(d.patch_checkable(yes, None), ("yes", ["tests/test_mod.py"]))
+        for paths in (["setup.py", "src/pkg/__init__.py", "src/pkg/mod.py", "tests/test_a.py"],
+                      ["pyproject.toml", "pkg/__init__.py", "pkg/mod.py", "pkg/test_mod.py"]):
+            self.assertEqual(d.patch_checkable(paths, None)[0], "yes")  # src / in-package
+        self.assertEqual(d.patch_checkable(["pyproject.toml", "pkg/mod.py"], None),
+                         ("no_python_tests", []))
+        self.assertEqual(d.patch_checkable(None, None), ("unknown", []))
+        # vaex shape: root installable, source only in a nested installable folder
+        vaex = ["setup.py", "packages/core/setup.py", "packages/core/pkg/__init__.py",
+                "packages/core/pkg/mod.py", "tests/test_x.py"]
+        self.assertEqual(d.patch_checkable(vaex, None),
+                         ("tests_outside_package", ["tests/test_x.py"]))
+        for paths, led in ((["pkg/__init__.py", "pkg/mod.py", "scripts/test_x.py"],
+                            ["scripts/test_x.py"]),        # no installable folder above
+                           (["pyproject.toml", "tests/test_x.py", "tests/conftest.py"],
+                            ["tests/test_x.py"])):         # installable, but tests only
+            self.assertEqual(d.patch_checkable(paths, None), ("tests_outside_package", led))
+        paths = ["pyproject.toml", "pkg/__init__.py", "pkg/mod.py", "tests/test_m.py"]
+        for spec in ('requires-python = ">=3.13"', 'requires-python = "==3.11.*"',
+                     'requires-python = "!=3.12.*"', 'requires-python = "~=3.13"',
+                     'requires-python = ">=3.9,<3.12"'):
+            with self.subTest(spec=spec):  # requires-python excluding 3.12
+                self.assertEqual(d.patch_checkable(paths, spec),
+                                 ("python_version", ["pyproject.toml"]))
+        for spec in ('requires-python = ">=3.9"', 'requires-python = "==3.12"', "garbage", None):
+            with self.subTest(spec=spec):
+                self.assertEqual(d.patch_checkable(paths, spec)[0], "yes")
+        self.assertEqual(d.patch_checkable(["pyproject.toml"], 'requires-python = ">=3.13"'),
+                         ("no_python_tests", []))  # no tests wins over the version
+
+        tree = {"truncated": False, "tree": [{"path": p, "type": "blob"} for p in
+                ("pyproject.toml", "pkg/__init__.py", "pkg/mod.py", "tests/test_m.py")]}
+
+        def fetch(url):
+            if "/git/trees/" in url:
+                return copy.deepcopy(tree)
+            if url.endswith("/contents/pyproject.toml"):
+                return {"type": "file", "encoding": "base64", "content":
+                        base64.b64encode(b'requires-python = ">=3.9"').decode()}
+            raise ValueError(url)
+
+        self.assertEqual(d.fetch_patch_check(fetch, "org/repo"),
+                         {"status": "yes", "paths": ["tests/test_m.py"]})
+        tree["truncated"] = True
+        self.assertEqual(d.fetch_patch_check(fetch, "org/repo")["status"], "unknown")
+        self.assertEqual(d.fetch_patch_check(lambda u: int("x"), "org/repo"),
+                         {"status": "unknown", "paths": []})  # request failed
+
+    def test_build_orders_unclear_by_patch_check(self):
+        NOW = dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc)
+        # named so the patch-checkable project sorts last by repository name
+        repos = ("zeta/yes", "mid/unknown", "alpha/no")
+        code_body = ("```\nprint(run(eval_set))\n```\nExpected behavior: the output "
+                     "matches the stored fixture file for the small eval set.")
+        issues = [free_issue(r, 1, UNCLEAR_TITLE, UNCLEAR_BODY) for r in repos]
+        issues += [free_issue("zeta/yes", 2, "Eval output comparison", code_body),
+                   free_issue("alpha/no", 9, GOOD_TITLE, GOOD_BODY)]
+        trees = {"zeta/yes": {"truncated": False, "tree": [{"path": p, "type": "blob"}
+                 for p in ("pyproject.toml", "pkg/__init__.py", "pkg/mod.py", "tests/test_a.py")]},
+                 "alpha/no": {"truncated": False, "tree": [{"path": "README.md", "type": "blob"}]}}
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"} for r in repos]}
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "git":
+                if repo not in trees:  # mid/unknown: the tree request fails
+                    raise ValueError("no tree")
+                return copy.deepcopy(trees[repo])
+            if path[4] == "contents":
+                return {"type": "file", "encoding": "base64", "content":
+                        base64.b64encode(b'requires-python = ">=3.9"').decode()}
+            if path[4] == "issues" and len(path) == 5:
+                return [copy.deepcopy(i) for i in issues
+                        if i["html_url"].startswith(f"https://github.com/{repo}/")]
+            number = int(path[5])
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["number"] == number
+                                          and f"/{repo}/" in i["html_url"]))
+            if path[6] in {"comments", "timeline"}:
+                return []
+            raise ValueError(f"Unexpected URL: {url}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = d.build(config, fetch, feedback_path=Path(tmp) / "log", now=NOW)
+        self.assertEqual({r: v["status"] for r, v in result["patch_checks"].items()},
+                         {"zeta/yes": "yes", "mid/unknown": "unknown",
+                          "alpha/no": "no_python_tests"})
+        # yes first, then unknown, then the rest; the existing order is kept
+        # inside each group (code block + expected result first within zeta/yes)
+        order = [(c["repository"], c["issue_number"]) for c in result["all_reviewed"]
+                 if (c.get("solvability") or {}).get("status") == "unclear"]
+        self.assertEqual(order, [("zeta/yes", 2), ("zeta/yes", 1),
+                                 ("mid/unknown", 1), ("alpha/no", 1)])
+        # statuses unchanged: unclear stays unclear, solvable stays solvable
+        status = {(c["repository"], c["issue_number"]): c["solvability"]["status"]
+                  for c in result["all_reviewed"]}
+        self.assertEqual(status[("zeta/yes", 2)], "unclear")
+        self.assertEqual(status[("alpha/no", 9)], "solvable")
+
+
 if __name__ == "__main__":
     unittest.main()
