@@ -1462,9 +1462,18 @@ def source_discovery_usable(expansion):
 
 
 def report_errors(result):
-    """Errors that fail the run (exit 2); supplementary check errors never do."""
-    return [e for e in result["errors"] if not str(e.get("stage", "")).startswith(
-        ("project_facts", "activity_check", "holdup_check"))]
+    """Errors that fail the run (exit 2); supplementary check errors never do.
+
+    A few unreadable sources or issues are only listed: one of them used to stop
+    the saving of everything else found. Most of them unreadable (GitHub down,
+    request limit reached) still fails the run.
+    """
+    fatal = []
+    for stage, total in (("list", result.get("sources", 0)), ("verify", result.get("candidate_count", 0))):
+        failed = [e for e in result["errors"] if e.get("stage") == stage]
+        if failed and 2 * len(failed) > total:
+            fatal += failed
+    return fatal
 
 
 def main(argv=None):
@@ -1475,17 +1484,28 @@ def main(argv=None):
                         help="Optional source-pinned manual actionability review JSON")
     parser.add_argument("--discover-sources", action="store_true")
     parser.add_argument("--previous-candidates", default=None)
+    parser.add_argument("--project-state", default=None,
+                        help="Optional eu_project_scout state: added and paused projects")
     args = parser.parse_args(argv)
     try:
         config = json.loads(Path(args.sources).read_text(encoding="utf-8"))
+        core_registry = core = config
+        state = None
+        if args.project_state:
+            import eu_project_scout as scout
+            state = scout.load_state(args.project_state)
+            config = {**config, "repositories": scout.active_sources(config, state)}
         kept, dropped, activity_errors = drop_dormant_sources(config)
         config = {**config, "repositories": kept}
+        # The broader source discovery keeps following the reviewed core only.
+        gone = {x["repository"] for x in dropped}
+        core = {**core, "repositories": [s for s in core["repositories"] if s["repo"] not in gone]}
         source_errors = []
         source_usable = True
         if args.discover_sources:
             from eu_source_discovery import discover, write_report
             previous = json.loads(Path(args.previous_candidates).read_text(encoding="utf-8")) if args.previous_candidates and Path(args.previous_candidates).exists() else None
-            expansion = discover(config, previous=previous)
+            expansion = discover(core, previous=previous)
             write_report(expansion, args.output)
             source_errors = expansion["errors"]
             source_usable = source_discovery_usable(expansion)
@@ -1517,7 +1537,10 @@ def main(argv=None):
             (out / "quality_review.json").write_text(
                 json.dumps(reviewed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             (out / "QUALITY_REVIEW.md").write_text(quality_markdown(reviewed), encoding="utf-8")
-        print(f"EU AI: {result['sampled_issues']} sampled, {result['candidate_count']} "
+        if state is not None and not report_errors(result):
+            scout.save_state(args.project_state, scout.update_usefulness(
+                core_registry, state, result, today=dt.datetime.now(dt.timezone.utc).date()))
+        print(f"::notice title=EU AI::{result['sources']} sources, {result['sampled_issues']} sampled, {result['candidate_count']} "
               f"triaged, {len(result['new_top5'])} new, {len(result['solvable'])} solvable, "
               f"{len(result['free_and_solvable'])} free and solvable, "
               f"{len(result['prefiltered'])} pre-filtered, "

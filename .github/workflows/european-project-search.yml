@@ -1,0 +1,65 @@
+name: European project search
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * 1'
+  pull_request:
+    paths:
+      - eu_project_scout.py
+      - .github/workflows/european-project-search.yml
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    concurrency:
+      group: eu-discovery-state
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore state
+        run: |
+          mkdir -p .discovery-state
+          git fetch --no-tags origin refs/heads/eu-discovery-state
+          git rev-parse FETCH_HEAD > .discovery-state/parent
+          if git cat-file -e FETCH_HEAD:project_registry.json 2>/dev/null; then
+            git show FETCH_HEAD:project_registry.json > .discovery-state/project_registry.json
+          fi
+      - name: Search active European AI projects
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python eu_project_scout.py --state .discovery-state/project_registry.json --output results/project_scout
+      - name: Publish state
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=$(cat .discovery-state/parent)
+          blob=$(git hash-object -w .discovery-state/project_registry.json)
+          tree=$({
+            git ls-tree "$parent" | awk -F'\t' '$2 != "project_registry.json"'
+            printf '100644 blob %s\tproject_registry.json\n' "$blob"
+          } | git mktree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" -p "$parent" -m "Update European project list")
+          git push origin "$commit:refs/heads/eu-discovery-state"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: european-project-search
+          path: |
+            results/project_scout/
+            .discovery-state/project_registry.json
+          include-hidden-files: true
+          if-no-files-found: warn
