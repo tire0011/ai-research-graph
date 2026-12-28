@@ -9,6 +9,7 @@ on:
     paths:
       - eu_opportunity_sources.json
       - eu_opportunity_discovery.py
+      - eu_project_scout.py
       - eu_source_discovery.py
       - arxiv_source_discovery.py
       - publication_organizations.py
@@ -42,6 +43,7 @@ on:
     paths:
       - eu_opportunity_sources.json
       - eu_opportunity_discovery.py
+      - eu_project_scout.py
       - eu_source_discovery.py
       - arxiv_source_discovery.py
       - publication_organizations.py
@@ -119,6 +121,9 @@ jobs:
               if git cat-file -e FETCH_HEAD:source_triage.json 2>/dev/null; then
                 git show FETCH_HEAD:source_triage.json > .discovery-state/source_triage.json
               fi
+              if git cat-file -e FETCH_HEAD:project_registry.json 2>/dev/null; then
+                git show FETCH_HEAD:project_registry.json > .discovery-state/project_registry.json
+              fi
               ;;
             2) echo "No prior state branch; starting a new registry" ;;
             *) exit "$status" ;;
@@ -126,7 +131,13 @@ jobs:
       - name: Read-only EU open AI issue review
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python eu_opportunity_discovery.py --sources eu_opportunity_sources.json --output results/european_ai --review-ledger studies/eu_opportunity_quality_20261121/reviews.json --discover-sources --previous-candidates .discovery-state/source_candidates.json
+        run: python eu_opportunity_discovery.py --sources eu_opportunity_sources.json --output results/european_ai --review-ledger studies/eu_opportunity_quality_20261121/reviews.json --discover-sources --previous-candidates .discovery-state/source_candidates.json --project-state .discovery-state/project_registry.json
+      - name: Request budget left
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sf -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/rate_limit | python3 -c 'import json,sys; c=json.load(sys.stdin)["resources"]["core"]; print("::notice title=Requests::%s of %s left" % (c["remaining"], c["limit"]))'
       - name: Review newly discovered repositories
         id: source_triage
         continue-on-error: true
@@ -148,6 +159,8 @@ jobs:
               review=$(git hash-object -w .discovery-state/source_triage.json)
               printf '100644 blob %s\tsource_triage.json\n' "$review"
             fi
+            projects=$(git hash-object -w .discovery-state/project_registry.json)
+            printf '100644 blob %s\tproject_registry.json\n' "$projects"
           } | git mktree)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
