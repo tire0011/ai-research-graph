@@ -1,5 +1,6 @@
 """Offline tests for the automatic project search and the pausing of sources."""
 
+import base64
 import datetime as dt
 import unittest
 from unittest.mock import patch
@@ -28,6 +29,16 @@ def pull(association="CONTRIBUTOR", merged="2026-12-20T00:00:00Z", login="guest"
 class Api:
     def __init__(self, repos, locations, pulls=None):
         self.repos, self.locations, self.pulls = repos, locations, pulls or {}
+        self.files = {}
+
+    def contents(self, path):
+        folder = path.split("/contents", 1)[1].strip("/")
+        if folder in self.files:
+            return {"type": "file", "encoding": "base64",
+                    "content": base64.b64encode(self.files[folder].encode()).decode()}
+        inside = [f[len(folder):].strip("/") for f in self.files if f.startswith(folder)]
+        return [{"name": n.split("/")[0], "path": f"{folder}/{n}".strip("/"),
+                 "type": "dir" if "/" in n else "file"} for n in inside]
 
     def __call__(self, url):
         path = urlparse(url).path
@@ -35,6 +46,8 @@ class Api:
             return {"items": self.repos}
         if path.startswith("/users/"):
             return {"location": self.locations.get(path.split("/")[2])}
+        if "/contents" in path:
+            return self.contents(path)
         return self.pulls.get(path[len("/repos/"):-len("/pulls")], [pull()])
 
 
@@ -53,6 +66,49 @@ class LocationTests(unittest.TestCase):
                               ("Europe", "European Union"), ("Athens, GA", None), ("Paris, Texas", None),
                               ("Dublin, OH", None), ("NYC + Paris", None), ("San Francisco", None), ("", None), (None, None)):
             self.assertEqual(s.country_of(text), country, text)
+
+
+class AiRulesTests(unittest.TestCase):
+    """Sentences read in the real rule files on 2026-12-28."""
+
+    def rules(self, files):
+        api = Api([], {})
+        api.files = files
+        return d.read_ai_rules(api, "lab/tool")
+
+    def test_blocking_rules_are_found_and_quoted(self):
+        for path, text in (
+                ("AI_POLICY.md", "Welcome. **PRs from new contributors are only reviewed live.** Join us."),
+                (".github/PULL_REQUEST_TEMPLATE.md", "Using LLMs to complete or edit any part of this checklist "
+                 "(including\nlanguage improvements) is **strictly prohibited and will result in a ban**."),
+                ("CONTRIBUTING.md", "We do not accept PRs that are fully generated using an LLM/code assistant "
+                 "unless triggered by a maintainer.")):
+            self.assertTrue(self.rules({path: text})[0], path)
+
+    def test_disclosure_review_and_own_words_do_not_block(self):
+        for text in ("This repository accepts PRs written by LLMs in any capacity.",
+                     "Do not submit any AI-generated code that you haven't personally reviewed, understood and tested.",
+                     "Please do not paste AI generated text in the description of issues, PRs or in comments.",
+                     "PRs that appear to violate this policy will be closed without review.",
+                     "If your PR was fully AI-generated, add a short disclaimer."):
+            self.assertEqual(self.rules({"docs/CONTRIBUTING.md": text}), (None, False), text)
+
+    def test_starter_issues_closed_to_ai(self):
+        self.assertEqual(self.rules({"AI_POLICY.md": "**No AI on `good first issue`.** Learn."}), (None, True))
+
+    def test_sources_are_dropped_marked_or_kept_when_unreadable(self):
+        def fetch(url):
+            name, _, path = url.split("/repos/")[1].partition("/contents")
+            if name == "c/x":
+                raise ValueError("offline")
+            api = Api([], {})
+            api.files = {"AI_POLICY.md": {"a/x": "PRs are only reviewed live.", "b/x": "No AI on good first issue."}[name]}
+            return api.contents("/contents" + path)
+        kept, dropped, errors = d.drop_ai_restricted_sources(
+            {"repositories": [{"repo": r} for r in ("a/x", "b/x", "c/x")]}, fetch, now=NOW)
+        self.assertEqual(kept, [{"repo": "b/x", "no_ai_on_starter_issues": True}, {"repo": "c/x"}])
+        self.assertEqual([(x["repository"], x["reason"]) for x in dropped], [("a/x", "ai_rules")])
+        self.assertEqual([x["stage"] for x in errors], ["ai_rules"])
 
 
 class SearchTests(unittest.TestCase):
@@ -78,6 +134,13 @@ class SearchTests(unittest.TestCase):
             state = s.empty_state()
             run(Api([repo("lab/tool")], {"lab": "Vienna"}, {"lab/tool": pulls}), state, facts=facts)
             self.assertEqual((state["added"], state["rejected"]["lab/tool"]["reason"]), ([], reason))
+
+    def test_refuses_a_project_whose_rules_rule_out_ai_patches(self):
+        state = s.empty_state()
+        api = Api([repo("lab/tool")], {"lab": "Vienna"})
+        api.files = {"AI_POLICY.md": "PRs from new contributors are **only reviewed live**."}
+        run(api, state)
+        self.assertEqual((state["added"], state["rejected"]["lab/tool"]["reason"]), ([], "ai_rules"))
 
     def test_unreadable_rules_never_add_a_project_and_are_tried_again(self):
         state = s.empty_state()

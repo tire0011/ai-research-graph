@@ -104,8 +104,8 @@ def update_usefulness(config, state, result, *, today):
     """Remember who had a usable task, pause who had none for four weeks.
 
     Usable means free and either solvable or still open for a second look.
-    Projects without any merge in a year are paused at once, so they take no
-    place. A source that could not be read is left as it was.
+    Projects without any merge in a year, or whose rules rule out AI-written
+    patches, are paused at once, so they take no place. A source that could not be read is left as it was.
     """
     useful = {c["repository"] for c in result["all_reviewed"]
               if c["state"]["status"] == "new"
@@ -154,6 +154,8 @@ def review_project(fetch, repo, country, owner_url, *, now):
         raise ValueError("Project facts incomplete")
     if facts["ai_contributions"] == "not_allowed":
         return None, "ai_contributions_not_allowed"
+    if d.read_ai_rules(fetch, name)[0]:
+        return None, "ai_rules"
     if facts["license"] in {"none", "unknown"}:
         return None, "no_license"
     return {"repo": name, "area": (repo.get("description") or "open-source AI").strip()[:160],

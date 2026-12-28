@@ -866,6 +866,61 @@ def order_unclear_entries(records, groups):
     return [next(deal) if unclear(c) else c for c in records]
 
 
+RULE_FILE_RE = re.compile(
+    r"(?i)^(?:(?:ai|llm|genai)[-_ ].*|contributing.*|pull_request_template)\.(?:md|rst|txt)$")
+RULE_DIRS = ("", ".github", "docs")
+# Rules an AI-written patch cannot meet. Asking for disclosure, a review by a
+# person or texts in one's own words is no obstacle and does not match.
+AI_BLOCK_RES = tuple(re.compile(p, re.I) for p in (
+    r"\bonly reviewed live\b",
+    r"\bnot accept\b[^.]{0,80}\b(?:AI|LLM|agent)s?\b",
+    r"\bno (?:AI|LLM)[- ](?:generated |written |assisted )?(?:code|contributions?|PRs?|pull requests?|patches)\b",
+    r"\b(?:AI|LLM)s?[- ](?:generated|written|assisted)\b[^.]{0,60}\b(?:not (?:allowed|accepted|permitted|welcome)|"
+    r"prohibited|forbidden|banned|will be (?:closed|rejected))\b",
+    r"\b(?:AI|LLM)s?\b[^.]{0,120}\bwill result in a ban\b"))
+NO_AI_ON_STARTER_RE = re.compile(r"\bno (?:AI|LLMs?) on good first issues?\b", re.I)
+
+
+def read_ai_rules(fetch, repo):
+    """(quote of a rule that rules out AI-written patches or None, starter issues closed to AI)."""
+    texts = []
+    root = fetch(f"{API}/repos/{repo}/contents")
+    folders = {x["name"] for x in root if x.get("type") == "dir"}
+    for folder in RULE_DIRS:
+        if folder and folder not in folders:
+            continue
+        rows = root if not folder else fetch(f"{API}/repos/{repo}/contents/{folder}")
+        for row in rows:
+            if row.get("type") == "file" and RULE_FILE_RE.match(row["name"]):
+                text = _file_text(fetch(f"{API}/repos/{repo}/contents/{urllib.parse.quote(row['path'])}"))
+                if text is None:
+                    raise ValueError(f"Undecodable rules file in {repo}")
+                texts.append(re.sub(r"\s+", " ", re.sub(r"[*`]", "", text)))
+    quote = next((s[:300] for text in texts for s in re.split(r"(?<=[.!?]) ", text)
+                  if any(rule.search(s) for rule in AI_BLOCK_RES)), None)
+    return quote, any(NO_AI_ON_STARTER_RE.search(text) for text in texts)
+
+
+def drop_ai_restricted_sources(config, fetch=get_json, *, now=None):
+    """Drop projects whose rules rule out AI-written patches, before any work is
+    spent on them. A failed check keeps the project and is listed under errors."""
+    today = (now or dt.datetime.now(dt.timezone.utc)).date().isoformat()
+    kept, dropped, errors = [], [], []
+    for source in config["repositories"]:
+        repo = source["repo"]
+        try:
+            quote, no_starter = read_ai_rules(fetch, repo)
+        except (ValueError, TypeError, KeyError, AttributeError, urllib.error.URLError, TimeoutError) as exc:
+            errors.append({"repository": repo, "stage": "ai_rules", "error": type(exc).__name__})
+            kept.append(source)
+            continue
+        if quote:
+            dropped.append({"repository": repo, "reason": "ai_rules", "quote": quote, "checked_on": today})
+        else:
+            kept.append({**source, "no_ai_on_starter_issues": True} if no_starter else source)
+    return kept, dropped, errors
+
+
 def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedback_path=DEFAULT_LOG):
     validate(config, allow_single_owner=allow_single_owner)
     feedback = read_feedback(feedback_path)
@@ -894,6 +949,10 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         except (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError) as exc:
             errors.append({"repository": repo, "stage": "list_labelled",
                            "error": type(exc).__name__})
+        if source.get("no_ai_on_starter_issues"):
+            issues = [i for i in issues if not any(
+                isinstance(x, dict) and str(x.get("name")).casefold() == "good first issue"
+                for x in i.get("labels", []))]
         examined += len(issues)
         pool = []
         for item in issues:
@@ -1480,11 +1539,12 @@ def markdown(result):
     dropped = result.get("dropped_sources") or []
     if dropped:
         lines += ["", "## Dropped from this week's check", "",
-                  "No merged pull request within the last 12 months when checked; "
-                  "kept in the registry for a later re-check.", ""]
+                  "No merged pull request within the last 12 months, or project rules "
+                  "(`ai_rules`) that rule out AI-written patches; checked again later.", ""]
         for item in dropped:
             lines.append(f"- {item['repository']} — {item['reason']} "
-                         f"(checked {item['checked_on']})")
+                         f"(checked {item['checked_on']})"
+                         + (f": `{item['quote'].replace('`', '')}`" if item.get("quote") else ""))
     if "project_facts" in result:
         lines += ["", "## Project contribution facts", ""]
         facts = result["project_facts"]
@@ -1575,6 +1635,9 @@ def main(argv=None):
             state = scout.load_state(args.project_state)
             config = {**config, "repositories": scout.active_sources(config, state)}
         kept, dropped, activity_errors = drop_dormant_sources(config)
+        kept, restricted, rule_errors = drop_ai_restricted_sources({**config, "repositories": kept})
+        dropped += restricted
+        activity_errors += rule_errors
         config = {**config, "repositories": kept}
         # The broader source discovery keeps following the reviewed core only.
         gone = {x["repository"] for x in dropped}
@@ -1624,7 +1687,8 @@ def main(argv=None):
               f"{len(result['free_and_solvable'])} free and solvable, "
               f"{len(result['prefiltered'])} pre-filtered, "
               f"{len(result['project_facts'])} project fact sheets, "
-              f"{len(dropped)} dropped (no merge in 12 months), "
+              f"{len(dropped) - len(restricted)} dropped (no merge in 12 months), "
+              f"{len(restricted)} dropped (AI rules: {', '.join(x['repository'] for x in restricted) or 'none'}), "
               f"{len(result['errors'])} errors")
         # Supplementary checks (project facts, activity check, hold-up re-read)
         # list errors in the report but never fail the whole run.
