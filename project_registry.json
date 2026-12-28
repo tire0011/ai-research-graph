@@ -140,6 +140,76 @@
       "ai_contributions": "not_stated",
       "ai_passage": null,
       "added_automatically": true
+    },
+    {
+      "repo": "lightly-ai/lightly-train",
+      "area": "All-in-one training for vision models (YOLO, ViTs, RT-DETR, DINOv3): pretraining, fine-tuning, distillation.",
+      "region": "Switzerland",
+      "source_checked_at": "2026-12-28",
+      "repository_url": "https://github.com/lightly-ai/lightly-train",
+      "affiliation_evidence_url": "https://github.com/lightly-ai",
+      "recent_outsider_merge_url": "https://github.com/lightly-ai/lightly-train/pull/1075",
+      "license": "AGPL-3.0",
+      "contributing_url": "https://github.com/lightly-ai/lightly-train/blob/main/CONTRIBUTING.md",
+      "ai_contributions": "not_stated",
+      "ai_passage": null,
+      "added_automatically": true
+    },
+    {
+      "repo": "RobotecAI/rai",
+      "area": "RAI is a vendor agnostic agentic framework for Physical AI robotics, utilizing ROS 2 tools to perform complex actions, defined scenarios, free interface executi",
+      "region": "Poland",
+      "source_checked_at": "2026-12-28",
+      "repository_url": "https://github.com/RobotecAI/rai",
+      "affiliation_evidence_url": "https://github.com/RobotecAI",
+      "recent_outsider_merge_url": "https://github.com/RobotecAI/rai/pull/876",
+      "license": "Apache-2.0",
+      "contributing_url": "https://github.com/RobotecAI/rai/blob/main/CONTRIBUTING.md",
+      "ai_contributions": "not_stated",
+      "ai_passage": null,
+      "added_automatically": true
+    },
+    {
+      "repo": "mljar/mljar-supervised",
+      "area": "Python package for AutoML on Tabular Data with Feature Engineering, Hyper-Parameters Tuning, Explanations and Automatic Documentation",
+      "region": "Poland",
+      "source_checked_at": "2026-12-28",
+      "repository_url": "https://github.com/mljar/mljar-supervised",
+      "affiliation_evidence_url": "https://github.com/mljar",
+      "recent_outsider_merge_url": "https://github.com/mljar/mljar-supervised/pull/849",
+      "license": "MIT",
+      "contributing_url": null,
+      "ai_contributions": "not_stated",
+      "ai_passage": null,
+      "added_automatically": true
+    },
+    {
+      "repo": "vivekchand/clawmetry",
+      "area": "Observability and governance for digital agents and physical AI. Monitor Claude Code, Codex, Cursor and OpenClaw: sessions, tool calls, tokens and spend. Connec",
+      "region": "Netherlands",
+      "source_checked_at": "2026-12-28",
+      "repository_url": "https://github.com/vivekchand/clawmetry",
+      "affiliation_evidence_url": "https://github.com/vivekchand",
+      "recent_outsider_merge_url": "https://github.com/vivekchand/clawmetry/pull/7235",
+      "license": "MIT",
+      "contributing_url": "https://github.com/vivekchand/clawmetry/blob/main/CONTRIBUTING.md",
+      "ai_contributions": "stated",
+      "ai_passage": "Works with **33 AI agent runtimes**: Claude Code, OpenAI Codex, Hermes, OpenClaw & 29 more.",
+      "added_automatically": true
+    },
+    {
+      "repo": "apowerb/apowerb",
+      "area": "The open-source agentic framework to build, orchestrate, and operate production AI agents.",
+      "region": "France",
+      "source_checked_at": "2026-12-28",
+      "repository_url": "https://github.com/apowerb/apowerb",
+      "affiliation_evidence_url": "https://github.com/apowerb",
+      "recent_outsider_merge_url": "https://github.com/apowerb/apowerb/pull/543",
+      "license": "Apache-2.0",
+      "contributing_url": "https://github.com/apowerb/apowerb/blob/main/CONTRIBUTING.md",
+      "ai_contributions": "not_stated",
+      "ai_passage": null,
+      "added_automatically": true
     }
   ],
   "paused": {
@@ -189,7 +259,12 @@
     "pykeen/pykeen": "2026-12-28",
     "learnsyslab/gym-pybullet-drones": "2026-12-28",
     "asreview/asreview": "2026-12-28",
-    "PyMoDAQ/PyMoDAQ": "2026-12-28"
+    "PyMoDAQ/PyMoDAQ": "2026-12-28",
+    "lightly-ai/lightly-train": "2026-12-28",
+    "RobotecAI/rai": "2026-12-28",
+    "mljar/mljar-supervised": "2026-12-28",
+    "vivekchand/clawmetry": "2026-12-28",
+    "apowerb/apowerb": "2026-12-28"
   },
   "rejected": {
     "pytorch/pytorch": {
@@ -830,6 +905,146 @@
     },
     "omegaml/omegaml": {
       "reason": "no_recent_outside_contribution",
+      "checked_on": "2026-12-28"
+    },
+    "netket/netket": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "uxlfoundation/scikit-learn-intelex": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "iflytek/astron-rpa": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "ourownstory/neural_prophet": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "AgnostiqHQ/covalent": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "TorchIO-project/torchio": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "online-ml/river": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "python-adaptive/adaptive": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "ME-ICA/tedana": {
+      "reason": "not_ai",
+      "checked_on": "2026-12-28"
+    },
+    "algorithmicsuperintelligence/openevolve": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "brainglobe/cellfinder": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "openvinotoolkit/nncf": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "Lightning-AI/LitServe": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "mukul975/Anthropic-Cybersecurity-Skills": {
+      "reason": "no_recent_outside_contribution",
+      "checked_on": "2026-12-28"
+    },
+    "norse/norse": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "secretflow/secretflow": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "fastmachinelearning/hls4ml": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "torch-points3d/torch-points3d": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "microsoft/hummingbird": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "stumpy-dev/stumpy": {
+      "reason": "not_ai",
+      "checked_on": "2026-12-28"
+    },
+    "MarcoPorcellato/matryca-plumber": {
+      "reason": "no_recent_outside_contribution",
+      "checked_on": "2026-12-28"
+    },
+    "aimclub/FEDOT": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "brainiak/brainiak": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "jingyaogong/minimind": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "soran-ghaderi/torchebm": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "StarTrail-org/LEANN": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "bytewax/bytewax": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "Arindam200/awesome-ai-apps": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "RoboVerseOrg/RoboVerse": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "potpie-ai/potpie": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "rio-labs/rio": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "Kiln-AI/Kiln": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "mtrnix/metronix-memory": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "morphik-org/morphik-core": {
+      "reason": "no_european_location",
+      "checked_on": "2026-12-28"
+    },
+    "sigstore/model-transparency": {
+      "reason": "no_european_location",
       "checked_on": "2026-12-28"
     }
   },
