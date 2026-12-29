@@ -1525,7 +1525,7 @@ class PreFilterSelectionTests(unittest.TestCase):
         self.assertEqual(result["solvability_counts"]["not_free"], 2)
         # After the change: the pre-filter runs first, so the cap of 2 fills
         # from the survivors and the clean issue is selected.
-        solvable, counts = d.pick_solvable(result["all_reviewed"], limit=2)
+        solvable, counts, _ = d.pick_solvable(result["all_reviewed"], limit=2)
         self.assertEqual([c["issue_number"] for c in solvable], [14780])
         self.assertEqual(counts["prefiltered"], 2)
         self.assertEqual(counts["prefiltered_reasons"],
@@ -1538,8 +1538,7 @@ class PreFilterSelectionTests(unittest.TestCase):
             if (card.get("solvability") or {}).get("status") == "not_free":
                 card["solvability"] = {**card["solvability"], "status": "solvable"}
             return card
-        before, _ = d.pick_solvable([old_behavior(c) for c in result["all_reviewed"]],
-                                    limit=2)
+        before, _, _ = d.pick_solvable([old_behavior(c) for c in result["all_reviewed"]], limit=2)
         self.assertEqual([c["issue_number"] for c in before], [3918, 3787])
         # The build-level lists draw only from survivors as well.
         self.assertEqual([c["issue_number"] for c in result["solvable"]], [14780])
@@ -1569,7 +1568,7 @@ class PreFilterSelectionTests(unittest.TestCase):
         for key in ("solvable", "free_and_solvable", "prefiltered"):
             self.assertEqual([c["issue_url"] for c in first[key]],
                              [c["issue_url"] for c in second[key]])
-        again, _ = d.pick_solvable(first["all_reviewed"], limit=2)
+        again, _, _ = d.pick_solvable(first["all_reviewed"], limit=2)
         self.assertEqual([c["issue_url"] for c in again],
                          [c["issue_url"] for c in
                           d.pick_solvable(first["all_reviewed"], limit=2)[0]])
@@ -2027,6 +2026,17 @@ class PatchCheckableTests(unittest.TestCase):
         self.assertEqual(d.fetch_patch_check(lambda u: int("x"), "org/repo"),
                          {"status": "unknown", "paths": []})  # request failed
 
+    def test_needs_system_runtime_from_ros_evidence(self):
+        # Modelled on RobotecAI/rai, read on 2026-12-29 (src/rai_bringup/package.xml).
+        yes = ["pyproject.toml", "pkg/__init__.py", "pkg/mod.py", "tests/test_mod.py"]
+        self.assertEqual(d.patch_checkable(yes + ["src/rai_bringup/package.xml"], None),
+                         ("needs_system_runtime", ["src/rai_bringup/package.xml"]))
+        # evidence wins over the structural result; a bare ROS mention is not enough
+        self.assertEqual(d.patch_checkable(yes, 'description = "Works with ROS"')[0], "yes")
+        for text in ('dependencies = ["rclpy"]', "# Install ROS 2 first, see docs.ros.org"):
+            status, led = d.patch_checkable(yes, text)
+            self.assertEqual((status, bool(led)), ("needs_system_runtime", True), text)
+
     def test_build_orders_unclear_by_patch_check(self):
         NOW = dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc)
         # named so the patch-checkable project sorts last by repository name
@@ -2080,6 +2090,49 @@ class PatchCheckableTests(unittest.TestCase):
                   for c in result["all_reviewed"]}
         self.assertEqual(status[("zeta/yes", 2)], "unclear")
         self.assertEqual(status[("alpha/no", 9)], "solvable")
+
+
+class NotTestableSelectionTests(unittest.TestCase):
+    """#1353: a needs_system_runtime issue leaves 'Solvable tasks' without using
+    up a place, listed one per line with the evidence. Modelled on RobotecAI/rai
+    (ROS 2 toolkit, package.xml manifest) read on 2026-12-29."""
+
+    def test_ros_project_issue_is_listed_but_not_selected(self):
+        issues = [free_issue("RobotecAI/rai", 906, GOOD_TITLE, GOOD_BODY),
+                  free_issue("mne-tools/mne-python", 14780, GOOD_TITLE, GOOD_BODY)]
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"}
+                                   for r in ("RobotecAI/rai", "mne-tools/mne-python")]}
+        tree = {"truncated": False, "tree": [{"path": p, "type": "blob"} for p in
+                ("src/rai_bringup/package.xml", "pkg/__init__.py", "pkg/mod.py",
+                 "tests/test_mod.py")]}
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "git":
+                if repo != "RobotecAI/rai":
+                    raise ValueError("no tree")
+                return copy.deepcopy(tree)
+            if path[4] == "issues" and len(path) == 5:
+                return [copy.deepcopy(i) for i in issues if f"/{repo}/" in i["html_url"]]
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["number"] == int(path[5])
+                                          and f"/{repo}/" in i["html_url"]))
+            return []  # comments and timeline
+        with tempfile.TemporaryDirectory() as tmp:
+            result = d.build(config, fetch, feedback_path=Path(tmp) / "log",
+                             now=dt.datetime(2026, 12, 29, 13, 30, tzinfo=dt.timezone.utc))
+        self.assertEqual(result["patch_checks"]["RobotecAI/rai"]["status"], "needs_system_runtime")
+        self.assertEqual([c["issue_number"] for c in result["solvable"]], [14780])
+        self.assertEqual([c["issue_number"] for c in result["not_testable"]], [906])
+        # the place is not used up: with a limit of one the clean issue wins
+        solvable, _, _ = d.pick_solvable(
+            result["all_reviewed"], limit=1, patch_checks=result["patch_checks"])
+        self.assertEqual([c["issue_number"] for c in solvable], [14780])
+        self.assertIn("clear, but not testable by the patch check", d.markdown(result))
+        self.assertIn("src/rai_bringup/package.xml", d.markdown(result))
 
 
 class FinalStatusAgreementTests(unittest.TestCase):

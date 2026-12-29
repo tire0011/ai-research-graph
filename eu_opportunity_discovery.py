@@ -383,7 +383,7 @@ def triage_count_line(triaged):
         f"Unclear triaged: {len(triaged)}."
 
 
-def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
+def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS, patch_checks=None):
     """Select solvable 'new' candidates: at most `limit`, at most one per project.
 
     The rule-based hold-up pre-filter runs first: candidates carrying
@@ -391,8 +391,9 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
     use up the few places on the list; the survivors fill the list going down
     the ranked order until `limit` places are filled or the list runs out. A
     project is one registry repository; ranking prefers more literal actionable
-    evidence. Also returns counts of what was excluded and why, including the
-    pre-filtered candidates.
+    evidence. "needs_system_runtime" projects (#1353) are left out (no place
+    used) and returned as `not_testable` with the stored evidence. Also returns
+    counts of what was excluded and why, including the pre-filtered candidates.
     """
     assessed = [c for c in records
                 if c["state"]["status"] == "new" and c.get("solvability")]
@@ -405,6 +406,13 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
                    and not c.get("prefilter_reasons")),
                   key=lambda c: (-len(c["solvability"]["evidence"]), -c["score"],
                                  c["repository"], c["issue_number"]))
+
+    def check_of(card):
+        return (patch_checks or {}).get(card["repository"]) or {}
+    not_testable = [{k: c[k] for k in ("repository", "issue_number", "issue_url", "title")}
+                    | {"evidence": check_of(c).get("paths") or []}
+                    for c in pool if check_of(c).get("status") == "needs_system_runtime"]
+    pool = [c for c in pool if check_of(c).get("status") != "needs_system_runtime"]
     chosen, seen = [], set()
     for card in pool:
         if card["repository"] not in seen:
@@ -426,9 +434,10 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS):
               "excluded_reasons": dict(sorted(reason_counts.items())),
               "prefiltered": prefiltered_total,
               "prefiltered_reasons": prefiltered_reasons,
+              "not_testable": len(not_testable),
               "rule": "ordinary CPU machine, no special hardware or access; "
                       "described problem and visible expected result, or a shown Python crash, required"}
-    return solvable, counts
+    return solvable, counts, not_testable
 
 
 def age_days(created_at, *, now=None):
@@ -912,6 +921,15 @@ def order_unclear_entries(records, groups, patch_ranks=None):
 PATCH_TEST_FILE_RE = re.compile(r"(?:^|/)(?:test_[^/]*\.py|[^/]*_test\.py)$")
 INSTALL_FILE_NAMES = ("pyproject.toml", "setup.py")
 NOT_SOURCE_NAMES = ("setup.py", "conftest.py", "__init__.py")
+# ROS system runtime evidence (#1353) the plain Python patch check cannot
+# install: a package.xml manifest in the file list, or a ROS dependency /
+# documented ROS 2 install step in the root pyproject.toml; a bare mention is not
+# enough. ROS only, for now.
+ROS_MANIFEST_NAME = "package.xml"
+ROS_RUNTIME_RE = re.compile(
+    r"\b(?:rclpy|rospy|rosdep|ros2|ament_[a-z_]+)\b"
+    r"|\binstall\w*\b[^.\n]{0,60}\bROS[ -]?2\b|\bROS[ -]?2\b[^.\n]{0,60}\binstall\w*\b",
+    re.I)
 REQUIRES_PYTHON_RE = re.compile(r"requires-python\s*=\s*[\"']([^\"']+)[\"']")
 SPECIFIER_RE = re.compile(r"(===|==|!=|<=|>=|~=|<|>)\s*(\d+(?:\.\d+)*)(\.\*)?")
 
@@ -949,6 +967,9 @@ def patch_checkable(paths, pyproject_text):
     Pure function of the file list and the root pyproject.toml text (None when
     absent); returns (status, paths) — the status and the paths that led to it:
     "unknown" (paths is None: request failed or tree truncated),
+    "needs_system_runtime" (#1353: a ROS package.xml manifest in the file list
+    or a ROS dependency / install step in the root pyproject.toml; the path or
+    quote is stored; checked first, a bare ROS mention is not enough),
     "no_python_tests" (no test_*.py or *_test.py), "python_version" (root
     requires-python excludes 3.12), "yes" (every test file has a nearest
     installable folder — pyproject.toml or setup.py — above it that also holds
@@ -959,6 +980,12 @@ def patch_checkable(paths, pyproject_text):
     if paths is None:
         return "unknown", []
     paths = {p for p in paths if isinstance(p, str)}
+    manifests = sorted(p for p in paths if p.rsplit("/", 1)[-1] == ROS_MANIFEST_NAME)
+    if manifests:
+        return "needs_system_runtime", manifests[:3]
+    runtime = ROS_RUNTIME_RE.search(pyproject_text if isinstance(pyproject_text, str) else "")
+    if runtime:
+        return "needs_system_runtime", [runtime.group(0)]
 
     def dirname(path):
         return path.rsplit("/", 1)[0] if "/" in path else ""
@@ -1235,7 +1262,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 record["prefilter_evidence"] = prefilter_evidence
             records.append(record)
     records.sort(key=lambda c: (-c["score"], c["repository"], c["issue_number"]))
-    solvable, solvability_counts = pick_solvable(records)
+    solvable, solvability_counts, not_testable = pick_solvable(records, patch_checks=patch_checks)
     free_and_solvable = pick_free_and_solvable(records, now=now, project_rules=project_rules)
     prefiltered = [{"repository": c["repository"], "area": c["area"],
                     "issue_number": c["issue_number"], "issue_url": c["issue_url"],
@@ -1270,6 +1297,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             c["state"]["status"] for c in records)),
         "new_top5": suggestions, "same_source_title_baseline_urls": baseline_new,
         "solvable": solvable, "solvability_counts": solvability_counts,
+        "not_testable": not_testable,
         "free_and_solvable": free_and_solvable,
         "prefiltered": prefiltered,
         "solvability_judge_queue": [
@@ -1294,11 +1322,11 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "A cross-referenced PR or assignment does not prove work is complete.",
             "Support questions and issues unchanged for over a year require maintainer reconfirmation.",
             "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
-            "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
+            "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command, or since #1353 a reply confirming another person's offer) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
             "Unclear candidates are also triaged by rule (#1315, #1329): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, or saying the maintainers are handling it themselves (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (handed_over, maintainer_redirected) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
-            "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated. In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
+            "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
         ],
     }
 
@@ -1597,7 +1625,8 @@ def add_holdup_check(result, fetch=get_json, *, now=None):
     # as all_reviewed, so a dropped entry leaves the list and the next clean
     # candidate takes its place.
     if failed and result.get("all_reviewed"):
-        result["solvable"], result["solvability_counts"] = pick_solvable(result["all_reviewed"])
+        (result["solvable"], result["solvability_counts"], result["not_testable"]
+         ) = pick_solvable(result["all_reviewed"], patch_checks=result.get("patch_checks"))
     result["holdup"] = {"checked": len(entries), "holding_up": len(survivors)}
     result.setdefault("limitations", []).append(
         "Hold-up re-read of each entry (issue, comments, timeline); failures move to 'Did "
@@ -1618,8 +1647,9 @@ def markdown(result):
         f"Contributor: {result['actor']}. Errors: **{len(result['errors'])}**.", "",
     ]
     counts = result["solvability_counts"]
+    not_testable = result.get("not_testable") or []
     lines += ["## Solvable tasks", ""]
-    if not result["solvable"]:
+    if not result["solvable"] and not not_testable:
         lines.append("No new candidate in this sample was judged solvable on an ordinary "
                      "CPU machine under these rules; this does not mean none exist.")
     for card in result["solvable"]:
@@ -1628,6 +1658,10 @@ def markdown(result):
                   f"  - Why: {card['why']}",
                   "  - Evidence: " + ", ".join(json.dumps(v, ensure_ascii=False)
                                                for v in card["evidence"])]
+    for card in not_testable:
+        lines.append(f"- [{card['repository']}#{card['issue_number']}: {card['title']}]"
+                     f"({card['issue_url']}) — clear, but not testable by the patch check: "
+                     + ", ".join(json.dumps(v, ensure_ascii=False) for v in card["evidence"]))
     reasons = ", ".join(f"{k}: {v}" for k, v in counts["excluded_reasons"].items()) or "none"
     lines += ["",
               f"New candidates assessed: {counts['new_assessed']}; judged solvable: "
