@@ -54,9 +54,9 @@ CLAIMING_OFFER = re.compile(
 # assignment requests ("please assign me", "asking it to be assigned"), slash
 # commands ("/take"), announced pull requests ("I'll open a PR") and offered or
 # ready fixes ("I prepared a focused fix", "I'd be happy to take it", "I'd like
-# to work on this", "can I take this"). The issue body and every comment are
-# scanned below, whoever wrote them. Questions that are not claims ("has anyone
-# found a fix?") must not match.
+# to work on this", "can I take this", "I'd like to investigate this"). The
+# issue body and every comment are scanned below, whoever wrote them. Questions
+# that are not claims ("has anyone found a fix?") must not match.
 WORK_CLAIM = re.compile(
     r"(?:^|[\s(>])/take\b"
     r"|\b(?:please\s+)?assign\s+me\b"
@@ -68,10 +68,36 @@ WORK_CLAIM = re.compile(
     r"|\bI\s+(?:have\s+)?(?:prepared|wrote|made|drafted)\s+(?:a\s+)?"
     r"(?:focused\s+|small\s+)?(?:fix|patch|PR|pull\s+request)\b"
     r"|\bhappy\s+to\s+(?:take|work\s+on|pick\s+up)\s+(?:it|this)\b"
-    r"|\bI['’]d\s+like\s+to\s+work\s+on\s+(?:this|it)\b"
+    r"|\bI['’]d\s+like\s+to\s+(?:work\s+on|investigate|look\s+into)\s+(?:this|it|the\s+issue)\b"
+    r"|\bI\s+would\s+like\s+to\s+(?:work\s+on|investigate|look\s+into)\s+(?:this|it|the\s+issue)\b"
+    r"|\bI['’]ll\s+start\s+with\s+(?:an?\s+)?[\w-]*\s*reproduction\b"
     r"|\bcan\s+I\s+take\s+(?:this|it)\b",
     re.I
 )
+
+# A reply confirming another person's offer (#1353); counted only by confirmed_claim.
+CLAIM_CONFIRMATION_RE = re.compile(
+    r"\bplease\s+go\s+ahead\b"
+    r"|\bthanks?\s+for\s+(?:picking|taking|grabbing)\s+(?:this|it|the\s+issue)\b(?:\s+up\b)?",
+    re.I)
+
+
+def confirmed_claim(texts):
+    """(quote, url) when a later reply by a different author confirms an earlier
+    offer in the chronological (body, author, url) `texts`; else None (#1353)."""
+    offered_by = None
+    for body, author, link in texts:
+        if not isinstance(body, str):
+            continue
+        if offered_by is None:
+            if isinstance(author, str) and any(rx.search(body) for rx in
+                                               (IMPLEMENTATION_OFFER, CLAIMING_OFFER, WORK_CLAIM)):
+                offered_by = author.casefold()
+        elif isinstance(author, str) and author.casefold() != offered_by:
+            found = CLAIM_CONFIRMATION_RE.search(body)
+            if found:
+                return claim_quote(body, found), link
+    return None
 
 
 class TimelineTruncated(ValueError):
@@ -361,10 +387,15 @@ def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
     # An explicit offer still requires coordination on a silent assignment.
     # A work claim (fix already written, assignment requested, "/take") makes
     # the issue not free as well, including when the issue author wrote it.
-    offer_sources = [(issue.get("body"), url)]
-    for comment in comments:
-        offer_sources.append((comment.get("body"), comment.get("html_url")))
-    for statement, proof in offer_sources:
+    offer_sources = [(issue.get("body"), (issue.get("user") or {}).get("login"), url)] + [
+        (c.get("body"), (c.get("user") or {}).get("login"), c.get("html_url")) for c in comments]
+    confirmed = confirmed_claim(offer_sources)
+    if confirmed is not None:
+        proof = confirmed[1]
+        return verdict("needs_review", "work_claim_confirmed",
+                       [proof] if isinstance(proof, str) and proof.startswith("https://github.com/")
+                       else [url])
+    for statement, _author, proof in offer_sources:
         if not isinstance(statement, str):
             continue
         proof_urls = [proof] if isinstance(proof, str) and proof.startswith(

@@ -6,7 +6,8 @@ examples, not promises that live task status remains unchanged.
 
 import unittest
 
-from opportunity_state import WORK_CLAIM, classify, recheck_targets, related_pull_requests
+from opportunity_state import (WORK_CLAIM, classify, confirmed_claim, recheck_targets,
+                               related_pull_requests)
 
 ACTOR = "tire0011"
 
@@ -312,6 +313,42 @@ class OfferedFixClaimTests(unittest.TestCase):
             with self.subTest(login=login):
                 self.assertIsNone(WORK_CLAIM.search(body))
                 self.assertEqual(status(task, [self.comment(body, login)])["status"], "new")
+
+
+class ConfirmedClaimTests(unittest.TestCase):
+    """#1353, modelled on deepset-ai/haystack#14518 read on 2026-12-29 (shortened)."""
+
+    def comment(self, body, login):
+        return {"user": {"login": login}, "body": body,
+                "html_url": f"https://github.com/x/{login}"}
+
+    def test_new_claim_wordings_and_confirmation_reply(self):
+        for text in ("I'd like to investigate this.", "I would like to look into this.",
+                     "I'll start with a reproduction.",
+                     "I’ll start with an offline reproduction using a mocked payload."):
+            with self.subTest(text=text):
+                self.assertIsNotNone(WORK_CLAIM.search(text))
+        task = issue("deepset-ai/haystack", 14518, creator="reporter")
+        offer = self.comment("Hi! I’d like to investigate this. I’ll start with an offline "
+                             "reproduction using a mocked failed payload.", "renish7606")
+        reply = self.comment("Not being handled internally — please go ahead. "
+                             "Thanks for picking this up.", "CultraWhy")
+        observed = status(task, [offer, reply])
+        self.assertEqual((observed["status"], observed["reason"]),
+                         ("needs_review", "work_claim_confirmed"))
+        for body in ("Please go ahead.", "Thanks for picking this up."):  # no offer: free
+            with self.subTest(body=body):
+                self.assertEqual(status(task, [self.comment(body, "CultraWhy")])["status"], "new")
+        # the confirmation needs a later offer by another author
+        offer = ("I'd like to investigate this.", "alice", "https://x/1")
+        cases = (([offer, ("please go ahead", "bob", "https://x/2")], "https://x/2"),
+                 ([("please go ahead", "bob", "https://x/2")], None),          # no offer
+                 ([offer, ("please go ahead", "alice", "https://x/2")], None),  # same author
+                 ([("please go ahead", "bob", "https://x/2"), offer], None))    # before offer
+        for texts, expected in cases:
+            with self.subTest(texts=texts):
+                found = confirmed_claim(texts)
+                self.assertEqual(found[1] if found else None, expected)
 
 
 class RecheckTargetsTests(unittest.TestCase):
