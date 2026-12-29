@@ -366,9 +366,10 @@ def prefilter_count_line(counts):
     return f"Pre-filtered: {total} ({parts})." if parts else f"Pre-filtered: {total}."
 
 
-# Triage reasons for 'unclear' candidates, in report order (#1315, #1329).
-TRIAGE_REASONS = ("needs_hardware", "feedback_only", "question_or_design_discussion",
-                  "maintainer_redirected", "handed_over")
+# Triage reasons for 'unclear' candidates, in report order (#1315, #1329, #1354).
+TRIAGE_REASONS = ("needs_hardware", "status_report", "author_says_no_bug", "scan_report",
+                  "model_quality", "feedback_only", "question_or_design_discussion",
+                  "maintainer_redirected", "maintainer_says_limited", "handed_over")
 
 
 def triage_count_line(triaged):
@@ -803,6 +804,51 @@ MAINTAINER_HANDLING_RE = re.compile(
     r"\b(?:updat\w+|work\w*\s+on|handl\w+|fix\w*|implement\w+|add\w+|tak\w+\s+care|"
     r"cover\w*|includ\w+|address\w+|publish\w*|release\w*|look\w*\s+into)\b", re.I)
 
+# #1354: five more ways an 'unclear' candidate's own text shows there is no
+# patch to write. Narrow patterns that return the literal matched quote, like
+# the #1315/#1329 reasons above.
+# A title that starts with a digest, changelog or release-notes label followed
+# by a date or version; a bug that only mentions such a label ("Weekly digest
+# crashes on empty input") does not match.
+STATUS_REPORT_TITLE_RE = re.compile(
+    r"^\s*(?:(?:weekly|biweekly|monthly|daily)\s+)?"
+    r"(?:digests?|changelogs?|change\s*logs?|release\s*notes?)\b"
+    r"\s*(?:[-—–:|]+\s*|\s+(?:for|of)\s+)?[vV]?\d[\w.+-]*", re.I)
+# The author stating it is not a bug in this project; "not sure if this is a
+# bug" matches none of these forms.
+NO_BUG_RE = re.compile(
+    r"\bnot\s+an?\s+(?:sdk|api|library|framework|package|project|repo|repository|"
+    r"code|software|tool|backend|platform|hardware|driver|firmware)\s+bug\b"
+    r"|\bnot\s+a\s+bug\b"
+    r"|\b(?:is|was|seems?|appears?|looks?)\s+not\s+a\s+bug\b"
+    r"|\bisn['’]t\s+a\s+bug\b", re.I)
+# Aggregated scanner findings: a scanner term and an aggregation word, and no
+# file-and-line reference anywhere in the text (a finding that names one file
+# and line is a patchable defect, not a scan report).
+SCAN_TERM_RE = re.compile(
+    r"\b(?:automated\s+)?static\s+analysis\b"
+    r"|\b(?:codeql|semgrep|dependabot|bandit|sonarqube?|sast|code\s+scanning)\b"
+    r"|\b(?:security|vulnerability|dependency)\s+scan\w*\b"
+    r"|\bscanner\s+findings?\b", re.I)
+SCAN_AGGREGATE_RE = re.compile(
+    r"\b(?:aggregated?|findings?|totals?|counts?|summary|results?)\b", re.I)
+FILE_LINE_RE = re.compile(
+    r"\b[\w.+-]+(?:/[\w.+-]+)*\.[A-Za-z]{1,6}\s*:\s*\d+\b|\blines?\s+\d+\b", re.I)
+# A complaint about a trained model's output (pronunciation, homographs,
+# hallucinations), not about code crashing.
+MODEL_QUALITY_RE = re.compile(
+    r"\b(?:models?|tts|voices?|checkpoints?|weights?)\b[^.\n]{0,60}?"
+    r"\b(?:pronounc\w*|homograph\w*|hallucinat\w*|mispronounc\w*)\b"
+    r"|\b(?:pronounc\w*|homograph\w*|hallucinat\w*|mispronounc\w*)\b[^.\n]{0,60}?"
+    r"\b(?:models?|tts|voices?|checkpoints?|weights?)\b", re.I)
+# A MEMBER, OWNER or COLLABORATOR saying the project can do little about it;
+# the same words from other users do not count (association gate below).
+MAINTAINER_LIMITED_RE = re.compile(
+    r"\bonly\s+so\s+much\s+(?:we|you|they)\s+(?:can|could)\s+do\b"
+    r"|\b(?:not\s+much|little|nothing|so\s+little)\s+(?:we|you)\s+(?:can|could)\s+(?:do|help)\b"
+    r"|\b(?:we|you)\s+(?:can|could)\s+(?:do|help)\s+(?:only\s+so\s+much|not\s+much|little|nothing)\b"
+    r"|\b(?:out\s+of\s+our\s+hands|beyond\s+our\s+control|nothing\s+we\s+can\s+do)\b", re.I)
+
 
 def _addressed_to_other(comment, body):
     """True when the comment @-mentions a user other than its author."""
@@ -819,13 +865,19 @@ def triage_unclear(issue, comments):
     "quote": literal matched text} for the first matching reason, or None.
     Precedence: needs_hardware (runs on a named quantum backend or device, on a
     digit-named device in quantum-computing text, or a failure on Apple Silicon
-    or mlx), feedback_only (text calls itself feedback, no code block, traceback
+    or mlx), status_report (the title starts with a digest, changelog or
+    release-notes label followed by a date or version), author_says_no_bug (the
+    author states it is not a bug in this project), scan_report (aggregated
+    scanner findings that name no file and line), model_quality (a complaint
+    about a trained model's output, no traceback and no code block),
+    feedback_only (text calls itself feedback, no code block, traceback
     or expected result), question_or_design_discussion (a question to the team or
     feedback asked on a design, no traceback or steps to reproduce), handed_over
     (a comment hands the issue over; wins over maintainer_redirected), then
     maintainer_redirected (a MEMBER/OWNER/COLLABORATOR comment asks for a new
     issue, evidence before a PR, design agreement first, or says the maintainers
-    are handling it themselves).
+    are handling it themselves), then maintainer_says_limited (a
+    MEMBER/OWNER/COLLABORATOR comment says the project can do little about it).
     """
     if not isinstance(issue, dict):
         return None
@@ -840,6 +892,20 @@ def triage_unclear(issue, comments):
     apple = APPLE_FAILURE_RE.search(text)
     if apple is not None:
         return {"reason": "needs_hardware", "quote": apple.group(0)}
+    status = STATUS_REPORT_TITLE_RE.search(title if isinstance(title, str) else "")
+    if status is not None:
+        return {"reason": "status_report", "quote": status.group(0)}
+    no_bug = NO_BUG_RE.search(text)
+    if no_bug is not None:
+        return {"reason": "author_says_no_bug", "quote": no_bug.group(0)}
+    scan = SCAN_TERM_RE.search(text)
+    if (scan is not None and SCAN_AGGREGATE_RE.search(text)
+            and not FILE_LINE_RE.search(text)):
+        return {"reason": "scan_report", "quote": scan.group(0)}
+    quality = MODEL_QUALITY_RE.search(text)
+    if (quality is not None and not TRACEBACK_RE.search(text)
+            and not CODE_BLOCK_RE.search(text)):
+        return {"reason": "model_quality", "quote": quality.group(0)}
     feedback = FEEDBACK_SELF_RE.search(text)
     if (feedback and not CODE_BLOCK_RE.search(text) and not TRACEBACK_RE.search(text)
             and not EXPECTED_RESULT_RE.search(text)):
@@ -851,8 +917,10 @@ def triage_unclear(issue, comments):
 
 
 def triage_comment_reasons(issue, comments):
-    """Comment-based triage reasons alone (handed_over, maintainer_redirected);
-    build() also applies them to candidates first judged solvable (#1345)."""
+    """Comment-based triage reasons alone (handed_over, maintainer_redirected,
+    maintainer_says_limited); build() also applies them to candidates first
+    judged solvable (#1345). Precedence: handed_over, then maintainer_redirected,
+    then maintainer_says_limited."""
     rows = [c for c in (comments if isinstance(comments, list) else [])
             if isinstance(c, dict)]
 
@@ -876,6 +944,12 @@ def triage_comment_reasons(issue, comments):
             redirect = BEFORE_PR_RE.search(body)
         if redirect:
             return {"reason": "maintainer_redirected", "quote": redirect.group(0)}
+    for comment, body in bodies():
+        if comment.get("author_association") not in MAINTAINER_ASSOCIATIONS:
+            continue
+        limited = MAINTAINER_LIMITED_RE.search(body)
+        if limited:
+            return {"reason": "maintainer_says_limited", "quote": limited.group(0)}
     return None
 
 
@@ -1325,7 +1399,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command, or since #1353 a reply confirming another person's offer) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
-            "Unclear candidates are also triaged by rule (#1315, #1329): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, or saying the maintainers are handling it themselves (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (handed_over, maintainer_redirected) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
+            "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
             "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
         ],
     }
