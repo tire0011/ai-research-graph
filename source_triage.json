@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-  "snapshot_retrieved_at": "2026-12-28T14:24:01.229343+00:00",
-  "pool_size": 688,
+  "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+  "snapshot_retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+  "pool_size": 706,
   "selected": [
-    "https://github.com/helsinki-nlp/opus-ingest",
-    "https://github.com/inria/libpointing",
-    "https://github.com/kyutai-labs/logit-psv",
-    "https://github.com/laion-ai/emolia-bench",
-    "https://github.com/limes-labs/limes-autoresearch",
-    "https://github.com/mne-tools/mne-bids-app",
-    "https://github.com/openaire/crosswalks",
-    "https://github.com/openeurollm/cluster-report-discord",
-    "https://github.com/openllm-france/dcp",
-    "https://github.com/pgmpy/comparison_scripts",
-    "https://github.com/pleias/bsf_ai_tutor",
-    "https://github.com/projectdmx/safeserve"
+    "https://github.com/achuan101/polysync",
+    "https://github.com/chengaoshen/seram",
+    "https://github.com/chth1z/llm-written-prediction-models",
+    "https://github.com/ely2ba/rl-can-be-unscrambled",
+    "https://github.com/galenchen320/algoeng",
+    "https://github.com/guanghui0607/routing-gain-decomposition",
+    "https://github.com/helsinki-nlp/opus-interface",
+    "https://github.com/hjbyun25/prosodic-faithfulness-audit",
+    "https://github.com/inria/mooc-accessibility-api",
+    "https://github.com/jicheng9617/sla-ucb",
+    "https://github.com/kyutai-labs/mirage",
+    "https://github.com/laion-ai/emonet-face"
   ],
   "last_attempt": {
     "https://github.com/helsinki-nlp/building-nlp-apps-notebooks": "2026-11-24T14:47:12.523613+00:00",
@@ -281,22 +281,203 @@
     "https://github.com/openllm-france/dcp": "2026-12-28T14:33:50.729080+00:00",
     "https://github.com/pgmpy/comparison_scripts": "2026-12-28T14:33:50.729080+00:00",
     "https://github.com/pleias/bsf_ai_tutor": "2026-12-28T14:33:50.729080+00:00",
-    "https://github.com/projectdmx/safeserve": "2026-12-28T14:33:50.729080+00:00"
+    "https://github.com/projectdmx/safeserve": "2026-12-28T14:33:50.729080+00:00",
+    "https://github.com/achuan101/polysync": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/chengaoshen/seram": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/chth1z/llm-written-prediction-models": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/ely2ba/rl-can-be-unscrambled": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/galenchen320/algoeng": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/guanghui0607/routing-gain-decomposition": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/helsinki-nlp/opus-interface": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/hjbyun25/prosodic-faithfulness-audit": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/inria/mooc-accessibility-api": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/jicheng9617/sla-ucb": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/kyutai-labs/mirage": "2026-12-29T11:15:56.714728+00:00",
+    "https://github.com/laion-ai/emonet-face": "2026-12-29T11:15:56.714728+00:00"
   },
   "metadata": [
     {
-      "url": "https://github.com/helsinki-nlp/opus-ingest",
-      "repo": "Helsinki-NLP/OPUS-ingest",
+      "url": "https://github.com/achuan101/polysync",
+      "repo": "achuan101/PolySync",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/helsinki-nlp/opus-ingest",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
+      "source_url": "https://api.github.com/repos/achuan101/polysync",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
       "description": "",
       "topics": [],
-      "metadata_sha256": "7111db3059d31fa89fd08424547fe90c3e6db83db829d24d74faaa78ef8322e8",
+      "metadata_sha256": "bb0642471f694b0d021265b654f09aa6ce381155792288edfc025e52735294a3",
       "technical_signals": {},
       "recent_push": true,
       "license_spdx": null,
       "license_hint": false,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612081107+TO+202612291107%5D&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.44382v1",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+          "type": "explicit_metadata_reference",
+          "excerpt": "https://github.com/achuan101/PolySync"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/chengaoshen/seram",
+      "repo": "ChengAoShen/SERAM",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/chengaoshen/seram",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "Official implementation of \"SERAM: Self-Evolving Runtime Anomaly Detection for LLM Agents\" (ICLR 2027)",
+      "topics": [],
+      "metadata_sha256": "5afda09a6c7df6b85acdbddff97733de7f4210c591462c14c2eb74e07a0b9cb9",
+      "technical_signals": {},
+      "recent_push": true,
+      "license_spdx": "MIT",
+      "license_hint": true,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612081107+TO+202612291107%5D&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.44287v1",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+          "type": "explicit_metadata_reference",
+          "excerpt": "https://github.com/ChengAoShen/SERAM"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/chth1z/llm-written-prediction-models",
+      "repo": "Chth1z/llm-written-prediction-models",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/chth1z/llm-written-prediction-models",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "Artefacts for: Clinical prediction models written by a large language model without patient data",
+      "topics": [],
+      "metadata_sha256": "d8fd0690d013715d6ef574f8ed9634fab1eb3d40b8b58c7813df48170dbbdeb6",
+      "technical_signals": {},
+      "recent_push": true,
+      "license_spdx": "NOASSERTION",
+      "license_hint": false,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612081107+TO+202612291107%5D&sortBy=submittedDate&sortOrder=descending&start=50&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.42073v1",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+          "type": "explicit_metadata_reference",
+          "excerpt": "https://github.com/Chth1z/llm-written-prediction-models"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/ely2ba/rl-can-be-unscrambled",
+      "repo": "ely2ba/rl-can-be-unscrambled",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/ely2ba/rl-can-be-unscrambled",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "Code and data for the paper \"RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded\"",
+      "topics": [],
+      "metadata_sha256": "d8cde547bc52333d1980ef426bf357d07b8b57be8fe3889aabd9c22f3a49abf7",
+      "technical_signals": {},
+      "recent_push": true,
+      "license_spdx": "MIT",
+      "license_hint": true,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612081107+TO+202612291107%5D&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.45376v1",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+          "type": "explicit_metadata_reference",
+          "excerpt": "https://github.com/ely2ba/rl-can-be-unscrambled"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/galenchen320/algoeng",
+      "repo": "GalenChen320/algoeng",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/galenchen320/algoeng",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "A 51-task benchmark for testing whether LLM agents can speed up expert-optimized algorithm implementations from published papers.",
+      "topics": [
+        "algorithm-engineering",
+        "benchmark",
+        "code-optimization",
+        "coding-agents",
+        "llm-agents",
+        "llm-evaluation",
+        "performance-engineering"
+      ],
+      "metadata_sha256": "849e11a5159c5e91418e197daea9b5f0aca2bebc40eca24b9419756a6af977cf",
+      "technical_signals": {
+        "evaluation": [
+          "benchmark",
+          "evaluation"
+        ]
+      },
+      "recent_push": true,
+      "license_spdx": "MIT",
+      "license_hint": true,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612081107+TO+202612291107%5D&sortBy=submittedDate&sortOrder=descending&start=50&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.43668v1",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+          "type": "explicit_metadata_reference",
+          "excerpt": "https://github.com/GalenChen320/algoeng"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/guanghui0607/routing-gain-decomposition",
+      "repo": "guanghui0607/routing-gain-decomposition",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/guanghui0607/routing-gain-decomposition",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "",
+      "topics": [],
+      "metadata_sha256": "896bf23a6df0e891b717de4e5c1e0c0e3cd25a5addf837e4a8cf679b4ef8f48c",
+      "technical_signals": {},
+      "recent_push": true,
+      "license_spdx": "Apache-2.0",
+      "license_hint": true,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612081107+TO+202612291107%5D&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.44314v1",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+          "type": "explicit_metadata_reference",
+          "excerpt": "https://github.com/guanghui0607/routing-gain-decomposition"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/helsinki-nlp/opus-interface",
+      "repo": "Helsinki-NLP/OPUS-interface",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/helsinki-nlp/opus-interface",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "OPUS repository interface",
+      "topics": [],
+      "metadata_sha256": "8f9f0653e78ecbf9d61495d8c79e631d166e4f82b32329b88031e34b9b2883ae",
+      "technical_signals": {},
+      "recent_push": true,
+      "license_spdx": "GPL-3.0",
+      "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
       "affiliation_context": [
@@ -312,29 +493,69 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/Helsinki-NLP/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/helsinki-nlp/opus-ingest",
-          "retrieved_at": "2026-12-28T11:29:14.487780+00:00",
+          "source_entity": "https://github.com/helsinki-nlp/opus-interface",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/inria/libpointing",
-      "repo": "INRIA/libpointing",
+      "url": "https://github.com/hjbyun25/prosodic-faithfulness-audit",
+      "repo": "hjbyun25/prosodic-faithfulness-audit",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/inria/libpointing",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "An open-source cross-platform library to get raw events from pointing devices and master transfer functions.",
+      "source_url": "https://api.github.com/repos/hjbyun25/prosodic-faithfulness-audit",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "Code and supplementary material for \"Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations\" (AAAI-27)",
       "topics": [
-        "pointing-device",
-        "raw-input",
-        "subpixel",
-        "transfer-functions"
+        "audio-llm",
+        "explainability",
+        "faithfulness",
+        "llm-evaluation",
+        "prosody",
+        "speech-emotion-recognition",
+        "trustworthy-ai"
       ],
-      "metadata_sha256": "98fac4e77d1862249085d96599e2314259a309f4199e05ba7a6c89fa2d0941c8",
-      "technical_signals": {},
+      "metadata_sha256": "c8a7f8701c6749e1466931fe087940a46b78682716984558ebf019c4d3bedcd8",
+      "technical_signals": {
+        "evaluation": [
+          "evaluation"
+        ],
+        "speech": [
+          "speech"
+        ]
+      },
       "recent_push": true,
-      "license_spdx": "NOASSERTION",
+      "license_spdx": "MIT",
+      "license_hint": true,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612081107+TO+202612291107%5D&sortBy=submittedDate&sortOrder=descending&start=50&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.43503v1",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+          "type": "explicit_metadata_reference",
+          "excerpt": "https://github.com/hjbyun25/prosodic-faithfulness-audit"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/inria/mooc-accessibility-api",
+      "repo": "INRIA/mooc-accessibility-api",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/inria/mooc-accessibility-api",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "Inria MOOC Accessibilité Numérique API",
+      "topics": [
+        "api",
+        "flask",
+        "python36"
+      ],
+      "metadata_sha256": "390e2a0d9ce682cfde096db086988f902f718913d2432ee73a667a9ef65743e1",
+      "technical_signals": {},
+      "recent_push": false,
+      "license_spdx": null,
       "license_hint": false,
       "has_issues": true,
       "affiliation_status": "unknown",
@@ -342,25 +563,56 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/INRIA/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/inria/libpointing",
+          "source_entity": "https://github.com/inria/mooc-accessibility-api",
           "retrieved_at": "2026-12-08T18:26:50.426135+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/kyutai-labs/logit-psv",
-      "repo": "kyutai-labs/logit-psv",
+      "url": "https://github.com/jicheng9617/sla-ucb",
+      "repo": "jicheng9617/sla-ucb",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/kyutai-labs/logit-psv",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Logit PSV: official code for the language-model results of \"Rethinking Neural Thickets Without Weight Perturbations\"",
-      "topics": [],
-      "metadata_sha256": "099fc0771672b63e1b373da30c64487fac3f50500ec80e66f535c24984a38fbe",
+      "source_url": "https://api.github.com/repos/jicheng9617/sla-ucb",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "AAAI-27 code for SLA-UCB: Retargetable LLM Routing under Request-Level Outcome Constraints.",
+      "topics": [
+        "aaai-2027",
+        "contextual-bandits",
+        "llm-routing",
+        "online-learning"
+      ],
+      "metadata_sha256": "4021b9d93b9905b684656cdce8bea5e810c96440f3bbfd0d51fc9e3ee71ae9f4",
       "technical_signals": {},
       "recent_push": true,
-      "license_spdx": null,
-      "license_hint": false,
+      "license_spdx": "MIT",
+      "license_hint": true,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612081107+TO+202612291107%5D&sortBy=submittedDate&sortOrder=descending&start=50&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.43348v1",
+          "retrieved_at": "2026-12-29T11:07:16.892891+00:00",
+          "type": "explicit_metadata_reference",
+          "excerpt": "https://github.com/jicheng9617/sla-ucb"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/kyutai-labs/mirage",
+      "repo": "kyutai-labs/mirage",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/kyutai-labs/mirage",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "MIRAGE: A family of streaming and proactive video assistants (0.8B to 9B in size) enabling fast response and long runtime by using cross-attention vision fusion. ",
+      "topics": [],
+      "metadata_sha256": "94cf3dc957b7dc7992dfadfb4dc6db08587d4079657c94fb7ae74b4e4369665d",
+      "technical_signals": {},
+      "recent_push": true,
+      "license_spdx": "MIT",
+      "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
       "affiliation_context": [
@@ -380,27 +632,28 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/kyutai-labs/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/kyutai-labs/logit-psv",
+          "source_entity": "https://github.com/kyutai-labs/mirage",
           "retrieved_at": "2026-12-08T18:26:50.426135+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/laion-ai/emolia-bench",
-      "repo": "LAION-AI/emolia-bench",
+      "url": "https://github.com/laion-ai/emonet-face",
+      "repo": "LAION-AI/emonet-face",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/laion-ai/emolia-bench",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Benchmark analysis ",
+      "source_url": "https://api.github.com/repos/laion-ai/emonet-face",
+      "retrieved_at": "2026-12-29T11:15:56.714728+00:00",
+      "description": "Official repository for the NeurIPS 2025 paper “EmoNet-Face: An Expert-Annotated Benchmark for Synthetic Emotion Recognition.” Includes a 40-category emotion taxonomy, balanced synthetic datasets, expert annotations, and baseline models for fair and reproducible evaluation.",
       "topics": [],
-      "metadata_sha256": "6b0945238511837ba3de64c6c73dfdb51c823de2a57b703e5095a981426d3d38",
+      "metadata_sha256": "57ab5cef5872fce615b0469dacb69d8d34c60fdf26b3132aaf33538684930431",
       "technical_signals": {
         "evaluation": [
-          "benchmark"
+          "benchmark",
+          "evaluation"
         ]
       },
-      "recent_push": true,
+      "recent_push": false,
       "license_spdx": "MIT",
       "license_hint": true,
       "has_issues": true,
@@ -417,288 +670,30 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/LAION-AI/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/laion-ai/emolia-bench",
+          "source_url": "https://api.github.com/orgs/LAION-AI/repos?type=public&sort=updated&per_page=30&page=1",
+          "source_entity": "https://github.com/laion-ai/emonet-face",
           "retrieved_at": "2026-11-27T20:46:27.852748+00:00",
           "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/limes-labs/limes-autoresearch",
-      "repo": "Limes-Labs/limes-autoresearch",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/limes-labs/limes-autoresearch",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Unified AutoResearch scaffold for Limes Labs research workflows",
-      "topics": [],
-      "metadata_sha256": "54c7cc2f59cb06fbe0574e7c1de683d07762c172cba94d8d4d6bde85865bb0d0",
-      "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "MIT",
-      "license_hint": true,
-      "has_issues": true,
-      "affiliation_status": "unknown",
-      "affiliation_context": [],
-      "discovery_evidence": [
-        {
-          "source_url": "https://api.github.com/orgs/Limes-Labs/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/limes-labs/limes-autoresearch",
-          "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
-          "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/mne-tools/mne-bids-app",
-      "repo": "mne-tools/mne-bids-app",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/mne-tools/mne-bids-app",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Basic repo to test BIDS app on MNE sample data (ds000248)",
-      "topics": [
-        "bids",
-        "mne"
-      ],
-      "metadata_sha256": "8056ccc6d532fb179f0f3667310b3ad26e8cae6b617e56bf3a77cef80239bbf7",
-      "technical_signals": {},
-      "recent_push": false,
-      "license_spdx": null,
-      "license_hint": false,
-      "has_issues": true,
-      "affiliation_status": "curated_owner_context_only",
-      "affiliation_context": [
-        {
-          "source": "https://github.com/mne-tools/mne-python",
-          "region": "European funding (ERC and ANR grants listed on the sponsors page); originated at Massachusetts General Hospital (US)"
-        }
-      ],
-      "discovery_evidence": [
-        {
-          "source_url": "https://api.github.com/orgs/mne-tools/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/mne-tools/mne-bids-app",
-          "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
-          "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/openaire/crosswalks",
-      "repo": "openaire/crosswalks",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/openaire/crosswalks",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Crosswalks from different metadata schema to OpenAIRE",
-      "topics": [],
-      "metadata_sha256": "2db9086ecbb3fbd0049647f1c7e6bc94913ce09e1c3258734d31711d76bc0519",
-      "technical_signals": {},
-      "recent_push": false,
-      "license_spdx": null,
-      "license_hint": false,
-      "has_issues": true,
-      "affiliation_status": "curated_owner_context_only",
-      "affiliation_context": [
-        {
-          "source": "https://github.com/openaire/iis",
-          "region": "EU research infrastructure"
-        },
-        {
-          "source": "https://github.com/openaire/guidelines-literature-repositories",
-          "region": "EU research infrastructure"
-        }
-      ],
-      "discovery_evidence": [
-        {
-          "source_url": "https://api.github.com/orgs/openaire/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/openaire/crosswalks",
-          "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
-          "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/openeurollm/cluster-report-discord",
-      "repo": "OpenEuroLLM/cluster-report-discord",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/openeurollm/cluster-report-discord",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Report slurm compute usage on Discord automatically every week.",
-      "topics": [],
-      "metadata_sha256": "f399b6e02b3a0bbfc94798f7f4361e14415287d9a0817250fd2f19231b96d066",
-      "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "Apache-2.0",
-      "license_hint": true,
-      "has_issues": true,
-      "affiliation_status": "curated_owner_context_only",
-      "affiliation_context": [
-        {
-          "source": "https://github.com/OpenEuroLLM/oellm-eval",
-          "region": "EU consortium"
-        },
-        {
-          "source": "https://github.com/OpenEuroLLM/Taskboard",
-          "region": "EU consortium"
-        },
-        {
-          "source": "https://github.com/OpenEuroLLM/post-training",
-          "region": "EU consortium"
-        },
-        {
-          "source": "https://github.com/OpenEuroLLM/JudgeArena",
-          "region": "EU consortium"
-        },
-        {
-          "source": "https://github.com/OpenEuroLLM/oellm-autoexp",
-          "region": "EU consortium"
-        }
-      ],
-      "discovery_evidence": [
-        {
-          "source_url": "https://api.github.com/orgs/OpenEuroLLM/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/openeurollm/cluster-report-discord",
-          "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
-          "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/openllm-france/dcp",
-      "repo": "OpenLLM-France/dcp",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/openllm-france/dcp",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Data collection platform",
-      "topics": [],
-      "metadata_sha256": "e4054d4b1fffcfe52686877fd8e7999e2ccbf9c011e9556ec9fc7a8af4da4540",
-      "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "AGPL-3.0",
-      "license_hint": true,
-      "has_issues": true,
-      "affiliation_status": "curated_owner_context_only",
-      "affiliation_context": [
-        {
-          "source": "https://github.com/OpenLLM-France/Luciole-Training",
-          "region": "France"
-        },
-        {
-          "source": "https://github.com/OpenLLM-France/Lucie-Training",
-          "region": "France"
-        }
-      ],
-      "discovery_evidence": [
-        {
-          "source_url": "https://api.github.com/orgs/OpenLLM-France/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/openllm-france/dcp",
-          "retrieved_at": "2026-12-11T11:16:31.409894+00:00",
-          "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/pgmpy/comparison_scripts",
-      "repo": "pgmpy/comparison_scripts",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/pgmpy/comparison_scripts",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Scripts for comparing pgmpy implementations with other packages",
-      "topics": [],
-      "metadata_sha256": "496c8959a8612f02e291be3d63c9c8d9ad4ffa4152a2ffda849aed9150c5940e",
-      "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "MIT",
-      "license_hint": true,
-      "has_issues": true,
-      "affiliation_status": "unknown",
-      "affiliation_context": [],
-      "discovery_evidence": [
-        {
-          "source_url": "https://api.github.com/orgs/pgmpy/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/pgmpy/comparison_scripts",
-          "retrieved_at": "2026-12-11T11:16:31.409894+00:00",
-          "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/pleias/bsf_ai_tutor",
-      "repo": "Pleias/BSF_AI_tutor",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/pleias/bsf_ai_tutor",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "Project provides an API for correcting mistakes in written essays using AI model",
-      "topics": [],
-      "metadata_sha256": "d47f8bc85bf28a6b5e0082d580e342ad5306c6e557b5de5b4e49321d830c6717",
-      "technical_signals": {},
-      "recent_push": false,
-      "license_spdx": null,
-      "license_hint": false,
-      "has_issues": true,
-      "affiliation_status": "curated_owner_context_only",
-      "affiliation_context": [
-        {
-          "source": "https://github.com/Pleias/Pleias-RAG-Library",
-          "region": "France"
-        }
-      ],
-      "discovery_evidence": [
-        {
-          "source_url": "https://api.github.com/orgs/Pleias/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/pleias/bsf_ai_tutor",
-          "retrieved_at": "2026-12-18T10:22:40.744914+00:00",
-          "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/projectdmx/safeserve",
-      "repo": "ProjectDMX/SafeServe",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/projectdmx/safeserve",
-      "retrieved_at": "2026-12-28T14:33:50.729080+00:00",
-      "description": "SafeServe: Securing LLM Agents via Introspective Serving",
-      "topics": [],
-      "metadata_sha256": "f1ba34f3f6aa04c7c39857ee5b6f1a32a4b5ae75b7189c493420d8dc8662f24e",
-      "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "Apache-2.0",
-      "license_hint": true,
-      "has_issues": true,
-      "affiliation_status": "unknown",
-      "affiliation_context": [],
-      "discovery_evidence": [
-        {
-          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202611271022+TO+202612181022%5D&sortBy=submittedDate&sortOrder=descending&start=50&max_results=50",
-          "source_entity": "https://arxiv.org/abs/2612.25579v1",
-          "retrieved_at": "2026-12-18T10:22:40.744914+00:00",
-          "type": "explicit_metadata_reference",
-          "excerpt": "https://github.com/ProjectDMX/SafeServe"
-        },
-        {
-          "source_url": "https://api.github.com/repos/projectdmx/safeserve",
-          "source_entity": "https://github.com/projectdmx/safeserve",
-          "retrieved_at": "2026-12-28T08:54:19.179438+00:00",
-          "type": "detail_lookup"
         }
       ]
     }
   ],
   "filter_counts": {
     "metadata_review_only": 12,
-    "technical_signals": 1,
-    "active_with_issues": 1,
-    "selected_for_issue_review": 1,
+    "technical_signals": 3,
+    "active_with_issues": 2,
+    "selected_for_issue_review": 2,
     "unknown_license_among_topical": 0
   },
   "issue_repositories": [
-    "LAION-AI/emolia-bench"
+    "hjbyun25/prosodic-faithfulness-audit",
+    "GalenChen320/algoeng"
   ],
   "issue_review": {
     "schema": 1,
-    "created_at_utc": "2026-12-28T14:33:58.816946+00:00",
+    "created_at_utc": "2026-12-29T11:16:03.059585+00:00",
     "actor": "tire0011",
-    "sources": 1,
+    "sources": 2,
     "sampled_issues": 0,
     "fully_checked": 0,
     "candidate_count": 0,
@@ -725,9 +720,28 @@
     "already_handled": [],
     "all_reviewed": [],
     "patch_checks": {
-      "LAION-AI/emolia-bench": {
+      "hjbyun25/prosodic-faithfulness-audit": {
         "status": "no_python_tests",
         "paths": []
+      },
+      "GalenChen320/algoeng": {
+        "status": "yes",
+        "paths": [
+          "harness/tests/test_claude_window.py",
+          "harness/tests/test_current_evaluation.py",
+          "harness/tests/test_evaluation.py",
+          "harness/tests/test_grok_minimax.py",
+          "harness/tests/test_model_proxy.py",
+          "harness/tests/test_offline_agents.py",
+          "harness/tests/test_opencode_window.py",
+          "harness/tests/test_run_config.py",
+          "harness/tests/test_shared_submission.py",
+          "harness/tests/test_submission.py",
+          "tests/test_activity.py",
+          "tests/test_analysis.py",
+          "tests/test_dataset.py",
+          "tests/test_metrics.py"
+        ]
       }
     },
     "unclear_triaged": [],
@@ -741,27 +755,199 @@
       "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
       "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
       "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
-      "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
-      "Unclear candidates are also triaged by rule (#1315, #1329): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, or saying the maintainers are handling it themselves (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free. Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
+      "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
+      "Unclear candidates are also triaged by rule (#1315, #1329): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, or saying the maintainers are handling it themselves (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (handed_over, maintainer_redirected) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
       "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated. In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee."
     ]
   },
   "tasks": [],
-  "topic_hypotheses": [],
+  "topic_hypotheses": [
+    {
+      "left": "https://github.com/galenchen320/algoeng",
+      "right": "https://github.com/hjbyun25/prosodic-faithfulness-audit",
+      "shared_areas": [
+        "evaluation"
+      ],
+      "status": "unverified_topic_overlap",
+      "evidence": [
+        {
+          "url": "https://api.github.com/repos/galenchen320/algoeng",
+          "description": "A 51-task benchmark for testing whether LLM agents can speed up expert-optimized algorithm implementations from published papers.",
+          "topics": [
+            "algorithm-engineering",
+            "benchmark",
+            "code-optimization",
+            "coding-agents",
+            "llm-agents",
+            "llm-evaluation",
+            "performance-engineering"
+          ],
+          "signals": {
+            "evaluation": [
+              "benchmark",
+              "evaluation"
+            ]
+          },
+          "license_spdx": "MIT",
+          "recent_push": true,
+          "retrieved_at": "2026-12-29T11:15:56.714728+00:00"
+        },
+        {
+          "url": "https://api.github.com/repos/hjbyun25/prosodic-faithfulness-audit",
+          "description": "Code and supplementary material for \"Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations\" (AAAI-27)",
+          "topics": [
+            "audio-llm",
+            "explainability",
+            "faithfulness",
+            "llm-evaluation",
+            "prosody",
+            "speech-emotion-recognition",
+            "trustworthy-ai"
+          ],
+          "signals": {
+            "evaluation": [
+              "evaluation"
+            ],
+            "speech": [
+              "speech"
+            ]
+          },
+          "license_spdx": "MIT",
+          "recent_push": true,
+          "retrieved_at": "2026-12-29T11:15:56.714728+00:00"
+        }
+      ],
+      "next_check": "Compare open requirements, existing code, licenses and maintainer interest.",
+      "contact_review": {
+        "status": "unknown",
+        "suppress_outreach": false
+      }
+    },
+    {
+      "left": "https://github.com/galenchen320/algoeng",
+      "right": "https://github.com/laion-ai/emonet-face",
+      "shared_areas": [
+        "evaluation"
+      ],
+      "status": "unverified_topic_overlap",
+      "evidence": [
+        {
+          "url": "https://api.github.com/repos/galenchen320/algoeng",
+          "description": "A 51-task benchmark for testing whether LLM agents can speed up expert-optimized algorithm implementations from published papers.",
+          "topics": [
+            "algorithm-engineering",
+            "benchmark",
+            "code-optimization",
+            "coding-agents",
+            "llm-agents",
+            "llm-evaluation",
+            "performance-engineering"
+          ],
+          "signals": {
+            "evaluation": [
+              "benchmark",
+              "evaluation"
+            ]
+          },
+          "license_spdx": "MIT",
+          "recent_push": true,
+          "retrieved_at": "2026-12-29T11:15:56.714728+00:00"
+        },
+        {
+          "url": "https://api.github.com/repos/laion-ai/emonet-face",
+          "description": "Official repository for the NeurIPS 2025 paper “EmoNet-Face: An Expert-Annotated Benchmark for Synthetic Emotion Recognition.” Includes a 40-category emotion taxonomy, balanced synthetic datasets, expert annotations, and baseline models for fair and reproducible evaluation.",
+          "topics": [],
+          "signals": {
+            "evaluation": [
+              "benchmark",
+              "evaluation"
+            ]
+          },
+          "license_spdx": "MIT",
+          "recent_push": false,
+          "retrieved_at": "2026-12-29T11:15:56.714728+00:00"
+        }
+      ],
+      "next_check": "Compare open requirements, existing code, licenses and maintainer interest.",
+      "contact_review": {
+        "status": "unknown",
+        "suppress_outreach": false
+      }
+    },
+    {
+      "left": "https://github.com/hjbyun25/prosodic-faithfulness-audit",
+      "right": "https://github.com/laion-ai/emonet-face",
+      "shared_areas": [
+        "evaluation"
+      ],
+      "status": "unverified_topic_overlap",
+      "evidence": [
+        {
+          "url": "https://api.github.com/repos/hjbyun25/prosodic-faithfulness-audit",
+          "description": "Code and supplementary material for \"Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations\" (AAAI-27)",
+          "topics": [
+            "audio-llm",
+            "explainability",
+            "faithfulness",
+            "llm-evaluation",
+            "prosody",
+            "speech-emotion-recognition",
+            "trustworthy-ai"
+          ],
+          "signals": {
+            "evaluation": [
+              "evaluation"
+            ],
+            "speech": [
+              "speech"
+            ]
+          },
+          "license_spdx": "MIT",
+          "recent_push": true,
+          "retrieved_at": "2026-12-29T11:15:56.714728+00:00"
+        },
+        {
+          "url": "https://api.github.com/repos/laion-ai/emonet-face",
+          "description": "Official repository for the NeurIPS 2025 paper “EmoNet-Face: An Expert-Annotated Benchmark for Synthetic Emotion Recognition.” Includes a 40-category emotion taxonomy, balanced synthetic datasets, expert annotations, and baseline models for fair and reproducible evaluation.",
+          "topics": [],
+          "signals": {
+            "evaluation": [
+              "benchmark",
+              "evaluation"
+            ]
+          },
+          "license_spdx": "MIT",
+          "recent_push": false,
+          "retrieved_at": "2026-12-29T11:15:56.714728+00:00"
+        }
+      ],
+      "next_check": "Compare open requirements, existing code, licenses and maintainer interest.",
+      "contact_review": {
+        "status": "unknown",
+        "suppress_outreach": false
+      }
+    }
+  ],
   "suppressed_contact_hypotheses": [],
   "collaboration_review": {
     "schema": 1,
     "repositories": [
-      "LAION-AI/emolia-bench"
+      "GalenChen320/algoeng",
+      "hjbyun25/prosodic-faithfulness-audit"
     ],
     "inventories": {
-      "LAION-AI/emolia-bench": {
-        "source_url": "https://api.github.com/repos/LAION-AI/emolia-bench/issues?state=all&per_page=30&sort=updated&direction=desc",
-        "count": 1,
+      "GalenChen320/algoeng": {
+        "source_url": "https://api.github.com/repos/GalenChen320/algoeng/issues?state=all&per_page=30&sort=updated&direction=desc",
+        "count": 0,
+        "possibly_truncated": false
+      },
+      "hjbyun25/prosodic-faithfulness-audit": {
+        "source_url": "https://api.github.com/repos/hjbyun25/prosodic-faithfulness-audit/issues?state=all&per_page=30&sort=updated&direction=desc",
+        "count": 0,
         "possibly_truncated": false
       }
     },
-    "items_indexed": 1,
+    "items_indexed": 0,
     "candidate_count": 0,
     "packets": [],
     "suppressed_contact_candidates": [],
@@ -782,7 +968,7 @@
   },
   "technical_leverage": {
     "schema": 1,
-    "observations": 173,
+    "observations": 175,
     "candidate_count": 2,
     "candidates": [
       {
@@ -934,20 +1120,20 @@
   },
   "leverage_collection": {
     "selected": [
-      "Helsinki-NLP/Tatoeba-Challenge",
-      "kyutai-labs/moshi",
-      "openaire/iis",
-      "OpenEuroLLM/oellm-autoexp",
-      "OpenLLM-France/Lucie-Training",
-      "QuTech-Delft/quantuminspire",
-      "LAION-AI/emolia-bench",
-      "hplt-project/OpusCleaner"
+      "lightly-ai/lightly-train",
+      "kyutai-labs/pocket-tts",
+      "LAION-AI/CLAP",
+      "OpenEuroLLM/oellm-eval",
+      "OpenLLM-France/Luciole-Training",
+      "shap/shap",
+      "GalenChen320/algoeng",
+      "hjbyun25/prosodic-faithfulness-audit"
     ],
     "last_attempt": {
       "helsinki-nlp/opusfilter": "2026-12-28T13:31:33.949671+00:00",
       "hplt-project/hplt-textpipes": "2026-12-28T13:31:33.949671+00:00",
       "kyutai-labs/hibiki": "2026-12-28T13:31:33.949671+00:00",
-      "laion-ai/clap": "2026-12-28T12:31:33.871492+00:00",
+      "laion-ai/clap": "2026-12-29T11:15:56.714728+00:00",
       "openaire/guidelines-literature-repositories": "2026-12-28T14:22:17.861859+00:00",
       "openeurollm/judgearena": "2026-12-28T14:22:17.861859+00:00",
       "alpha7en/qcml_emerging_market": "2026-11-27T20:46:01.777665+00:00",
@@ -960,9 +1146,9 @@
       "openeurollm/oellm-autoexp": "2026-12-28T14:33:50.729080+00:00",
       "junboshen/sae-audit": "2026-11-27T20:49:44.759151+00:00",
       "openllm-france/lucie-training": "2026-12-28T14:33:50.729080+00:00",
-      "kyutai-labs/pocket-tts": "2026-12-28T12:31:33.871492+00:00",
-      "openeurollm/oellm-eval": "2026-12-28T12:31:33.871492+00:00",
-      "openllm-france/luciole-training": "2026-12-28T12:31:33.871492+00:00",
+      "kyutai-labs/pocket-tts": "2026-12-29T11:15:56.714728+00:00",
+      "openeurollm/oellm-eval": "2026-12-29T11:15:56.714728+00:00",
+      "openllm-france/luciole-training": "2026-12-29T11:15:56.714728+00:00",
       "pleias/pleias-rag-library": "2026-12-28T13:31:33.949671+00:00",
       "aleph-alpha-research/eval-framework": "2026-12-02T02:33:14.279727+00:00",
       "liaoyanqing666/railbound_bench": "2026-12-02T02:33:14.279727+00:00",
@@ -975,7 +1161,7 @@
       "gc-os-ai/mentoring-projects": "2026-12-28T14:22:17.861859+00:00",
       "pgmpy/pgmpy": "2026-12-22T14:06:46.097163+00:00",
       "qutech-delft/quantuminspire": "2026-12-28T14:33:50.729080+00:00",
-      "shap/shap": "2026-12-28T12:31:33.871492+00:00",
+      "shap/shap": "2026-12-29T11:15:56.714728+00:00",
       "sktime/sktime": "2026-12-28T13:31:33.949671+00:00",
       "eldridzakis/signal-guard": "2026-12-11T11:19:42.844680+00:00",
       "ggnhbd/atfree": "2026-12-11T11:19:42.844680+00:00",
@@ -1002,41 +1188,24 @@
       "mynotwo/bitexact-llm": "2026-12-28T12:31:33.871492+00:00",
       "openraiser/studiobench": "2026-12-28T13:31:33.949671+00:00",
       "helsinki-nlp/opus-api": "2026-12-28T13:50:27.139653+00:00",
-      "laion-ai/emolia-bench": "2026-12-28T14:33:50.729080+00:00"
+      "laion-ai/emolia-bench": "2026-12-28T14:33:50.729080+00:00",
+      "lightly-ai/lightly-train": "2026-12-29T11:15:56.714728+00:00",
+      "galenchen320/algoeng": "2026-12-29T11:15:56.714728+00:00",
+      "hjbyun25/prosodic-faithfulness-audit": "2026-12-29T11:15:56.714728+00:00"
     },
     "coverage": [
       {
-        "repo": "Helsinki-NLP/Tatoeba-Challenge",
-        "readme": 1,
-        "issues": 3,
-        "comments": 7,
-        "manifests": 1,
-        "truncated": [
-          "issues"
-        ]
-      },
-      {
-        "repo": "kyutai-labs/moshi",
-        "readme": 1,
-        "issues": 0,
-        "comments": 0,
-        "manifests": 0,
-        "truncated": [
-          "issues"
-        ]
-      },
-      {
-        "repo": "openaire/iis",
+        "repo": "lightly-ai/lightly-train",
         "readme": 1,
         "issues": 1,
         "comments": 1,
-        "manifests": 0,
+        "manifests": 1,
         "truncated": [
           "issues"
         ]
       },
       {
-        "repo": "OpenEuroLLM/oellm-autoexp",
+        "repo": "kyutai-labs/pocket-tts",
         "readme": 1,
         "issues": 0,
         "comments": 0,
@@ -1046,27 +1215,47 @@
         ]
       },
       {
-        "repo": "OpenLLM-France/Lucie-Training",
+        "repo": "LAION-AI/CLAP",
         "readme": 1,
-        "issues": 1,
-        "comments": 2,
+        "issues": 3,
+        "comments": 1,
         "manifests": 2,
         "truncated": [
           "issues"
         ]
       },
       {
-        "repo": "QuTech-Delft/quantuminspire",
+        "repo": "OpenEuroLLM/oellm-eval",
         "readme": 1,
         "issues": 1,
-        "comments": 2,
+        "comments": 0,
         "manifests": 1,
         "truncated": [
           "issues"
         ]
       },
       {
-        "repo": "LAION-AI/emolia-bench",
+        "repo": "OpenLLM-France/Luciole-Training",
+        "readme": 1,
+        "issues": 0,
+        "comments": 0,
+        "manifests": 0,
+        "truncated": [
+          "issues"
+        ]
+      },
+      {
+        "repo": "shap/shap",
+        "readme": 1,
+        "issues": 1,
+        "comments": 0,
+        "manifests": 1,
+        "truncated": [
+          "issues"
+        ]
+      },
+      {
+        "repo": "GalenChen320/algoeng",
         "readme": 1,
         "issues": 0,
         "comments": 0,
@@ -1074,649 +1263,1009 @@
         "truncated": []
       },
       {
-        "repo": "hplt-project/OpusCleaner",
+        "repo": "hjbyun25/prosodic-faithfulness-audit",
         "readme": 1,
-        "issues": 1,
-        "comments": 2,
-        "manifests": 2,
-        "truncated": [
-          "issues"
-        ]
+        "issues": 0,
+        "comments": 0,
+        "manifests": 0,
+        "truncated": []
       }
     ],
     "edges": [
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
+        "source": "https://github.com/lightly-ai/lightly-train",
+        "target": "https://github.com/lightly-ai/lightly-studio",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md",
+          "source_entity": "https://github.com/lightly-ai/lightly-train",
+          "source_url": "https://github.com/lightly-ai/lightly-train/blob/main/README.md",
+          "excerpt": "https://github.com/lightly-ai/lightly-studio",
           "type": "readme_reference",
-          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
-          "context": "nd [results](results/tatoeba-results-sorted-langpair.md) ([training procedures](https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md)) * [The OPUS-MT leaderboard](https://opus.nlpl.eu/dashboard/) * [The status of"
+          "sha256": "43b4e256d76813919421025ceb6c00a9cbe046af5b363ddc2a0ca92bdd8b4383",
+          "context": "ntact) to request a license for commercial use. Also check out [LightlyStudio](https://github.com/lightly-ai/lightly-studio) to easily visualize your annotations and predictions. ## News - \\[[0.18.0](h"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt",
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/kyutai/pocket-tts",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
-          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/pocket-tts",
           "type": "readme_reference",
-          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
-          "context": "d) We publish (reasonable) models to be re-used and deployed through [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) and linked from the [model subdir in this github](models). This includes multi"
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "tory](https://github.com/kyutai-labs/pocket-tts) | [🤗 Hugging Face Model Card](https://huggingface.co/kyutai/pocket-tts) | [📄 Paper](https://arxiv.org/abs/2509.06926) ## Main takeaways * Runs on CP"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt",
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/kyutai/tts-voices",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
-          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/tts-voices",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "id>/<path>[@revision]`) for custom weights. You can take a look at [this page](https://huggingface.co/kyutai/tts-voices) which details the licenses for each voice. * [alba](https://huggingface.co/ky"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/gradium-ai/xn-ptts",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/gradium-ai/xn-ptts",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "he regular one when your CPU supports it. It is a Rust port built on [xn-ptts](https://github.com/gradium-ai/xn-ptts), whose sources are in [`rust/`](rust/). It runs on the CPU only, cannot load t"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/kevinahm/pocket-tts-onnx-export",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/KevinAHM/pocket-tts-onnx-export",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "[here](https://laurentmazare.github.io/pocket-tts/) - [pocket-tts-onnx-export](https://github.com/KevinAHM/pocket-tts-onnx-export) by @KevinAHM: Model exported to .onnx and run using [ONNX Runtime Web](https:/"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/babybirdprd/pocket-tts",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/babybirdprd/pocket-tts",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "mo [here](https://huggingface.co/spaces/KevinAHM/pocket-tts-web) - [pocket-tts](https://github.com/babybirdprd/pocket-tts) by @babybirdprd: Candle version (Rust) with WebAssembly and PyO3 bindings, mea"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/ekzhang/jax-js",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/ekzhang/jax-js/tree/main/website/src/routes/tts",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "th WebAssembly and PyO3 bindings, meaning it can run on the web too. - [jax-js](https://github.com/ekzhang/jax-js/tree/main/website/src/routes/tts) by @ekzhang: Using jax-js, a ML library for the web. Demo [here](https://jax-j"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/jishnuvenugopal/pocket-tts-mlx",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/jishnuvenugopal/pocket-tts-mlx",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "re](https://jax-js.com/tts) ## Alternative implementations - [pocket-tts-mlx](https://github.com/jishnuvenugopal/pocket-tts-mlx) by @jishnuvenugopal - MLX backend optimized for Apple Silicon - [pocket-tts-xn"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/volgagerm/pockettts.cpp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/VolgaGerm/PocketTTS.cpp",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "d - Candle version (Rust) with WebAssembly and PyO3 bindings. - [PocketTTS.cpp](https://github.com/VolgaGerm/PocketTTS.cpp) by @VolgaGerm - Single-file C++ runtime using ONNX Runtime, with CLI, HTTP ser"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/k2-fsa/sherpa-onnx",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/k2-fsa/sherpa-onnx",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "ntime using ONNX Runtime, with CLI, HTTP server, and FFI C API. - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) by @csukuangfj - Run PocketTTS on **Windows, macOS, Linux**, and embedded boar"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/theajaykrishnanr/pocket-tts-csharp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/TheAjaykrishnanR/pocket-tts-csharp",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "huggingface.co/spaces/k2-fsa/web-assembly-en-tts-pocket). - [pocket-tts-csharp](https://github.com/TheAjaykrishnanR/pocket-tts-csharp) by @TheAjaykrishnanR - A C# port of Pocket TTS implemented using [TorchSharp]("
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/dotnet/torchsharp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/dotnet/TorchSharp",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": ") by @TheAjaykrishnanR - A C# port of Pocket TTS implemented using [TorchSharp](https://github.com/dotnet/TorchSharp) and [TorchSharp.PyBridge](https://github.com/shaltielshmid/TorchSharp.PyBridge"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/shaltielshmid/torchsharp.pybridge",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/shaltielshmid/TorchSharp.PyBridge",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "ng [TorchSharp](https://github.com/dotnet/TorchSharp) and [TorchSharp.PyBridge](https://github.com/shaltielshmid/TorchSharp.PyBridge) for ease of use as a library in .NET projects. - [pocket-tts-timestamped](http"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/dpm63/pocket-tts-timestamped",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/dpm63/pocket-tts-timestamped",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "idge) for ease of use as a library in .NET projects. - [pocket-tts-timestamped](https://github.com/dpm63/pocket-tts-timestamped) by @dpm63 - A fork that adds support for word-level timestamps. - [Pocket-TTS-"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "m63 - A fork that adds support for word-level timestamps. - [Pocket-TTS-LiteRT](https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT) by @john-rocky - LiteRT (.tflite) graphs that run on Android phone GPUs throug"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/vvolhejn/pocket-tts-czech",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/vvolhejn/pocket-tts-czech",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "mit_hash ``` ### List of community-trained models <details> <summary><a href=\"https://huggingface.co/vvolhejn/pocket-tts-czech\">Pocket TTS Czech</a> by @vvolhejn</summary> ```bash uvx pocket-tts generate \\"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/saryps-labs/pocket-tts-hindi",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/saryps-labs/pocket-tts-hindi",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "--text \"Dnešek je velmi dobrý den\" ``` </details> <details> <summary><a href=\"https://huggingface.co/saryps-labs/pocket-tts-hindi\">Pocket TTS Hindi</a> by <a href=\"https://huggingface.co/saryps-labs\">Saryps La"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/seastar105/pocket-tts-korean-300m",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/seastar105/pocket-tts-korean-300m",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "--text \"आज का दिन बहुत अच्छा है\" ``` </details> <details> <summary><a href=\"https://huggingface.co/seastar105/pocket-tts-korean-300m\">Pocket TTS Korean 300M</a> by <a href=\"https://huggingface.co/seastar105\">@sea"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/mehdi-hf/pocket-tts-farsi",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/mehdi-hf/pocket-tts-farsi",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "--text \"안녕하세요. 한국어 음성 합성 모델입니다.\" ``` </details> <details> <summary><a href=\"https://huggingface.co/mehdi-hf/pocket-tts-farsi\">Pocket TTS Persian (Farsi)</a> by @mallahyari</summary> ```bash uvx --with so"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/anak10thn/pocket-tts-indonesian",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/anak10thn/pocket-tts-indonesian",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "av --text \"سلام، حال شما چطور است؟\" ``` </details> <details> <summary><a href=\"https://huggingface.co/anak10thn/pocket-tts-indonesian\">Pocket TTS Indonesian</a> by <a href=\"https://huggingface.co/anak10thn\">@anak1"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/cbentes/pocket-tts-estonian",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/cbentes/pocket-tts-estonian",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "l sintesis suara bahasa Indonesia.\" ``` </details> <details> <summary><a href=\"https://huggingface.co/cbentes/pocket-tts-estonian\">Pocket TTS Estonian</a> by @cbentes</summary> ```bash uvx pocket-tts generate"
+        }
+      },
+      {
+        "source": "https://github.com/laion-ai/clap",
+        "target": "https://github.com/laion-ai/audio-dataset",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/laion-ai/clap",
+          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
+          "excerpt": "https://github.com/LAION-AI/audio-dataset",
+          "type": "readme_reference",
+          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
+          "context": "rained on music and speech data collecstions from [our dataset collection repo](https://github.com/LAION-AI/audio-dataset).</b> <b>2. CLAP model is incorporated and supported by [HuggingFace Transform"
+        }
+      },
+      {
+        "source": "https://github.com/laion-ai/clap",
+        "target": "https://github.com/mlfoundations/open_clip",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/laion-ai/clap",
+          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
+          "excerpt": "https://github.com/mlfoundations/open_clip",
+          "type": "readme_reference",
+          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
+          "context": "udio data. This is an opensource project. We adopt the codebase of [open_clip](https://github.com/mlfoundations/open_clip) for this project. many thanks to <a href=\"https://github.com/cfoster0/CLAP\">"
+        }
+      },
+      {
+        "source": "https://github.com/laion-ai/clap",
+        "target": "https://github.com/cfoster0/clap",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/laion-ai/clap",
+          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
+          "excerpt": "https://github.com/cfoster0/CLAP",
+          "type": "readme_reference",
+          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
+          "context": "github.com/mlfoundations/open_clip) for this project. many thanks to <a href=\"https://github.com/cfoster0/CLAP\">@cfoster0</a> for allowing us to use his repo name. ## Architecture Contrasti"
+        }
+      },
+      {
+        "source": "https://github.com/laion-ai/clap",
+        "target": "https://huggingface.co/lukewys/laion_clap",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/laion-ai/clap",
+          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
+          "excerpt": "https://huggingface.co/lukewys/laion_clap/tree/main",
+          "type": "readme_reference",
+          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
+          "context": "e) ``` ## Pretrained Models The pretrained checkpoints can be found in [here](https://huggingface.co/lukewys/laion_clap/tree/main). Please refer to the previous section for how to load and run the checkpoints."
+        }
+      },
+      {
+        "source": "https://github.com/openeurollm/oellm-eval",
+        "target": "https://github.com/huggingface/lighteval",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/oellm-eval",
+          "source_url": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
+          "excerpt": "https://github.com/huggingface/lighteval/pull/1171",
+          "type": "readme_reference",
+          "sha256": "e6a65fd35edae4979289b00e23bb39e4c3f425395105153ec0e6553dd9f8b2ed",
+          "context": "available, manually apply the change proposed in > [huggingface/lighteval#1171](https://github.com/huggingface/lighteval/pull/1171) > to `src/lighteval/metrics/normalizations.py` in your local `lighteval` > ins"
+        }
+      },
+      {
+        "source": "https://github.com/openeurollm/oellm-eval",
+        "target": "https://huggingface.co/datasets/juletxara/mgsm",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/oellm-eval",
+          "source_url": "https://github.com/OpenEuroLLM/oellm-eval/issues/192",
+          "excerpt": "https://huggingface.co/datasets/juletxara/mgsm/tree/8b8fc49735a81a057bac06ee374bee12d5a7e6a9/en",
           "type": "issue_reference",
-          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
-          "context": "On this repo, the license attached is CC BY-NC-SA 4.0, however, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tel"
+          "sha256": "38393c84925151157f3e62ec6e4884bc7d1139b35775750238e80fcf2a55e0f8",
+          "context": "3. I also tried synthetic controls using the 250 ordered [MGSM numeric labels](https://huggingface.co/datasets/juletxara/mgsm/tree/8b8fc49735a81a057bac06ee374bee12d5a7e6a9/en). Their digest `afbad27cdbdc8c02` matches all 11 entries in [GlobalMGSM.json](h"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
+        "source": "https://github.com/openllm-france/luciole-training",
+        "target": "https://github.com/linagora-labs/datatrove",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train",
-          "type": "issue_reference",
-          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
-          "context": "ver, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tell me that the models are available under CC BY 4.0 license. Whic"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "he original trained models: 1. The earlier OPUS-MT training models repository: https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models 2. The more recent Tatoeba Challenge models repository: https://github.com/Hels"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/models",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/models",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "In addition, I noticed that the Helsinki-NLP models published on Hugging Face (https://huggingface.co/Helsinki-NLP/models) are converted from these original models (for example, using the model [conver"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/huggingface/transformers",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "d from these original models (for example, using the model [conversion scripts](https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py) provided in the Transformers library). Among the models released on Hugging Fa"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "re associated with different license declarations, for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggin"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggin"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please ki"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please kindly confirm the following understanding is correc"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
-          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
-          "type": "issue_reference",
-          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
-          "context": "Hi, Not all language pairs are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train For example eng-spa is not there. It looks like there are only pairs up to part"
-        }
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
-          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
-          "type": "issue_reference",
-          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
-          "context": "looks like there are only pairs up to part of letter E. They are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt But this doesn't work with the latest Datasets library since there's custom co"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/kyutai-labs/moshi-finetune",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/kyutai-labs/moshi-finetune",
+          "source_entity": "https://github.com/openllm-france/luciole-training",
+          "source_url": "https://github.com/OpenLLM-France/Luciole-Training/blob/main/README.md",
+          "excerpt": "https://github.com/linagora-labs/datatrove",
           "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "tory. If you want to fine tune Moshi, head out to [kyutai-labs/moshi-finetune](https://github.com/kyutai-labs/moshi-finetune). ### Other Kyutai models The Moshi codebase is also used to run related mode"
+          "sha256": "fed8d6f5a381af16770869906d972e07a2607ceec09c0ac3b1197814bbff83e4",
+          "context": "cessing**: `data/README.md` — conda `datatrove-env` (Python 3.10) + [datatrove](https://github.com/linagora-labs/datatrove) fork - **Pretraining**: `pretrain/README.md` — NeMo module on Jean-Zay + `zarr"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/kyutai-labs/hibiki",
+        "source": "https://github.com/openllm-france/luciole-training",
+        "target": "https://github.com/openllm-france/lighteval",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/kyutai-labs/hibiki",
+          "source_entity": "https://github.com/openllm-france/luciole-training",
+          "source_url": "https://github.com/OpenLLM-France/Luciole-Training/blob/main/README.md",
+          "excerpt": "https://github.com/OpenLLM-France/lighteval",
           "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "shi: - **Hibiki: simultaneous speech translation.** Check out the [Hibiki repo](https://github.com/kyutai-labs/hibiki) for more info. - **Kyutai Text-To-Speech and Speech-To-Text.** Check out the ["
+          "sha256": "fed8d6f5a381af16770869906d972e07a2607ceec09c0ac3b1197814bbff83e4",
+          "context": "`uv` - **Evaluation**: `evaluation/README.md` — conda `eval-env` + [lighteval](https://github.com/OpenLLM-France/lighteval) fork ## Key Environment Variables | Variable | Description | |----------|---"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/kyutai-labs/delayed-streams-modeling",
+        "source": "https://github.com/shap/shap",
+        "target": "https://github.com/keras-team/keras",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/kyutai-labs/delayed-streams-modeling",
+          "source_entity": "https://github.com/shap/shap",
+          "source_url": "https://github.com/shap/shap/blob/main/README.md",
+          "excerpt": "https://github.com/keras-team/keras/blob/master/examples/demo_mnist_convnet.py",
           "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "t-To-Speech and Speech-To-Text.** Check out the [Delayed Streams Modeling repo](https://github.com/kyutai-labs/delayed-streams-modeling) for more info. ## Model architecture Moshi models **two streams of audio**:"
+          "sha256": "b945115c2644f2b99a01c5d3d81b7b76c6771e0ad7cb8eb671725bb3239d30e7",
+          "context": "ere is also preliminary support for PyTorch): ```python # ...include code from https://github.com/keras-team/keras/blob/master/examples/demo_mnist_convnet.py import shap import numpy as np # select a set of background examples to take"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/zhangxinfd/speechtokenizer",
+        "source": "https://github.com/galenchen320/algoeng",
+        "target": "https://huggingface.co/datasets/GalenChen430/AlgoEng",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/ZhangXInFD/SpeechTokenizer",
+          "source_entity": "https://github.com/galenchen320/algoeng",
+          "source_url": "https://github.com/GalenChen320/algoeng/blob/main/README.md",
+          "excerpt": "https://huggingface.co/datasets/GalenChen430/AlgoEng",
           "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "yet performs better than existing, non-streaming, codecs like [SpeechTokenizer](https://github.com/ZhangXInFD/SpeechTokenizer) (50 Hz, 4kbps), or [SemantiCodec](https://github.com/haoheliu/SemantiCodec-inf"
+          "sha256": "7b73bb3e7b410a6811da841aa3202a87461eb72caeed91dece556d30c2469ee2",
+          "context": "thm Implementations?** [arXiv (coming soon)](#citation) · [Hugging Face tasks](https://huggingface.co/datasets/GalenChen430/AlgoEng) · [Experimental results](https://huggingface.co/datasets/GalenChen430/AlgoEng-"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/haoheliu/semanticodec-inference",
+        "source": "https://github.com/galenchen320/algoeng",
+        "target": "https://huggingface.co/datasets/GalenChen430/AlgoEng-Results",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/haoheliu/SemantiCodec-inference",
+          "source_entity": "https://github.com/galenchen320/algoeng",
+          "source_url": "https://github.com/GalenChen320/algoeng/blob/main/README.md",
+          "excerpt": "https://huggingface.co/datasets/GalenChen430/AlgoEng-Results",
           "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "ttps://github.com/ZhangXInFD/SpeechTokenizer) (50 Hz, 4kbps), or [SemantiCodec](https://github.com/haoheliu/SemantiCodec-inference) (50 Hz, 1.3kbps). Mimi builds on previous neural audio codecs such as [SoundS"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/facebookresearch/encodec",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/facebookresearch/encodec",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "io codecs such as [SoundStream](https://arxiv.org/abs/2107.03312) and [EnCodec](https://github.com/facebookresearch/encodec), adding a Transformer both in the encoder and decoder, and adapting the stride"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "oint format. - Moshika for PyTorch (bf16, int8): [kyutai/moshika-pytorch-bf16](https://huggingface.co/kyutai/moshika-pytorch-bf16), [kyutai/moshika-pytorch-q8](https://huggingface.co/kyutai/moshika-pytorch-q8)"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-pytorch-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-pytorch-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "ttps://huggingface.co/kyutai/moshika-pytorch-bf16), [kyutai/moshika-pytorch-q8](https://huggingface.co/kyutai/moshika-pytorch-q8) (experimental). - Moshiko for PyTorch (bf16, int8): [kyutai/moshiko-pytorch-bf"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "xperimental). - Moshiko for PyTorch (bf16, int8): [kyutai/moshiko-pytorch-bf16](https://huggingface.co/kyutai/moshiko-pytorch-bf16), [kyutai/moshiko-pytorch-q8](https://huggingface.co/kyutai/moshiko-pytorch-q8)"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "ttps://huggingface.co/kyutai/moshiko-pytorch-bf16), [kyutai/moshiko-pytorch-q8](https://huggingface.co/kyutai/moshiko-pytorch-q8) (experimental). - Moshika for MLX (int4, int8, bf16): [kyutai/moshika-mlx-q4]("
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-mlx-q4",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-q4",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": ") (experimental). - Moshika for MLX (int4, int8, bf16): [kyutai/moshika-mlx-q4](https://huggingface.co/kyutai/moshika-mlx-q4), [kyutai/moshika-mlx-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyut"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-mlx-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "-mlx-q4](https://huggingface.co/kyutai/moshika-mlx-q4), [kyutai/moshika-mlx-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-mlx-bf16). -"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-mlx-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "x-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-mlx-bf16). - Moshiko for MLX (int4, int8, bf16): [kyutai/moshiko-mlx-q4](https://hugging"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-mlx-q4",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-q4",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "oshika-mlx-bf16). - Moshiko for MLX (int4, int8, bf16): [kyutai/moshiko-mlx-q4](https://huggingface.co/kyutai/moshiko-mlx-q4), [kyutai/moshiko-mlx-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyut"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-mlx-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "-mlx-q4](https://huggingface.co/kyutai/moshiko-mlx-q4), [kyutai/moshiko-mlx-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-mlx-bf16). -"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-mlx-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "x-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-mlx-bf16). - Moshika for Rust/Candle (int8, bf16): [kyutai/moshika-candle-q8](https://hu"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-candle-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-candle-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "o-mlx-bf16). - Moshika for Rust/Candle (int8, bf16): [kyutai/moshika-candle-q8](https://huggingface.co/kyutai/moshika-candle-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-candle-bf16)"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-candle-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-candle-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "8](https://huggingface.co/kyutai/moshika-candle-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-candle-bf16). - Moshiko for Rust/Candle (int8, bf16): [kyutai/moshiko-candle-q8](https://hu"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-candle-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-candle-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "andle-bf16). - Moshiko for Rust/Candle (int8, bf16): [kyutai/moshiko-candle-q8](https://huggingface.co/kyutai/moshiko-candle-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-candle-bf16)"
-        }
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-candle-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-candle-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "8](https://huggingface.co/kyutai/moshiko-candle-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-candle-bf16). All models are released under the CC-BY 4.0 license. ## Requirements You w"
-        }
-      },
-      {
-        "source": "https://github.com/openllm-france/lucie-training",
-        "target": "https://github.com/openllm-france/megatron-deepspeed",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/lucie-training",
-          "source_url": "https://github.com/OpenLLM-France/Lucie-Training/blob/master/README.md",
-          "excerpt": "https://github.com/OpenLLM-France/Megatron-DeepSpeed",
-          "type": "readme_reference",
-          "sha256": "83321d8879b9a37076aa6593acc939c9f1410416582bfdc3288cc99e79f794a9",
-          "context": "``` Inside the `Lucie-Training` folder, clone [our fork of Megatron-Deepspeed](https://github.com/OpenLLM-France/Megatron-DeepSpeed): ```bash git clone https://github.com/OpenLLM-France/Megatron-DeepSpeed.git ``"
-        }
-      },
-      {
-        "source": "https://github.com/openllm-france/lucie-training",
-        "target": "https://github.com/nvidia/apex",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/lucie-training",
-          "source_url": "https://github.com/OpenLLM-France/Lucie-Training/blob/master/README.md",
-          "excerpt": "https://github.com/NVIDIA/apex",
-          "type": "readme_reference",
-          "sha256": "83321d8879b9a37076aa6593acc939c9f1410416582bfdc3288cc99e79f794a9",
-          "context": "for compiling some parts of Megatron-Deepspeed Install apex: ```bash git clone https://github.com/NVIDIA/apex cd apex/ pip install -r requirements.txt MAX_JOBS=4 pip install -v --disable-pi"
-        }
-      },
-      {
-        "source": "https://github.com/openllm-france/lucie-training",
-        "target": "https://github.com/ggerganov/llama.cpp",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/lucie-training",
-          "source_url": "https://github.com/OpenLLM-France/Lucie-Training/blob/master/README.md",
-          "excerpt": "https://github.com/ggerganov/llama.cpp",
-          "type": "readme_reference",
-          "sha256": "83321d8879b9a37076aa6593acc939c9f1410416582bfdc3288cc99e79f794a9",
-          "context": "fication can be done from models in `transformers` format. Install [llama.cpp](https://github.com/ggerganov/llama.cpp): ```bash git clone https://github.com/ggerganov/llama.cpp cd llama.cpp cmake -"
-        }
-      },
-      {
-        "source": "https://github.com/openllm-france/lucie-training",
-        "target": "https://huggingface.co/OpenLLM-France/Lucie-7B-Instruct-v1.1-gguf",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/lucie-training",
-          "source_url": "https://github.com/OpenLLM-France/Lucie-Training/issues/3",
-          "excerpt": "https://huggingface.co/OpenLLM-France/Lucie-7B-Instruct-v1.1-gguf",
-          "type": "issue_reference",
-          "sha256": "e436e38a56e635633f68535e1c0018aac21d94c1790a5b810748fb4798d7debd",
-          "context": "ersions — including the official [`OpenLLM-France/Lucie-7B-Instruct-v1.1-gguf`](https://huggingface.co/OpenLLM-France/Lucie-7B-Instruct-v1.1-gguf) — export Lucie's BPE tokenizer as a SentencePiece (`tokenizer.ggml.model = lla"
-        }
-      },
-      {
-        "source": "https://github.com/openllm-france/lucie-training",
-        "target": "https://github.com/joakimpalm-zen/gridcore-runner",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/lucie-training",
-          "source_url": "https://github.com/OpenLLM-France/Lucie-Training/issues/3",
-          "excerpt": "https://github.com/Joakimpalm-Zen/gridcore-runner",
-          "type": "issue_reference",
-          "sha256": "e436e38a56e635633f68535e1c0018aac21d94c1790a5b810748fb4798d7debd",
-          "context": "okenize` endpoint) and an independent from-scratch engine ([gridcore-runner](https://github.com/Joakimpalm-Zen/gridcore-runner)) produce **token-identical output to each other** on these files. Both fait"
-        }
-      },
-      {
-        "source": "https://github.com/qutech-delft/quantuminspire",
-        "target": "https://github.com/qutech-delft/qiskit-quantuminspire",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qutech-delft/quantuminspire",
-          "source_url": "https://github.com/QuTech-Delft/quantuminspire/blob/master/README.md",
-          "excerpt": "https://github.com/QuTech-Delft/qiskit-quantuminspire",
-          "type": "readme_reference",
-          "sha256": "75b5b504e35d60276a93c2da67e8e55155fe10163ac1adcd32964c312940b6bb",
-          "context": "Quantum Inspire systems. For example, if you would like to use the QI [Qiskit](https://github.com/QuTech-Delft/qiskit-quantuminspire) or [Pennylane](https://github.com/QuTech-Delft/pennylane-quantuminspire) plugi"
-        }
-      },
-      {
-        "source": "https://github.com/qutech-delft/quantuminspire",
-        "target": "https://github.com/qutech-delft/pennylane-quantuminspire",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qutech-delft/quantuminspire",
-          "source_url": "https://github.com/QuTech-Delft/quantuminspire/blob/master/README.md",
-          "excerpt": "https://github.com/QuTech-Delft/pennylane-quantuminspire",
-          "type": "readme_reference",
-          "sha256": "75b5b504e35d60276a93c2da67e8e55155fe10163ac1adcd32964c312940b6bb",
-          "context": "[Qiskit](https://github.com/QuTech-Delft/qiskit-quantuminspire) or [Pennylane](https://github.com/QuTech-Delft/pennylane-quantuminspire) plugins. ## Installation The recommended way of installing the CLI is to use"
-        }
-      },
-      {
-        "source": "https://github.com/qutech-delft/quantuminspire",
-        "target": "https://github.com/qutech-delft/compute-api-client",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qutech-delft/quantuminspire",
-          "source_url": "https://github.com/QuTech-Delft/quantuminspire/issues/528#issuecomment-7102972319",
-          "excerpt": "https://github.com/QuTech-Delft/compute-api-client/blob/master/compute_api_client/docs/BatchJobsApi.md",
-          "type": "public_issue_comment_reference",
-          "sha256": "a226b0216207e56c7d80a4f6a2d583d35578564a326d6118c85b3b97f2dd5d60",
-          "context": "bs are also considered in the limit). In the [compute-api-client documentation](https://github.com/QuTech-Delft/compute-api-client/blob/master/compute_api_client/docs/BatchJobsApi.md) you can see that the create method returns HTTP 429 error if the limit is exce"
-        }
-      },
-      {
-        "source": "https://github.com/hplt-project/opuscleaner",
-        "target": "https://github.com/hplt-project/opustrainer",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T14:33:50.729080+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/hplt-project/opuscleaner",
-          "source_url": "https://github.com/hplt-project/OpusCleaner/blob/main/README.md",
-          "excerpt": "https://github.com/hplt-project/OpusTrainer",
-          "type": "readme_reference",
-          "sha256": "6b877bb2ca4451a4c813a10843d8e57ea4e2ad5a5045ebe261fd643723cf2931",
-          "context": "eaner and training scheduler. The Training scheduler has moved to [OpusTrainer](https://github.com/hplt-project/OpusTrainer). ## Cleaner The cleaner bit takes care of downloading and cleaning multiple d"
+          "sha256": "7b73bb3e7b410a6811da841aa3202a87461eb72caeed91dece556d30c2469ee2",
+          "context": "(https://huggingface.co/datasets/GalenChen430/AlgoEng) · [Experimental results](https://huggingface.co/datasets/GalenChen430/AlgoEng-Results) [Run the analysis](analysis/README.md) · [Run an agent](docs/running.md) · [G"
         }
       }
     ],
     "archive_edges": [
+      {
+        "source": "https://github.com/shap/shap",
+        "target": "https://github.com/keras-team/keras",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/shap/shap",
+          "source_url": "https://github.com/shap/shap/blob/main/README.md",
+          "excerpt": "https://github.com/keras-team/keras/blob/master/examples/demo_mnist_convnet.py",
+          "type": "readme_reference",
+          "sha256": "b945115c2644f2b99a01c5d3d81b7b76c6771e0ad7cb8eb671725bb3239d30e7",
+          "context": "ere is also preliminary support for PyTorch): ```python # ...include code from https://github.com/keras-team/keras/blob/master/examples/demo_mnist_convnet.py import shap import numpy as np # select a set of background examples to take"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/openllm-france/luciole-training",
+        "target": "https://github.com/openllm-france/lighteval",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openllm-france/luciole-training",
+          "source_url": "https://github.com/OpenLLM-France/Luciole-Training/blob/main/README.md",
+          "excerpt": "https://github.com/OpenLLM-France/lighteval",
+          "type": "readme_reference",
+          "sha256": "fed8d6f5a381af16770869906d972e07a2607ceec09c0ac3b1197814bbff83e4",
+          "context": "`uv` - **Evaluation**: `evaluation/README.md` — conda `eval-env` + [lighteval](https://github.com/OpenLLM-France/lighteval) fork ## Key Environment Variables | Variable | Description | |----------|---"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/openllm-france/luciole-training",
+        "target": "https://github.com/linagora-labs/datatrove",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openllm-france/luciole-training",
+          "source_url": "https://github.com/OpenLLM-France/Luciole-Training/blob/main/README.md",
+          "excerpt": "https://github.com/linagora-labs/datatrove",
+          "type": "readme_reference",
+          "sha256": "fed8d6f5a381af16770869906d972e07a2607ceec09c0ac3b1197814bbff83e4",
+          "context": "cessing**: `data/README.md` — conda `datatrove-env` (Python 3.10) + [datatrove](https://github.com/linagora-labs/datatrove) fork - **Pretraining**: `pretrain/README.md` — NeMo module on Jean-Zay + `zarr"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/oellm-eval",
+        "target": "https://huggingface.co/datasets/juletxara/mgsm",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/oellm-eval",
+          "source_url": "https://github.com/OpenEuroLLM/oellm-eval/issues/192",
+          "excerpt": "https://huggingface.co/datasets/juletxara/mgsm/tree/8b8fc49735a81a057bac06ee374bee12d5a7e6a9/en",
+          "type": "issue_reference",
+          "sha256": "38393c84925151157f3e62ec6e4884bc7d1139b35775750238e80fcf2a55e0f8",
+          "context": "3. I also tried synthetic controls using the 250 ordered [MGSM numeric labels](https://huggingface.co/datasets/juletxara/mgsm/tree/8b8fc49735a81a057bac06ee374bee12d5a7e6a9/en). Their digest `afbad27cdbdc8c02` matches all 11 entries in [GlobalMGSM.json](h"
+        },
+        "first_seen": "2026-12-28T12:31:33.871492+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/oellm-eval",
+        "target": "https://github.com/huggingface/lighteval",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/oellm-eval",
+          "source_url": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
+          "excerpt": "https://github.com/huggingface/lighteval/pull/1171",
+          "type": "readme_reference",
+          "sha256": "e6a65fd35edae4979289b00e23bb39e4c3f425395105153ec0e6553dd9f8b2ed",
+          "context": "available, manually apply the change proposed in > [huggingface/lighteval#1171](https://github.com/huggingface/lighteval/pull/1171) > to `src/lighteval/metrics/normalizations.py` in your local `lighteval` > ins"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/lightly-ai/lightly-train",
+        "target": "https://github.com/lightly-ai/lightly-studio",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/lightly-ai/lightly-train",
+          "source_url": "https://github.com/lightly-ai/lightly-train/blob/main/README.md",
+          "excerpt": "https://github.com/lightly-ai/lightly-studio",
+          "type": "readme_reference",
+          "sha256": "43b4e256d76813919421025ceb6c00a9cbe046af5b363ddc2a0ca92bdd8b4383",
+          "context": "ntact) to request a license for commercial use. Also check out [LightlyStudio](https://github.com/lightly-ai/lightly-studio) to easily visualize your annotations and predictions. ## News - \\[[0.18.0](h"
+        },
+        "first_seen": "2026-12-29T11:15:56.714728+00:00"
+      },
+      {
+        "source": "https://github.com/laion-ai/clap",
+        "target": "https://huggingface.co/lukewys/laion_clap",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/laion-ai/clap",
+          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
+          "excerpt": "https://huggingface.co/lukewys/laion_clap/tree/main",
+          "type": "readme_reference",
+          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
+          "context": "e) ``` ## Pretrained Models The pretrained checkpoints can be found in [here](https://huggingface.co/lukewys/laion_clap/tree/main). Please refer to the previous section for how to load and run the checkpoints."
+        },
+        "first_seen": "2026-11-27T20:46:01.777665+00:00"
+      },
+      {
+        "source": "https://github.com/laion-ai/clap",
+        "target": "https://github.com/mlfoundations/open_clip",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/laion-ai/clap",
+          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
+          "excerpt": "https://github.com/mlfoundations/open_clip",
+          "type": "readme_reference",
+          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
+          "context": "udio data. This is an opensource project. We adopt the codebase of [open_clip](https://github.com/mlfoundations/open_clip) for this project. many thanks to <a href=\"https://github.com/cfoster0/CLAP\">"
+        },
+        "first_seen": "2026-11-27T20:46:01.777665+00:00"
+      },
+      {
+        "source": "https://github.com/laion-ai/clap",
+        "target": "https://github.com/laion-ai/audio-dataset",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/laion-ai/clap",
+          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
+          "excerpt": "https://github.com/LAION-AI/audio-dataset",
+          "type": "readme_reference",
+          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
+          "context": "rained on music and speech data collecstions from [our dataset collection repo](https://github.com/LAION-AI/audio-dataset).</b> <b>2. CLAP model is incorporated and supported by [HuggingFace Transform"
+        },
+        "first_seen": "2026-11-27T20:46:01.777665+00:00"
+      },
+      {
+        "source": "https://github.com/laion-ai/clap",
+        "target": "https://github.com/cfoster0/clap",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/laion-ai/clap",
+          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
+          "excerpt": "https://github.com/cfoster0/CLAP",
+          "type": "readme_reference",
+          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
+          "context": "github.com/mlfoundations/open_clip) for this project. many thanks to <a href=\"https://github.com/cfoster0/CLAP\">@cfoster0</a> for allowing us to use his repo name. ## Architecture Contrasti"
+        },
+        "first_seen": "2026-11-27T20:46:01.777665+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/vvolhejn/pocket-tts-czech",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/vvolhejn/pocket-tts-czech",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "mit_hash ``` ### List of community-trained models <details> <summary><a href=\"https://huggingface.co/vvolhejn/pocket-tts-czech\">Pocket TTS Czech</a> by @vvolhejn</summary> ```bash uvx pocket-tts generate \\"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/seastar105/pocket-tts-korean-300m",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/seastar105/pocket-tts-korean-300m",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "--text \"आज का दिन बहुत अच्छा है\" ``` </details> <details> <summary><a href=\"https://huggingface.co/seastar105/pocket-tts-korean-300m\">Pocket TTS Korean 300M</a> by <a href=\"https://huggingface.co/seastar105\">@sea"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/saryps-labs/pocket-tts-hindi",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/saryps-labs/pocket-tts-hindi",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "--text \"Dnešek je velmi dobrý den\" ``` </details> <details> <summary><a href=\"https://huggingface.co/saryps-labs/pocket-tts-hindi\">Pocket TTS Hindi</a> by <a href=\"https://huggingface.co/saryps-labs\">Saryps La"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "m63 - A fork that adds support for word-level timestamps. - [Pocket-TTS-LiteRT](https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT) by @john-rocky - LiteRT (.tflite) graphs that run on Android phone GPUs throug"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/mehdi-hf/pocket-tts-farsi",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/mehdi-hf/pocket-tts-farsi",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "--text \"안녕하세요. 한국어 음성 합성 모델입니다.\" ``` </details> <details> <summary><a href=\"https://huggingface.co/mehdi-hf/pocket-tts-farsi\">Pocket TTS Persian (Farsi)</a> by @mallahyari</summary> ```bash uvx --with so"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/kyutai/tts-voices",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/tts-voices",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "id>/<path>[@revision]`) for custom weights. You can take a look at [this page](https://huggingface.co/kyutai/tts-voices) which details the licenses for each voice. * [alba](https://huggingface.co/ky"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/kyutai/pocket-tts",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/pocket-tts",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "tory](https://github.com/kyutai-labs/pocket-tts) | [🤗 Hugging Face Model Card](https://huggingface.co/kyutai/pocket-tts) | [📄 Paper](https://arxiv.org/abs/2509.06926) ## Main takeaways * Runs on CP"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/cbentes/pocket-tts-estonian",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/cbentes/pocket-tts-estonian",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "l sintesis suara bahasa Indonesia.\" ``` </details> <details> <summary><a href=\"https://huggingface.co/cbentes/pocket-tts-estonian\">Pocket TTS Estonian</a> by @cbentes</summary> ```bash uvx pocket-tts generate"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://huggingface.co/anak10thn/pocket-tts-indonesian",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://huggingface.co/anak10thn/pocket-tts-indonesian",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "av --text \"سلام، حال شما چطور است؟\" ``` </details> <details> <summary><a href=\"https://huggingface.co/anak10thn/pocket-tts-indonesian\">Pocket TTS Indonesian</a> by <a href=\"https://huggingface.co/anak10thn\">@anak1"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/volgagerm/pockettts.cpp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/VolgaGerm/PocketTTS.cpp",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "d - Candle version (Rust) with WebAssembly and PyO3 bindings. - [PocketTTS.cpp](https://github.com/VolgaGerm/PocketTTS.cpp) by @VolgaGerm - Single-file C++ runtime using ONNX Runtime, with CLI, HTTP ser"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/theajaykrishnanr/pocket-tts-csharp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/TheAjaykrishnanR/pocket-tts-csharp",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "huggingface.co/spaces/k2-fsa/web-assembly-en-tts-pocket). - [pocket-tts-csharp](https://github.com/TheAjaykrishnanR/pocket-tts-csharp) by @TheAjaykrishnanR - A C# port of Pocket TTS implemented using [TorchSharp]("
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/shaltielshmid/torchsharp.pybridge",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/shaltielshmid/TorchSharp.PyBridge",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "ng [TorchSharp](https://github.com/dotnet/TorchSharp) and [TorchSharp.PyBridge](https://github.com/shaltielshmid/TorchSharp.PyBridge) for ease of use as a library in .NET projects. - [pocket-tts-timestamped](http"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/kevinahm/pocket-tts-onnx-export",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/KevinAHM/pocket-tts-onnx-export",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "[here](https://laurentmazare.github.io/pocket-tts/) - [pocket-tts-onnx-export](https://github.com/KevinAHM/pocket-tts-onnx-export) by @KevinAHM: Model exported to .onnx and run using [ONNX Runtime Web](https:/"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/k2-fsa/sherpa-onnx",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/k2-fsa/sherpa-onnx",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "ntime using ONNX Runtime, with CLI, HTTP server, and FFI C API. - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) by @csukuangfj - Run PocketTTS on **Windows, macOS, Linux**, and embedded boar"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/jishnuvenugopal/pocket-tts-mlx",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/jishnuvenugopal/pocket-tts-mlx",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "re](https://jax-js.com/tts) ## Alternative implementations - [pocket-tts-mlx](https://github.com/jishnuvenugopal/pocket-tts-mlx) by @jishnuvenugopal - MLX backend optimized for Apple Silicon - [pocket-tts-xn"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/gradium-ai/xn-ptts",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/gradium-ai/xn-ptts",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "he regular one when your CPU supports it. It is a Rust port built on [xn-ptts](https://github.com/gradium-ai/xn-ptts), whose sources are in [`rust/`](rust/). It runs on the CPU only, cannot load t"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/ekzhang/jax-js",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/ekzhang/jax-js/tree/main/website/src/routes/tts",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "th WebAssembly and PyO3 bindings, meaning it can run on the web too. - [jax-js](https://github.com/ekzhang/jax-js/tree/main/website/src/routes/tts) by @ekzhang: Using jax-js, a ML library for the web. Demo [here](https://jax-j"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/dpm63/pocket-tts-timestamped",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/dpm63/pocket-tts-timestamped",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "idge) for ease of use as a library in .NET projects. - [pocket-tts-timestamped](https://github.com/dpm63/pocket-tts-timestamped) by @dpm63 - A fork that adds support for word-level timestamps. - [Pocket-TTS-"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/dotnet/torchsharp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/dotnet/TorchSharp",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": ") by @TheAjaykrishnanR - A C# port of Pocket TTS implemented using [TorchSharp](https://github.com/dotnet/TorchSharp) and [TorchSharp.PyBridge](https://github.com/shaltielshmid/TorchSharp.PyBridge"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/pocket-tts",
+        "target": "https://github.com/babybirdprd/pocket-tts",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
+          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+          "excerpt": "https://github.com/babybirdprd/pocket-tts",
+          "type": "readme_reference",
+          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
+          "context": "mo [here](https://huggingface.co/spaces/KevinAHM/pocket-tts-web) - [pocket-tts](https://github.com/babybirdprd/pocket-tts) by @babybirdprd: Candle version (Rust) with WebAssembly and PyO3 bindings, mea"
+        },
+        "first_seen": "2026-12-02T02:33:14.279727+00:00"
+      },
+      {
+        "source": "https://github.com/galenchen320/algoeng",
+        "target": "https://huggingface.co/datasets/GalenChen430/AlgoEng-Results",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/galenchen320/algoeng",
+          "source_url": "https://github.com/GalenChen320/algoeng/blob/main/README.md",
+          "excerpt": "https://huggingface.co/datasets/GalenChen430/AlgoEng-Results",
+          "type": "readme_reference",
+          "sha256": "7b73bb3e7b410a6811da841aa3202a87461eb72caeed91dece556d30c2469ee2",
+          "context": "(https://huggingface.co/datasets/GalenChen430/AlgoEng) · [Experimental results](https://huggingface.co/datasets/GalenChen430/AlgoEng-Results) [Run the analysis](analysis/README.md) · [Run an agent](docs/running.md) · [G"
+        },
+        "first_seen": "2026-12-29T11:15:56.714728+00:00"
+      },
+      {
+        "source": "https://github.com/galenchen320/algoeng",
+        "target": "https://huggingface.co/datasets/GalenChen430/AlgoEng",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-29T11:15:56.714728+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/galenchen320/algoeng",
+          "source_url": "https://github.com/GalenChen320/algoeng/blob/main/README.md",
+          "excerpt": "https://huggingface.co/datasets/GalenChen430/AlgoEng",
+          "type": "readme_reference",
+          "sha256": "7b73bb3e7b410a6811da841aa3202a87461eb72caeed91dece556d30c2469ee2",
+          "context": "thm Implementations?** [arXiv (coming soon)](#citation) · [Hugging Face tasks](https://huggingface.co/datasets/GalenChen430/AlgoEng) · [Experimental results](https://huggingface.co/datasets/GalenChen430/AlgoEng-"
+        },
+        "first_seen": "2026-12-29T11:15:56.714728+00:00"
+      },
       {
         "source": "https://github.com/qutech-delft/quantuminspire",
         "target": "https://github.com/qutech-delft/qiskit-quantuminspire",
@@ -4086,86 +4635,6 @@
         "first_seen": "2026-11-27T20:46:01.777665+00:00"
       },
       {
-        "source": "https://github.com/shap/shap",
-        "target": "https://github.com/keras-team/keras",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/shap/shap",
-          "source_url": "https://github.com/shap/shap/blob/main/README.md",
-          "excerpt": "https://github.com/keras-team/keras/blob/master/examples/demo_mnist_convnet.py",
-          "type": "readme_reference",
-          "sha256": "9078dc466e9c9338e47960131b42d474f221415fce2bd3226366afaeb6b9f9f6",
-          "context": "ere is also preliminary support for PyTorch): ```python # ...include code from https://github.com/keras-team/keras/blob/master/examples/demo_mnist_convnet.py import shap import numpy as np # select a set of background examples to take"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/openllm-france/luciole-training",
-        "target": "https://github.com/openllm-france/lighteval",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/luciole-training",
-          "source_url": "https://github.com/OpenLLM-France/Luciole-Training/blob/main/README.md",
-          "excerpt": "https://github.com/OpenLLM-France/lighteval",
-          "type": "readme_reference",
-          "sha256": "fed8d6f5a381af16770869906d972e07a2607ceec09c0ac3b1197814bbff83e4",
-          "context": "`uv` - **Evaluation**: `evaluation/README.md` — conda `eval-env` + [lighteval](https://github.com/OpenLLM-France/lighteval) fork ## Key Environment Variables | Variable | Description | |----------|---"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/openllm-france/luciole-training",
-        "target": "https://github.com/linagora-labs/datatrove",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/luciole-training",
-          "source_url": "https://github.com/OpenLLM-France/Luciole-Training/blob/main/README.md",
-          "excerpt": "https://github.com/linagora-labs/datatrove",
-          "type": "readme_reference",
-          "sha256": "fed8d6f5a381af16770869906d972e07a2607ceec09c0ac3b1197814bbff83e4",
-          "context": "cessing**: `data/README.md` — conda `datatrove-env` (Python 3.10) + [datatrove](https://github.com/linagora-labs/datatrove) fork - **Pretraining**: `pretrain/README.md` — NeMo module on Jean-Zay + `zarr"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/oellm-eval",
-        "target": "https://huggingface.co/datasets/juletxara/mgsm",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/oellm-eval",
-          "source_url": "https://github.com/OpenEuroLLM/oellm-eval/issues/192",
-          "excerpt": "https://huggingface.co/datasets/juletxara/mgsm/tree/8b8fc49735a81a057bac06ee374bee12d5a7e6a9/en",
-          "type": "issue_reference",
-          "sha256": "38393c84925151157f3e62ec6e4884bc7d1139b35775750238e80fcf2a55e0f8",
-          "context": "3. I also tried synthetic controls using the 250 ordered [MGSM numeric labels](https://huggingface.co/datasets/juletxara/mgsm/tree/8b8fc49735a81a057bac06ee374bee12d5a7e6a9/en). Their digest `afbad27cdbdc8c02` matches all 11 entries in [GlobalMGSM.json](h"
-        },
-        "first_seen": "2026-12-28T12:31:33.871492+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/oellm-eval",
-        "target": "https://github.com/huggingface/lighteval",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/oellm-eval",
-          "source_url": "https://github.com/OpenEuroLLM/oellm-eval/blob/main/README.md",
-          "excerpt": "https://github.com/huggingface/lighteval/pull/1171",
-          "type": "readme_reference",
-          "sha256": "e6a65fd35edae4979289b00e23bb39e4c3f425395105153ec0e6553dd9f8b2ed",
-          "context": "available, manually apply the change proposed in > [huggingface/lighteval#1171](https://github.com/huggingface/lighteval/pull/1171) > to `src/lighteval/metrics/normalizations.py` in your local `lighteval` > ins"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
         "source": "https://github.com/limes-labs/eurobench",
         "target": "https://github.com/limes-labs/limes-constitution",
         "relationship": "references",
@@ -4182,182 +4651,6 @@
         "first_seen": "2026-12-28T12:31:33.871492+00:00"
       },
       {
-        "source": "https://github.com/laion-ai/clap",
-        "target": "https://huggingface.co/lukewys/laion_clap",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clap",
-          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
-          "excerpt": "https://huggingface.co/lukewys/laion_clap/tree/main",
-          "type": "readme_reference",
-          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
-          "context": "e) ``` ## Pretrained Models The pretrained checkpoints can be found in [here](https://huggingface.co/lukewys/laion_clap/tree/main). Please refer to the previous section for how to load and run the checkpoints."
-        },
-        "first_seen": "2026-11-27T20:46:01.777665+00:00"
-      },
-      {
-        "source": "https://github.com/laion-ai/clap",
-        "target": "https://github.com/mlfoundations/open_clip",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clap",
-          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
-          "excerpt": "https://github.com/mlfoundations/open_clip",
-          "type": "readme_reference",
-          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
-          "context": "udio data. This is an opensource project. We adopt the codebase of [open_clip](https://github.com/mlfoundations/open_clip) for this project. many thanks to <a href=\"https://github.com/cfoster0/CLAP\">"
-        },
-        "first_seen": "2026-11-27T20:46:01.777665+00:00"
-      },
-      {
-        "source": "https://github.com/laion-ai/clap",
-        "target": "https://github.com/laion-ai/audio-dataset",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clap",
-          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
-          "excerpt": "https://github.com/LAION-AI/audio-dataset",
-          "type": "readme_reference",
-          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
-          "context": "rained on music and speech data collecstions from [our dataset collection repo](https://github.com/LAION-AI/audio-dataset).</b> <b>2. CLAP model is incorporated and supported by [HuggingFace Transform"
-        },
-        "first_seen": "2026-11-27T20:46:01.777665+00:00"
-      },
-      {
-        "source": "https://github.com/laion-ai/clap",
-        "target": "https://github.com/cfoster0/clap",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clap",
-          "source_url": "https://github.com/LAION-AI/CLAP/blob/main/README.md",
-          "excerpt": "https://github.com/cfoster0/CLAP",
-          "type": "readme_reference",
-          "sha256": "5e168ab0512160e5e9e461c17a74988b6d32b14f2a54f6dcbf61268166b70ad9",
-          "context": "github.com/mlfoundations/open_clip) for this project. many thanks to <a href=\"https://github.com/cfoster0/CLAP\">@cfoster0</a> for allowing us to use his repo name. ## Architecture Contrasti"
-        },
-        "first_seen": "2026-11-27T20:46:01.777665+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/vvolhejn/pocket-tts-czech",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/vvolhejn/pocket-tts-czech",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "mit_hash ``` ### List of community-trained models <details> <summary><a href=\"https://huggingface.co/vvolhejn/pocket-tts-czech\">Pocket TTS Czech</a> by @vvolhejn</summary> ```bash uvx pocket-tts generate \\"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/seastar105/pocket-tts-korean-300m",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/seastar105/pocket-tts-korean-300m",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "--text \"आज का दिन बहुत अच्छा है\" ``` </details> <details> <summary><a href=\"https://huggingface.co/seastar105/pocket-tts-korean-300m\">Pocket TTS Korean 300M</a> by <a href=\"https://huggingface.co/seastar105\">@sea"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/saryps-labs/pocket-tts-hindi",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/saryps-labs/pocket-tts-hindi",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "--text \"Dnešek je velmi dobrý den\" ``` </details> <details> <summary><a href=\"https://huggingface.co/saryps-labs/pocket-tts-hindi\">Pocket TTS Hindi</a> by <a href=\"https://huggingface.co/saryps-labs\">Saryps La"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "m63 - A fork that adds support for word-level timestamps. - [Pocket-TTS-LiteRT](https://huggingface.co/mlboydaisuke/Pocket-TTS-LiteRT) by @john-rocky - LiteRT (.tflite) graphs that run on Android phone GPUs throug"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/mehdi-hf/pocket-tts-farsi",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/mehdi-hf/pocket-tts-farsi",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "--text \"안녕하세요. 한국어 음성 합성 모델입니다.\" ``` </details> <details> <summary><a href=\"https://huggingface.co/mehdi-hf/pocket-tts-farsi\">Pocket TTS Persian (Farsi)</a> by @mallahyari</summary> ```bash uvx --with so"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/kyutai/tts-voices",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/tts-voices",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "id>/<path>[@revision]`) for custom weights. You can take a look at [this page](https://huggingface.co/kyutai/tts-voices) which details the licenses for each voice. * [alba](https://huggingface.co/ky"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/kyutai/pocket-tts",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/pocket-tts",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "tory](https://github.com/kyutai-labs/pocket-tts) | [🤗 Hugging Face Model Card](https://huggingface.co/kyutai/pocket-tts) | [📄 Paper](https://arxiv.org/abs/2509.06926) ## Main takeaways * Runs on CP"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
         "source": "https://github.com/kyutai-labs/pocket-tts",
         "target": "https://huggingface.co/datasets/google/fleurs",
         "relationship": "references",
@@ -4372,214 +4665,6 @@
           "context": "run from the repository root using the Korean transcripts from [Google FLEURS](https://huggingface.co/datasets/google/fleurs) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). ```sh curl -fsSL"
         },
         "first_seen": "2026-12-23T13:42:06.079068+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/cbentes/pocket-tts-estonian",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/cbentes/pocket-tts-estonian",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "l sintesis suara bahasa Indonesia.\" ``` </details> <details> <summary><a href=\"https://huggingface.co/cbentes/pocket-tts-estonian\">Pocket TTS Estonian</a> by @cbentes</summary> ```bash uvx pocket-tts generate"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://huggingface.co/anak10thn/pocket-tts-indonesian",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://huggingface.co/anak10thn/pocket-tts-indonesian",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "av --text \"سلام، حال شما چطور است؟\" ``` </details> <details> <summary><a href=\"https://huggingface.co/anak10thn/pocket-tts-indonesian\">Pocket TTS Indonesian</a> by <a href=\"https://huggingface.co/anak10thn\">@anak1"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/volgagerm/pockettts.cpp",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/VolgaGerm/PocketTTS.cpp",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "d - Candle version (Rust) with WebAssembly and PyO3 bindings. - [PocketTTS.cpp](https://github.com/VolgaGerm/PocketTTS.cpp) by @VolgaGerm - Single-file C++ runtime using ONNX Runtime, with CLI, HTTP ser"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/theajaykrishnanr/pocket-tts-csharp",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/TheAjaykrishnanR/pocket-tts-csharp",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "huggingface.co/spaces/k2-fsa/web-assembly-en-tts-pocket). - [pocket-tts-csharp](https://github.com/TheAjaykrishnanR/pocket-tts-csharp) by @TheAjaykrishnanR - A C# port of Pocket TTS implemented using [TorchSharp]("
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/shaltielshmid/torchsharp.pybridge",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/shaltielshmid/TorchSharp.PyBridge",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "ng [TorchSharp](https://github.com/dotnet/TorchSharp) and [TorchSharp.PyBridge](https://github.com/shaltielshmid/TorchSharp.PyBridge) for ease of use as a library in .NET projects. - [pocket-tts-timestamped](http"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/kevinahm/pocket-tts-onnx-export",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/KevinAHM/pocket-tts-onnx-export",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "[here](https://laurentmazare.github.io/pocket-tts/) - [pocket-tts-onnx-export](https://github.com/KevinAHM/pocket-tts-onnx-export) by @KevinAHM: Model exported to .onnx and run using [ONNX Runtime Web](https:/"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/k2-fsa/sherpa-onnx",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/k2-fsa/sherpa-onnx",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "ntime using ONNX Runtime, with CLI, HTTP server, and FFI C API. - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) by @csukuangfj - Run PocketTTS on **Windows, macOS, Linux**, and embedded boar"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/jishnuvenugopal/pocket-tts-mlx",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/jishnuvenugopal/pocket-tts-mlx",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "re](https://jax-js.com/tts) ## Alternative implementations - [pocket-tts-mlx](https://github.com/jishnuvenugopal/pocket-tts-mlx) by @jishnuvenugopal - MLX backend optimized for Apple Silicon - [pocket-tts-xn"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/gradium-ai/xn-ptts",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/gradium-ai/xn-ptts",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "he regular one when your CPU supports it. It is a Rust port built on [xn-ptts](https://github.com/gradium-ai/xn-ptts), whose sources are in [`rust/`](rust/). It runs on the CPU only, cannot load t"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/ekzhang/jax-js",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/ekzhang/jax-js/tree/main/website/src/routes/tts",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "th WebAssembly and PyO3 bindings, meaning it can run on the web too. - [jax-js](https://github.com/ekzhang/jax-js/tree/main/website/src/routes/tts) by @ekzhang: Using jax-js, a ML library for the web. Demo [here](https://jax-j"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/dpm63/pocket-tts-timestamped",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/dpm63/pocket-tts-timestamped",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "idge) for ease of use as a library in .NET projects. - [pocket-tts-timestamped](https://github.com/dpm63/pocket-tts-timestamped) by @dpm63 - A fork that adds support for word-level timestamps. - [Pocket-TTS-"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/dotnet/torchsharp",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/dotnet/TorchSharp",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": ") by @TheAjaykrishnanR - A C# port of Pocket TTS implemented using [TorchSharp](https://github.com/dotnet/TorchSharp) and [TorchSharp.PyBridge](https://github.com/shaltielshmid/TorchSharp.PyBridge"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/pocket-tts",
-        "target": "https://github.com/babybirdprd/pocket-tts",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-28T12:31:33.871492+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/pocket-tts",
-          "source_url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
-          "excerpt": "https://github.com/babybirdprd/pocket-tts",
-          "type": "readme_reference",
-          "sha256": "a440bf064daff10ad0c4c290859fd5d6ba2517cd9b7bab1f5668a456f6c3b4d3",
-          "context": "mo [here](https://huggingface.co/spaces/KevinAHM/pocket-tts-web) - [pocket-tts](https://github.com/babybirdprd/pocket-tts) by @babybirdprd: Candle version (Rust) with WebAssembly and PyO3 bindings, mea"
-        },
-        "first_seen": "2026-12-02T02:33:14.279727+00:00"
       },
       {
         "source": "https://github.com/laion-ai/comprehensive-voice-acting-annotation-pipeline",
@@ -5623,7 +5708,7 @@
       }
     ],
     "archive_dropped": 0,
-    "curated_selected": 7,
+    "curated_selected": 6,
     "errors": [],
     "limits": {
       "repositories": 8,
