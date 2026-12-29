@@ -1973,6 +1973,111 @@ class UnclearTriageExtensionTests(unittest.TestCase):
         self.assertIn("https://github.com/vaexio/vaex/issues/2503", text)
 
 
+class NoPatchTriageTests(unittest.TestCase):
+    """#1354: five quoted issues whose own text shows there is no patch to
+    write, as shortened real texts (synthetic, no network): clawmetry#6748 is a
+    weekly digest, lightly#2085 aggregated scan totals, quantuminspire#556 says
+    'not an SDK bug', pocket-tts#488 complains about a trained model's output,
+    rai#752's MEMBER says there is only so much we can do. The controls keep no
+    reason: rai#906, haystack#14518, a bug titled 'Weekly digest crashes on
+    empty input', a scan finding that names one file and line, 'not sure if
+    this is a bug', the same limited words from a non-maintainer,
+    CodeGraphContext#2103 and lightly-train#1048."""
+
+    def triage(self, title, body, comments=()):
+        return d.triage_unclear({"title": title, "body": body}, list(comments))
+
+    def comment(self, body, association):
+        return {"user": {"login": "user"}, "author_association": association,
+                "body": body, "created_at": "2026-12-26T08:00:00Z"}
+
+    def test_status_report_digest_title(self):
+        # clawmetry#6748, shortened: the title starts with the digest label and a date.
+        result = self.triage(
+            "Weekly digest -- 2026-11-30 (Little Clawbot branding ships)",
+            "## Shipped\n\n- v0.12.949 shipped via #6725\n- 16 Dependabot dep-bumps merged")
+        self.assertEqual(result["reason"], "status_report")
+        self.assertIn("Weekly digest", result["quote"])
+
+    def test_scan_report_aggregated_findings(self):
+        # lightly#2085, shortened: scanner totals, no file and line named.
+        result = self.triage(
+            "[Security] Automated static analysis findings for lightly-ai/lightly",
+            "We ran automated static analysis and share the aggregated results: "
+            "CodeQL 24 open findings (9 critical / 15 high), Dependabot 0.")
+        self.assertEqual(result["reason"], "scan_report")
+        self.assertIn("static analysis", result["quote"])
+
+    def test_author_says_no_bug(self):
+        # quantuminspire#556, shortened: the author states it is not an SDK bug.
+        result = self.triage(
+            "Parity checks on q2 fail more often than each check alone",
+            "This is a user observation about backend behaviour, not an SDK bug. "
+            "We do not know the cause; this is an observation, not a diagnosis.")
+        self.assertEqual(result["reason"], "author_says_no_bug")
+        self.assertIn("not an SDK bug", result["quote"])
+
+    def test_model_quality_output_complaint(self):
+        # pocket-tts#488, shortened: a trained model mispronounces homographs.
+        result = self.triage(
+            "New models still struggle with homographs",
+            "The new English models still usually fail the same homographs. "
+            "Pocket will instead say \"going liv\".")
+        self.assertEqual(result["reason"], "model_quality")
+        self.assertIn("homographs", result["quote"])
+
+    def test_maintainer_says_limited(self):
+        # rai#752, shortened: the MEMBER answer limits what the project can do.
+        title, body = "executors behind warning", "The warning appears with either executor."
+        limited = "Unfortunately, there is only so much we can do using the ROS 2 Python API."
+        result = self.triage(title, body, [self.comment(limited, "MEMBER")])
+        self.assertEqual(result["reason"], "maintainer_says_limited")
+        self.assertIn("only so much we can do", result["quote"])
+        # The same words from other users do not count.
+        for association in ("NONE", "CONTRIBUTOR"):
+            with self.subTest(association=association):
+                self.assertIsNone(self.triage(title, body, [self.comment(limited, association)]))
+
+    def test_controls_keep_no_reason(self):
+        # rai#906 and haystack#14518, shortened: workable bug reports.
+        for title, body in (
+                ("Nav2Toolkit drops configured ROS write restrictions",
+                 "The toolkit constructs the mutating tool without forwarding the "
+                 "permission fields.\n```\nNavigateToPoseTool(connector=self.connector)\n```\n"
+                 "Expected behavior: a mutating tool should reject a forbidden action."),
+                ("FallbackChatGenerator does not switch generators when a call fails",
+                 "**Describe the bug**\nWhen the primary returned status=\"failed\", the "
+                 "backup never got called.\n\n**Expected behavior**\nA failed generation "
+                 "should trigger the next generator in the list.")):
+            with self.subTest(title=title):
+                self.assertIsNone(self.triage(title, body))
+                self.assertIsNone(d.triage_comment_reasons({"title": title, "body": body}, []))
+        # A bug whose title merely starts with a digest label, no date after it.
+        self.assertIsNone(self.triage(
+            "Weekly digest crashes on empty input",
+            "Steps to reproduce: run the digest on an empty inbox. It crashes with a "
+            "traceback. Expected behavior: the digest skips empty inputs."))
+        # A scan finding that names one file and line is a patchable defect.
+        self.assertIsNone(self.triage(
+            "[Security] CodeQL finding in the loss module",
+            "CodeQL flags one issue: src/lightly/loss.py:42 allows SQL injection. "
+            "Aggregated totals: 1 finding."))
+        # 'Not sure if this is a bug' is not the author saying there is no bug.
+        self.assertIsNone(self.triage(
+            "Connection drops intermittently",
+            "Not sure if this is a bug in the SDK or my setup. The connection drops "
+            "after an hour."))
+        # CodeGraphContext#2103 and lightly-train#1048, shortened.
+        self.assertIsNone(self.triage(
+            "feat(mcp): expose background job cancellation through cancel_job tool",
+            "## Problem statement\n\nThere is no MCP tool that calls cancel_job().\n"
+            "## Proposed interface\n\n- job_id: required string."))
+        self.assertIsNone(self.triage(
+            "[BUG] Object detection: GT clipping changes mAP",
+            "### Describe the Bug\n\n1. GT clipping changes object detection mAP.\n"
+            "### Steps to Reproduce\n\n1. Compare val mAP before and after #1025."))
+
+
 class PatchCheckableTests(unittest.TestCase):
     """#1331: patch-check value per project from the file list (no network)."""
 
