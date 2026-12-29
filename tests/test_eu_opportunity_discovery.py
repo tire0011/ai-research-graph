@@ -1793,8 +1793,9 @@ class UnclearTriageTests(unittest.TestCase):
                  "title": "t", "age_days": 30, "last_activity_at": "2026-12-20T00:00:00Z",
                  "why_free": "w", "why_solvable": "s"}
         record = {"repository": "sktime/sktime", "issue_number": 3787, "issue_url": url,
-                  "title": "t", "solvability": {"status": "solvable", "reasons": [],
-                                                "evidence": []}}
+                  "title": "t", "area": "t", "score": 1,  # complete card for the #1345 refill
+                  "state": {"status": "new", "reason": "r"},
+                  "solvability": {"status": "solvable", "reasons": [], "evidence": []}}
         result = {"free_and_solvable": [entry], "all_reviewed": [record],
                   "errors": [], "limitations": []}
         issue = {"number": 3787, "state": "open", "title": "t", "assignees": [],
@@ -1812,6 +1813,7 @@ class UnclearTriageTests(unittest.TestCase):
         self.assertEqual(result["did_not_hold_up"][0]["holdup_reasons"],
                          ["fix_offered_in_comment"])
         self.assertEqual(record["solvability"]["status"], "not_free")
+        self.assertEqual(result["solvable"], [])  # #1345: it left 'Solvable tasks' too
 
 
 class UnclearTriageExtensionTests(unittest.TestCase):
@@ -2078,6 +2080,123 @@ class PatchCheckableTests(unittest.TestCase):
                   for c in result["all_reviewed"]}
         self.assertEqual(status[("zeta/yes", 2)], "unclear")
         self.assertEqual(status[("alpha/no", 9)], "solvable")
+
+
+class FinalStatusAgreementTests(unittest.TestCase):
+    """#1345: 'Solvable tasks' and all_reviewed agree; used-up issues take no quotable place."""
+
+    NOW = dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc)
+    REPOS = ("unit8co/darts", "mne-tools/mne-python", "lightly-ai/lightly-train",
+             "OpenEuroLLM/oellm-eval", "vivekchand/clawmetry")
+    CRASH_BODY = ("Run eval.py on a laptop. Traceback (most recent call last): "
+                  "ValueError: unknown metric on the sample set.")
+    BOT_PLAN = ("<!-- bot-autofix -->\n\nHere's the plan: reproduce the crash, patch the "
+                "validator, and open a pull request with a regression test.")
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.log = Path(directory.name) / "feedback.jsonl"
+
+    def comment(self, repo, number, body, login, association="NONE"):
+        url = f"https://github.com/{repo}/issues/{number}#issuecomment-1"
+        return {"user": {"login": login}, "author_association": association, "body": body,
+                "created_at": "2026-12-26T08:00:00Z", "html_url": url}
+
+    def build_with(self, issues, comments=()):
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"} for r in self.REPOS]}
+        comments = dict(comments)
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "issues" and len(path) == 5:
+                return copy.deepcopy([i for i in issues if f"/{repo}/" in i["html_url"]])
+            number = int(path[5])
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["number"] == number
+                                          and f"/{repo}/" in i["html_url"]))
+            if path[6] == "comments":
+                return copy.deepcopy(comments.get((repo, number), []))
+            return []  # timeline; a git-tree request fails into patch_checks "unknown"
+
+        return d.build(config, fetch, feedback_path=self.log, now=self.NOW)
+
+    def card(self, result, repo, number):
+        return next(c for c in result["all_reviewed"]
+                    if c["repository"] == repo and c["issue_number"] == number)
+
+    def assert_lists_agree(self, result):
+        for entry in result["solvable"]:  # every offered issue is solvable in all_reviewed
+            card = self.card(result, entry["repository"], entry["issue_number"])
+            self.assertEqual(card["solvability"]["status"], "solvable")
+
+    def test_maintainer_redirect_applies_to_a_candidate_judged_solvable(self):
+        # darts#2489-like: the shown crash judges the issue solvable, but a MEMBER
+        # comment redirects the work to a new issue (#1315); the clean candidate
+        # takes its place.
+        result = self.build_with(
+            [free_issue("unit8co/darts", 2489, GOOD_TITLE, self.CRASH_BODY, comments=1),
+             free_issue("mne-tools/mne-python", 14780, GOOD_TITLE, GOOD_BODY)],
+            {("unit8co/darts", 2489): [self.comment(
+                "unit8co/darts", 2489, "Could you open a new issue for this instead?",
+                "maintainer", "MEMBER")]})
+        card = self.card(result, "unit8co/darts", 2489)
+        self.assertEqual((card["solvability"]["status"], card["solvability"]["reasons"]),
+                         ("not_solvable", ["maintainer_redirected"]))
+        self.assertEqual([c["issue_number"] for c in result["solvable"]], [14780])
+        self.assert_lists_agree(result)
+
+    def test_mixed_set_keeps_used_up_issues_out_of_the_quoted_places(self):
+        for repo, number in (("lightly-ai/lightly-train", 1040), ("OpenEuroLLM/oellm-eval", 192)):
+            feedback.record(self.log, f"github:{repo}#{number}:contribution", "already_tried",
+                            "tire0011", f"https://github.com/{repo}/issues/{number}")
+        result = self.build_with(
+            [free_issue("mne-tools/mne-python", 14780, GOOD_TITLE, GOOD_BODY),
+             free_issue("lightly-ai/lightly-train", 1040, GOOD_TITLE, GOOD_BODY),
+             free_issue("OpenEuroLLM/oellm-eval", 192, GOOD_TITLE, GOOD_BODY),
+             free_issue("vivekchand/clawmetry", 7175, GOOD_TITLE, self.CRASH_BODY, comments=1)],
+            {("vivekchand/clawmetry", 7175): [self.comment(
+                "vivekchand/clawmetry", 7175, self.BOT_PLAN, "clawmetry-bot")]})
+        status = {c["issue_number"]: c["solvability"]["status"] for c in result["all_reviewed"]}
+        self.assertEqual(status, {14780: "solvable", 1040: "not_free", 192: "not_free",
+                                 7175: "not_free"})
+        self.assertEqual([c["issue_number"] for c in result["solvable"]], [14780])
+        self.assert_lists_agree(result)
+        self.assertEqual({h["issue"] for h in result["already_handled"]},
+                         {"lightly-ai/lightly-train#1040", "OpenEuroLLM/oellm-eval#192"})
+        prefiltered = {c["issue_number"]: c for c in result["prefiltered"]}
+        self.assertIn("project_bot_working", prefiltered[7175]["holdup_reasons"])
+
+    def test_project_bot_working_needs_a_marker_and_a_plan(self):
+        repo = "vivekchand/clawmetry"
+        entry = {"repository": repo, "issue_number": 7175,
+                 "issue_url": f"https://github.com/{repo}/issues/7175"}
+        issue = free_issue(repo, 7175, GOOD_TITLE, "b", comments=1)
+        plan = self.comment(repo, 7175, self.BOT_PLAN, "clawmetry-bot")
+        ok, reasons, evidence = d.holdup(entry, issue, [plan], [], now=self.NOW)
+        self.assertFalse(ok)
+        self.assertIn("project_bot_working", reasons)
+        self.assertIn(plan["html_url"], evidence)          # comment link kept
+        self.assertTrue(any("Here's the plan" in e for e in evidence))  # and the quote
+        # A welcome message, a stale notice, a CI comment or a human offer without
+        # an automation marker must not trigger the reason.
+        for body in ("<!-- bot --> Welcome! Please read the guide first.",
+                     "<!-- stale-bot --> This issue has been automatically marked as stale.",
+                     "<!-- github-actions --> All checks passed. Coverage: 92%.",
+                     "I'll fix this tomorrow."):
+            with self.subTest(body=body[:30]):
+                comment = self.comment(repo, 7175, body, "someone")
+                _, reasons, _ = d.holdup(entry, issue, [comment], [], now=self.NOW)
+                self.assertNotIn("project_bot_working", reasons)
+
+    def test_shipped_decision_memory_records_the_tried_issues(self):
+        log = Path(__file__).resolve().parents[1] / "results" / "opportunity_feedback.jsonl"
+        self.assertEqual(feedback.read_feedback(log), {
+            "github:lightly-ai/lightly-train#1040:contribution": "already_tried",
+            "github:OpenEuroLLM/oellm-eval#192:contribution": "already_tried"})
 
 
 if __name__ == "__main__":

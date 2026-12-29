@@ -335,6 +335,7 @@ PREFILTER_CATEGORIES = (
     ("maintainer asked to wait", ("maintainer_wontfix", "maintainer_needs_discussion",
                                   "maintainer_duplicate")),
     ("recent agent activity", ("agent_activity_recent",)),
+    ("project bot working", ("project_bot_working",)),
 )
 PREFILTER_CATEGORY_BY_REASON = {reason: category
                                 for category, reasons in PREFILTER_CATEGORIES
@@ -619,6 +620,15 @@ AGENT_ACTIVITY_DAYS = 14
 FIXED_IN_COMMIT_RE = re.compile(
     r"(?<!not )\b(?:fixed|resolved)\b[^.\n]{0,30}?\b(?:in|by|with)\s+(?:commit\s+)?"
     r"(?:https?://\S+/commit/)?`?(?=[a-f]*\d)[0-9a-f]{7,40}\b", re.I)
+# An explicit automation marker (e.g. <!-- bot-autofix -->) plus a plan or fix
+# announcement; welcome, stale and CI comments announce neither (#1345).
+BOT_MARKER_RE = re.compile(r"<!--[^>]*\b(?:bot|autofix|auto-fix|automation)\b[^>]*-->", re.I)
+BOT_PLAN_RE = re.compile(
+    r"\b(?:here['’]?s\s+the\s+plan|here\s+is\s+the\s+plan|the\s+plan\s+is\b|plan\s*:)"
+    r"|\b(?:i['’]?ll|i\s+will|we['’]?ll|we\s+will|will|going\s+to)\s+"
+    r"(?:fix|open|submit|send|handle|patch|work\s+on)\b"
+    r"|\bworking\s+on\s+(?:a\s+|the\s+)?(?:fix|patch|pr|pull\s+request)\b"
+    r"|\b(?:fix|patch)\s+(?:is\s+)?(?:on\s+the\s+way|coming|in\s+progress|underway)\b", re.I)
 
 
 def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
@@ -695,6 +705,12 @@ def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
         fixed = FIXED_IN_COMMIT_RE.search(body)
         if fixed or FIX_OFFER_RE.search(body):
             reasons.append("fixed_in_comment" if fixed else "fix_offered_in_comment")
+            if link is not None:
+                evidence.append(link)
+        plan = BOT_PLAN_RE.search(body) if BOT_MARKER_RE.search(body) else None
+        if plan:
+            reasons.append("project_bot_working")
+            evidence.append(json.dumps(plan.group(0), ensure_ascii=False))
             if link is not None:
                 evidence.append(link)
         stamp = _parse_timestamp(comment.get("created_at"))
@@ -822,6 +838,12 @@ def triage_unclear(issue, comments):
     question = QUESTION_TO_TEAM_RE.search(text) or ASK_FEEDBACK_DESIGN_RE.search(text)
     if question and not TRACEBACK_RE.search(text) and not REPRO_STEPS_RE.search(text):
         return {"reason": "question_or_design_discussion", "quote": question.group(0)}
+    return triage_comment_reasons(issue, comments)
+
+
+def triage_comment_reasons(issue, comments):
+    """Comment-based triage reasons alone (handed_over, maintainer_redirected);
+    build() also applies them to candidates first judged solvable (#1345)."""
     rows = [c for c in (comments if isinstance(comments, list) else [])
             if isinstance(c, dict)]
 
@@ -1103,6 +1125,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                                 "status": status})
             else:
                 pool.append(item)
+                if status == "already_tried":  # #1345: also under 'Already handled'
+                    handled.append({"issue": f"{repo}#{number}", "issue_url": item["html_url"],
+                                    "status": status})
         pool.sort(key=lambda i: (-preliminary_score(i, now=now), i["number"]))
         for item in pool[:config["candidate_checks_per_repo"]]:
             url = item["html_url"]
@@ -1170,19 +1195,21 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 _, prefilter_reasons, prefilter_evidence = holdup(
                     {}, fresh, comments, timeline, now=now)
             if disposition["status"] == "new" and solvability is not None:
-                # #1315: the agent-lab reader quotes all_reviewed entries whose
-                # status is 'solvable' or 'unclear', so a hold-up drop must not
-                # keep a quotable status, and a triaged 'unclear' candidate gets
-                # 'not_solvable' with its reason and literal quote. Entries
-                # already 'excluded' keep that status (never quoted either way).
-                if prefilter_reasons and solvability["status"] in {"solvable", "unclear"}:
+                # #1315/#1345: one final status per candidate, after the decision
+                # memory, the hold-up pre-filter and the triage; both lists are
+                # filled from it. Comment-based triage reasons apply to candidates
+                # first judged solvable too (darts#2489, #1315).
+                if feedback.get(f"github:{repo}#{item['number']}:contribution") == "already_tried":
                     solvability = {**solvability, "status": "not_free"}
-                elif solvability["status"] == "unclear":
-                    triage = triage_unclear(fresh, comments)
+                elif prefilter_reasons and solvability["status"] in {"solvable", "unclear"}:
+                    solvability = {**solvability, "status": "not_free"}
+                elif solvability["status"] in {"solvable", "unclear"}:
+                    triage = (triage_unclear(fresh, comments)
+                              if solvability["status"] == "unclear"
+                              else triage_comment_reasons(fresh, comments))
                     if triage is not None:
                         solvability = {**solvability, "status": "not_solvable",
-                                       "reasons": [triage["reason"]],
-                                       "evidence": [triage["quote"]]}
+                                       "reasons": [triage["reason"]], "evidence": [triage["quote"]]}
                 if solvability["status"] == "unclear":
                     unclear_groups[url] = unclear_group(item["title"], item.get("body"))
                     # #1329: record what the solvable rule's checks did not find.
@@ -1269,8 +1296,8 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
             "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
-            "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
-            "Unclear candidates are also triaged by rule (#1315, #1329): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, or saying the maintainers are handling it themselves (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free. Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
+            "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
+            "Unclear candidates are also triaged by rule (#1315, #1329): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, or saying the maintainers are handling it themselves (maintainer_redirected) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (handed_over, maintainer_redirected) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
             "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated. In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
         ],
     }
@@ -1566,14 +1593,20 @@ def add_holdup_check(result, fetch=get_json, *, now=None):
         current = (card or {}).get("solvability")
         if isinstance(current, dict) and current.get("status") in {"solvable", "unclear"}:
             card["solvability"] = {**current, "status": "not_free"}
+    # #1345: refill 'Solvable tasks' and its counts from the same final statuses
+    # as all_reviewed, so a dropped entry leaves the list and the next clean
+    # candidate takes its place.
+    if failed and result.get("all_reviewed"):
+        result["solvable"], result["solvability_counts"] = pick_solvable(result["all_reviewed"])
     result["holdup"] = {"checked": len(entries), "holding_up": len(survivors)}
     result.setdefault("limitations", []).append(
         "Hold-up re-read of each entry (issue, comments, timeline); failures move to 'Did "
         "not hold up' with the comment links quoted; unreadable entries are listed under "
         "errors, never failing the run. A comment offering a fix or test "
-        "(fix_offered_in_comment) or an AI-written comment from the last 14 days that "
-        "reproduces the bug or contains a code block (agent_activity_recent) also moves "
-        "the entry out of 'Free and solvable'.")
+        "(fix_offered_in_comment), a marked project-bot plan (project_bot_working) or an "
+        "AI-written comment from the last 14 days that reproduces the bug or contains a "
+        "code block (agent_activity_recent) also moves the entry out of 'Free and "
+        "solvable' and 'Solvable tasks' (#1345).")
     return result
 
 
