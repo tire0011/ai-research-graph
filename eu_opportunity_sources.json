@@ -227,7 +227,10 @@
      "repository_url": "https://github.com/fedbiomed/fedbiomed", "affiliation_evidence_url": "https://github.com/fedbiomed/fedbiomed/blob/HEAD/LICENSE.md",
      "recent_outsider_merge_url": "https://github.com/fedbiomed/fedbiomed/pull/2011",
      "contribution_rules": {"maintainer_agreement_before_pr": {"required": false, "quote": "If you are able to patch a bug or add the feature yourself – fantastic, you are ready to make a pull request with the code!", "source_url": "https://github.com/fedbiomed/fedbiomed/blob/HEAD/CONTRIBUTING.md"},
-                            "ai_disclosure_or_human_written_texts": {"required": null, "quote": null, "source_url": "https://github.com/fedbiomed/fedbiomed/blob/HEAD/CONTRIBUTING.md"}}}
+                            "ai_disclosure_or_human_written_texts": {"required": null, "quote": null, "source_url": "https://github.com/fedbiomed/fedbiomed/blob/HEAD/CONTRIBUTING.md"}}},
+    {"repo": "lightly-ai/lightly-train", "area": "All-in-one training for vision models: pretraining, fine-tuning, distillation", "region": "Switzerland (Lightly, lightly.ai)", "source_checked_at": "2026-12-29",
+     "repository_url": "https://github.com/lightly-ai/lightly-train", "affiliation_evidence_url": "https://github.com/lightly-ai",
+     "recent_outsider_merge_url": "https://github.com/lightly-ai/lightly-train/pull/1075", "license": "AGPL-3.0"}
   ],
   "candidates_not_added": [
     {"repo": "scikit-learn/scikit-learn", "checked_on": "2026-12-24", "reason": "contribution rules forbid AI-generated pull requests", "quote": "Do not generate PRs using AI or LLM-based tools", "evidence_url": "https://scikit-learn.org/stable/developers/contributing.html"},

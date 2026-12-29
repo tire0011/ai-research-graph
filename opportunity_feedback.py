@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 STATES = ("reviewed", "proposal_prepared", "published", "response_received", "resolved", "dismissed")
+STATES += ("already_tried",)  # #1345: a coding run already worked on the issue
 URL = re.compile(r"^https://github\.com/[\w.-]+/[\w.-]+/(?:issues|pull)/\d+(?:#\S+)?$")
 ID = re.compile(r"^github:OpenEuroLLM/Taskboard#\d+:(?:reported_memory_issue|performance_mention|open_question|declared_dependency)$")
 CONTRIBUTION = re.compile(r"github:([\w.-]+/[\w.-]+)#[1-9][0-9]*:contribution")
@@ -24,6 +25,11 @@ ALLOWED = {
     "response_received": {"resolved", "proposal_prepared", "dismissed"},
     "resolved": set(), "dismissed": {"reviewed"},
 }
+# #1345: already_tried is reachable from every active state (not from resolved
+# or dismissed) and can be reconsidered back to reviewed.
+for _state in ("new", "reviewed", "proposal_prepared", "published", "response_received"):
+    ALLOWED[_state].add("already_tried")
+ALLOWED["already_tried"] = {"reviewed"}
 
 
 @cache
