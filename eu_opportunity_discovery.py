@@ -992,6 +992,102 @@ def order_unclear_entries(records, groups, patch_ranks=None):
     return [next(deal) if unclear(c) else c for c in records]
 
 
+# #1364: spend the full-check budget on fresh bugs in testable projects.
+FRESH_ISSUE_DAYS = 90
+BUG_LABEL_RE = re.compile(r"\bbugs?\b", re.I)
+MIN_CHECKS_PER_PROJECT = 2
+YIELD_CHECKS_BEFORE_MINIMUM = 15
+CHECK_FAILED_REASONS = {"source_or_pr_check_failed", "linked_pr_review_budget_exceeded"}
+
+
+def fresh_bug_rank(item, *, now=None):
+    """Check order inside one project (#1364): 0 = fresh (90 days) with a bug
+    label, traceback or code block; 1 = other fresh; 2 = older or undated.
+    Old issues move back, not out."""
+    created = _parse_timestamp(item.get("created_at"))
+    current = now or dt.datetime.now(dt.timezone.utc)
+    if (created is None or created.tzinfo is None or current.tzinfo is None
+            or not current - dt.timedelta(days=FRESH_ISSUE_DAYS) <= created <= current):
+        return 2
+    labels = " ".join(str(x.get("name", "")) for x in item.get("labels") or [] if isinstance(x, dict))
+    body = item.get("body")
+    text = str(item.get("title") or "") + "\n" + (body if isinstance(body, str) else "")
+    return 0 if (BUG_LABEL_RE.search(labels) or TRACEBACK_RE.search(text)
+                 or CODE_BLOCK_RE.search(text)) else 1
+
+
+def source_yield(records, patch_checks=None):
+    """Per-project yield of the full check, from stored records only (#1364):
+    {repo: {"checked", "solvable", "dropped": {reason: n}, "patch_checkable"}}.
+    Only fully checked records count; the rest are dropped once per reason
+    carried. Missing data stays "unknown", never zero; no records means absent."""
+    stats = {}
+    for card in records:
+        repo = card.get("repository") if isinstance(card, dict) else None
+        if not isinstance(repo, str):
+            continue
+        state = card.get("state") or {}
+        if state.get("reason") in CHECK_FAILED_REASONS:
+            continue
+        entry = stats.setdefault(repo, {"checked": 0, "solvable": 0, "dropped": {}})
+        entry["checked"] += 1
+        solvability = card.get("solvability") or {}
+        status = solvability.get("status")
+        if (state.get("status") == "new" and status == "solvable"
+                and not card.get("prefilter_reasons")):
+            entry["solvable"] += 1
+            continue
+        reasons = [state.get("reason") or "unknown"] if state.get("status") != "new" else []
+        reasons.extend(card.get("prefilter_reasons") or [])
+        if status in {"excluded", "not_solvable", "not_free"}:
+            reasons.extend(solvability.get("reasons") or ["unknown"])
+        elif status == "unclear" and state.get("status") == "new":
+            reasons.append("unclear")
+        for reason in dict.fromkeys(map(str, reasons)) or ("unknown",):
+            entry["dropped"][reason] = entry["dropped"].get(reason, 0) + 1
+    for repo, entry in stats.items():
+        entry["patch_checkable"] = ((patch_checks or {}).get(repo) or {}).get("status") or "unknown"
+    return stats
+
+
+def allocate_checks(projects, budget):
+    """Split the full-check budget by measured yield (#1364); `projects` holds
+    dicts with "repository", "checked", "solvable", "patch_checkable". Every
+    project keeps MIN_CHECKS_PER_PROJECT checks; the rest is shared per round,
+    "yes" first, then "unknown", by solvable count then name. A project with
+    YIELD_CHECKS_BEFORE_MINIMUM checks and no solvable issue stays at the
+    minimum. Deterministic, never exceeds `budget`; too small for all minimums:
+    least-checked first, rotating between runs. Returns {repository: checks}."""
+    projects = sorted((p for p in projects if isinstance(p, dict)
+                       and isinstance(p.get("repository"), str)), key=lambda p: p["repository"])
+    if not projects or type(budget) is not int or budget <= 0:
+        return {}
+    if budget < MIN_CHECKS_PER_PROJECT * len(projects):
+        allocation, left = {}, budget
+        for p in sorted(projects, key=lambda p: (p.get("checked") or 0, p["repository"])):
+            give = min(MIN_CHECKS_PER_PROJECT, left)
+            if give <= 0:
+                break
+            allocation[p["repository"]] = give
+            left -= give
+        return allocation
+    allocation = {p["repository"]: MIN_CHECKS_PER_PROJECT for p in projects}
+    rest = budget - MIN_CHECKS_PER_PROJECT * len(projects)
+    rounds = [sorted((p for p in projects if p.get("patch_checkable") == tier
+                      and not ((p.get("checked") or 0) >= YIELD_CHECKS_BEFORE_MINIMUM
+                               and not (p.get("solvable") or 0))),
+                     key=lambda p: (-(p.get("solvable") or 0), p["repository"]))
+              for tier in ("yes", "unknown")]
+    pool = [p for tier in rounds for p in tier]
+    while rest > 0 and pool:
+        for p in pool:
+            if rest <= 0:
+                break
+            allocation[p["repository"]] += 1
+            rest -= 1
+    return allocation
+
+
 PATCH_TEST_FILE_RE = re.compile(r"(?:^|/)(?:test_[^/]*\.py|[^/]*_test\.py)$")
 INSTALL_FILE_NAMES = ("pyproject.toml", "setup.py")
 NOT_SOURCE_NAMES = ("setup.py", "conftest.py", "__init__.py")
@@ -1229,7 +1325,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 if status == "already_tried":  # #1345: also under 'Already handled'
                     handled.append({"issue": f"{repo}#{number}", "issue_url": item["html_url"],
                                     "status": status})
-        pool.sort(key=lambda i: (-preliminary_score(i, now=now), i["number"]))
+        # #1364: fresh bugs first, then other fresh issues, then older ones.
+        pool.sort(key=lambda i: (fresh_bug_rank(i, now=now),
+                                 -preliminary_score(i, now=now), i["number"]))
         for item in pool[:config["candidate_checks_per_repo"]]:
             url = item["html_url"]
             try:
@@ -1363,6 +1461,12 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     patch_ranks = {c["issue_url"]: {"yes": 0, "unknown": 1}.get(
         patch_checks.get(c["repository"], {}).get("status"), 2)
         for c in records if (c.get("solvability") or {}).get("status") == "unclear"}
+    # #1364: measure each project's yield and publish the next run's budget split.
+    yield_stats = source_yield(records, patch_checks)
+    projects = [{"repository": s["repo"], "checked": 0, "solvable": 0, "dropped": {},
+                 "patch_checkable": (patch_checks.get(s["repo"]) or {}).get("status") or "unknown"}
+                | (yield_stats.get(s["repo"]) or {}) for s in config["repositories"]]
+    check_allocation = allocate_checks(projects, config["candidate_checks_per_repo"] * len(projects))
     return {
         "schema": 1, "created_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "actor": actor, "sources": len(config["repositories"]), "sampled_issues": examined,
@@ -1381,6 +1485,8 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         "already_handled": handled,
         "all_reviewed": order_unclear_entries(records, unclear_groups, patch_ranks),
         "patch_checks": patch_checks,
+        "source_yield": yield_stats,
+        "check_allocation": check_allocation,
         "unclear_triaged": [
             {"repository": c["repository"], "issue_number": c["issue_number"],
              "issue_url": c["issue_url"], "title": c["title"],
@@ -1401,6 +1507,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
             "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
             "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
+            "The per-project source yield and the next-run check allocation (#1364) are computed from this run's stored records only: within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more full checks and no solvable issue stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report; no stored state carries it into the next run's selection yet.",
         ],
     }
 
@@ -1720,6 +1827,22 @@ def markdown(result):
         f"open issues; **{result['fully_checked']}** candidates fully checked.",
         f"Contributor: {result['actor']}. Errors: **{len(result['errors'])}**.", "",
     ]
+    yield_stats = result.get("source_yield") or {}
+    allocation = result.get("check_allocation") or {}
+    if yield_stats or allocation:
+        lines += ["## Source yield and next-run checks", "",
+                  "Checked issues per project, what they yielded, and the next run's budget split: "
+                  "two checks minimum each, patch-checkable first; missing data is `unknown`.", "",
+                  "| Project | Checked | Solvable | Most frequent drop reason | Checks next run |",
+                  "| --- | --- | --- | --- | --- |"]
+        for repo in sorted(set(yield_stats) | set(allocation)):
+            entry = yield_stats.get(repo) or {}
+            top = sorted((entry.get("dropped") or {}).items(), key=lambda kv: (-kv[1], kv[0]))
+            cells = ([str(entry.get("checked")), str(entry.get("solvable")),
+                      f"{top[0][0]} ({top[0][1]})" if top else "none"] if entry
+                     else ["unknown"] * 3)
+            lines.append(f"| {repo} | " + " | ".join(cells) + f" | {allocation.get(repo, 0)} |")
+        lines.append("")
     counts = result["solvability_counts"]
     not_testable = result.get("not_testable") or []
     lines += ["## Solvable tasks", ""]
