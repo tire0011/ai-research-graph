@@ -2357,5 +2357,126 @@ class FinalStatusAgreementTests(unittest.TestCase):
             "github:OpenEuroLLM/oellm-eval#192:contribution": "already_tried"})
 
 
+class SourceYieldTests(unittest.TestCase):
+    """#1364: fresh-bug check order, per-project yield and budget allocation."""
+
+    NOW = dt.datetime(2026, 12, 29, 12, tzinfo=dt.timezone.utc)
+
+    def issue(self, number, *, created="2026-12-20T00:00:00Z", labels=(), body="text"):
+        return {"number": number, "title": "t", "body": body, "created_at": created,
+                "labels": [{"name": v} for v in labels]}
+
+    def card(self, repo, number, *, state=None, solvability=None, prefilter=None):
+        card = {"repository": repo, "issue_number": number,
+                "state": state or {"status": "new", "reason": "r"}}
+        if solvability is not None: card["solvability"] = solvability
+        if prefilter: card["prefilter_reasons"] = prefilter
+        return card
+
+    def project(self, repo, *, checked=0, solvable=0, patch_checkable="unknown"):
+        return {"repository": repo, "checked": checked, "solvable": solvable,
+                "dropped": {}, "patch_checkable": patch_checkable}
+
+    def test_fresh_bug_rank(self):
+        rank = lambda **kw: d.fresh_bug_rank(self.issue(1, **kw), now=self.NOW)
+        cases = (({"labels": ("bug",)}, 0), ({"labels": ("type: bugs",)}, 0),
+                 ({"body": "see the traceback below"}, 0), ({"body": "```\ncode\n```"}, 0),
+                 ({}, 1), ({"created": "2026-09-01T00:00:00Z", "labels": ("bug",)}, 2),
+                 ({"created": "bad"}, 2), ({"created": None}, 2),
+                 ({"created": "2027-01-01T00:00:00Z"}, 2),
+                 ({"created": (self.NOW - dt.timedelta(days=90)).isoformat()}, 1))
+        for kw, expected in cases:
+            with self.subTest(**kw):
+                self.assertEqual(rank(**kw), expected)
+
+    def test_source_yield(self):
+        records = [
+            self.card("a/b", 1, solvability={"status": "solvable"}),
+            self.card("a/b", 2, solvability={"status": "excluded", "reasons": ["hw"]}),
+            self.card("a/b", 3, solvability={"status": "unclear"}),
+            self.card("a/b", 4, state={"status": "needs_review", "reason": "question"}),
+            self.card("c/d", 5, solvability={"status": "not_solvable", "reasons": ["hw"]},
+                      prefilter=["stale"]),
+            self.card("c/d", 6, state={"status": "needs_review", "reason": "source_or_pr_check_failed"}),
+            self.card("c/d", 7, state={"status": "needs_review", "reason": "linked_pr_review_budget_exceeded"}),
+        ]
+        stats = d.source_yield(records, {"a/b": {"status": "yes"}})
+        self.assertEqual(stats["a/b"], {"checked": 4, "solvable": 1, "patch_checkable": "yes",
+                                        "dropped": {"hw": 1, "unclear": 1, "question": 1}})
+        self.assertEqual(stats["c/d"], {"checked": 1, "solvable": 0, "patch_checkable": "unknown",
+                                        "dropped": {"stale": 1, "hw": 1}})  # failed re-reads excluded
+        # Missing data stays unknown, never zero.
+        missing = d.source_yield([self.card("a/b", 8, solvability={"status": "excluded"})])["a/b"]
+        self.assertEqual(missing, {"checked": 1, "solvable": 0, "patch_checkable": "unknown",
+                                   "dropped": {"unknown": 1}})
+        self.assertEqual(d.source_yield([{"repository": "a/b"}])["a/b"]["dropped"], {"unknown": 1})
+
+    def test_allocate_checks(self):
+        projects = [self.project("a/b", solvable=2, patch_checkable="yes"),
+                    self.project("c/d", solvable=1, patch_checkable="yes"),
+                    self.project("e/f"), self.project("g/h", patch_checkable="no_python_tests")]
+        allocation = d.allocate_checks(projects, 16)
+        self.assertEqual(sum(allocation.values()), 16)  # never exceeds the budget
+        self.assertEqual(allocation["g/h"], 2)          # not testable: minimum only
+        self.assertGreater(allocation["a/b"], allocation["e/f"])  # yes before unknown
+        self.assertEqual(d.allocate_checks(projects, 8),
+                         {p: 2 for p in ("a/b", "c/d", "e/f", "g/h")})
+        # 15 full checks without a solvable issue stays at the minimum.
+        low = [self.project("a/b", checked=15, patch_checkable="yes"),
+               self.project("c/d", checked=14, patch_checkable="yes"),
+               self.project("e/f", checked=20, solvable=1, patch_checkable="yes")]
+        allocation = d.allocate_checks(low, 12)
+        self.assertEqual((allocation["a/b"], sum(allocation.values())), (2, 12))
+        self.assertGreater(allocation["c/d"], 2)  # fewer checks: can still recover
+        self.assertGreater(allocation["e/f"], 2)   # a solvable issue keeps sharing
+        # Too small for all minimums: least-checked first, rotating between runs.
+        quiet = [self.project(r) for r in ("a/b", "c/d", "e/f")]
+        first = d.allocate_checks(quiet, 4)
+        self.assertEqual(first, {"a/b": 2, "c/d": 2})
+        grown = [self.project("a/b", checked=2), self.project("c/d", checked=2), self.project("e/f")]
+        self.assertEqual(d.allocate_checks(grown, 4), {"e/f": 2, "a/b": 2})
+        self.assertEqual(d.allocate_checks(list(reversed(quiet)), 4), first)  # deterministic
+        self.assertEqual(d.allocate_checks(quiet, 12), d.allocate_checks(list(reversed(quiet)), 12))
+
+    def test_build_checks_fresh_bugs_first_and_publishes_yield(self):
+        repo = "a/b"
+        issues = [
+            free_issue(repo, 1, GOOD_TITLE, GOOD_BODY, created="2026-01-05T00:00:00Z"),
+            free_issue(repo, 2, "Crash on load", "Traceback (most recent call last):\nValueError: bad",
+                       created="2026-12-20T00:00:00Z", labels=("bug",)),
+            free_issue(repo, 3, "Document the API", "Please document the endpoints.",
+                       created="2026-12-18T00:00:00Z")]
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 2, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"} for r in (repo, "c/d")]}
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            prefix = f"https://github.com/{'/'.join(path[2:4])}/"
+            if path[4] == "issues" and len(path) == 5:
+                return copy.deepcopy([i for i in issues if i["html_url"].startswith(prefix)])
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["html_url"] == f"{prefix}issues/{path[5]}"))
+            if path[6] in {"comments", "timeline"}:
+                return []
+            raise ValueError(f"Unexpected URL: {url}")
+
+        def build(cap):
+            config["candidate_checks_per_repo"] = cap
+            with tempfile.TemporaryDirectory() as tmp:
+                return d.build(config, fetch, feedback_path=Path(tmp) / "f.jsonl", now=self.NOW)
+
+        self.assertEqual(sorted(c["issue_number"] for c in build(2)["all_reviewed"]), [2, 3])
+        result = build(3)  # the old issue moves back, not out
+        self.assertEqual(sorted(c["issue_number"] for c in result["all_reviewed"]), [1, 2, 3])
+        yield_stats = result["source_yield"]
+        self.assertEqual(sum(e["checked"] for e in yield_stats.values()), result["fully_checked"])
+        self.assertNotIn("c/d", yield_stats)  # no records: absent, not zero
+        allocation = result["check_allocation"]
+        self.assertEqual(set(allocation), {repo, "c/d"})
+        text = d.markdown(result)
+        self.assertIn(f"| {repo} | 3 |", text)
+        self.assertIn("| c/d | unknown | unknown | unknown |", text)
+
+
 if __name__ == "__main__":
     unittest.main()
