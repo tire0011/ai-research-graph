@@ -1,0 +1,75 @@
+{
+  "description": "Hand-judged issues replayed through the whole selection (agent-lab #1380). Real issues are shortened copies read on 2026-12-30, named in each note; invented controls are marked synthetic. Project facts are the stored patch-check inputs: a shortened file list and the root pyproject.toml text (absent when the project has none).",
+  "cases": [
+    {
+      "repository": "RobotecAI/rai", "issue_number": 906, "synthetic": false, "title": "Nav2Toolkit drops configured ROS write restrictions", "note": "RobotecAI/rai#906 read 2026-12-30, shortened; needs ROS 2, which the patch check cannot install",
+      "body": "RAI's Nav2 toolkit sends a navigation goal even when its caller sets `forbidden=[\"navigate_to_pose\"]` and `writable=[]`. An agent using this toolkit can therefore invoke an action the integrator configured as unavailable.\n\nReproduced on release 2.12.4 and current `main`. Platform: Ubuntu 24.04, ROS 2 Jazzy, Python 3.12.\n\n`Nav2Toolkit.get_tools()` in `src/rai_core/rai/tools/ros2/navigation/nav2.py` constructs the mutating tool without forwarding the toolkit's permission fields.\n\nTo reproduce, run `ros_chain_repro.py` with RAI installed in an isolated ROS 2 Jazzy environment.\n\n**Expected behavior:** The toolkit should pass its permission settings to every created tool, and a mutating tool should reject a forbidden action before dispatch. A permitted action should still work.",
+      "comments": [],
+      "project": {"files": ["pyproject.toml", "src/rai_bringup/package.xml", "src/rai_bringup/setup.py", "src/rai_core/pyproject.toml", "src/rai_core/rai/__init__.py", "src/rai_core/rai/tools/ros2/navigation/nav2.py", "tests/rai_bringup/test_launch.py"], "pyproject": "[project]\nname = \"rai_framework\"\nrequires-python = \">=3.12,<3.13\"\ndependencies = [\n    \"rai_core\",\n    \"rai_whoami\",\n    \"pytest>=9.0.3,<10.0.0\",\n]\n"},
+      "expected": {"status": "not_testable", "reason": "needs_system_runtime", "quote": "src/rai_bringup/package.xml"}
+    },
+    {
+      "repository": "flwrlabs/flower", "issue_number": 8763, "synthetic": false, "title": "[Bug]: `FedAdam` and `QFedAvg` turn `float32` models into `float64`", "note": "flwrlabs/flower#8763 read 2026-12-30, shortened; the author offers a fix in the issue body",
+      "body": "### Describe the bug\n\nWith NumPy 2, `FedAdam` and `QFedAvg` return `float64` arrays for a `float32` model. From round 2 on, the server sends twice as much data to every client.\n\n**Cause.** `eta_norm` in `FedAdam` and `h` in `QFedAvg` are NumPy `float64` scalars. In NumPy 2, multiplying a `float32` array by such a scalar gives a `float64` array.\n\nI have a small fix for both Message API strategies and the older `FedAdam`: it converts these scalars to Python floats, with a test that covers six strategies. May I open a PR?\n\n### Steps/Code to Reproduce\n\n```python\nimport numpy as np\nfrom flwr.serverapp.strategy import FedAdam, FedAvg, QFedAvg\n```\n\n### Expected Results\n\n```\nFedAvg float32\nFedAdam float32\nQFedAvg float32\n```",
+      "comments": [],
+      "project": {"files": ["framework/pyproject.toml", "framework/py/flwr/__init__.py", "framework/py/flwr/serverapp/__init__.py", "framework/py/flwr/serverapp/strategy.py", "framework/py/flwr/serverapp/test_strategy.py"]},
+      "expected": {"status": "not_free", "reason": "fix_offered_in_issue_body", "quote": "May I open a PR?"}
+    },
+    {
+      "repository": "aramis-lab/clinica", "issue_number": 1779, "synthetic": false, "title": "[DOC] Update obsolete Python style configuration reference", "note": "aramis-lab/clinica#1779 read 2026-12-30, shortened; the author has the change in a fork",
+      "body": "The Coding style section of `CONTRIBUTING.md` links to `.pep8speaks.yml`, which is absent from the current `dev` branch. Python linting and formatting now use Ruff, configured in `pyproject.toml` and `.pre-commit-config.yaml`.\n\nI propose a one-line documentation update linking those files. The proposed change in my fork passed an independent AI-assisted review and an offline Markdown render. The full unit test suite has not been run. I understand it is required before opening a PR. Would this be an appropriate documentation-only contribution, and is there any additional documentation-specific validation you would prefer?",
+      "comments": [],
+      "project": {"files": ["pyproject.toml", "clinica/__init__.py", "clinica/iotools.py", "tests/test_iotools.py"], "pyproject": "requires-python = \">=3.9\""},
+      "expected": {"status": "not_free", "reason": "fix_offered_in_issue_body", "quote": "The proposed change in my fork"}
+    },
+    {
+      "repository": "sktime/sktime", "issue_number": 3787, "synthetic": false, "title": "Evaluation script crashes on CPU", "note": "sktime/sktime#3787 as judged in #1345/#1353, shortened; a comment offers a fix (control: comment offers still count)",
+      "body": "Steps to reproduce: run eval.py on a laptop. It crashes with a traceback. Expected behavior: the evaluation finishes.",
+      "comments": [{"login": "chammiose", "author_association": "NONE", "body": "I have a small fix with a test ready if so."}],
+      "project": {"files": ["pyproject.toml", "sktime/__init__.py", "sktime/base.py", "sktime/tests/test_base.py"], "pyproject": "requires-python = \">=3.9\""},
+      "expected": {"status": "not_free", "reason": "fix_offered_in_comment", "quote": "I have a small fix with a test ready"}
+    },
+    {
+      "repository": "deepset-ai/haystack", "issue_number": 14518, "synthetic": false, "title": "FallbackChatGenerator does not switch generators when a call fails", "note": "deepset-ai/haystack#14518 as judged in #1353, shortened; an offer confirmed by a maintainer reply",
+      "body": "**Describe the bug**\nWhen the primary returned status=\"failed\", the backup never got called.\n\n**Expected behavior**\nA failed generation should trigger the next generator in the list.",
+      "comments": [{"login": "renish7606", "author_association": "NONE", "body": "Hi! I'd like to investigate this. I'll start with an offline reproduction using a mocked failed payload."}, {"login": "CultraWhy", "author_association": "MEMBER", "body": "Not being handled internally — please go ahead. Thanks for picking this up."}],
+      "project": {"files": ["pyproject.toml", "haystack/__init__.py", "haystack/core.py", "test/core/test_core.py"], "pyproject": "requires-python = \">=3.9\""},
+      "expected": {"status": "needs_review", "reason": "work_claim_confirmed", "quote": "please go ahead"}
+    },
+    {
+      "repository": "unit8co/darts", "issue_number": 2489, "synthetic": false, "title": "Evaluation script crashes with ValueError on CPU", "note": "unit8co/darts#2489 as judged in #1345/#1365, shortened; a maintainer redirects the work",
+      "body": "Run eval.py on a laptop. Traceback (most recent call last): ValueError: unknown metric on the sample set.",
+      "comments": [{"login": "maintainer", "author_association": "MEMBER", "body": "Could you open a new issue for this instead?"}],
+      "project": {"files": ["pyproject.toml", "darts/__init__.py", "darts/model.py", "darts/tests/test_model.py"], "pyproject": "requires-python = \">=3.9\""},
+      "expected": {"status": "not_solvable", "reason": "maintainer_redirected", "quote": "open a new issue"}
+    },
+    {
+      "repository": "vivekchand/clawmetry", "issue_number": 6748, "synthetic": false, "title": "Weekly digest -- 2026-11-30 (Little Clawbot branding ships)", "note": "vivekchand/clawmetry#6748 as judged in #1354, shortened; a weekly digest, no patchable task",
+      "body": "## Shipped\n\n- v0.12.949 shipped via #6725\n- 16 Dependabot dep-bumps merged\n- The branding rework landed in #6701\n\n## Plans\n\n- Next week: the onboarding flow rework.",
+      "comments": [],
+      "project": {"files": ["pyproject.toml", "pkg/__init__.py", "pkg/mod.py", "tests/test_mod.py"], "pyproject": "requires-python = \">=3.9\""},
+      "expected": {"status": "not_solvable", "reason": "status_report", "quote": "Weekly digest"}
+    },
+    {
+      "repository": "mne-tools/mne-python", "issue_number": 14781, "synthetic": true, "title": "Evaluation script crashes with ValueError on CPU", "note": "invented control: a free, clear bug report that must stay solvable",
+      "body": "Steps to reproduce: run eval.py on a laptop. It crashes with a traceback: ValueError: unknown metric. Expected behavior: the evaluation finishes. Acceptance criteria: exit code 0 and the test suite passes.",
+      "comments": [],
+      "project": {"files": ["pyproject.toml", "mne/__init__.py", "mne/eval.py", "mne/tests/test_eval.py"], "pyproject": "requires-python = \">=3.9\""},
+      "expected": {"status": "solvable", "quote": "Expected behavior"}
+    },
+    {
+      "repository": "Helsinki-NLP/OpusFilter", "issue_number": 99, "synthetic": true, "title": "Interval filter crashes on an empty corpus", "note": "invented control: 'a small fix would be enough' without an offer must stay solvable (#1380)",
+      "body": "Steps to reproduce: run the filter on the empty sample corpus. It crashes with a traceback: ValueError: bad interval. Expected behavior: the filter skips empty intervals. A small fix would be enough here; no workaround is known.",
+      "comments": [],
+      "project": {"files": ["pyproject.toml", "opusfilter/__init__.py", "opusfilter/filter.py", "tests/test_filter.py"], "pyproject": "requires-python = \">=3.9\""},
+      "expected": {"status": "solvable", "quote": "A small fix would be enough"}
+    },
+    {
+      "repository": "shap/shap", "issue_number": 3999, "synthetic": true, "title": "Metadata harvester ignores deleted records", "note": "invented control: a second free, clear bug report that must stay solvable",
+      "body": "Steps to reproduce: run the harvester on the fixture set. It fails with an exception: KeyError 'deleted'. Expected behavior: deleted records are skipped. Acceptance criteria: exit code 0.",
+      "comments": [],
+      "project": {"files": ["pyproject.toml", "shap/__init__.py", "shap/harvest.py", "tests/test_harvest.py"], "pyproject": "requires-python = \">=3.9\""},
+      "expected": {"status": "solvable", "quote": "Acceptance criteria"}
+    }
+  ]
+}

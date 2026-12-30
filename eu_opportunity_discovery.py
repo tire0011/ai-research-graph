@@ -329,7 +329,7 @@ PREFILTER_CATEGORIES = (
     ("stale", ("stale_label", "bot_stale_comment", "stale_comment",
                "bot_close_label", "bot_close_comment")),
     ("claimed", ("assigned", "work_claim")),
-    ("fix offered", ("fix_offered_in_comment", "fixed_in_comment")),
+    ("fix offered", ("fix_offered_in_comment", "fix_offered_in_issue_body", "fixed_in_comment")),
     ("linked PR", ("cross_referenced_open_pr", "cross_referenced_merged_pr",
                    "cross_referenced_pr_state_unknown")),
     ("maintainer asked to wait", ("maintainer_wontfix", "maintainer_needs_discussion",
@@ -598,17 +598,20 @@ MAINTAINER_AGREEMENT_RE = re.compile(
 BOT_CLOSE_RE = re.compile(
     r"\bclos(?:e|es|ed|ing)\b[^.\n]{0,60}\b(?:stale|inactive|inactivity|no\s+(?:recent\s+)?activity)\b"
     r"|\bautomatically\s+clos(?:e|es|ed|ing)\b", re.I)
-# Comments offering a fix or test, wider than the #1245/#1278 claim patterns so the
-# hold-up re-read matches the full comment text, not a cut-off preview. Each match is
-# reported as fix_offered_in_comment with the comment URL. Case-insensitive; questions
-# that are not offers ("has anyone found a fix?") must not match.
+# Texts offering a fix or test, wider than the #1245/#1278 claim patterns so the
+# hold-up re-read matches the full text, not a cut-off preview. A match in a comment
+# is fix_offered_in_comment with the comment URL, in the issue body
+# fix_offered_in_issue_body (#1380). Case-insensitive; questions that are not
+# offers ("has anyone found a fix?") must not match.
 FIX_OFFER_RE = re.compile(
     r"\bI\s+have\s+a\s+(?:\w+\s+){0,2}fix\b"
     r"|\bfix\w*\s+(?:and|with)\s+(?:a\s+)?tests?\b"
     r"|\bhappy\s+to\s+(?:open|submit)\s+a\s+(?:PR|pull\s+request)\b"
     r"|\bpatch\s+(?:is\s+)?ready\b"
     r"|\bI\s+can\s+send\s+a\s+(?:PR|pull\s+request)\b"
-    r"|\bdraft\s+PR\b",
+    r"|\bdraft\s+PR\b"
+    r"|\b(?:may|can|could)\s+I\s+open\s+(?:a\s+)?(?:PR|pull\s+request)\b"
+    r"|\bproposed\s+(?:change|fix|patch|update)s?\s+in\s+my\s+fork\b",
     re.I)
 # A comment declaring itself AI-written. Deliberately narrow: disclosure by a human
 # account ("Written by Codex on behalf of ...", "ChatGPT assisted with ...") does not
@@ -650,7 +653,8 @@ def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
     Fails on an assignee, a cross-referenced open or merged PR, a #1245 work claim, a
     stale or bot-close label or comment, a last maintainer comment saying wontfix /
     needs discussion / duplicate, an unmet maintainer-agreement-before-PR project rule,
-    a comment offering a fix or test (fix_offered_in_comment) or naming the commit that
+    a comment offering a fix or test (fix_offered_in_comment) or the issue body
+    offering one (fix_offered_in_issue_body), or a text naming the commit that
     already fixed it (fixed_in_comment), or a comment from the
     last AGENT_ACTIVITY_DAYS days that declares itself AI-written and reproduces the bug
     or contains a code block (agent_activity_recent). `evidence` lists the comment URLs
@@ -676,6 +680,11 @@ def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
     texts = [issue_json.get("body")] + [c.get("body") for c in comments_json if isinstance(c, dict)]
     if any(isinstance(t, str) and WORK_CLAIM.search(t) for t in texts):
         reasons.append("work_claim")
+    # #1380: an offer in the issue body counts too (flower#8763, clinica#1779);
+    # the report line already links the issue, so no comment URL is added.
+    body = issue_json.get("body")
+    if isinstance(body, str) and FIX_OFFER_RE.search(body):
+        reasons.append("fix_offered_in_issue_body")
     labels = {str(x.get("name", "")).casefold() for x in issue_json.get("labels", []) if isinstance(x, dict)}
     for word, code in (("stale", "stale_label"), ("close", "bot_close_label")):
         if any(word in n for n in labels):
@@ -1040,7 +1049,10 @@ def source_yield(records, patch_checks=None):
     """Per-project yield of the full check, from stored records only (#1364):
     {repo: {"checked", "solvable", "dropped": {reason: n}, "patch_checkable"}}.
     Only fully checked records count; the rest are dropped once per reason
-    carried. Missing data stays "unknown", never zero; no records means absent."""
+    carried. Missing data stays "unknown", never zero; no records means absent.
+    "Solvable" applies the same patch-check filter as pick_solvable (#1380): a
+    needs_system_runtime issue is dropped as "not_testable", so the table agrees
+    with 'Solvable tasks' (rai#906)."""
     stats = {}
     for card in records:
         repo = card.get("repository") if isinstance(card, dict) else None
@@ -1055,6 +1067,10 @@ def source_yield(records, patch_checks=None):
         status = solvability.get("status")
         if (state.get("status") == "new" and status == "solvable"
                 and not card.get("prefilter_reasons")):
+            if ((patch_checks or {}).get(repo) or {}).get("status") == "needs_system_runtime":
+                # #1380: count what 'Solvable tasks' leaves out as dropped, not solvable.
+                entry["dropped"]["not_testable"] = entry["dropped"].get("not_testable", 0) + 1
+                continue
             entry["solvable"] += 1
             continue
         reasons = [state.get("reason") or "unknown"] if state.get("status") != "new" else []
@@ -1612,10 +1628,10 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "Solvability triage is rule-based text matching for ordinary CPU machines, not a guarantee; unclear is never counted as solvable, and the solvable list holds at most five tasks, at most one per repository (existing lists and baseline unchanged).",
             "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command, or since #1353 a reply confirming another person's offer) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
-            "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
+            "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in the issue text or a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
             "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), the issue text naming alternative fixes as open with no later OWNER, MEMBER or COLLABORATOR comment choosing one (approach_undecided), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (approach_undecided, handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
             "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
-            "The per-project source yield and the next-run check allocation (#1364) are computed from this run's stored records only: within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more full checks and no solvable issue stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report; no stored state carries it into the next run's selection yet.",
+            "The per-project source yield and the next-run check allocation (#1364) are computed from this run's stored records only: within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more full checks and no solvable issue stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report; no stored state carries it into the next run's selection yet. An issue of a needs_system_runtime project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380).",
             "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
         ],
     }

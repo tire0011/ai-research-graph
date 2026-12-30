@@ -3,6 +3,7 @@
 import base64
 import copy
 import datetime as dt
+import json
 import re
 import urllib.error
 from collections import Counter
@@ -2563,6 +2564,100 @@ class TracebackLineCheckTests(unittest.TestCase):
         self.assertIn("Traceback line check: line_present", text)
         self.assertIn("https://github.com/unit8co/darts/blob/HEAD/darts/fixes.py", text)
         self.assertIn("not solvable (approach_undecided)", text)
+
+
+class JudgedIssuesReplayTests(unittest.TestCase):
+    """#1380: replay hand-judged issues through the whole selection — build(),
+    which fills 'Solvable tasks' and the yield table, not single rules."""
+
+    NOW = dt.datetime(2026, 12, 30, 12, 0, tzinfo=dt.timezone.utc)
+    FIXTURE = Path(__file__).parent / "fixtures" / "judged_issues.json"
+
+    def test_hand_judged_cases_keep_their_verdict(self):
+        cases = json.loads(self.FIXTURE.read_text(encoding="utf-8"))["cases"]
+        issues, comments, projects = [], {}, {}
+        for case in cases:
+            repo, number, rows = (case["repository"], case["issue_number"],
+                                  case.get("comments") or [])
+            issues.append({"number": number, "state": "open", "title": case["title"],
+                           "body": case["body"], "created_at": "2026-12-26T11:45:36Z",
+                           "updated_at": "2026-12-26T11:45:36Z", "comments": len(rows),
+                           "assignees": [], "labels": [], "user": {"login": "author"},
+                           "html_url": f"https://github.com/{repo}/issues/{number}"})
+            comments[(repo, number)] = [
+                {"user": {"login": r.get("login", "commenter")},
+                 "author_association": r.get("author_association", "NONE"), "body": r["body"],
+                 "created_at": "2026-12-27T08:00:00Z",
+                 "html_url": f"https://github.com/{repo}/issues/{number}#issuecomment-{i + 1}"}
+                for i, r in enumerate(rows)]
+            projects[repo] = case["project"]
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"} for r in projects]}
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "git":
+                return {"truncated": False, "tree": [{"path": p, "type": "blob"}
+                        for p in projects[repo]["files"]]}
+            if path[4] == "contents":
+                text = projects[repo].get("pyproject")
+                if text is None:
+                    raise ValueError("no root pyproject")
+                return {"type": "file", "encoding": "base64",
+                        "content": base64.b64encode(text.encode()).decode()}
+            if path[4] == "issues" and len(path) == 5:
+                return copy.deepcopy([i for i in issues
+                                      if i["html_url"].startswith(f"https://github.com/{repo}/")])
+            number = int(path[5])
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["number"] == number
+                                          and f"/{repo}/" in i["html_url"]))
+            return copy.deepcopy(comments.get((repo, number), [])) if path[6] == "comments" else []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = d.build(config, fetch, feedback_path=Path(tmp) / "log", now=self.NOW)
+
+        def matching(entries, case):
+            return [e for e in entries if e.get("repository") == case["repository"]
+                    and e.get("issue_number") == case["issue_number"]]
+
+        for case in cases:
+            with self.subTest(issue=f"{case['repository']}#{case['issue_number']}"):
+                repo, expected = case["repository"], case["expected"]
+                card = next(c for c in result["all_reviewed"] if c["repository"] == repo
+                            and c["issue_number"] == case["issue_number"])
+                if matching(result["solvable"], case):  # where the selection left it
+                    status = "solvable"
+                elif matching(result["not_testable"], case):
+                    status = "not_testable"
+                else:
+                    status = (card.get("solvability") or {}).get("status") or card["state"]["status"]
+                self.assertEqual(status, expected["status"])
+                reasons = (set(card.get("prefilter_reasons") or [])
+                           | set((card.get("solvability") or {}).get("reasons") or [])
+                           | {card["state"]["reason"]})
+                if status == "not_testable":
+                    reasons.add(result["patch_checks"][repo]["status"])
+                if expected.get("reason"):
+                    self.assertIn(expected["reason"], reasons)
+                quote = expected.get("quote")  # the judged literal is really there
+                if quote:
+                    text = "\n".join([case["title"], case["body"]]
+                                     + [r["body"] for r in case.get("comments") or []])
+                    blob = json.dumps([card, result["patch_checks"].get(repo)]
+                                      + sum((matching(result[k], case) for k in
+                                             ("not_testable", "prefiltered", "unclear_triaged")), []))
+                    self.assertTrue(quote in text or quote in blob)
+                entry = result["source_yield"][repo]  # the table agrees with the list
+                self.assertEqual(entry["solvable"], 1 if status == "solvable" else 0)
+                if status == "not_testable":
+                    self.assertEqual(entry["dropped"].get("not_testable"), 1)
+                elif expected.get("reason"):
+                    self.assertEqual(entry["dropped"].get(expected["reason"]), 1)
+        self.assertEqual(sum(e["solvable"] for e in result["source_yield"].values()),
+                         len(result["solvable"]))  # same candidates, same total
 
 
 if __name__ == "__main__":
