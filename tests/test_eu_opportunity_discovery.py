@@ -4,6 +4,7 @@ import base64
 import copy
 import datetime as dt
 import re
+import urllib.error
 from collections import Counter
 from pathlib import Path
 import tempfile
@@ -2476,6 +2477,92 @@ class SourceYieldTests(unittest.TestCase):
         text = d.markdown(result)
         self.assertIn(f"| {repo} | 3 |", text)
         self.assertIn("| c/d | unknown | unknown | unknown |", text)
+
+
+class TracebackLineCheckTests(unittest.TestCase):
+    """#1365: a traceback alone must not make an issue solvable."""
+
+    NOW = dt.datetime(2026, 12, 29, 12, tzinfo=dt.timezone.utc)
+    TB = ('Traceback (most recent call last):\n  File "/x/site-packages/numpy/core.py", line 1, in a\n    import numpy\n'
+          '  File "/x/site-packages/sktime/forecasting/base.py", line 273, in fit\n    self._fit(X, y)\n'
+          '  File "/x/site-packages/sktime/utils/validation.py", line 45, in check\n    raise ValueError(msg)\n'
+          'ValueError: X must be 2D\n')
+
+    def test_last_project_frame(self):
+        self.assertEqual(d.last_project_frame(self.TB, "sktime"), {"path": "sktime/utils/validation.py", "line": 45, "source": "raise ValueError(msg)"})
+        flat = ('Traceback (most recent call last): File "/x/site-packages/sktime/a.py", line 7, in f self._fit(X, y) '
+                'File "/x/site-packages/sktime/b.py", line 9, in g raise ValueError(msg) ValueError: bad')
+        self.assertEqual(d.last_project_frame(flat, "sktime"), {"path": "sktime/b.py", "line": 9, "source": "raise ValueError(msg)"})
+        bare = '  File "/x/site-packages/sktime/a.py", line 7, in f\nValueError: x\n'
+        for text, pkg in ((self.TB, "pandas"), ("no traceback", "sktime"), (None, "sktime"), (bare, "sktime")):
+            with self.subTest(pkg=pkg):
+                self.assertIsNone(d.last_project_frame(text, pkg))
+
+    def test_fetch_frame_line(self):
+        frame = {"path": "sktime/v.py", "line": 2, "source": "raise ValueError(msg)"}
+        def fetch(text):
+            return lambda u: {"type": "file", "encoding": "base64", "content": base64.b64encode(text.encode()).decode()}
+        check = lambda f: d.fetch_frame_line(f, "sktime/sktime", frame)["status"]
+        self.assertEqual(check(fetch("import x\n  raise   ValueError(msg)\n")), "line_present")  # normalised
+        self.assertEqual(check(fetch("import x\npass\n")), "line_gone")   # changed line
+        self.assertEqual(check(fetch("import x\n")), "line_gone")         # out of range
+        self.assertEqual(check(lambda u: {"message": "Not Found"}), "line_gone")
+        def not_found(u): raise urllib.error.HTTPError(u, 404, "Not Found", {}, None)
+        def failed(u): raise urllib.error.URLError("down")
+        self.assertEqual(check(not_found), "line_gone")   # 404: file missing on main
+        self.assertEqual(check(failed), "unknown")         # request failed
+
+    def test_approach_undecided(self):
+        issue = {"title": "t", "body": "Either we should fix the docs, or we should implement auto-conversion."}
+        newcomer = {"user": {"login": "n"}, "author_association": "NONE", "body": "Better validation instead?"}
+        for comments in ([], [newcomer]):  # no maintainer decision quoted
+            with self.subTest(comments=comments):
+                result = d.triage_comment_reasons(issue, comments)
+                self.assertEqual(result["reason"], "approach_undecided")
+                self.assertIn("Either we should fix the docs", result["quote"])
+        member = {"user": {"login": "m"}, "author_association": "MEMBER", "body": "Let's fix the docs for now."}
+        self.assertIsNone(d.triage_comment_reasons(issue, [member]))  # one was chosen
+        self.assertIsNone(d.triage_comment_reasons({"title": "t", "body": "A plain bug report."}, []))
+
+    def test_build_checks_selected_frames_only(self):
+        tb = lambda path, line: (f"Run the fit on a laptop. Traceback (most recent call last):\n"
+                                 f'  File "/x/site-packages/{path}", line {line}, in fit\n'
+                                 "    broken()\nValueError: bad metric on the sample set here\n")
+        either = "Either we should fix the docs, or we should implement auto-conversion. " + tb("sktime/base.py", 3)
+        issues = [free_issue("sktime/sktime", 5682, "Docs or auto-conversion", either),
+                  free_issue("unit8co/darts", 2489, GOOD_TITLE, tb("darts/fixes.py", 3)),
+                  free_issue("kyutai-labs/moshi", 7, GOOD_TITLE, tb("moshi/mod.py", 2))]
+        files = {"darts/fixes.py": "import x\npass\nbroken()\n", "moshi/mod.py": "import x\nchanged()\n"}
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10, "candidate_checks_per_repo": 10,
+                  "max_new_suggestions": 5, "repositories": [{"repo": r, "area": "t", "region": "EU"}
+                  for r in ("sktime/sktime", "unit8co/darts", "kyutai-labs/moshi")]}
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "contents":
+                return {"type": "file", "encoding": "base64", "content": base64.b64encode(
+                    files.get("/".join(path[5:]), "import x\n").encode()).decode()}
+            if path[4] == "issues" and len(path) == 5:
+                return [copy.deepcopy(i) for i in issues if f"/{repo}/" in i["html_url"]]
+            if path[4] == "issues" and len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["number"] == int(path[5]) and f"/{repo}/" in i["html_url"]))
+            return []  # comments, timeline; a git-tree request fails into "unknown"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = d.build(config, fetch, feedback_path=Path(tmp) / "log", now=self.NOW)
+        status = {c["issue_number"]: c["solvability"] for c in result["all_reviewed"]}
+        self.assertEqual(status[5682]["reasons"], ["approach_undecided"])  # not selected, not fetched
+        self.assertEqual((status[2489]["status"], status[2489]["frame_check"]["status"]), ("solvable", "line_present"))
+        self.assertEqual((status[7]["status"], status[7]["frame_check"]["status"]), ("unclear", "line_gone"))
+        self.assertEqual([c["issue_number"] for c in result["solvable"]], [2489])
+        contents = [u for u in calls if "/contents/" in u]
+        self.assertEqual(len(contents), 2)  # one request per selected candidate with a frame
+        self.assertFalse(any("sktime/base.py" in u for u in contents))
+        text = d.markdown(result)
+        self.assertIn("Traceback line check: line_present", text)
+        self.assertIn("https://github.com/unit8co/darts/blob/HEAD/darts/fixes.py", text)
+        self.assertIn("not solvable (approach_undecided)", text)
 
 
 if __name__ == "__main__":

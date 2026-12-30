@@ -369,7 +369,8 @@ def prefilter_count_line(counts):
 # Triage reasons for 'unclear' candidates, in report order (#1315, #1329, #1354).
 TRIAGE_REASONS = ("needs_hardware", "status_report", "author_says_no_bug", "scan_report",
                   "model_quality", "feedback_only", "question_or_design_discussion",
-                  "maintainer_redirected", "maintainer_says_limited", "handed_over")
+                  "maintainer_redirected", "maintainer_says_limited", "handed_over",
+                  "approach_undecided")
 
 
 def triage_count_line(triaged):
@@ -424,7 +425,9 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS, patch_checks=None):
     solvable = [{"repository": c["repository"], "area": c["area"],
                  "issue_number": c["issue_number"], "issue_url": c["issue_url"],
                  "title": c["title"], "why": solvable_why(c["solvability"]),
-                 "evidence": c["solvability"]["evidence"]} for c in chosen]
+                 "evidence": c["solvability"]["evidence"]}
+                | ({"frame_check": c["solvability"]["frame_check"]} if c["solvability"].get("frame_check") else {})
+                for c in chosen]
     counts = {"new_assessed": len(assessed),
               "solvable": status_counts.get("solvable", 0),
               "selected": len(solvable),
@@ -848,6 +851,14 @@ MAINTAINER_LIMITED_RE = re.compile(
     r"|\b(?:not\s+much|little|nothing|so\s+little)\s+(?:we|you)\s+(?:can|could)\s+(?:do|help)\b"
     r"|\b(?:we|you)\s+(?:can|could)\s+(?:do|help)\s+(?:only\s+so\s+much|not\s+much|little|nothing)\b"
     r"|\b(?:out\s+of\s+our\s+hands|beyond\s+our\s+control|nothing\s+we\s+can\s+do)\b", re.I)
+# #1365: alternative fixes named as open ('either we should ... or we should ...'), no maintainer choice.
+APPROACH_UNDECIDED_RE = re.compile(
+    r"\beither\b[^.\n]{0,100}?\b(?:should|could|would)\b[^.\n]{0,140}?\bor\b"
+    r"[^.\n]{0,100}?\b(?:should|could|would)\b[^.\n]{0,80}", re.I)
+APPROACH_CHOSEN_RE = re.compile(
+    r"\b(?:let['’]?s|we['’]?ll|we\s+(?:will|should|can|shall))\s+(?:fix|implement|add|"
+    r"update|change|go|do|choose|pick|work)\b|\bgo(?:ing)?\s+with\b"
+    r"|\bwe\s+(?:choose|chose|pick|picked|decided|agree|agreed)\b", re.I)
 
 
 def _addressed_to_other(comment, body):
@@ -917,10 +928,12 @@ def triage_unclear(issue, comments):
 
 
 def triage_comment_reasons(issue, comments):
-    """Comment-based triage reasons alone (handed_over, maintainer_redirected,
-    maintainer_says_limited); build() also applies them to candidates first
-    judged solvable (#1345). Precedence: handed_over, then maintainer_redirected,
-    then maintainer_says_limited."""
+    """Triage reasons (approach_undecided #1365, handed_over,
+    maintainer_redirected, maintainer_says_limited); build() also applies
+    them to candidates first judged solvable (#1345). Precedence:
+    approach_undecided, handed_over, maintainer_redirected,
+    maintainer_says_limited."""
+    issue = issue if isinstance(issue, dict) else {}
     rows = [c for c in (comments if isinstance(comments, list) else [])
             if isinstance(c, dict)]
 
@@ -929,6 +942,13 @@ def triage_comment_reasons(issue, comments):
             body = c.get("body")
             if isinstance(body, str) and not _is_bot_author(c.get("user")):
                 yield c, body
+    text = "\n".join(v for v in (issue.get("title"), issue.get("body"))
+                     if isinstance(v, str))
+    open_choice = APPROACH_UNDECIDED_RE.search(text)
+    if open_choice is not None and not any(
+            c.get("author_association") in MAINTAINER_ASSOCIATIONS
+            and APPROACH_CHOSEN_RE.search(b) for c, b in bodies()):
+        return {"reason": "approach_undecided", "quote": open_choice.group(0)}
     for comment, body in bodies():  # handed_over is checked before maintainer_redirected
         handover = HANDOVER_IMPERATIVE_RE.search(body)
         if handover is None and _addressed_to_other(comment, body):
@@ -1223,6 +1243,88 @@ def fetch_patch_check(fetch, repo):
         return {"status": "unknown", "paths": []}
 
 
+# #1365: a traceback alone must not make an issue 'solvable' — the failing line
+# is checked on the default branch for the selected candidates only.
+FRAME_RE = re.compile(r'File "([^"]+)", line (\d+), in (\S+)')
+EXC_LINE_RE = re.compile(r"\b(?:[A-Za-z_][\w.]*\.)*[A-Za-z_]\w*(?:Error|Exception|Warning|Exit|Interrupt|Iteration)\s*:")
+
+
+def _frame_source(tail):
+    """Source line of one frame: the indented next line, or the inline text up to the exception line."""
+    lines = tail.split("\n")
+    if lines[0].strip():
+        return EXC_LINE_RE.split(lines[0], maxsplit=1)[0].strip() or None
+    for line in lines[1:]:
+        if line.strip():
+            return line.strip() if line[0] in " \t" else None
+    return None
+
+
+def last_project_frame(text, package):
+    """Deepest in-package traceback frame (#1365): {"path", "line", "source"}
+    with the repo-relative path (site-packages/<package>/... reduces to
+    <package>/...), or None."""
+    if not isinstance(text, str) or not isinstance(package, str) or not package:
+        return None
+    frames = list(FRAME_RE.finditer(text))
+    for index in range(len(frames) - 1, -1, -1):
+        match = frames[index]
+        parts = [p for p in match.group(1).replace("\\", "/").split("/") if p not in ("", ".", "..")]
+        start = max((i for i, p in enumerate(parts) if p == package), default=-1)
+        if start < 0:
+            continue
+        end = frames[index + 1].start() if index + 1 < len(frames) else len(text)
+        source = _frame_source(text[match.end():end])
+        if source is None:
+            return None
+        return {"path": "/".join(parts[start:]), "line": int(match.group(2)), "source": source}
+    return None
+
+
+def fetch_frame_line(fetch, repo, frame):
+    """#1365: line_present (line still matches on the default branch, whitespace
+    normalised), line_gone (file or line missing or changed), unknown (request
+    failed, file undecodable)."""
+    result = {"status": "unknown", "path": frame["path"], "line": frame["line"],
+              "url": f"https://github.com/{repo}/blob/HEAD/{frame['path']}"}
+    try:
+        response = fetch(f"{API}/repos/{repo}/contents/{urllib.parse.quote(frame['path'])}")
+        text = _file_text(response) if isinstance(response, dict) else None
+        lines = text.splitlines() if text else []
+        shown = lines[frame["line"] - 1] if 1 <= frame["line"] <= len(lines) else None
+        if not isinstance(response, dict) or response.get("type") != "file":
+            result["status"] = "line_gone"
+        elif text is None:
+            pass                                # undecodable: unknown
+        elif shown is None or " ".join(shown.split()) != " ".join(frame["source"].split()):
+            result["status"] = "line_gone"
+        else:
+            result["status"] = "line_present"
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            result["status"] = "line_gone"
+    except (ValueError, TypeError, KeyError, AttributeError,
+            urllib.error.URLError, TimeoutError):
+        pass
+    return result
+
+
+def check_selected_frames(records, solvable, texts, fetch):
+    """#1365: check the selected failing lines only (one request each, five per run); stores "frame_check"."""
+    by_url = {c.get("issue_url"): c for c in records if isinstance(c, dict)}
+    for entry in solvable[:MAX_SOLVABLE_TASKS]:
+        card = by_url.get(entry.get("issue_url"))
+        repo = (card or {}).get("repository")
+        if card is None or not isinstance(repo, str) or "/" not in repo:
+            continue
+        frame = last_project_frame(texts.get(card.get("issue_url"), ""),
+                                   repo.split("/", 1)[1].lower().replace("-", "_"))
+        result = fetch_frame_line(fetch, repo, frame) if frame is not None else {"status": "unknown"}
+        card["solvability"] = {**(card.get("solvability") or {}), "frame_check": result}
+        if result["status"] == "line_gone":
+            card["solvability"] = {**card["solvability"], "status": "unclear"}
+
+
 RULE_FILE_RE = re.compile(
     r"(?i)^(?:(?:ai|llm|genai)[-_ ].*|contributing.*|pull_request_template)\.(?:md|rst|txt)$")
 RULE_DIRS = ("", ".github", "docs")
@@ -1289,6 +1391,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     records, errors, examined, fully_checked = [], [], 0, 0
     unclear_groups = {}
     patch_checks = {}
+    texts = {}
     project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
                      if isinstance(s.get("contribution_rules"), dict)}
     for source in config["repositories"]:
@@ -1369,6 +1472,8 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                       if isinstance(x, dict) and isinstance(x.get("name"), str)]
             solvability = (assess_solvability(item["title"], item.get("body"), labels)
                            if disposition["status"] == "new" else None)
+            if solvability is not None:
+                texts[url] = item["title"] + "\n" + (item.get("body") or "")
             human_activity_at = None
             if disposition["status"] == "new" and solvability is not None:
                 human_activity_at, stale_marked = last_human_activity(fresh, comments)
@@ -1434,6 +1539,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 record["prefilter_evidence"] = prefilter_evidence
             records.append(record)
     records.sort(key=lambda c: (-c["score"], c["repository"], c["issue_number"]))
+    solvable, solvability_counts, not_testable = pick_solvable(records, patch_checks=patch_checks)
+    # #1365: check the selected failing lines on the default branch, then refill (#1345).
+    check_selected_frames(records, solvable, texts, fetch)
     solvable, solvability_counts, not_testable = pick_solvable(records, patch_checks=patch_checks)
     free_and_solvable = pick_free_and_solvable(records, now=now, project_rules=project_rules)
     prefiltered = [{"repository": c["repository"], "area": c["area"],
@@ -1505,9 +1613,10 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command, or since #1353 a reply confirming another person's offer) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
-            "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
+            "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), the issue text naming alternative fixes as open with no later OWNER, MEMBER or COLLABORATOR comment choosing one (approach_undecided), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (approach_undecided, handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
             "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
             "The per-project source yield and the next-run check allocation (#1364) are computed from this run's stored records only: within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more full checks and no solvable issue stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report; no stored state carries it into the next run's selection yet.",
+            "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
         ],
     }
 
@@ -1855,6 +1964,11 @@ def markdown(result):
                   f"  - Why: {card['why']}",
                   "  - Evidence: " + ", ".join(json.dumps(v, ensure_ascii=False)
                                                for v in card["evidence"])]
+        check = card.get("frame_check")  # #1365
+        if isinstance(check, dict):
+            lines.append(f"  - Traceback line check: {check.get('status')}"
+                         + (f" — {check.get('path')}:{check.get('line')} ({check.get('url')})"
+                            if check.get("path") else ""))
     for card in not_testable:
         lines.append(f"- [{card['repository']}#{card['issue_number']}: {card['title']}]"
                      f"({card['issue_url']}) — clear, but not testable by the patch check: "
