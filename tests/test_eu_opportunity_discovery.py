@@ -2199,16 +2199,18 @@ class PatchCheckableTests(unittest.TestCase):
                             ["tests/test_x.py"])):         # installable, but tests only
             self.assertEqual(d.patch_checkable(paths, None), ("tests_outside_package", led))
         paths = ["pyproject.toml", "pkg/__init__.py", "pkg/mod.py", "tests/test_m.py"]
-        for spec in ('requires-python = ">=3.13"', 'requires-python = "==3.11.*"',
-                     'requires-python = "!=3.12.*"', 'requires-python = "~=3.13"',
-                     'requires-python = ">=3.9,<3.12"'):
-            with self.subTest(spec=spec):  # requires-python excluding 3.12
+        for spec in ('requires-python = ">=3.15"', 'requires-python = "==3.9.*"',
+                     'requires-python = "<3.10"', 'requires-python = "~=3.15"'):
+            with self.subTest(spec=spec):  # no version the patch check can run
                 self.assertEqual(d.patch_checkable(paths, spec),
                                  ("python_version", ["pyproject.toml"]))
-        for spec in ('requires-python = ">=3.9"', 'requires-python = "==3.12"', "garbage", None):
+        for spec in ('requires-python = ">=3.9"', 'requires-python = "==3.12"', "garbage", None,
+                     'requires-python = ">=3.13.2,<3.14"', 'requires-python = ">=3.14"',
+                     'requires-python = "==3.11.*"', 'requires-python = "!=3.12.*"',
+                     'requires-python = "~=3.13"', 'requires-python = ">=3.9,<3.12"'):
             with self.subTest(spec=spec):
                 self.assertEqual(d.patch_checkable(paths, spec)[0], "yes")
-        self.assertEqual(d.patch_checkable(["pyproject.toml"], 'requires-python = ">=3.13"'),
+        self.assertEqual(d.patch_checkable(["pyproject.toml"], 'requires-python = ">=3.15"'),
                          ("no_python_tests", []))  # no tests wins over the version
 
         tree = {"truncated": False, "tree": [{"path": p, "type": "blob"} for p in
@@ -2242,12 +2244,12 @@ class PatchCheckableTests(unittest.TestCase):
 
     def test_nested_requires_python_per_folder(self):
         # #1408, modelled on taranis-ai/taranis-ai read on 2026-12-31: no root
-        # pyproject.toml; src/worker requires >=3.13,<3.14, src/models allows 3.12
+        # pyproject.toml; src/worker requires >=3.15,<3.16, src/models allows 3.12
         # but has no tests, so only the folders with tests count.
         mono = ["src/worker/pyproject.toml", "src/worker/worker/__init__.py",
                 "src/worker/worker/bot.py", "src/worker/tests/test_bot.py",
                 "src/models/pyproject.toml", "src/models/models/__init__.py"]
-        nested = {"src/worker": 'requires-python = ">=3.13,<3.14"',
+        nested = {"src/worker": 'requires-python = ">=3.15,<3.16"',
                   "src/models": 'requires-python = ">=3.12,<3.15"'}
         self.assertEqual(d.patch_checkable(mono, None, nested),
                          ("python_version", ["src/worker/pyproject.toml"]))
@@ -2261,7 +2263,7 @@ class PatchCheckableTests(unittest.TestCase):
         # holds no tests, the nested test folder allows it
         root_excl = ["pyproject.toml", "src/pkg/pyproject.toml", "src/pkg/pkg/__init__.py",
                      "src/pkg/pkg/mod.py", "src/pkg/tests/test_mod.py"]
-        self.assertEqual(d.patch_checkable(root_excl, 'requires-python = ">=3.13"',
+        self.assertEqual(d.patch_checkable(root_excl, 'requires-python = ">=3.15"',
                                           {"src/pkg": 'requires-python = ">=3.12"'})[0], "yes")
         # a setup.py-only folder, an unfetched nested text or an unparseable
         # requires-python never excludes
@@ -2291,7 +2293,7 @@ class PatchCheckableTests(unittest.TestCase):
             if name.endswith("p2/pyproject.toml"):
                 raise ValueError("boom")  # a failed nested read
             return {"type": "file", "encoding": "base64", "content":
-                    base64.b64encode(b'requires-python = ">=3.13"').decode()}
+                    base64.b64encode(b'requires-python = ">=3.15"').decode()}
 
         entry = d.fetch_patch_check(fetch, "org/repo")
         contents = [u for u in calls if "/contents/" in u]
@@ -2337,7 +2339,7 @@ class PatchCheckableTests(unittest.TestCase):
         self.assertEqual(stats["org/repo"]["solvable"], 0)
         self.assertEqual(d.issue_yield_statuses([card], checks),
                          {"org/repo": {"org/repo#1": "dropped"}})
-        # the per-issue refinement (mixed project, issue names the 3.13 folder) drops too
+        # the per-issue refinement (mixed project, issue names the 3.15 folder) drops too
         refined = dict(card, patch_status="python_version", patch_paths=["src/w/pyproject.toml"])
         mixed = {"org/repo": {"status": "mixed", "paths": ["src/w/pyproject.toml"]}}
         solvable, _, not_testable = d.pick_solvable([refined], patch_checks=mixed)
@@ -2449,7 +2451,7 @@ class NotTestableSelectionTests(unittest.TestCase):
         self.assertIn("src/rai_bringup/package.xml", d.markdown(result))
 
     def test_mixed_project_drops_only_the_issue_naming_the_excluding_folder(self):
-        # #1408: the folders with tests differ (src/worker needs 3.13, src/api
+        # #1408: the folders with tests differ (src/worker needs 3.15, src/api
         # allows 3.12); the issue naming src/worker is dropped as python_version,
         # the one naming src/api stays selectable.
         repos = ("org/mono", "acme/other")
@@ -2459,7 +2461,7 @@ class NotTestableSelectionTests(unittest.TestCase):
         mono_files = [p for f in ("src/worker", "src/api") for p in
                       (f"{f}/pyproject.toml", f"{f}/{f[4:]}/__init__.py", f"{f}/{f[4:]}/mod.py",
                        f"{f}/tests/test_mod.py")]
-        texts = {"src/worker/pyproject.toml": 'requires-python = ">=3.13,<3.14"',
+        texts = {"src/worker/pyproject.toml": 'requires-python = ">=3.15,<3.16"',
                  "src/api/pyproject.toml": 'requires-python = ">=3.12"'}
         config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
                   "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
