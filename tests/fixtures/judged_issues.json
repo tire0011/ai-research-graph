@@ -1,5 +1,5 @@
 {
-  "description": "Hand-judged issues replayed through the whole selection (agent-lab #1380). Real issues are shortened copies read on 2026-12-30, named in each note; invented controls are marked synthetic. Project facts are the stored patch-check inputs: a shortened file list and the root pyproject.toml text (absent when the project has none).",
+  "description": "Hand-judged issues replayed through the whole selection (agent-lab #1380). Real issues are shortened copies read on 2026-12-30, named in each note; invented controls are marked synthetic. Project facts are the stored patch-check inputs: a shortened file list, the root pyproject.toml text (absent when the project has none) and, for nested packages (#1408), their pyproject.toml texts under 'pyprojects'.",
   "cases": [
     {
       "repository": "RobotecAI/rai", "issue_number": 906, "synthetic": false, "title": "Nav2Toolkit drops configured ROS write restrictions", "note": "RobotecAI/rai#906 read 2026-12-30, shortened; needs ROS 2, which the patch check cannot install",
@@ -70,6 +70,20 @@
       "comments": [],
       "project": {"files": ["pyproject.toml", "shap/__init__.py", "shap/harvest.py", "tests/test_harvest.py"], "pyproject": "requires-python = \">=3.9\""},
       "expected": {"status": "solvable", "quote": "Acceptance criteria"}
+    },
+    {
+      "repository": "taranis-ai/taranis-ai", "issue_number": 1476, "synthetic": false, "title": "IntelOwl Indicator Submission follows TLP", "note": "taranis-ai/taranis-ai#1476 read 2026-12-31, shortened; no root pyproject.toml and every installable folder with tests (src/core, src/frontend, src/worker) requires Python >=3.13, so the project gets python_version and is never treated as patch-checkable (#1408); the text itself judges unclear (acceptance criteria, no reproduction or error message)",
+      "body": "### Description\n\nThe IntelOwl Bot currently submits indicators using a static `INTEL_OWL_TLP` configuration value, which defaults to `CLEAR`, regardless of the originating News Item's TLP classification. This could result in restricted indicators being disclosed to external threat intelligence providers.\n\n### Acceptance criteria\n\n- [ ] Indicators exceeding `MAX_TLP` are never submitted to IntelOwl.\n- [ ] Submitted indicators retain at least their original TLP classification.",
+      "comments": [],
+      "project": {"files": ["src/core/pyproject.toml", "src/core/core/__init__.py", "src/core/core/app.py", "src/core/tests/test_app.py", "src/frontend/pyproject.toml", "src/frontend/frontend/__init__.py", "src/frontend/frontend/app.py", "src/frontend/tests/test_app.py", "src/models/pyproject.toml", "src/models/models/__init__.py", "src/worker/pyproject.toml", "src/worker/worker/__init__.py", "src/worker/worker/intelowl.py", "src/worker/tests/test_intelowl.py"], "pyprojects": {"src/core/pyproject.toml": "[project]\nname = \"taranis-core\"\nrequires-python = \">=3.14\"\n", "src/frontend/pyproject.toml": "[project]\nname = \"taranis-frontend\"\nrequires-python = \">=3.14,<3.15\"\n", "src/models/pyproject.toml": "[project]\nname = \"taranis-models\"\nrequires-python = \">=3.12,<3.15\"\n", "src/worker/pyproject.toml": "[project]\nname = \"taranis-worker\"\nrequires-python = \">=3.13,<3.14\"\n"}},
+      "expected": {"status": "unclear", "patch_status": "python_version", "quote": "src/worker/pyproject.toml"}
+    },
+    {
+      "repository": "kyutai-labs/pocket-tts", "issue_number": 507, "synthetic": false, "title": "4.0.2 is not on PyPI, and a new install of 4.0.1 fails with tokenizers 1.0", "note": "kyutai-labs/pocket-tts#507 read 2026-12-31, shortened; the text names the version with the fix (4.0.2 has the fix, #474) and says it is not on PyPI, so only a maintainer can finish the release (#1408)",
+      "body": "`pip install pocket-tts` still installs 4.0.1, which no longer loads in a fresh environment since tokenizers 1.0 came out (#473):\n\n```\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'\n```\n\n4.0.2 has the fix (#474), but it is not on PyPI. Its upload job has been in the `waiting` state on the `push_to_pypi` environment since December 28, probably for an approval.\n\nUntil 4.0.2 is on PyPI, `pip install pocket-tts \"tokenizers<1\"` works.",
+      "comments": [],
+      "project": {"files": ["pyproject.toml", "pocket_tts/__init__.py", "pocket_tts/core.py", "tests/test_tts.py"], "pyproject": "[project]\nname = \"pocket-tts\"\nrequires-python = \">= 3.10,<3.15\"\nversion = \"4.0.2\"\n"},
+      "expected": {"status": "not_solvable", "reason": "fixed_awaiting_release", "quote": "not on PyPI"}
     }
   ]
 }

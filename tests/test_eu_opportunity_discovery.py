@@ -1776,6 +1776,30 @@ class UnclearTriageTests(unittest.TestCase):
         self.assertEqual(result["reason"], "handed_over")
         self.assertIn("step back", result["quote"])
 
+    def test_fixed_awaiting_release_needs_both_statements(self):
+        # #1408, modelled on kyutai-labs/pocket-tts#507 read on 2026-12-31.
+        repo = "kyutai-labs/pocket-tts"
+        fixed = "4.0.2 has the fix (#474), but it is not on PyPI."
+        issue = self.issue(repo, 507, "4.0.2 is not on PyPI", fixed)
+        result = d.triage_unclear(issue, [])
+        self.assertEqual(result["reason"], "fixed_awaiting_release")
+        self.assertEqual(result["quote"], "not on PyPI")
+        # a named fix alone, or an unpublished version alone, is not enough
+        self.assertIsNone(d.triage_unclear(
+            self.issue(repo, 508, "Fixed in 4.0.2", "The crash is fixed in 4.0.2."), []))
+        self.assertIsNone(d.triage_unclear(
+            self.issue(repo, 509, "Release pending", "The release is not on PyPI yet."), []))
+        # both statements may sit in one maintainer comment instead
+        comment = self.comment(repo, 507, "Fixed by #474, but 4.0.2 is not yet released.",
+                               "maintainer", "MEMBER")
+        plain = self.issue(repo, 507, "Install fails", "pip install fails with an error.")
+        result = d.triage_unclear(plain, [comment])
+        self.assertEqual(result["reason"], "fixed_awaiting_release")
+        # a non-maintainer comment saying the same does not count
+        other = self.comment(repo, 507, "Fixed by #474, but 4.0.2 is not yet released.",
+                             "user", "NONE")
+        self.assertIsNone(d.triage_unclear(plain, [other]))
+
     def build_with(self, issues, comments=()):
         config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
                   "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
@@ -2216,6 +2240,117 @@ class PatchCheckableTests(unittest.TestCase):
             status, led = d.patch_checkable(yes, text)
             self.assertEqual((status, bool(led)), ("needs_system_runtime", True), text)
 
+    def test_nested_requires_python_per_folder(self):
+        # #1408, modelled on taranis-ai/taranis-ai read on 2026-12-31: no root
+        # pyproject.toml; src/worker requires >=3.13,<3.14, src/models allows 3.12
+        # but has no tests, so only the folders with tests count.
+        mono = ["src/worker/pyproject.toml", "src/worker/worker/__init__.py",
+                "src/worker/worker/bot.py", "src/worker/tests/test_bot.py",
+                "src/models/pyproject.toml", "src/models/models/__init__.py"]
+        nested = {"src/worker": 'requires-python = ">=3.13,<3.14"',
+                  "src/models": 'requires-python = ">=3.12,<3.15"'}
+        self.assertEqual(d.patch_checkable(mono, None, nested),
+                         ("python_version", ["src/worker/pyproject.toml"]))
+        # folders differ: mixed, with the excluding folder's pyproject listed
+        two = mono + ["src/api/pyproject.toml", "src/api/api/__init__.py",
+                     "src/api/api/mod.py", "src/api/tests/test_mod.py"]
+        nested2 = dict(nested, **{"src/api": 'requires-python = ">=3.12"'})
+        self.assertEqual(d.patch_checkable(two, None, nested2),
+                         ("mixed", ["src/worker/pyproject.toml"]))
+        # the folder with the tests decides, not the root: root excludes 3.12 but
+        # holds no tests, the nested test folder allows it
+        root_excl = ["pyproject.toml", "src/pkg/pyproject.toml", "src/pkg/pkg/__init__.py",
+                     "src/pkg/pkg/mod.py", "src/pkg/tests/test_mod.py"]
+        self.assertEqual(d.patch_checkable(root_excl, 'requires-python = ">=3.13"',
+                                          {"src/pkg": 'requires-python = ">=3.12"'})[0], "yes")
+        # a setup.py-only folder, an unfetched nested text or an unparseable
+        # requires-python never excludes
+        setup_only = ["setup.py", "pkg/__init__.py", "pkg/mod.py", "tests/test_mod.py"]
+        self.assertEqual(d.patch_checkable(setup_only, None)[0], "yes")
+        self.assertEqual(d.patch_checkable(mono, None, {})[0], "yes")  # not fetched
+        self.assertEqual(d.patch_checkable(mono, None, {"src/worker": "garbage"})[0], "yes")
+
+    def test_fetch_patch_check_reads_nested_pyprojects_with_a_budget(self):
+        # #1408: at most five nested pyproject.toml files per project and run,
+        # each fetched once; a failed nested read never excludes and never fails.
+        folders = [f"src/p{i}" for i in range(7)]
+        paths = ["pyproject.toml"] + [p for f in folders for p in
+               (f"{f}/pyproject.toml", f"{f}/pkg/__init__.py", f"{f}/pkg/mod.py",
+                f"{f}/tests/test_mod.py")]
+        tree = {"truncated": False, "tree": [{"path": p, "type": "blob"} for p in paths]}
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            if "/git/trees/" in url:
+                return copy.deepcopy(tree)
+            name = url.rsplit("/contents/", 1)[1]
+            if name == "pyproject.toml":
+                return {"type": "file", "encoding": "base64", "content":
+                        base64.b64encode(b'requires-python = ">=3.12"').decode()}
+            if name.endswith("p2/pyproject.toml"):
+                raise ValueError("boom")  # a failed nested read
+            return {"type": "file", "encoding": "base64", "content":
+                    base64.b64encode(b'requires-python = ">=3.13"').decode()}
+
+        entry = d.fetch_patch_check(fetch, "org/repo")
+        contents = [u for u in calls if "/contents/" in u]
+        self.assertEqual(len(contents), 1 + d.MAX_NESTED_PYPROJECTS)  # root + five
+        self.assertEqual(len(contents), len(set(contents)))  # each fetched once
+        # four fetched folders exclude 3.12; the failed read and the two
+        # unfetched folders never exclude, so the project is mixed
+        self.assertEqual(entry["status"], "mixed")
+        self.assertEqual(len(entry["folders"]), 7)
+        self.assertEqual(sum(1 for f in entry["folders"] if f["excludes"]), 4)
+
+    def test_issue_patch_status_refines_mixed_per_issue(self):
+        # #1408: a folder's result applies only when the issue text names a path
+        # in it; otherwise the issue keeps mixed and ranks after yes.
+        check = {"status": "mixed", "paths": ["src/worker/pyproject.toml"],
+                 "folders": [{"folder": "src/worker", "pyproject": "src/worker/pyproject.toml",
+                              "excludes": True},
+                             {"folder": "src/api", "pyproject": "src/api/pyproject.toml",
+                              "excludes": False}]}
+        self.assertEqual(d.issue_patch_status(check, "the bot in src/worker/worker/bot.py crashes"),
+                         ("python_version", ["src/worker/pyproject.toml"]))
+        self.assertEqual(d.issue_patch_status(check, "see src/api/api/mod.py")[0], "yes")
+        self.assertEqual(d.issue_patch_status(check, "no path named")[0], "mixed")
+        self.assertEqual(d.issue_patch_status(check, "src/worker/a.py and src/api/b.py")[0], "mixed")
+        for status in ("yes", "python_version", "needs_system_runtime", "unknown"):
+            self.assertEqual(d.issue_patch_status({"status": status, "paths": ["p"]}, "src/worker/x"),
+                             (status, ["p"]))
+        self.assertEqual(d.issue_patch_status(None, "text"), (None, []))
+
+    def test_python_version_issues_are_dropped_like_needs_system_runtime(self):
+        # #1408: a solvable issue of a python_version project leaves 'Solvable
+        # tasks' without using up a place; the yield table agrees (#1380).
+        card = {"repository": "org/repo", "area": "t", "issue_number": 1, "issue_url": "u",
+                "title": "t", "state": {"status": "new"},
+                "solvability": {"status": "solvable", "evidence": ["e"]}, "score": 1}
+        checks = {"org/repo": {"status": "python_version", "paths": ["src/w/pyproject.toml"]}}
+        solvable, counts, not_testable = d.pick_solvable([card], patch_checks=checks)
+        self.assertEqual(solvable, [])
+        self.assertEqual([e["issue_number"] for e in not_testable], [1])
+        self.assertEqual(not_testable[0]["evidence"], ["src/w/pyproject.toml"])
+        stats = d.source_yield([card], checks)
+        self.assertEqual(stats["org/repo"]["dropped"], {"not_testable": 1})
+        self.assertEqual(stats["org/repo"]["solvable"], 0)
+        self.assertEqual(d.issue_yield_statuses([card], checks),
+                         {"org/repo": {"org/repo#1": "dropped"}})
+        # the per-issue refinement (mixed project, issue names the 3.13 folder) drops too
+        refined = dict(card, patch_status="python_version", patch_paths=["src/w/pyproject.toml"])
+        mixed = {"org/repo": {"status": "mixed", "paths": ["src/w/pyproject.toml"]}}
+        solvable, _, not_testable = d.pick_solvable([refined], patch_checks=mixed)
+        self.assertEqual(solvable, [])
+        self.assertEqual([e["issue_number"] for e in not_testable], [1])
+        self.assertEqual(d.issue_yield_statuses([refined], mixed),
+                         {"org/repo": {"org/repo#1": "dropped"}})
+        # an issue of a mixed project naming the allowing folder stays selectable
+        kept = dict(card, patch_status="yes", patch_paths=[])
+        solvable, _, not_testable = d.pick_solvable([kept], patch_checks=mixed)
+        self.assertEqual([e["issue_number"] for e in solvable], [1])
+        self.assertEqual(not_testable, [])
+
     def test_build_orders_unclear_by_patch_check(self):
         NOW = dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc)
         # named so the patch-checkable project sorts last by repository name
@@ -2312,6 +2447,59 @@ class NotTestableSelectionTests(unittest.TestCase):
         self.assertEqual([c["issue_number"] for c in solvable], [14780])
         self.assertIn("clear, but not testable by the patch check", d.markdown(result))
         self.assertIn("src/rai_bringup/package.xml", d.markdown(result))
+
+    def test_mixed_project_drops_only_the_issue_naming_the_excluding_folder(self):
+        # #1408: the folders with tests differ (src/worker needs 3.13, src/api
+        # allows 3.12); the issue naming src/worker is dropped as python_version,
+        # the one naming src/api stays selectable.
+        repos = ("org/mono", "acme/other")
+        issues = [free_issue("org/mono", 1, GOOD_TITLE, GOOD_BODY + " See src/worker/worker/bot.py."),
+                  free_issue("org/mono", 2, GOOD_TITLE, GOOD_BODY + " See src/api/api/mod.py."),
+                  free_issue("acme/other", 3, GOOD_TITLE, GOOD_BODY)]
+        mono_files = [p for f in ("src/worker", "src/api") for p in
+                      (f"{f}/pyproject.toml", f"{f}/{f[4:]}/__init__.py", f"{f}/{f[4:]}/mod.py",
+                       f"{f}/tests/test_mod.py")]
+        texts = {"src/worker/pyproject.toml": 'requires-python = ">=3.13,<3.14"',
+                 "src/api/pyproject.toml": 'requires-python = ">=3.12"'}
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 10, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"} for r in repos]}
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "git":
+                if repo != "org/mono":
+                    raise ValueError("no tree")
+                return {"truncated": False, "tree": [{"path": p, "type": "blob"}
+                        for p in mono_files]}
+            if path[4] == "contents":
+                name = "/".join(path[5:])
+                return {"type": "file", "encoding": "base64", "content":
+                        base64.b64encode(texts[name].encode()).decode()}
+            if path[4] == "issues" and len(path) == 5:
+                return [copy.deepcopy(i) for i in issues if f"/{repo}/" in i["html_url"]]
+            number = int(path[5])
+            if len(path) == 6:
+                return copy.deepcopy(next(i for i in issues if i["number"] == number
+                                          and f"/{repo}/" in i["html_url"]))
+            return []  # comments and timeline
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = d.build(config, fetch, feedback_path=Path(tmp) / "log",
+                             now=dt.datetime(2026, 12, 30, tzinfo=dt.timezone.utc))
+        check = result["patch_checks"]["org/mono"]
+        self.assertEqual(check["status"], "mixed")
+        self.assertEqual(check["paths"], ["src/worker/pyproject.toml"])
+        self.assertEqual([e["issue_number"] for e in result["not_testable"]], [1])
+        self.assertEqual(result["not_testable"][0]["evidence"], ["src/worker/pyproject.toml"])
+        chosen = {(e["repository"], e["issue_number"]) for e in result["solvable"]}
+        self.assertIn(("org/mono", 2), chosen)
+        self.assertNotIn(("org/mono", 1), chosen)
+        cards = {(c["repository"], c["issue_number"]): c for c in result["all_reviewed"]}
+        self.assertEqual(cards[("org/mono", 1)]["patch_status"], "python_version")
+        self.assertEqual(cards[("org/mono", 2)]["patch_status"], "yes")
+        self.assertEqual(result["source_yield"]["org/mono"]["dropped"], {"not_testable": 1})
 
 
 class FinalStatusAgreementTests(unittest.TestCase):
@@ -2760,9 +2948,12 @@ class JudgedIssuesReplayTests(unittest.TestCase):
                 return {"truncated": False, "tree": [{"path": p, "type": "blob"}
                         for p in projects[repo]["files"]]}
             if path[4] == "contents":
-                text = projects[repo].get("pyproject")
+                name = "/".join(path[5:])
+                text = (projects[repo].get("pyprojects") or {}).get(name)
+                if text is None and name == "pyproject.toml":
+                    text = projects[repo].get("pyproject")
                 if text is None:
-                    raise ValueError("no root pyproject")
+                    raise ValueError(f"no pyproject at {name}")
                 return {"type": "file", "encoding": "base64",
                         "content": base64.b64encode(text.encode()).decode()}
             if path[4] == "issues" and len(path) == 5:
@@ -2793,6 +2984,9 @@ class JudgedIssuesReplayTests(unittest.TestCase):
                 else:
                     status = (card.get("solvability") or {}).get("status") or card["state"]["status"]
                 self.assertEqual(status, expected["status"])
+                if expected.get("patch_status"):  # the project's patch-check verdict
+                    self.assertEqual(result["patch_checks"][repo]["status"],
+                                     expected["patch_status"])
                 reasons = (set(card.get("prefilter_reasons") or [])
                            | set((card.get("solvability") or {}).get("reasons") or [])
                            | {card["state"]["reason"]})

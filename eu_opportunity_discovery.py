@@ -371,7 +371,7 @@ def prefilter_count_line(counts):
 TRIAGE_REASONS = ("needs_hardware", "status_report", "author_says_no_bug", "scan_report",
                   "model_quality", "feedback_only", "question_or_design_discussion",
                   "maintainer_redirected", "maintainer_says_limited", "handed_over",
-                  "approach_undecided")
+                  "approach_undecided", "fixed_awaiting_release")
 
 
 def triage_count_line(triaged):
@@ -386,6 +386,12 @@ def triage_count_line(triaged):
         f"Unclear triaged: {len(triaged)}."
 
 
+# Patch-check statuses whose issues the Nexus patch check cannot test (#1353,
+# #1408): left out of 'Solvable tasks' without using up a place, listed as
+# not_testable with the stored evidence, and counted as dropped in the yield.
+NOT_TESTABLE_STATUSES = {"needs_system_runtime", "python_version"}
+
+
 def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS, patch_checks=None):
     """Select solvable 'new' candidates: at most `limit`, at most one per project.
 
@@ -394,9 +400,10 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS, patch_checks=None):
     use up the few places on the list; the survivors fill the list going down
     the ranked order until `limit` places are filled or the list runs out. A
     project is one registry repository; ranking prefers more literal actionable
-    evidence. "needs_system_runtime" projects (#1353) are left out (no place
-    used) and returned as `not_testable` with the stored evidence. Also returns
-    counts of what was excluded and why, including the pre-filtered candidates.
+    evidence. Projects whose patch check says needs_system_runtime (#1353) or
+    python_version (#1408) are left out (no place used) and returned as
+    `not_testable` with the stored evidence. Also returns counts of what was
+    excluded and why, including the pre-filtered candidates.
     """
     assessed = [c for c in records
                 if c["state"]["status"] == "new" and c.get("solvability")]
@@ -411,11 +418,11 @@ def pick_solvable(records, *, limit=MAX_SOLVABLE_TASKS, patch_checks=None):
                                  c["repository"], c["issue_number"]))
 
     def check_of(card):
-        return (patch_checks or {}).get(card["repository"]) or {}
+        return _effective_patch(card, patch_checks)
     not_testable = [{k: c[k] for k in ("repository", "issue_number", "issue_url", "title")}
-                    | {"evidence": check_of(c).get("paths") or []}
-                    for c in pool if check_of(c).get("status") == "needs_system_runtime"]
-    pool = [c for c in pool if check_of(c).get("status") != "needs_system_runtime"]
+                    | {"evidence": check_of(c)[1]}
+                    for c in pool if check_of(c)[0] in NOT_TESTABLE_STATUSES]
+    pool = [c for c in pool if check_of(c)[0] not in NOT_TESTABLE_STATUSES]
     chosen, seen = [], set()
     for card in pool:
         if card["repository"] not in seen:
@@ -646,6 +653,24 @@ BOT_PLAN_RE = re.compile(
     r"(?:fix|open|submit|send|handle|patch|work\s+on)\b"
     r"|\bworking\s+on\s+(?:a\s+|the\s+)?(?:fix|patch|pr|pull\s+request)\b"
     r"|\b(?:fix|patch)\s+(?:is\s+)?(?:on\s+the\s+way|coming|in\s+progress|underway)\b", re.I)
+# #1408: a named version, commit or pull request already has the fix ...
+FIX_NAMED_RE = re.compile(
+    r"\b(?:fix(?:ed|es)?|resolved?|patch(?:ed)?)\b[^.\n]{0,40}?\b(?:in|by|with|since|from)\b"
+    r"[^.\n]{0,25}?\b(?:v?\d+\.\d+(?:\.\d+)?|#[0-9]+|[0-9a-f]{7,40})\b"
+    r"|\bv?\d+\.\d+(?:\.\d+)?\b[^.\n]{0,40}?\b(?:has|have|contains?|includes?|carries|ships?)\b"
+    r"[^.\n]{0,30}?\bfix(?:es)?\b"
+    r"|\bfix(?:es)?\b[^.\n]{0,30}?\b(?:is|was|lands?|merged|shipped)\b[^.\n]{0,30}?"
+    r"\b(?:in|by|with|since)\b[^.\n]{0,25}?\b(?:v?\d+\.\d+(?:\.\d+)?|#[0-9]+|[0-9a-f]{7,40})\b",
+    re.I)
+# ... but that version is not published yet, so only a maintainer can finish it.
+NOT_PUBLISHED_RE = re.compile(
+    r"\bnot\s+(?:yet\s+)?(?:on|to|in)\s+PyPI\b"
+    r"|\bnot\s+yet\s+(?:released|published|uploaded|out|available)\b"
+    r"|\b(?:is|are|was|were|has|have|had)\s+not\s+(?:yet\s+)?(?:been\s+)?"
+    r"(?:released|published|uploaded|pushed|out|available)\b"
+    r"|\bnot\s+(?:yet\s+)?published\b"
+    r"|\bawaiting\s+(?:a\s+)?release\b|\brelease\s+(?:is\s+)?pending\b|\bunreleased\b",
+    re.I)
 
 
 def holdup(entry, issue_json, comments_json, timeline_json, *, now=None):
@@ -938,11 +963,14 @@ def triage_unclear(issue, comments):
 
 
 def triage_comment_reasons(issue, comments):
-    """Triage reasons (approach_undecided #1365, handed_over,
-    maintainer_redirected, maintainer_says_limited); build() also applies
-    them to candidates first judged solvable (#1345). Precedence:
-    approach_undecided, handed_over, maintainer_redirected,
-    maintainer_says_limited."""
+    """Triage reasons (fixed_awaiting_release #1408, approach_undecided #1365,
+    handed_over, maintainer_redirected, maintainer_says_limited); build() also
+    applies them to candidates first judged solvable (#1345). Precedence:
+    fixed_awaiting_release, approach_undecided, handed_over,
+    maintainer_redirected, maintainer_says_limited. fixed_awaiting_release needs
+    both statements in the issue text or in one maintainer comment: a named
+    version, commit or pull request has the fix, and that version is not
+    published yet."""
     issue = issue if isinstance(issue, dict) else {}
     rows = [c for c in (comments if isinstance(comments, list) else [])
             if isinstance(c, dict)]
@@ -954,6 +982,12 @@ def triage_comment_reasons(issue, comments):
                 yield c, body
     text = "\n".join(v for v in (issue.get("title"), issue.get("body"))
                      if isinstance(v, str))
+    for body in [text] + [b for c, b in bodies()
+                          if c.get("author_association") in MAINTAINER_ASSOCIATIONS]:
+        fix = FIX_NAMED_RE.search(body)
+        pending = NOT_PUBLISHED_RE.search(body) if fix else None
+        if fix and pending:
+            return {"reason": "fixed_awaiting_release", "quote": pending.group(0)}
     open_choice = APPROACH_UNDECIDED_RE.search(text)
     if open_choice is not None and not any(
             c.get("author_association") in MAINTAINER_ASSOCIATIONS
@@ -1053,8 +1087,8 @@ def source_yield(records, patch_checks=None):
     Only fully checked records count; the rest are dropped once per reason
     carried. Missing data stays "unknown", never zero; no records means absent.
     "Solvable" applies the same patch-check filter as pick_solvable (#1380): a
-    needs_system_runtime issue is dropped as "not_testable", so the table agrees
-    with 'Solvable tasks' (rai#906)."""
+    needs_system_runtime or python_version issue is dropped as "not_testable",
+    so the table agrees with 'Solvable tasks' (rai#906, taranis-ai#1476)."""
     stats = {}
     for card in records:
         repo = card.get("repository") if isinstance(card, dict) else None
@@ -1069,7 +1103,7 @@ def source_yield(records, patch_checks=None):
         status = solvability.get("status")
         if (state.get("status") == "new" and status == "solvable"
                 and not card.get("prefilter_reasons")):
-            if ((patch_checks or {}).get(repo) or {}).get("status") == "needs_system_runtime":
+            if _effective_patch(card, patch_checks)[0] in NOT_TESTABLE_STATUSES:
                 # #1380: count what 'Solvable tasks' leaves out as dropped, not solvable.
                 entry["dropped"]["not_testable"] = entry["dropped"].get("not_testable", 0) + 1
                 continue
@@ -1116,7 +1150,7 @@ def fetch_supply(fetch, repo, *, today):
 def issue_yield_statuses(records, patch_checks=None):
     """Per-issue outcome of one run (#1390): {repo: {"<repo>#<n>": "solvable" | "dropped"}},
     with source_yield's filters (failed checks left out, a needs_system_runtime
-    project's solvable issue counts as dropped)."""
+    or python_version project's solvable issue counts as dropped)."""
     statuses = {}
     for card in records:
         repo = card.get("repository") if isinstance(card, dict) else None
@@ -1129,7 +1163,7 @@ def issue_yield_statuses(records, patch_checks=None):
         solvable = (state.get("status") == "new"
                     and (card.get("solvability") or {}).get("status") == "solvable"
                     and not card.get("prefilter_reasons")
-                    and ((patch_checks or {}).get(repo) or {}).get("status") != "needs_system_runtime")
+                    and _effective_patch(card, patch_checks)[0] not in NOT_TESTABLE_STATUSES)
         statuses.setdefault(repo, {})[f"{repo}#{number}"] = "solvable" if solvable else "dropped"
     return statuses
 
@@ -1245,21 +1279,66 @@ def _python_allowed(pyproject_text):
     return True
 
 
-def patch_checkable(paths, pyproject_text):
+MAX_NESTED_PYPROJECTS = 5  # #1408: nested pyproject.toml reads per project and run
+
+
+def _dirname(path):
+    return path.rsplit("/", 1)[0] if "/" in path else ""
+
+
+def _nearest_installable(test, installable):
+    """Nearest folder above a test file that has a pyproject.toml or setup.py."""
+    folder = _dirname(test)
+    while folder and folder not in installable:
+        folder = _dirname(folder)
+    return folder if folder in installable else None
+
+
+def _test_folders(paths):
+    """Installable folders that are the nearest one above a Python test file (#1408)."""
+    installable = {_dirname(p) for p in paths if p.rsplit("/", 1)[-1] in INSTALL_FILE_NAMES}
+    return sorted({f for f in (_nearest_installable(p, installable) for p in paths
+                               if PATCH_TEST_FILE_RE.search(p)) if f is not None})
+
+
+def _folder_verdicts(paths, root_text, nested):
+    """requires-python verdict per installable folder with tests (#1408):
+    {"folder", "pyproject", "excludes"} — excludes is True only when that
+    folder's own pyproject.toml has a readable requires-python excluding
+    Python 3.12; a missing, unreadable or unparseable one never excludes."""
+    paths = {p for p in paths if isinstance(p, str)}
+    verdicts = []
+    for folder in _test_folders(paths):
+        pyproject = f"{folder}/pyproject.toml" if folder else "pyproject.toml"
+        text = root_text if not folder else (nested or {}).get(folder)
+        present = pyproject in paths
+        verdicts.append({"folder": folder, "pyproject": pyproject if present else None,
+                         "excludes": bool(present and isinstance(text, str)
+                                          and not _python_allowed(text))})
+    return verdicts
+
+
+def patch_checkable(paths, pyproject_text, nested_pyprojects=None):
     """Whether the Nexus patch check can test a patch in one project (#1331).
 
-    Pure function of the file list and the root pyproject.toml text (None when
-    absent); returns (status, paths) — the status and the paths that led to it:
+    Pure function of the file list, the root pyproject.toml text (None when
+    absent) and `nested_pyprojects` — a mapping of nested installable folder to
+    its pyproject.toml text (None when absent or unreadable) (#1408); returns
+    (status, paths) — the status and the paths that led to it:
     "unknown" (paths is None: request failed or tree truncated),
     "needs_system_runtime" (#1353: a ROS package.xml manifest in the file list
     or a ROS dependency / install step in the root pyproject.toml; the path or
     quote is stored; checked first, a bare ROS mention is not enough),
-    "no_python_tests" (no test_*.py or *_test.py), "python_version" (root
-    requires-python excludes 3.12), "yes" (every test file has a nearest
-    installable folder — pyproject.toml or setup.py — above it that also holds
-    package source: a non-test .py file, not setup.py/conftest.py/__init__.py,
-    in a directory with __init__.py, outside any nested installable folder),
-    else "tests_outside_package" with the offending test files in paths.
+    "no_python_tests" (no test_*.py or *_test.py), "python_version" (#1408:
+    every installable folder with tests has a requires-python excluding 3.12;
+    their pyproject.toml paths are stored), "mixed" (#1408: the folders with
+    tests differ — some exclude 3.12, some do not; the excluding folders'
+    pyproject.toml paths are stored and issue_patch_status refines per issue),
+    "yes" (every test file has a nearest installable folder — pyproject.toml or
+    setup.py — above it that also holds package source: a non-test .py file, not
+    setup.py/conftest.py/__init__.py, in a directory with __init__.py, outside
+    any nested installable folder), else "tests_outside_package" with the
+    offending test files in paths.
     """
     if paths is None:
         return "unknown", []
@@ -1271,22 +1350,20 @@ def patch_checkable(paths, pyproject_text):
     if runtime:
         return "needs_system_runtime", [runtime.group(0)]
 
-    def dirname(path):
-        return path.rsplit("/", 1)[0] if "/" in path else ""
-
-    installable = {dirname(p) for p in paths
+    installable = {_dirname(p) for p in paths
                    if p.rsplit("/", 1)[-1] in INSTALL_FILE_NAMES}
     tests = sorted(p for p in paths if PATCH_TEST_FILE_RE.search(p))
     if not tests:
         return "no_python_tests", []
-    if not _python_allowed(pyproject_text):
-        return "python_version", ["pyproject.toml"]
-
-    def nearest_installable(test):
-        folder = dirname(test)
-        while folder and folder not in installable:
-            folder = dirname(folder)
-        return folder if folder in installable else None
+    # #1408: requires-python is read per installable folder with tests, not
+    # only at the root; a folder without a readable requires-python (setup.py
+    # only, failed request, unparseable text) never excludes.
+    verdicts = _folder_verdicts(paths, pyproject_text, nested_pyprojects)
+    excluding = [v for v in verdicts if v["excludes"]]
+    if excluding and len(excluding) == len(verdicts):
+        return "python_version", sorted(v["pyproject"] for v in excluding)
+    if excluding:
+        return "mixed", sorted(v["pyproject"] for v in excluding)
 
     def has_source(folder):
         for path in paths:
@@ -1294,19 +1371,19 @@ def patch_checkable(paths, pyproject_text):
                     or path.rsplit("/", 1)[-1] in NOT_SOURCE_NAMES
                     or folder and not path.startswith(folder + "/")):
                 continue
-            inner = dirname(path)
+            inner = _dirname(path)
             while inner and inner != folder:
                 if inner in installable:
                     break
-                inner = dirname(inner)
-            parent = dirname(path)
+                inner = _dirname(inner)
+            parent = _dirname(path)
             if inner == folder and (f"{parent}/__init__.py" if parent
                                     else "__init__.py") in paths:
                 return True
         return False
 
     def checkable(test):
-        folder = nearest_installable(test)
+        folder = _nearest_installable(test, installable)
         return folder is not None and has_source(folder)
 
     outside = [t for t in tests if not checkable(t)]
@@ -1316,7 +1393,12 @@ def patch_checkable(paths, pyproject_text):
 def fetch_patch_check(fetch, repo):
     """Patch-check status for one project from one git-tree request (#1331);
     a failed or truncated request, or an undecodable root pyproject.toml, marks
-    the project "unknown" in patch_checks; the run never fails.
+    the project "unknown" in patch_checks; the run never fails. #1408: the
+    requires-python of each installable folder with tests is read too — at most
+    MAX_NESTED_PYPROJECTS nested pyproject.toml files per project and run, each
+    fetched at most once and reused from the run's cache; a failed nested read
+    never excludes (the folder counts as allowing 3.12). A "mixed" result also
+    stores the per-folder verdicts for issue_patch_status.
     """
     try:
         tree = fetch(f"{API}/repos/{repo}/git/trees/HEAD?recursive=1")
@@ -1325,16 +1407,72 @@ def fetch_patch_check(fetch, repo):
             raise ValueError(f"Invalid or truncated git tree for {repo}")
         paths = [row["path"] for row in tree["tree"] if isinstance(row, dict)
                  and row.get("type") == "blob" and isinstance(row.get("path"), str)]
+        cache = {}
+
+        def file_text(path):
+            if path not in cache:  # each file is fetched at most once per run
+                cache[path] = _file_text(fetch(f"{API}/repos/{repo}/contents/{path}"))
+            return cache[path]
+
         pyproject_text = None
         if "pyproject.toml" in paths:
-            pyproject_text = _file_text(fetch(f"{API}/repos/{repo}/contents/pyproject.toml"))
+            pyproject_text = file_text("pyproject.toml")
             if pyproject_text is None:
                 raise ValueError(f"Undecodable pyproject.toml for {repo}")
-        status, led = patch_checkable(paths, pyproject_text)
-        return {"status": status, "paths": led}
+        nested, fetched = {}, 0
+        for folder in _test_folders(paths):
+            path = f"{folder}/pyproject.toml"
+            if not folder or path not in paths or fetched >= MAX_NESTED_PYPROJECTS:
+                continue
+            fetched += 1
+            try:
+                text = file_text(path)
+            except (ValueError, TypeError, KeyError, AttributeError,
+                    urllib.error.URLError, TimeoutError):
+                text = None  # a failed request never excludes
+            if text is not None:
+                nested[folder] = text
+        status, led = patch_checkable(paths, pyproject_text, nested)
+        entry = {"status": status, "paths": led}
+        if status == "mixed":  # the per-issue refinement needs the folder verdicts
+            entry["folders"] = _folder_verdicts(paths, pyproject_text, nested)
+        return entry
     except (ValueError, TypeError, KeyError, AttributeError,
             urllib.error.URLError, TimeoutError):
         return {"status": "unknown", "paths": []}
+
+
+def issue_patch_status(check, text):
+    """Effective patch-check status for one issue (#1408): when the project's
+    folders with tests differ ("mixed"), the verdict of the one nested folder
+    whose path the issue text names — "python_version" when that folder's
+    requires-python excludes 3.12, "yes" when it does not; an issue naming no
+    folder or several keeps "mixed" and ranks after "yes". Any other project
+    status applies to every issue unchanged. Returns (status, evidence paths).
+    """
+    if not isinstance(check, dict):
+        return None, []
+    status = check.get("status")
+    folders = check.get("folders")
+    if status != "mixed" or not isinstance(folders, list) or not isinstance(text, str):
+        return status, check.get("paths") or []
+    named = [f for f in folders if isinstance(f, dict) and f.get("folder")
+             and f["folder"] + "/" in text]
+    if len(named) == 1:
+        folder = named[0]
+        if folder.get("excludes"):
+            return "python_version", [folder.get("pyproject") or folder["folder"]]
+        return "yes", []
+    return "mixed", check.get("paths") or []
+
+
+def _effective_patch(card, patch_checks):
+    """(status, paths) of the patch check for one card: the per-issue refinement
+    build stored (#1408) fully overrides, else the project result."""
+    check = (patch_checks or {}).get(card.get("repository")) or {}
+    if card.get("patch_status"):
+        return card["patch_status"], card.get("patch_paths") or []
+    return check.get("status"), check.get("paths") or []
 
 
 # #1365: a traceback alone must not make an issue 'solvable' — the failing line
@@ -1646,6 +1784,10 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             if prefilter_reasons:
                 record["prefilter_reasons"] = prefilter_reasons
                 record["prefilter_evidence"] = prefilter_evidence
+            # #1408: per-issue patch-check refinement for mixed projects
+            effective, led = issue_patch_status(patch_checks.get(repo), texts.get(url))
+            if effective and effective != (patch_checks.get(repo) or {}).get("status"):
+                record["patch_status"], record["patch_paths"] = effective, led
             if outcomes is not None:
                 record["closed_pr_outcomes"] = outcomes
             records.append(record)
@@ -1676,9 +1818,10 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     baseline_new = [c["issue_url"] for c in baseline if c["state"]["status"] == "new"][
         :config["max_new_suggestions"]]
     # #1331: unclear candidates of patch-checkable projects first, then unknown,
-    # then the rest; existing order kept inside each group.
-    patch_ranks = {c["issue_url"]: {"yes": 0, "unknown": 1}.get(
-        patch_checks.get(c["repository"], {}).get("status"), 2)
+    # then the rest; existing order kept inside each group. #1408: a mixed
+    # project's issues rank after "yes" (per-issue refinement included).
+    patch_ranks = {c["issue_url"]: {"yes": 0, "mixed": 1, "unknown": 1}.get(
+        _effective_patch(c, patch_checks)[0], 2)
         for c in records if (c.get("solvability") or {}).get("status") == "unclear"}
     # #1364: measure each project's yield and publish the next run's budget split.
     yield_stats = source_yield(records, patch_checks)
@@ -1733,9 +1876,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "The free-and-solvable section holds at most ten entries, at most two per project; it reuses the same state check and solvability triage, and age and last activity come from the issue listing. Last activity counts human comments only; issues a bot marked stale without a later human reply are excluded as stale_needs_reconfirmation. Comments claiming the work (a fix already written, an assignment request, a slash command, or since #1353 a reply confirming another person's offer) also make an issue not free, including when the issue author wrote them. Registry contribution rules (maintainer agreement before a pull request, AI-use disclosure) are shown next to each entry when the registry stores them.",
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in the issue text or a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
-            "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), the issue text naming alternative fixes as open with no later OWNER, MEMBER or COLLABORATOR comment choosing one (approach_undecided), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (approach_undecided, handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
-            "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
-            "The per-project source yield table and the next-run check allocation (#1364, #1390): the table lists this run's stored records only, while the allocation sums the stored runs of the last 14 days and counts each issue once with the status of its most recent check (per-issue outcomes are kept in the project state from this change on; earlier runs were not stored anywhere, so the sum starts empty and grows run by run). Within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more summed checks and no solvable issue stays at the minimum, a project whose measured supply is 0 also stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report. The supply of free fresh bugs (#1390) is one issue-search request per project reading only total_count — repo:<repo> is:issue is:open no:assignee -linked:pr created:>=<today minus 90 days> — an upper bound, because -linked:pr misses pull requests that only mention an issue; a failed request or incomplete_results gives unknown, never 0, and unknown changes nothing. An issue of a needs_system_runtime project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380).",
+            "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), the issue text naming alternative fixes as open with no later OWNER, MEMBER or COLLABORATOR comment choosing one (approach_undecided), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited), or the issue text or a maintainer comment naming a version, commit or pull request that has the fix while that version is not published yet (fixed_awaiting_release, #1408) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (fixed_awaiting_release, approach_undecided, handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
+            "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when every installable folder with tests has a requires-python excluding 3.12, mixed when those folders differ, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). #1408: requires-python is read per installable folder with tests, not only at the root — at most five nested pyproject.toml files per project and run, each fetched once; a missing, unreadable or unparseable requires-python and a failed request never exclude. In all_reviewed the unclear candidates of yes projects come first, then mixed and unknown, then the rest, keeping the existing order inside each group; for a mixed project an issue whose text names a path in one folder gets that folder's verdict, otherwise it keeps mixed. Issues of needs_system_runtime or python_version projects (or naming an excluding folder of a mixed one) are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check never reads setup.py, so it is a structural heuristic, not a guarantee.",
+            "The per-project source yield table and the next-run check allocation (#1364, #1390): the table lists this run's stored records only, while the allocation sums the stored runs of the last 14 days and counts each issue once with the status of its most recent check (per-issue outcomes are kept in the project state from this change on; earlier runs were not stored anywhere, so the sum starts empty and grows run by run). Within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more summed checks and no solvable issue stays at the minimum, a project whose measured supply is 0 also stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report. The supply of free fresh bugs (#1390) is one issue-search request per project reading only total_count — repo:<repo> is:issue is:open no:assignee -linked:pr created:>=<today minus 90 days> — an upper bound, because -linked:pr misses pull requests that only mention an issue; a failed request or incomplete_results gives unknown, never 0, and unknown changes nothing. An issue of a needs_system_runtime or python_version project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380, #1408).",
             "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
             "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop.",
         ],
