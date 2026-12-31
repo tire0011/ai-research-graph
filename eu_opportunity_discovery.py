@@ -21,7 +21,8 @@ from pathlib import Path
 from http_util import get_json as shared_get_json
 from opportunity_feedback import DEFAULT_LOG, read_feedback
 from opportunity_state import (MAINTAINER_ASSOCIATIONS, WORK_CLAIM, LinkedPullRequestLimitExceeded,
-                               classify, related_pull_requests)
+                               MAX_CLOSED_PR_OUTCOME_CHECKS, classify,
+                               fetch_closed_pr_outcomes, related_pull_requests)
 from opportunity_quality_review import (annotate as annotate_quality,
                                         fetch_code_heads, markdown as quality_markdown)
 
@@ -1408,6 +1409,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     unclear_groups = {}
     patch_checks = {}
     texts = {}
+    pr_outcome_budget = MAX_CLOSED_PR_OUTCOME_CHECKS  # #1388: comment requests per run
     project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
                      if isinstance(s.get("contribution_rules"), dict)}
     for source in config["repositories"]:
@@ -1449,6 +1451,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                                  -preliminary_score(i, now=now), i["number"]))
         for item in pool[:config["candidate_checks_per_repo"]]:
             url = item["html_url"]
+            outcomes = None
             try:
                 # Re-read the original before presenting any recommendation.
                 fresh = fetch(f"{API}/repos/{repo}/issues/{item['number']}")
@@ -1459,8 +1462,16 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                         fresh.get("comments") != item.get("comments")):
                     raise ValueError("Source changed or identity mismatch")
                 comments = issue_comments(fetch, repo, fresh)
-                related = related_pull_requests(fetch, url)
+                related = related_pull_requests(fetch, url, with_events=True)
                 disposition = classify(fresh, comments, related, actor=actor)
+                if disposition["reason"] == "closed_cross_referenced_pr_not_proof_of_fix":
+                    # #1388: only issues blocked solely by closed PRs spend the
+                    # run's budget, only on unmerged PRs; the rest stay unknown.
+                    outcomes, spent = fetch_closed_pr_outcomes(
+                        fetch, url, related, limit=pr_outcome_budget)
+                    pr_outcome_budget -= spent
+                    disposition = classify(fresh, comments, related, actor=actor,
+                                           closed_pr_outcomes=outcomes)
                 if disposition["status"] == "new":
                     labels = {x.get("name", "").casefold() for x in fresh.get("labels", [])
                               if isinstance(x, dict) and isinstance(x.get("name"), str)}
@@ -1546,13 +1557,17 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 "score": preliminary_score(item, now=now), "score_meaning": "rule_based_triage_not_impact",
                 "labels": labels, "assignees": [v.get("login") for v in item.get("assignees", [])
                                                  if isinstance(v, dict)],
-                "state": disposition, "related_prs": related, "review_only": True,
+                "state": disposition, "related_prs": [
+                    {k: v for k, v in pr.items() if k != "event"} for pr in related],
+                "review_only": True,
                 "solvability": solvability,
                 "last_human_activity_at": human_activity_at,
             }
             if prefilter_reasons:
                 record["prefilter_reasons"] = prefilter_reasons
                 record["prefilter_evidence"] = prefilter_evidence
+            if outcomes is not None:
+                record["closed_pr_outcomes"] = outcomes
             records.append(record)
     records.sort(key=lambda c: (-c["score"], c["repository"], c["issue_number"]))
     solvable, solvability_counts, not_testable = pick_solvable(records, patch_checks=patch_checks)
@@ -1633,6 +1648,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
             "The per-project source yield and the next-run check allocation (#1364) are computed from this run's stored records only: within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more full checks and no solvable issue stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report; no stored state carries it into the next run's selection yet. An issue of a needs_system_runtime project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380).",
             "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
+            "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop.",
         ],
     }
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import urllib.error
 from urllib.parse import urlencode
 
 ISSUE_URL = re.compile(r"https://github\.com/([\w.-]+)/([\w.-]+)/issues/([1-9]\d*)")
@@ -16,6 +17,7 @@ PR_URL = re.compile(r"https://github\.com/([\w.-]+)/([\w.-]+)/pull/([1-9]\d*)")
 PAGE_SIZE = 100
 MAX_TIMELINE_PAGES = 3
 MAX_LINKED_PRS = 5
+MAX_CLOSED_PR_OUTCOME_CHECKS = 10  # #1388: PR comment requests per run
 
 FOLLOW_UP_FEEDBACK = {"reviewed", "proposal_prepared", "published", "response_received"}
 MAINTAINER_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
@@ -112,18 +114,20 @@ class LinkedPullRequestLimitExceeded(ValueError):
     """The timeline contains more linked PRs than the review budget allows."""
 
 
-def related_pull_requests(fetch, issue_url: str) -> list[dict]:
+def related_pull_requests(fetch, issue_url: str, *, with_events: bool = False) -> list[dict]:
     """Read the bounded timeline and verify cross-referenced PRs live.
 
     Failure or incomplete pagination must become needs_review at the caller,
     never a new recommendation. Cross-references may be merely textual.
+    With with_events=True each record also carries its raw timeline event
+    under "event" (#1388), which closed_pr_outcome reads.
     """
     match = ISSUE_URL.fullmatch(issue_url)
     if match is None:
         raise ValueError("Invalid GitHub issue URL")
     owner, repo, number = match.groups()
     api = f"https://api.github.com/repos/{owner}/{repo}/issues/{number}/timeline"
-    links: set[str] = set()
+    links: dict[str, dict] = {}
     truncated = False
     for page in range(1, MAX_TIMELINE_PAGES + 1):
         query = urlencode({"per_page": PAGE_SIZE, "page": page})
@@ -147,7 +151,7 @@ def related_pull_requests(fetch, issue_url: str) -> list[dict]:
             url = pr.get("url") if isinstance(pr, dict) else None
             if not isinstance(url, str) or not PR_API.fullmatch(url):
                 raise ValueError("Invalid cross-referenced PR URL")
-            links.add(url)
+            links.setdefault(url, event)
             if len(links) > MAX_LINKED_PRS:
                 raise LinkedPullRequestLimitExceeded("Too many linked PRs to verify")
         if len(events) < PAGE_SIZE:
@@ -169,13 +173,16 @@ def related_pull_requests(fetch, issue_url: str) -> list[dict]:
         author = (pull.get("user") or {}).get("login")
         if author is not None and not isinstance(author, str):
             raise ValueError("Invalid linked PR author")
-        result.append({
+        record = {
             "url": expected_url,
             "state": pull["state"],
             "merged": bool(pull.get("merged_at")),
             "author": author,
             "created_at": pull.get("created_at"),
-        })
+        }
+        if with_events:
+            record["event"] = links[url]
+        result.append(record)
     if truncated:
         raise TimelineTruncated(result)
     return result
@@ -195,6 +202,135 @@ def claim_quote(text: str, match: re.Match, limit: int = 200) -> str:
     if end < len(text) and text[end] in ".!?":
         end += 1
     return " ".join(text[start:end].split())[:limit]
+
+
+# #1388: what happened to a closed cross-referenced pull request. Rejection
+# reuses the narrow maintainer-decline pattern; abandonment needs the author
+# announcing withdrawal, a bot naming inactivity, or a maintainer naming
+# inactivity next to the closure.
+PR_AUTHOR_WITHDRAWAL = re.compile(
+    r"\b(?:i['’]?m\s+closing|i\s+am\s+closing|closing\s+this|i['’]?ll\s+close|"
+    r"i\s+will\s+close|abandon\w*|withdraw\w*|no\s+longer\s+(?:working|able|maintain\w*)|"
+    r"(?:don['’]?t|do\s+not|haven['’]?t|hasn['’]?t)\s+(?:have|had|has)\s+time|"
+    r"stepping\s+(?:away|back)|giv(?:e|ing)\s+up|gave\s+up)\b", re.I)
+_INACTIVE = r"(?:stale|inactiv\w+|no\s+(?:recent\s+)?activity|lack\s+of\s+activity)"
+PR_INACTIVITY_WORD = re.compile(rf"\b{_INACTIVE}\b", re.I)
+PR_INACTIVITY_CLOSE = re.compile(
+    rf"\bclos\w*\b[^.\n]{{0,80}}\b{_INACTIVE}\b|\b{_INACTIVE}\b[^.\n]{{0,80}}\bclos\w*\b", re.I)
+# A close naming the work as done elsewhere is not an abandonment.
+PR_DONE_ELSEWHERE = re.compile(
+    r"\b(?:superseded|duplicat\w+|already\s+(?:fixed|merged|done|addressed)|fixed\s+in)\b", re.I)
+PR_OUTCOMES = {"merged", "rejected", "abandoned", "unknown"}
+
+
+def closed_pr_outcome(event, comments):
+    """Classify one cross-referenced PR (#1388): merged, rejected, abandoned, unknown.
+
+    `event` is the raw cross-referenced timeline event (already fetched);
+    `comments` are the PR's conversation comments, or None when the request
+    failed or was not made. The record carries the outcome, the PR number
+    ("pr"), its URL and the evidence (literal quote and comment URL when a
+    comment decided). merged needs no request (merged_at is in the event);
+    rejected needs a maintainer comment declining the change; abandoned needs
+    the author announcing withdrawal, a bot naming inactivity, or a maintainer
+    naming inactivity next to the closure, and no rejection. Missing fields,
+    failed or incomplete reads, no decisive comment: unknown. Not proof of a fix.
+    """
+    base = {"pr": None, "url": None}
+
+    def record(outcome, reason, evidence=(), quote=None):
+        return {"outcome": outcome, **base, "reason": reason, "evidence": list(evidence),
+                **({"quote": quote} if quote is not None else {})}
+
+    source = event.get("source") if isinstance(event, dict) else None
+    item = source.get("issue") if isinstance(source, dict) else None
+    pull = item.get("pull_request") if isinstance(item, dict) else None
+    api_url = pull.get("url") if isinstance(pull, dict) else None
+    match = PR_API.fullmatch(api_url) if isinstance(api_url, str) else None
+    if (not isinstance(event, dict) or event.get("event") != "cross-referenced"
+            or match is None):
+        return record("unknown", "invalid_event")
+    owner, repo, number = match.groups()
+    base = {"pr": int(number), "url": f"https://github.com/{owner}/{repo}/pull/{number}"}
+    if pull.get("merged_at"):
+        return record("merged", "merged_at_set", [base["url"]])
+    if not isinstance(comments, list) or any(not isinstance(c, dict) for c in comments):
+        return record("unknown", "comments_unavailable")
+    count = item.get("comments")
+    if type(count) is not int or count != len(comments):
+        return record("unknown", "incomplete_comments")
+    for comment in comments:  # a maintainer rejection decides before abandonment
+        body = comment.get("body")
+        if comment.get("author_association") in MAINTAINER_ASSOCIATIONS and isinstance(body, str):
+            found = MAINTAINER_DECLINE.search(body)
+            if found:
+                proof = comment.get("html_url")
+                return record("rejected", "maintainer_declined",
+                              [proof] if isinstance(proof, str) else [base["url"]],
+                              claim_quote(body, found))
+    user = item.get("user")
+    author = user.get("login") if isinstance(user, dict) else None
+    for comment in comments:
+        body = comment.get("body")
+        if not isinstance(body, str) or PR_DONE_ELSEWHERE.search(body):
+            continue
+        user = comment.get("user")
+        login = user.get("login") if isinstance(user, dict) else None
+        bot = ((isinstance(login, str) and login.casefold().endswith("[bot]"))
+               or (isinstance(user, dict) and user.get("type") == "Bot"))
+        withdrawn = (isinstance(login, str) and isinstance(author, str)
+                     and login.casefold() == author.casefold()
+                     and PR_AUTHOR_WITHDRAWAL.search(body))
+        # only authors, bots and maintainers can evidence why a PR was closed
+        inactivity = ((bot and PR_INACTIVITY_WORD.search(body))
+                      or (comment.get("author_association") in MAINTAINER_ASSOCIATIONS
+                          and PR_INACTIVITY_CLOSE.search(body)))
+        found = withdrawn or inactivity
+        if found:
+            proof = comment.get("html_url")
+            return record("abandoned", "author_withdrew" if withdrawn else "inactivity_close",
+                          [proof] if isinstance(proof, str) else [base["url"]],
+                          claim_quote(body, found))
+    return record("unknown", "no_decisive_comment")
+
+
+def fetch_closed_pr_outcomes(fetch, issue_url, prs, *, limit=MAX_CLOSED_PR_OUTCOME_CHECKS):
+    """Classify each closed same-repository PR of an issue (#1388).
+
+    `prs` are related_pull_requests records read with with_events=True. Merged
+    PRs need no request; comments are fetched only for closed, unmerged
+    same-repository PRs, at most `limit` per run — the rest and failed requests
+    stay "unknown". Returns (outcomes, spent); failures never raise.
+    """
+    match = ISSUE_URL.fullmatch(issue_url) if isinstance(issue_url, str) else None
+    if match is None:
+        raise ValueError("Invalid GitHub issue URL")
+    target = tuple(part.casefold() for part in match.groups()[:2])
+    outcomes, spent = [], 0
+    for pr in prs:
+        link = (PR_URL.fullmatch(pr["url"]) if isinstance(pr, dict)
+                and isinstance(pr.get("url"), str) else None)
+        if (link is None or pr.get("state") != "closed"
+                or tuple(p.casefold() for p in link.groups()[:2]) != target):
+            continue  # open or cross-repository PRs never reach this check
+        outcome = closed_pr_outcome(pr.get("event"), None)
+        if outcome["outcome"] == "merged" or outcome["url"] is None:
+            outcomes.append(outcome)
+            continue
+        if spent >= limit:
+            outcomes.append({**outcome, "reason": "over_limit"})
+            continue
+        spent += 1
+        owner, repo, number = link.groups()
+        query = urlencode({"per_page": PAGE_SIZE, "page": 1})
+        try:
+            comments = fetch(f"https://api.github.com/repos/{owner}/{repo}"
+                            f"/issues/{number}/comments?{query}")
+        except (ValueError, TypeError, KeyError, urllib.error.URLError, TimeoutError):
+            outcomes.append({**outcome, "reason": "fetch_failed"})
+            continue
+        outcomes.append(closed_pr_outcome(pr.get("event"), comments))
+    return outcomes, spent
 
 
 def recheck_targets(targets, fetch):
@@ -267,8 +403,13 @@ def recheck_targets(targets, fetch):
 def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
              *, actor: str | None, feedback_state: str = "new",
              now=None, activity_days=30, timeline_truncated=False,
-             validation_error: str | None = None) -> dict:
-    """Give a reason and original evidence links for a conservative state."""
+             validation_error: str | None = None,
+             closed_pr_outcomes: list[dict] | None = None) -> dict:
+    """Give a reason and original evidence links for a conservative state.
+
+    closed_pr_outcomes (#1388) holds one record per closed same-repo PR; only
+    when all are "abandoned" does the closed-PR reason stop dropping the issue.
+    """
     url = issue.get("html_url")
     if not isinstance(url, str) or not ISSUE_URL.fullmatch(url):
         raise ValueError("Missing canonical issue URL")
@@ -381,9 +522,25 @@ def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
     open_prs = [pr["url"] for pr in same_repo_prs if pr["state"] == "open"]
     if open_prs:
         return verdict("in_progress", "open_cross_referenced_pr_not_proof_of_fix", open_prs)
+    abandoned_prs = []
     if same_repo_prs:
-        return verdict("needs_review", "closed_cross_referenced_pr_not_proof_of_fix",
-                       [pr["url"] for pr in same_repo_prs])
+        closed_urls = [pr["url"] for pr in same_repo_prs]
+        outcomes = {}
+        if closed_pr_outcomes is not None:
+            if not isinstance(closed_pr_outcomes, list):
+                raise ValueError("Invalid closed PR outcomes")
+            for outcome in closed_pr_outcomes:
+                if (not isinstance(outcome, dict) or not isinstance(outcome.get("url"), str)
+                        or outcome.get("outcome") not in PR_OUTCOMES):
+                    raise ValueError("Invalid closed PR outcome")
+                outcomes[outcome["url"]] = outcome["outcome"]
+        if closed_pr_outcomes is not None and all(
+                outcomes.get(u) == "abandoned" for u in closed_urls):
+            # #1388: all closed PRs abandoned; the checks below still apply.
+            abandoned_prs = closed_urls
+        else:
+            return verdict("needs_review", "closed_cross_referenced_pr_not_proof_of_fix",
+                           closed_urls)
     # An explicit offer still requires coordination on a silent assignment.
     # A work claim (fix already written, assignment requested, "/take") makes
     # the issue not free as well, including when the issue author wrote it.
@@ -407,4 +564,7 @@ def classify(issue: dict, comments: list[dict], linked_prs: list[dict] | None,
             return verdict("needs_review", "work_claim_requires_coordination", proof_urls)
     if assigned:
         return verdict("in_progress", "assigned_stale", [source]) | evidence
+    if abandoned_prs:
+        # #1388: all closed cross-referenced PRs abandoned; candidate again.
+        return verdict("new", "closed_cross_referenced_prs_abandoned", abandoned_prs)
     return verdict("new", "open_unassigned_no_observed_actor_or_pr_activity")

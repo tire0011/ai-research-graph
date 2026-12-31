@@ -874,6 +874,75 @@ class FreeAndSolvableTests(unittest.TestCase):
         self.assertEqual(ts, "2024-12-20T00:00:00Z")
         self.assertTrue(stale)
 
+    def test_closed_pr_outcomes_tell_merged_rejected_abandoned_apart(self):
+        # #1388: only an all-abandoned set of closed PRs stops dropping the
+        # issue; outcomes are stored on the record; the comment budget is per run.
+        repo, other = self.REPOS[0], self.REPOS[1]
+
+        def cross(repo, pr, comments=1):
+            return {"event": "cross-referenced", "source": {"issue": {
+                "number": pr, "state": "closed", "comments": comments,
+                "user": {"login": "dev"},
+                "pull_request": {"url": f"https://api.github.com/repos/{repo}/pulls/{pr}",
+                                 "merged_at": None}}}}
+
+        def pull(repo, pr):
+            return {"html_url": f"https://github.com/{repo}/pull/{pr}", "state": "closed",
+                    "merged_at": None, "user": {"login": "dev"},
+                    "created_at": "2026-12-01T00:00:00Z"}
+
+        def comment(repo, pr, body, login, association="NONE"):
+            return {"user": {"login": login}, "author_association": association, "body": body,
+                    "html_url": f"https://github.com/{repo}/issues/{pr}#issuecomment-1"}
+
+        recent = [free_issue(repo, n, GOOD_TITLE, GOOD_BODY, labels=("bug",)) for n in (1, 2)]
+        recent.append(free_issue(other, 1, GOOD_TITLE, GOOD_BODY, labels=("bug",)))
+        timelines = {(repo, 1): [cross(repo, 7)], (repo, 2): [cross(repo, 8)],
+                     (other, 1): [cross(other, 9)]}
+        pulls = {(repo, 7): pull(repo, 7), (repo, 8): pull(repo, 8), (other, 9): pull(other, 9)}
+        comments = {
+            (repo, 7): [comment(repo, 7, "I don't have time to finish this, closing the PR.", "dev")],
+            (repo, 8): [comment(repo, 8, "We won't merge this approach.", "lead", "OWNER")],
+            (other, 9): [comment(other, 9, "Any update on this?", "someone")],
+        }
+        result = self.build_with(recent, comments=comments, timelines=timelines, pulls=pulls)
+        drop = "closed_cross_referenced_pr_not_proof_of_fix"
+        abandoned = self.card(result, repo, 1)
+        self.assertEqual((abandoned["state"]["status"], abandoned["state"]["reason"]),
+                         ("new", "closed_cross_referenced_prs_abandoned"))
+        outcome = abandoned["closed_pr_outcomes"][0]
+        self.assertEqual(outcome["outcome"], "abandoned")
+        self.assertIn("I don't have time", outcome["quote"])
+        self.assertNotIn("event", abandoned["related_prs"][0])  # stored shape unchanged
+        rejected = self.card(result, repo, 2)
+        self.assertEqual(rejected["state"]["reason"], drop)
+        self.assertEqual(rejected["closed_pr_outcomes"][0]["outcome"], "rejected")
+        unknown = self.card(result, other, 1)
+        self.assertEqual(unknown["state"]["reason"], drop)
+        self.assertEqual(unknown["closed_pr_outcomes"][0]["outcome"], "unknown")
+        fetched = [u for u in self.calls if u.endswith("comments?per_page=100&page=1")]
+        self.assertEqual(len(fetched), 3)  # one comment request per unmerged closed PR
+        # the run budget leaves later PRs unknown
+        recent = [free_issue(repo, n, GOOD_TITLE, GOOD_BODY, labels=("bug",)) for n in (1, 2)]
+        timelines = {(repo, n): [cross(repo, 10 + n)] for n in (1, 2)}
+        pulls = {(repo, 10 + n): pull(repo, 10 + n) for n in (1, 2)}
+        comments = {(repo, 10 + n): [comment(repo, 10 + n, "I don't have time, closing this.", "dev")]
+                    for n in (1, 2)}
+        original = d.MAX_CLOSED_PR_OUTCOME_CHECKS
+        d.MAX_CLOSED_PR_OUTCOME_CHECKS = 1
+        try:
+            before = len(self.calls)
+            result = self.build_with(recent, comments=comments, timelines=timelines, pulls=pulls)
+        finally:
+            d.MAX_CLOSED_PR_OUTCOME_CHECKS = original
+        self.assertEqual(self.card(result, repo, 1)["state"]["reason"],
+                         "closed_cross_referenced_prs_abandoned")
+        second = self.card(result, repo, 2)
+        self.assertEqual(second["state"]["reason"], drop)
+        self.assertEqual(second["closed_pr_outcomes"][0]["reason"], "over_limit")
+        fetched = [u for u in self.calls[before:] if "comments?per_page=100" in u]
+        self.assertEqual(len(fetched), 1)
+
 
 def file_row(repo, path, text):
     """Fixture row usable both as a contents listing entry and as a file body."""
