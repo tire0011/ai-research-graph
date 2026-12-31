@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-  "snapshot_retrieved_at": "2026-12-31T00:39:07.851356+00:00",
-  "pool_size": 722,
+  "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+  "snapshot_retrieved_at": "2026-12-31T01:02:08.792530+00:00",
+  "pool_size": 760,
   "selected": [
-    "https://github.com/aimagelab/james",
-    "https://github.com/helsinki-nlp/opus-website",
-    "https://github.com/inria/visualsedimentation",
-    "https://github.com/kyutai-labs/ogg-table",
-    "https://github.com/laion-ai/laion-5b-watermarkdetection",
-    "https://github.com/limes-labs/limes-research-programs",
-    "https://github.com/lumi-supercomputer/lumi-userguide",
-    "https://github.com/mne-tools/mne-denoise",
-    "https://github.com/openaire/login-feedback",
-    "https://github.com/openeurollm/decontamination-benchmarks",
-    "https://github.com/openllm-france/manifesto",
-    "https://github.com/pgmpy/pgmpy-mcp"
+    "https://github.com/helsinki-nlp/opus-website-ui",
+    "https://github.com/inria/vizkit",
+    "https://github.com/kornia/.github",
+    "https://github.com/kyutai-labs/ovie",
+    "https://github.com/laion-ai/aiw",
+    "https://github.com/limes-labs/limes-tabularium",
+    "https://github.com/mne-tools/mne-docker",
+    "https://github.com/openaire/madis-openaire-iis",
+    "https://github.com/openeurollm/dense_english_scaling_laws",
+    "https://github.com/openllm-france/opensourceai-definition",
+    "https://github.com/pgmpy/pgmpy.github.io",
+    "https://github.com/pleias/marginalia.github.io"
   ],
   "last_attempt": {
     "https://github.com/helsinki-nlp/building-nlp-apps-notebooks": "2026-11-24T14:47:12.523613+00:00",
@@ -389,46 +389,30 @@
     "https://github.com/openaire/login-feedback": "2026-12-31T00:47:28.457408+00:00",
     "https://github.com/openeurollm/decontamination-benchmarks": "2026-12-31T00:47:28.457408+00:00",
     "https://github.com/openllm-france/manifesto": "2026-12-31T00:47:28.457408+00:00",
-    "https://github.com/pgmpy/pgmpy-mcp": "2026-12-31T00:47:28.457408+00:00"
+    "https://github.com/pgmpy/pgmpy-mcp": "2026-12-31T00:47:28.457408+00:00",
+    "https://github.com/helsinki-nlp/opus-website-ui": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/inria/vizkit": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/kornia/.github": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/kyutai-labs/ovie": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/laion-ai/aiw": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/limes-labs/limes-tabularium": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/mne-tools/mne-docker": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/openaire/madis-openaire-iis": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/openeurollm/dense_english_scaling_laws": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/openllm-france/opensourceai-definition": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/pgmpy/pgmpy.github.io": "2026-12-31T01:11:17.997776+00:00",
+    "https://github.com/pleias/marginalia.github.io": "2026-12-31T01:11:17.997776+00:00"
   },
   "metadata": [
     {
-      "url": "https://github.com/aimagelab/james",
-      "repo": "aimagelab/JAMES",
+      "url": "https://github.com/helsinki-nlp/opus-website-ui",
+      "repo": "Helsinki-NLP/OPUS-website-UI",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/aimagelab/james",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "Official implementation of \"When Text Lies, Patches Don't: Jacobian Lenses for Object Hallucination Detection in Multimodal LLMs\"",
+      "source_url": "https://api.github.com/repos/helsinki-nlp/opus-website-ui",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "",
       "topics": [],
-      "metadata_sha256": "7e201f4df01c603d6d25f9b7db4bb2751159470d82dc2a6a577336a2496cc6ac",
-      "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "Apache-2.0",
-      "license_hint": true,
-      "has_issues": true,
-      "affiliation_status": "unknown",
-      "affiliation_context": [],
-      "discovery_evidence": [
-        {
-          "source_url": "https://aimagelab.github.io/JAMES/",
-          "source_entity": "https://aimagelab.github.io/JAMES/",
-          "retrieved_at": "2026-12-31T00:39:07.851356+00:00",
-          "type": "public_html_reference",
-          "excerpt": "https://github.com/aimagelab/JAMES",
-          "resolved_url": "https://github.com/aimagelab/JAMES",
-          "body_sha256": "e24b5a2aa8c4639e0f47713dbb3f70f92add0c9f11122323c771aeb4b95f3270"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/helsinki-nlp/opus-website",
-      "repo": "Helsinki-NLP/OPUS-website",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/helsinki-nlp/opus-website",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "OPUS website files",
-      "topics": [],
-      "metadata_sha256": "9750111f8079dd25c08647fe68c08ffd3d2c34a735e9223e93a54d8813ca76fa",
+      "metadata_sha256": "03b8c11bac61c3205dfa13a246afcc75252b2c9546e38f81318a85f00ea92de6",
       "technical_signals": {},
       "recent_push": true,
       "license_spdx": null,
@@ -447,24 +431,24 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/Helsinki-NLP/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/helsinki-nlp/opus-website",
+          "source_url": "https://api.github.com/orgs/Helsinki-NLP/repos?type=public&sort=updated&per_page=30&page=1",
+          "source_entity": "https://github.com/helsinki-nlp/opus-website-ui",
           "retrieved_at": "2026-12-31T00:39:07.851356+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/inria/visualsedimentation",
-      "repo": "INRIA/VisualSedimentation",
+      "url": "https://github.com/inria/vizkit",
+      "repo": "INRIA/VizKit",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/inria/visualsedimentation",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "Visual sedimentation is a novel design metaphor that progressively generates and updates visualizations of streaming data, inspired by the process of physical sedimentation. This process is the result of objects falling due to gravity forces, that aggregate into compact layers over time. The process is well understood since our environment is shaped by sedimentation: mountains, hills or rivers are the visible result of this long process.",
+      "source_url": "https://api.github.com/repos/inria/vizkit",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "VisKit: A Constructive Visualization Workshop",
       "topics": [],
-      "metadata_sha256": "69874a0debb46ff72fec47a9792f802c940e1153f316ffd656977d1a8312a26a",
+      "metadata_sha256": "e41bfc12caf6e1a7a30ea1fdf2a7bb771797e430ede23286408392f53218e88d",
       "technical_signals": {},
-      "recent_push": false,
+      "recent_push": true,
       "license_spdx": null,
       "license_hint": false,
       "has_issues": true,
@@ -473,24 +457,54 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/INRIA/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/inria/visualsedimentation",
-          "retrieved_at": "2026-12-08T18:26:50.426135+00:00",
+          "source_entity": "https://github.com/inria/vizkit",
+          "retrieved_at": "2026-12-31T01:02:08.792530+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/kyutai-labs/ogg-table",
-      "repo": "kyutai-labs/ogg-table",
+      "url": "https://github.com/kornia/.github",
+      "repo": "kornia/.github",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/kyutai-labs/ogg-table",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "Ogg-vorbis reader with fast random access",
+      "source_url": "https://api.github.com/repos/kornia/.github",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "Kornia org profile & community health files",
       "topics": [],
-      "metadata_sha256": "ebdadf7b831f4c3f9a83279fd1afd0b9eca7ee9fb855d58f9bf268238c89ffa7",
+      "metadata_sha256": "7ff453fada703be989ecb39dba755c389eff1d42360b681bf797a914c8b068ba",
       "technical_signals": {},
-      "recent_push": false,
-      "license_spdx": "NOASSERTION",
+      "recent_push": true,
+      "license_spdx": null,
+      "license_hint": false,
+      "has_issues": true,
+      "affiliation_status": "curated_owner_context_only",
+      "affiliation_context": [
+        {
+          "source": "https://github.com/kornia/kornia",
+          "region": "Spain (Computer Vision Center, Universitat Autònoma de Barcelona)"
+        }
+      ],
+      "discovery_evidence": [
+        {
+          "source_url": "https://api.github.com/orgs/kornia/repos?type=public&sort=updated&per_page=30&page=1",
+          "source_entity": "https://github.com/kornia/.github",
+          "retrieved_at": "2026-12-31T01:02:08.792530+00:00",
+          "type": "owner_listing"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/kyutai-labs/ovie",
+      "repo": "kyutai-labs/ovie",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/kyutai-labs/ovie",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "Official implementation and models for OVIE (One View Is Enough! Monocular Training for In-the-Wild Novel View Generation)",
+      "topics": [],
+      "metadata_sha256": "0ac7bc72a94ff219dc9d303a1b93f266d227733997109158a418388443f5955f",
+      "technical_signals": {},
+      "recent_push": true,
+      "license_spdx": null,
       "license_hint": false,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
@@ -510,25 +524,25 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/kyutai-labs/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/kyutai-labs/ogg-table",
-          "retrieved_at": "2026-12-08T18:26:50.426135+00:00",
+          "source_url": "https://api.github.com/orgs/kyutai-labs/repos?type=public&sort=updated&per_page=30&page=1",
+          "source_entity": "https://github.com/kyutai-labs/ovie",
+          "retrieved_at": "2026-12-31T01:02:08.792530+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/laion-ai/laion-5b-watermarkdetection",
-      "repo": "LAION-AI/LAION-5B-WatermarkDetection",
+      "url": "https://github.com/laion-ai/aiw",
+      "repo": "LAION-AI/AIW",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/laion-ai/laion-5b-watermarkdetection",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "",
+      "source_url": "https://api.github.com/repos/laion-ai/aiw",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "Alice in Wonderland code base for experiments and raw experiments data",
       "topics": [],
-      "metadata_sha256": "a422229d50475d64d833c831236c10fc3ab1336a143d84fcc6b499a9a745ace3",
+      "metadata_sha256": "5a6b3d017d99c8a449deb259d06608b8d5a8b6387795466fafeb9b97b71de0ed",
       "technical_signals": {},
-      "recent_push": false,
-      "license_spdx": "MIT",
+      "recent_push": true,
+      "license_spdx": "Apache-2.0",
       "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
@@ -545,47 +559,26 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/LAION-AI/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/laion-ai/laion-5b-watermarkdetection",
-          "retrieved_at": "2026-11-27T20:46:27.852748+00:00",
+          "source_entity": "https://github.com/laion-ai/aiw",
+          "retrieved_at": "2026-12-31T01:02:08.792530+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/limes-labs/limes-research-programs",
-      "repo": "Limes-Labs/limes-research-programs",
+      "url": "https://github.com/limes-labs/limes-tabularium",
+      "repo": "Limes-Labs/limes-tabularium",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/limes-labs/limes-research-programs",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "Public research agenda and protocols for Limes Labs research programs.",
+      "source_url": "https://api.github.com/repos/limes-labs/limes-tabularium",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "A model-agnostic evidence and memory kernel for long-running agents, with canonical provenance and governed context assembly.",
       "topics": [],
-      "metadata_sha256": "2690b886cf31f236e2ac815a2fbd58970c118d0ba7fca715b09ece1a3cfde6e4",
-      "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "MIT",
-      "license_hint": true,
-      "has_issues": true,
-      "affiliation_status": "unknown",
-      "affiliation_context": [],
-      "discovery_evidence": [
-        {
-          "source_url": "https://api.github.com/orgs/Limes-Labs/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/limes-labs/limes-research-programs",
-          "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
-          "type": "owner_listing"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/lumi-supercomputer/lumi-userguide",
-      "repo": "Lumi-supercomputer/lumi-userguide",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/lumi-supercomputer/lumi-userguide",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "User documentation on the usage of LUMI resources",
-      "topics": [],
-      "metadata_sha256": "e126612552cd487e12f021cdd7e9a864a64c08cf362cbdd0739b4552fc6d9001",
-      "technical_signals": {},
+      "metadata_sha256": "7fa1e4f882725962001acb9b3411b732d2c63bdeb9ac16ca95d4a10c4ad56b04",
+      "technical_signals": {
+        "research-metadata": [
+          "provenance"
+        ]
+      },
       "recent_push": true,
       "license_spdx": null,
       "license_hint": false,
@@ -594,40 +587,27 @@
       "affiliation_context": [],
       "discovery_evidence": [
         {
-          "source_url": "https://docs.lumi-supercomputer.eu/",
-          "source_entity": "https://docs.lumi-supercomputer.eu/",
-          "retrieved_at": "2026-12-30T19:11:40.500928+00:00",
-          "type": "public_html_reference",
-          "excerpt": "https://github.com/Lumi-supercomputer/lumi-userguide/",
-          "resolved_url": "https://github.com/Lumi-supercomputer/lumi-userguide/",
-          "body_sha256": "34990dfac822d5d0ae6b8facd95d8d2df7d6cb4f4e158bae49f3a49426afd881"
+          "source_url": "https://api.github.com/orgs/Limes-Labs/repos?type=public&sort=updated&per_page=30&page=1",
+          "source_entity": "https://github.com/limes-labs/limes-tabularium",
+          "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
+          "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/mne-tools/mne-denoise",
-      "repo": "mne-tools/mne-denoise",
+      "url": "https://github.com/mne-tools/mne-docker",
+      "repo": "mne-tools/mne-docker",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/mne-tools/mne-denoise",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "Artifact removal and signal denoising for EEG and MEG.",
+      "source_url": "https://api.github.com/repos/mne-tools/mne-docker",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "Repository for mne docker images",
       "topics": [
-        "data-cleaning",
-        "eeg",
-        "electrophysiology",
-        "meg",
-        "neuroscience",
-        "noise-removal",
-        "python",
-        "signal-processing",
-        "source-separation"
+        "dask",
+        "docker",
+        "mne-python"
       ],
-      "metadata_sha256": "8ec8ceb29ce3e25452cc8e1d808ec55ffc2e9a5a55fe7ebbd6db7745519c2ff6",
-      "technical_signals": {
-        "data-processing": [
-          "data-cleaning"
-        ]
-      },
+      "metadata_sha256": "b9ee7528a73bb4d9dbf9b8f26c8770d47f4b2d36e3b707d75940e6de9d506331",
+      "technical_signals": {},
       "recent_push": true,
       "license_spdx": "BSD-3-Clause",
       "license_hint": true,
@@ -642,24 +622,24 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/mne-tools/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/mne-tools/mne-denoise",
+          "source_entity": "https://github.com/mne-tools/mne-docker",
           "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/openaire/login-feedback",
-      "repo": "openaire/login-feedback",
+      "url": "https://github.com/openaire/madis-openaire-iis",
+      "repo": "openaire/madis-openaire-iis",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/openaire/login-feedback",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "OpenAIRE Login User Feedback",
+      "source_url": "https://api.github.com/repos/openaire/madis-openaire-iis",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "Fork of the madIS project with the goal to make the code easily installable in the system.",
       "topics": [],
-      "metadata_sha256": "b465339a16d80112cc8f5006cb09ebfe37c6c0adf824b7fc4b3fa63c92724017",
+      "metadata_sha256": "3d25965ee1feb08934440be6619b8a612b6e849ef6cf6b26976beaa7c1e5a367",
       "technical_signals": {},
       "recent_push": false,
-      "license_spdx": null,
+      "license_spdx": "NOASSERTION",
       "license_hint": false,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
@@ -675,27 +655,23 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/openaire/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/openaire/login-feedback",
+          "source_url": "https://api.github.com/orgs/openaire/repos?type=public&sort=updated&per_page=30&page=2",
+          "source_entity": "https://github.com/openaire/madis-openaire-iis",
           "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/openeurollm/decontamination-benchmarks",
-      "repo": "OpenEuroLLM/decontamination-benchmarks",
+      "url": "https://github.com/openeurollm/dense_english_scaling_laws",
+      "repo": "OpenEuroLLM/dense_english_scaling_laws",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/openeurollm/decontamination-benchmarks",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "Benchmarks for decontaminating OpenEuroLLM pretraining datasets (first cycle).",
+      "source_url": "https://api.github.com/repos/openeurollm/dense_english_scaling_laws",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "",
       "topics": [],
-      "metadata_sha256": "614ca4cf2e244a36f8782f93a8836d83e3f7fe99f177717f8abc9656a45e2b5c",
-      "technical_signals": {
-        "evaluation": [
-          "benchmarks"
-        ]
-      },
+      "metadata_sha256": "ed259b21eccbe9a073c3ee6a6170ae336fb7688ca2412e15181392bf4f5931b8",
+      "technical_signals": {},
       "recent_push": true,
       "license_spdx": null,
       "license_hint": false,
@@ -725,33 +701,23 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/OpenEuroLLM/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/openeurollm/decontamination-benchmarks",
+          "source_url": "https://api.github.com/orgs/OpenEuroLLM/repos?type=public&sort=updated&per_page=30&page=2",
+          "source_entity": "https://github.com/openeurollm/dense_english_scaling_laws",
           "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/openllm-france/manifesto",
-      "repo": "OpenLLM-France/Manifesto",
+      "url": "https://github.com/openllm-france/opensourceai-definition",
+      "repo": "OpenLLM-France/OpenSourceAI-Definition",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/openllm-france/manifesto",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "Page de préconfiguration de la communauté OpenLLM-France",
-      "topics": [
-        "ai",
-        "dataset",
-        "llm",
-        "nlp",
-        "opensource"
-      ],
-      "metadata_sha256": "5905e1663828d6662582cd19b23923d721578ab42d1c10a3f78696285f25d752",
-      "technical_signals": {
-        "data-processing": [
-          "dataset"
-        ]
-      },
+      "source_url": "https://api.github.com/repos/openllm-france/opensourceai-definition",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "This proposal aims to enhance the OSI's #OpenSourceAI Definition by providing clear guidelines on the distinct elements of AI systems and their openness.",
+      "topics": [],
+      "metadata_sha256": "6865e0dd8e78a7f3508c13175207119244aa84f307898b17547e5965ef0079bb",
+      "technical_signals": {},
       "recent_push": false,
       "license_spdx": null,
       "license_hint": false,
@@ -770,33 +736,63 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/OpenLLM-France/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/openllm-france/manifesto",
+          "source_entity": "https://github.com/openllm-france/opensourceai-definition",
           "retrieved_at": "2026-12-11T11:16:31.409894+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/pgmpy/pgmpy-mcp",
-      "repo": "pgmpy/pgmpy-mcp",
+      "url": "https://github.com/pgmpy/pgmpy.github.io",
+      "repo": "pgmpy/pgmpy.github.io",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/pgmpy/pgmpy-mcp",
-      "retrieved_at": "2026-12-31T00:47:28.457408+00:00",
-      "description": "MCP server for pgmpy",
+      "source_url": "https://api.github.com/repos/pgmpy/pgmpy.github.io",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "Docs for pgmpy. Read-only (Auto-generated using Sphinx)",
       "topics": [],
-      "metadata_sha256": "c3dd47617fc59ceea6e8cff3df47ba73bbb58955e2af130c9b602478d8b3a265",
+      "metadata_sha256": "9dfde2a4ba110b1fc23837caabbee2b806a60b33458b29f93aeeeeb8e7859737",
       "technical_signals": {},
       "recent_push": true,
-      "license_spdx": "MIT",
-      "license_hint": true,
+      "license_spdx": null,
+      "license_hint": false,
       "has_issues": true,
       "affiliation_status": "unknown",
       "affiliation_context": [],
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/pgmpy/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/pgmpy/pgmpy-mcp",
+          "source_entity": "https://github.com/pgmpy/pgmpy.github.io",
           "retrieved_at": "2026-12-11T11:16:31.409894+00:00",
+          "type": "owner_listing"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pleias/marginalia.github.io",
+      "repo": "Pleias/marginalia.github.io",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/pleias/marginalia.github.io",
+      "retrieved_at": "2026-12-31T01:11:17.997776+00:00",
+      "description": "",
+      "topics": [],
+      "metadata_sha256": "01bcad76754557e2254f7bd5842c19abbdf20e70db81578ea99508fa735dbc68",
+      "technical_signals": {},
+      "recent_push": false,
+      "license_spdx": "MIT",
+      "license_hint": true,
+      "has_issues": true,
+      "affiliation_status": "curated_owner_context_only",
+      "affiliation_context": [
+        {
+          "source": "https://github.com/Pleias/Pleias-RAG-Library",
+          "region": "France"
+        }
+      ],
+      "discovery_evidence": [
+        {
+          "source_url": "https://api.github.com/orgs/Pleias/repos?type=public&sort=updated&per_page=30&page=1",
+          "source_entity": "https://github.com/pleias/marginalia.github.io",
+          "retrieved_at": "2026-12-18T10:22:40.744914+00:00",
           "type": "owner_listing"
         }
       ]
@@ -804,103 +800,32 @@
   ],
   "filter_counts": {
     "metadata_review_only": 12,
-    "technical_signals": 3,
-    "active_with_issues": 2,
-    "selected_for_issue_review": 2,
-    "unknown_license_among_topical": 2
+    "technical_signals": 1,
+    "active_with_issues": 1,
+    "selected_for_issue_review": 1,
+    "unknown_license_among_topical": 1
   },
   "issue_repositories": [
-    "mne-tools/mne-denoise",
-    "OpenEuroLLM/decontamination-benchmarks"
+    "Limes-Labs/limes-tabularium"
   ],
   "issue_review": {
     "schema": 1,
-    "created_at_utc": "2026-12-31T00:47:37.563009+00:00",
+    "created_at_utc": "2026-12-31T01:11:23.093688+00:00",
     "actor": "tire0011",
-    "sources": 2,
-    "sampled_issues": 8,
-    "fully_checked": 2,
-    "candidate_count": 2,
-    "state_counts": {
-      "needs_review": 1,
-      "new": 1
-    },
-    "new_top5": [
-      {
-        "repository": "mne-tools/mne-denoise",
-        "area": "data-processing",
-        "issue_number": 153,
-        "issue_url": "https://github.com/mne-tools/mne-denoise/issues/153",
-        "title": "Bug: find_fine_peak in mne_denoise/zapline/adaptive.py uses memory that grows with the square of the segment length",
-        "updated_at": "2026-12-14T19:50:51Z",
-        "created_at": "2026-12-13T13:07:33Z",
-        "comment_count": 4,
-        "body_sha256": "6a03da913ca1df526a28b93d28e859a986ce6f35d418b59a459ccf282793e9a1",
-        "evidence_terms": [],
-        "technical_terms": [
-          "bug",
-          "fails",
-          "memory"
-        ],
-        "score": 3,
-        "score_meaning": "rule_based_triage_not_impact",
-        "labels": [],
-        "assignees": [],
-        "state": {
-          "status": "new",
-          "reason": "closed_cross_referenced_prs_abandoned",
-          "evidence_urls": [
-            "https://github.com/mne-tools/mne-denoise/pull/157"
-          ]
-        },
-        "related_prs": [
-          {
-            "url": "https://github.com/mne-tools/mne-denoise/pull/157",
-            "state": "closed",
-            "merged": false,
-            "author": "snesmaeili",
-            "created_at": "2026-12-28T03:22:47Z"
-          }
-        ],
-        "review_only": true,
-        "solvability": {
-          "status": "unclear",
-          "reasons": [
-            "no_actionable_evidence"
-          ],
-          "evidence": [],
-          "text_chars": 2000,
-          "missing": [
-            "reproduction",
-            "error_message",
-            "expected_result"
-          ]
-        },
-        "last_human_activity_at": "2026-12-14T19:50:51Z",
-        "closed_pr_outcomes": [
-          {
-            "outcome": "abandoned",
-            "pr": 157,
-            "url": "https://github.com/mne-tools/mne-denoise/pull/157",
-            "reason": "author_withdrew",
-            "evidence": [
-              "https://github.com/mne-tools/mne-denoise/pull/157#issuecomment-8215142941"
-            ],
-            "quote": "This was too much for one pull request, so I will close it and split it."
-          }
-        ]
-      }
-    ],
-    "same_source_title_baseline_urls": [
-      "https://github.com/mne-tools/mne-denoise/issues/153"
-    ],
+    "sources": 1,
+    "sampled_issues": 0,
+    "fully_checked": 0,
+    "candidate_count": 0,
+    "state_counts": {},
+    "new_top5": [],
+    "same_source_title_baseline_urls": [],
     "solvable": [],
     "solvability_counts": {
-      "new_assessed": 1,
+      "new_assessed": 0,
       "solvable": 0,
       "selected": 0,
       "excluded": 0,
-      "unclear": 1,
+      "unclear": 0,
       "not_solvable": 0,
       "not_free": 0,
       "excluded_reasons": {},
@@ -912,248 +837,23 @@
     "not_testable": [],
     "free_and_solvable": [],
     "prefiltered": [],
-    "solvability_judge_queue": [
-      {
-        "repository": "mne-tools/mne-denoise",
-        "issue_number": 153,
-        "issue_url": "https://github.com/mne-tools/mne-denoise/issues/153",
-        "title": "Bug: find_fine_peak in mne_denoise/zapline/adaptive.py uses memory that grows with the square of the segment length",
-        "score": 3
-      }
-    ],
+    "solvability_judge_queue": [],
     "already_handled": [],
-    "all_reviewed": [
-      {
-        "repository": "mne-tools/mne-denoise",
-        "area": "data-processing",
-        "issue_number": 137,
-        "issue_url": "https://github.com/mne-tools/mne-denoise/issues/137",
-        "title": "ZapLine and DSS improvements",
-        "updated_at": "2026-12-30T16:22:13Z",
-        "created_at": "2026-10-14T22:38:19Z",
-        "comment_count": 1,
-        "body_sha256": "e683a3ef69448c7d05bb0fbfb542b10e11890b95d93667a540e863a6006380a5",
-        "evidence_terms": [
-          "reproduce"
-        ],
-        "technical_terms": [
-          "regression",
-          "reproduce",
-          "test"
-        ],
-        "score": 5,
-        "score_meaning": "rule_based_triage_not_impact",
-        "labels": [],
-        "assignees": [],
-        "state": {
-          "status": "needs_review",
-          "reason": "closed_cross_referenced_pr_not_proof_of_fix",
-          "evidence_urls": [
-            "https://github.com/mne-tools/mne-denoise/pull/148",
-            "https://github.com/mne-tools/mne-denoise/pull/157"
-          ]
-        },
-        "related_prs": [
-          {
-            "url": "https://github.com/mne-tools/mne-denoise/pull/148",
-            "state": "closed",
-            "merged": true,
-            "author": "BabaSanfour",
-            "created_at": "2026-11-15T02:16:22Z"
-          },
-          {
-            "url": "https://github.com/mne-tools/mne-denoise/pull/157",
-            "state": "closed",
-            "merged": false,
-            "author": "snesmaeili",
-            "created_at": "2026-12-28T03:22:47Z"
-          }
-        ],
-        "review_only": true,
-        "solvability": null,
-        "last_human_activity_at": null,
-        "closed_pr_outcomes": [
-          {
-            "outcome": "merged",
-            "pr": 148,
-            "url": "https://github.com/mne-tools/mne-denoise/pull/148",
-            "reason": "merged_at_set",
-            "evidence": [
-              "https://github.com/mne-tools/mne-denoise/pull/148"
-            ]
-          },
-          {
-            "outcome": "abandoned",
-            "pr": 157,
-            "url": "https://github.com/mne-tools/mne-denoise/pull/157",
-            "reason": "author_withdrew",
-            "evidence": [
-              "https://github.com/mne-tools/mne-denoise/pull/157#issuecomment-8215142941"
-            ],
-            "quote": "This was too much for one pull request, so I will close it and split it."
-          }
-        ]
-      },
-      {
-        "repository": "mne-tools/mne-denoise",
-        "area": "data-processing",
-        "issue_number": 153,
-        "issue_url": "https://github.com/mne-tools/mne-denoise/issues/153",
-        "title": "Bug: find_fine_peak in mne_denoise/zapline/adaptive.py uses memory that grows with the square of the segment length",
-        "updated_at": "2026-12-14T19:50:51Z",
-        "created_at": "2026-12-13T13:07:33Z",
-        "comment_count": 4,
-        "body_sha256": "6a03da913ca1df526a28b93d28e859a986ce6f35d418b59a459ccf282793e9a1",
-        "evidence_terms": [],
-        "technical_terms": [
-          "bug",
-          "fails",
-          "memory"
-        ],
-        "score": 3,
-        "score_meaning": "rule_based_triage_not_impact",
-        "labels": [],
-        "assignees": [],
-        "state": {
-          "status": "new",
-          "reason": "closed_cross_referenced_prs_abandoned",
-          "evidence_urls": [
-            "https://github.com/mne-tools/mne-denoise/pull/157"
-          ]
-        },
-        "related_prs": [
-          {
-            "url": "https://github.com/mne-tools/mne-denoise/pull/157",
-            "state": "closed",
-            "merged": false,
-            "author": "snesmaeili",
-            "created_at": "2026-12-28T03:22:47Z"
-          }
-        ],
-        "review_only": true,
-        "solvability": {
-          "status": "unclear",
-          "reasons": [
-            "no_actionable_evidence"
-          ],
-          "evidence": [],
-          "text_chars": 2000,
-          "missing": [
-            "reproduction",
-            "error_message",
-            "expected_result"
-          ]
-        },
-        "last_human_activity_at": "2026-12-14T19:50:51Z",
-        "closed_pr_outcomes": [
-          {
-            "outcome": "abandoned",
-            "pr": 157,
-            "url": "https://github.com/mne-tools/mne-denoise/pull/157",
-            "reason": "author_withdrew",
-            "evidence": [
-              "https://github.com/mne-tools/mne-denoise/pull/157#issuecomment-8215142941"
-            ],
-            "quote": "This was too much for one pull request, so I will close it and split it."
-          }
-        ]
-      }
-    ],
+    "all_reviewed": [],
     "patch_checks": {
-      "mne-tools/mne-denoise": {
-        "status": "yes",
-        "paths": [
-          "tests/asr/test_adaptive.py",
-          "tests/asr/test_calibration.py",
-          "tests/asr/test_core.py",
-          "tests/asr/test_covariance.py",
-          "tests/asr/test_distribution.py",
-          "tests/asr/test_filters.py",
-          "tests/asr/test_juggler.py",
-          "tests/asr/test_learner.py",
-          "tests/asr/test_reconstruction.py",
-          "tests/asr/test_spd.py",
-          "tests/asr/test_types.py",
-          "tests/asr/test_validation.py",
-          "tests/asr/test_windowing.py",
-          "tests/denoisers/test_artifact.py",
-          "tests/denoisers/test_averaging.py",
-          "tests/denoisers/test_base.py",
-          "tests/denoisers/test_ica.py",
-          "tests/denoisers/test_masking.py",
-          "tests/denoisers/test_periodic.py",
-          "tests/denoisers/test_spectral.py",
-          "tests/denoisers/test_spectrogram.py",
-          "tests/denoisers/test_temporal.py",
-          "tests/ssa/test_basic.py",
-          "tests/ssa/test_local.py",
-          "tests/test_blending.py",
-          "tests/test_bss_cca.py",
-          "tests/test_cca_utils.py",
-          "tests/test_data.py",
-          "tests/test_dss_operation_contract.py",
-          "tests/test_estimator_contracts.py",
-          "tests/test_filtering.py",
-          "tests/test_guided_asr.py",
-          "tests/test_icanclean.py",
-          "tests/test_leadfield.py",
-          "tests/test_linear_dss.py",
-          "tests/test_logging.py",
-          "tests/test_mne.py",
-          "tests/test_mne_container_contracts.py",
-          "tests/test_nonlinear_dss.py",
-          "tests/test_overcorrection.py",
-          "tests/test_progress.py",
-          "tests/test_progress_api.py",
-          "tests/test_progress_tqdm.py",
-          "tests/test_public_api.py",
-          "tests/test_publish_docs.py",
-          "tests/test_qa.py",
-          "tests/test_rename_towncrier.py",
-          "tests/test_sns.py",
-          "tests/test_sound.py",
-          "tests/test_spectrum_interpolation.py",
-          "tests/test_sspsir.py",
-          "tests/test_validation.py",
-          "tests/test_zapline_adaptive.py",
-          "tests/test_zapline_core.py",
-          "tests/utils/test_convergence.py",
-          "tests/utils/test_covariance.py",
-          "tests/utils/test_segmentation.py",
-          "tests/utils/test_selection.py",
-          "tests/utils/test_whitening.py",
-          "tests/variants/test_narrowband.py",
-          "tests/variants/test_ssvep.py",
-          "tests/variants/test_tsr.py",
-          "tests/viz/test_asr.py",
-          "tests/viz/test_components.py",
-          "tests/viz/test_interactive_selection.py",
-          "tests/viz/test_signals.py",
-          "tests/viz/test_spectra.py",
-          "tests/viz/test_stats.py",
-          "tests/viz/test_summary.py",
-          "tests/viz/test_theme.py"
-        ]
-      },
-      "OpenEuroLLM/decontamination-benchmarks": {
+      "Limes-Labs/limes-tabularium": {
         "status": "no_python_tests",
         "paths": []
       }
     },
-    "source_yield": {
-      "mne-tools/mne-denoise": {
-        "checked": 2,
-        "solvable": 0,
-        "dropped": {
-          "closed_cross_referenced_pr_not_proof_of_fix": 1,
-          "unclear": 1
-        },
-        "patch_checkable": "yes"
-      }
+    "source_yield": {},
+    "source_supply": {
+      "Limes-Labs/limes-tabularium": 0
     },
+    "yield_window": {},
+    "yield_issues": {},
     "check_allocation": {
-      "OpenEuroLLM/decontamination-benchmarks": 2,
-      "mne-tools/mne-denoise": 2
+      "Limes-Labs/limes-tabularium": 2
     },
     "unclear_triaged": [],
     "errors": [],
@@ -1169,96 +869,32 @@
       "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in the issue text or a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
       "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), the issue text naming alternative fixes as open with no later OWNER, MEMBER or COLLABORATOR comment choosing one (approach_undecided), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (approach_undecided, handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
       "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
-      "The per-project source yield and the next-run check allocation (#1364) are computed from this run's stored records only: within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more full checks and no solvable issue stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report; no stored state carries it into the next run's selection yet. An issue of a needs_system_runtime project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380).",
+      "The per-project source yield table and the next-run check allocation (#1364, #1390): the table lists this run's stored records only, while the allocation sums the stored runs of the last 14 days and counts each issue once with the status of its most recent check (per-issue outcomes are kept in the project state from this change on; earlier runs were not stored anywhere, so the sum starts empty and grows run by run). Within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more summed checks and no solvable issue stays at the minimum, a project whose measured supply is 0 also stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report. The supply of free fresh bugs (#1390) is one issue-search request per project reading only total_count — repo:<repo> is:issue is:open no:assignee -linked:pr created:>=<today minus 90 days> — an upper bound, because -linked:pr misses pull requests that only mention an issue; a failed request or incomplete_results gives unknown, never 0, and unknown changes nothing. An issue of a needs_system_runtime project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380).",
       "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
       "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop."
     ]
   },
   "tasks": [],
-  "topic_hypotheses": [
-    {
-      "left": "https://github.com/mne-tools/mne-denoise",
-      "right": "https://github.com/openllm-france/manifesto",
-      "shared_areas": [
-        "data-processing"
-      ],
-      "status": "unverified_topic_overlap",
-      "evidence": [
-        {
-          "url": "https://api.github.com/repos/mne-tools/mne-denoise",
-          "description": "Artifact removal and signal denoising for EEG and MEG.",
-          "topics": [
-            "data-cleaning",
-            "eeg",
-            "electrophysiology",
-            "meg",
-            "neuroscience",
-            "noise-removal",
-            "python",
-            "signal-processing",
-            "source-separation"
-          ],
-          "signals": {
-            "data-processing": [
-              "data-cleaning"
-            ]
-          },
-          "license_spdx": "BSD-3-Clause",
-          "recent_push": true,
-          "retrieved_at": "2026-12-31T00:47:28.457408+00:00"
-        },
-        {
-          "url": "https://api.github.com/repos/openllm-france/manifesto",
-          "description": "Page de préconfiguration de la communauté OpenLLM-France",
-          "topics": [
-            "ai",
-            "dataset",
-            "llm",
-            "nlp",
-            "opensource"
-          ],
-          "signals": {
-            "data-processing": [
-              "dataset"
-            ]
-          },
-          "license_spdx": null,
-          "recent_push": false,
-          "retrieved_at": "2026-12-31T00:47:28.457408+00:00"
-        }
-      ],
-      "next_check": "Compare open requirements, existing code, licenses and maintainer interest.",
-      "contact_review": {
-        "status": "unknown",
-        "suppress_outreach": false
-      }
-    }
-  ],
+  "topic_hypotheses": [],
   "suppressed_contact_hypotheses": [],
   "collaboration_review": {
     "schema": 1,
     "repositories": [
-      "mne-tools/mne-denoise",
-      "OpenEuroLLM/decontamination-benchmarks"
+      "Limes-Labs/limes-tabularium"
     ],
     "inventories": {
-      "mne-tools/mne-denoise": {
-        "source_url": "https://api.github.com/repos/mne-tools/mne-denoise/issues?state=all&per_page=30&sort=updated&direction=desc",
-        "count": 30,
-        "possibly_truncated": true
-      },
-      "OpenEuroLLM/decontamination-benchmarks": {
-        "source_url": "https://api.github.com/repos/OpenEuroLLM/decontamination-benchmarks/issues?state=all&per_page=30&sort=updated&direction=desc",
-        "count": 0,
+      "Limes-Labs/limes-tabularium": {
+        "source_url": "https://api.github.com/repos/Limes-Labs/limes-tabularium/issues?state=all&per_page=30&sort=updated&direction=desc",
+        "count": 21,
         "possibly_truncated": false
       }
     },
-    "items_indexed": 30,
+    "items_indexed": 21,
     "candidate_count": 0,
     "packets": [],
     "suppressed_contact_candidates": [],
     "baseline": {
-      "active_open_issues_or_prs": 7,
+      "active_open_issues_or_prs": 1,
       "fulltext_baseline_top1_per_active_issue": 0,
       "body_char_limit": 6000,
       "baseline": "unweighted IDF overlap on the exact same title+body snapshot; not a restricted title-only or one-hop control"
@@ -1274,7 +910,7 @@
   },
   "technical_leverage": {
     "schema": 1,
-    "observations": 206,
+    "observations": 211,
     "candidate_count": 5,
     "candidates": [
       {
@@ -1338,11 +974,23 @@
       },
       {
         "component": "https://github.com/astral-sh/ruff",
-        "distinct_source_owners": 2,
-        "curated_owner_context_count": 2,
+        "distinct_source_owners": 3,
+        "curated_owner_context_count": 3,
         "unknown_owner_context_count": 0,
         "declared_dependency_owner_count": 0,
         "references": [
+          {
+            "source": "https://github.com/aeon-toolkit/aeon",
+            "owner": "aeon-toolkit",
+            "source_url": "https://github.com/aeon-toolkit/aeon/blob/main/README.md",
+            "excerpt": "https://github.com/astral-sh/ruff",
+            "last_seen": "2026-12-31T01:11:17.997776+00:00",
+            "first_seen": "2026-12-31T01:11:17.997776+00:00",
+            "evidence_type": "readme_reference",
+            "context": "rl=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![license](https://img.shields.io/badge/license-BSD%203--Clause-green?logo=st",
+            "sha256": "b4f14b7e210193ff24d2bf4aaca6cb9f5ae36160b21986a0e12586df8cfaa910",
+            "status": "reference_not_verified_use"
+          },
           {
             "source": "https://github.com/deepset-ai/haystack",
             "owner": "deepset-ai",
@@ -1520,26 +1168,9 @@
   "actionable_discovery": {
     "schema": 1,
     "recommendations": [],
-    "dispositions": [
-      {
-        "issue_url": "https://github.com/mne-tools/mne-denoise/issues/137",
-        "status": "abstain",
-        "blockers": [
-          "closed_cross_referenced_pr_not_proof_of_fix",
-          "No public invitation label; maintainer interest unknown"
-        ]
-      },
-      {
-        "issue_url": "https://github.com/mne-tools/mne-denoise/issues/153",
-        "status": "abstain",
-        "blockers": [
-          "No explicit reproduction or acceptance-criteria signal",
-          "No public invitation label; maintainer interest unknown"
-        ]
-      }
-    ],
+    "dispositions": [],
     "eligible_count": 0,
-    "reviewed_count": 2,
+    "reviewed_count": 0,
     "limitations": [
       "Signals are not evidence of a defect or measured impact.",
       "Shared references are not proven reuse.",
@@ -1548,14 +1179,14 @@
   },
   "leverage_collection": {
     "selected": [
-      "CodeGraphContext/CodeGraphContext",
-      "gc-os-ai/mentoring-projects",
-      "openaire/guidelines-literature-repositories",
-      "OpenEuroLLM/JudgeArena",
-      "pyg-team/pytorch_geometric",
-      "qdrant/qdrant",
-      "mne-tools/mne-denoise",
-      "Helsinki-NLP/Tatoeba-Challenge"
+      "aeon-toolkit/aeon",
+      "PythonOT/POT",
+      "scikit-learn-contrib/MAPIE",
+      "hplt-project/OpusCleaner",
+      "kyutai-labs/moshi",
+      "openaire/iis",
+      "Limes-Labs/limes-tabularium",
+      "OpenEuroLLM/oellm-autoexp"
     ],
     "last_attempt": {
       "helsinki-nlp/opusfilter": "2026-12-30T13:16:22.015774+00:00",
@@ -1567,11 +1198,11 @@
       "alpha7en/qcml_emerging_market": "2026-11-27T20:46:01.777665+00:00",
       "checkpaper/audits": "2026-11-27T20:46:01.777665+00:00",
       "helsinki-nlp/tatoeba-challenge": "2026-12-31T00:47:28.457408+00:00",
-      "hplt-project/opuscleaner": "2026-12-30T11:14:20.486853+00:00",
-      "kyutai-labs/moshi": "2026-12-30T11:14:20.486853+00:00",
+      "hplt-project/opuscleaner": "2026-12-31T01:11:17.997776+00:00",
+      "kyutai-labs/moshi": "2026-12-31T01:11:17.997776+00:00",
       "laion-ai/clip_benchmark": "2026-12-30T13:16:22.015774+00:00",
-      "openaire/iis": "2026-12-30T11:14:20.486853+00:00",
-      "openeurollm/oellm-autoexp": "2026-12-30T11:14:20.486853+00:00",
+      "openaire/iis": "2026-12-31T01:11:17.997776+00:00",
+      "openeurollm/oellm-autoexp": "2026-12-31T01:11:17.997776+00:00",
       "junboshen/sae-audit": "2026-11-27T20:49:44.759151+00:00",
       "openllm-france/lucie-training": "2026-12-30T12:26:33.923724+00:00",
       "kyutai-labs/pocket-tts": "2026-12-30T12:26:33.923724+00:00",
@@ -1627,41 +1258,25 @@
       "laion-ai/humaneness-voice": "2026-12-30T11:14:20.486853+00:00",
       "helsinki-nlp/opus-mt-train": "2026-12-30T12:26:33.923724+00:00",
       "pgmpy/pgmpy-benchmarks": "2026-12-30T19:22:50.413616+00:00",
-      "mne-tools/mne-denoise": "2026-12-31T00:47:28.457408+00:00"
+      "mne-tools/mne-denoise": "2026-12-31T00:47:28.457408+00:00",
+      "aeon-toolkit/aeon": "2026-12-31T01:11:17.997776+00:00",
+      "pythonot/pot": "2026-12-31T01:11:17.997776+00:00",
+      "scikit-learn-contrib/mapie": "2026-12-31T01:11:17.997776+00:00",
+      "limes-labs/limes-tabularium": "2026-12-31T01:11:17.997776+00:00"
     },
     "coverage": [
       {
-        "repo": "CodeGraphContext/CodeGraphContext",
-        "readme": 1,
-        "issues": 0,
-        "comments": 0,
-        "manifests": 1,
-        "truncated": [
-          "issues"
-        ]
-      },
-      {
-        "repo": "gc-os-ai/mentoring-projects",
-        "readme": 1,
-        "issues": 0,
-        "comments": 0,
-        "manifests": 0,
-        "truncated": [
-          "issues"
-        ]
-      },
-      {
-        "repo": "openaire/guidelines-literature-repositories",
+        "repo": "aeon-toolkit/aeon",
         "readme": 1,
         "issues": 1,
-        "comments": 1,
+        "comments": 3,
         "manifests": 1,
         "truncated": [
           "issues"
         ]
       },
       {
-        "repo": "OpenEuroLLM/JudgeArena",
+        "repo": "PythonOT/POT",
         "readme": 1,
         "issues": 0,
         "comments": 0,
@@ -1671,19 +1286,39 @@
         ]
       },
       {
-        "repo": "pyg-team/pytorch_geometric",
+        "repo": "scikit-learn-contrib/MAPIE",
         "readme": 1,
-        "issues": 0,
-        "comments": 0,
+        "issues": 1,
+        "comments": 2,
         "manifests": 1,
         "truncated": [
           "issues"
         ]
       },
       {
-        "repo": "qdrant/qdrant",
+        "repo": "hplt-project/OpusCleaner",
         "readme": 1,
-        "issues": 0,
+        "issues": 1,
+        "comments": 2,
+        "manifests": 2,
+        "truncated": [
+          "issues"
+        ]
+      },
+      {
+        "repo": "kyutai-labs/moshi",
+        "readme": 1,
+        "issues": 1,
+        "comments": 3,
+        "manifests": 0,
+        "truncated": [
+          "issues"
+        ]
+      },
+      {
+        "repo": "openaire/iis",
+        "readme": 1,
+        "issues": 1,
         "comments": 0,
         "manifests": 0,
         "truncated": [
@@ -1691,7 +1326,7 @@
         ]
       },
       {
-        "repo": "mne-tools/mne-denoise",
+        "repo": "Limes-Labs/limes-tabularium",
         "readme": 1,
         "issues": 0,
         "comments": 0,
@@ -1701,10 +1336,10 @@
         ]
       },
       {
-        "repo": "Helsinki-NLP/Tatoeba-Challenge",
+        "repo": "OpenEuroLLM/oellm-autoexp",
         "readme": 1,
-        "issues": 3,
-        "comments": 7,
+        "issues": 0,
+        "comments": 0,
         "manifests": 1,
         "truncated": [
           "issues"
@@ -1713,532 +1348,813 @@
     ],
     "edges": [
       {
-        "source": "https://github.com/codegraphcontext/codegraphcontext",
-        "target": "https://github.com/rizsotto/bear",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/codegraphcontext/codegraphcontext",
-          "source_url": "https://github.com/CodeGraphContext/CodeGraphContext/blob/main/README.md",
-          "excerpt": "https://github.com/rizsotto/Bear",
-          "type": "readme_reference",
-          "sha256": "ea271b0c1d18c7886738376dee14f1d746b6a2a83f017e9cc4d01f18f1c7c284",
-          "context": "example, generated by CMake with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` or [Bear](https://github.com/rizsotto/Bear)). CGC also searches `build/` and `cmake-build-*/`. If it is missing, CGC warns"
-        }
-      },
-      {
-        "source": "https://github.com/gc-os-ai/mentoring-projects",
-        "target": "https://github.com/european-summer-of-code/esoc2026",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
-          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
-          "excerpt": "https://github.com/european-summer-of-code/esoc2026/",
-          "type": "readme_reference",
-          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
-          "context": "s projects under the GC.OS umbrella for 2026, for: * [European Summer of Code](https://github.com/european-summer-of-code/esoc2026/) * [Google Summer of Code](https://summerofcode.withgoogle.com/) * project spec"
-        }
-      },
-      {
-        "source": "https://github.com/gc-os-ai/mentoring-projects",
-        "target": "https://github.com/pgmpy/pgmpy",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
-          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
-          "excerpt": "https://github.com/pgmpy/pgmpy/wiki/GSoC-2026-Project-Ideas",
-          "type": "readme_reference",
-          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
-          "context": "f affiliated projects: https://gcos.ai/projects * [`pgmpy` project ideas 2026](https://github.com/pgmpy/pgmpy/wiki/GSoC-2026-Project-Ideas) * [`pyGAM` project ideas 2026](https://github.com/gc-os-ai/mentoring-projects/"
-        }
-      },
-      {
-        "source": "https://github.com/gc-os-ai/mentoring-projects",
-        "target": "https://github.com/sktime/mentoring",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
-          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
-          "excerpt": "https://github.com/sktime/mentoring/blob/main/internships/projects_2026.md#pytorch-forecasting-and-dsipts",
-          "type": "readme_reference",
-          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
-          "context": "-projects/blob/main/2026/pyGAM.md) * [`pytorch-forecasting` project ideas 2026](https://github.com/sktime/mentoring/blob/main/internships/projects_2026.md#pytorch-forecasting-and-dsipts) * [`skpro` project ideas 2026](https://github.com/sktime/mentoring/blob/main/i"
-        }
-      },
-      {
-        "source": "https://github.com/openaire/guidelines-literature-repositories",
-        "target": "https://github.com/memoemg/openaire4",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openaire/guidelines-literature-repositories",
-          "source_url": "https://github.com/openaire/guidelines-literature-repositories/blob/master/README.rst",
-          "excerpt": "https://github.com/memoemg/openAIRE4",
-          "type": "readme_reference",
-          "sha256": "e090513d83c00e1ee8f5daf6c0d65d431f6d6b575191cd1e875f1b68f8fa0ed4",
-          "context": "?badge=latest :alt: Documentation Status Translation ~~~~~~~~~~~ Spanish: https://github.com/memoemg/openAIRE4"
-        }
-      },
-      {
-        "source": "https://github.com/pyg-team/pytorch_geometric",
-        "target": "https://github.com/snap-stanford/ogb",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pyg-team/pytorch_geometric",
-          "source_url": "https://github.com/pyg-team/pytorch_geometric/blob/master/README.md",
-          "excerpt": "https://github.com/snap-stanford/ogb/tree/master/examples",
-          "type": "readme_reference",
-          "sha256": "9c66942d7253ce7ab2d84535fa32cbf68fcf2333c905b5c770892dbfd2cad9eb",
-          "context": "eometric.readthedocs.io/en/latest/external/resources.html)** | **[OGB Examples](https://github.com/snap-stanford/ogb/tree/master/examples)** </div> **PyG** *(PyTorch Geometric)* is a library built upon [PyTorch](htt"
-        }
-      },
-      {
-        "source": "https://github.com/pyg-team/pytorch_geometric",
-        "target": "https://github.com/pyg-team/pyg-lib",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pyg-team/pytorch_geometric",
-          "source_url": "https://github.com/pyg-team/pytorch_geometric/blob/master/README.md",
-          "excerpt": "https://github.com/pyg-team/pyg-lib",
-          "type": "readme_reference",
-          "sha256": "9c66942d7253ce7ab2d84535fa32cbf68fcf2333c905b5c770892dbfd2cad9eb",
-          "context": "efficient CPU/CUDA libraries for operating on sparse data, *e.g.*, [`pyg-lib`](https://github.com/pyg-team/pyg-lib). - The PyG **storage** handles data processing, transformation and loading pip"
-        }
-      },
-      {
-        "source": "https://github.com/pyg-team/pytorch_geometric",
-        "target": "https://github.com/deepmind/graph_nets",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pyg-team/pytorch_geometric",
-          "source_url": "https://github.com/pyg-team/pytorch_geometric/blob/master/README.md",
-          "excerpt": "https://github.com/deepmind/graph_nets",
-          "type": "readme_reference",
-          "sha256": "9c66942d7253ce7ab2d84535fa32cbf68fcf2333c905b5c770892dbfd2cad9eb",
-          "context": "ilding any kind of graph network similar to the [TensorFlow Graph Nets library](https://github.com/deepmind/graph_nets) from Battaglia *et al.*: [Relational Inductive Biases, Deep Learning, and Grap"
-        }
-      },
-      {
-        "source": "https://github.com/pyg-team/pytorch_geometric",
-        "target": "https://github.com/rusty1s/pytorch_scatter",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pyg-team/pytorch_geometric",
-          "source_url": "https://github.com/pyg-team/pytorch_geometric/blob/master/README.md",
-          "excerpt": "https://github.com/rusty1s/pytorch_scatter",
-          "type": "readme_reference",
-          "sha256": "9c66942d7253ce7ab2d84535fa32cbf68fcf2333c905b5c770892dbfd2cad9eb",
-          "context": "enerated/torch_geometric.nn.conv.SplineConv.html) support - **[`torch-scatter`](https://github.com/rusty1s/pytorch_scatter)**: Accelerated and efficient sparse reductions - **[`torch-sparse`](https://gi"
-        }
-      },
-      {
-        "source": "https://github.com/pyg-team/pytorch_geometric",
-        "target": "https://github.com/rusty1s/pytorch_sparse",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pyg-team/pytorch_geometric",
-          "source_url": "https://github.com/pyg-team/pytorch_geometric/blob/master/README.md",
-          "excerpt": "https://github.com/rusty1s/pytorch_sparse",
-          "type": "readme_reference",
-          "sha256": "9c66942d7253ce7ab2d84535fa32cbf68fcf2333c905b5c770892dbfd2cad9eb",
-          "context": "ch_scatter)**: Accelerated and efficient sparse reductions - **[`torch-sparse`](https://github.com/rusty1s/pytorch_sparse)**: [`SparseTensor`](https://pytorch-geometric.readthedocs.io/en/latest/advance"
-        }
-      },
-      {
-        "source": "https://github.com/pyg-team/pytorch_geometric",
-        "target": "https://github.com/pytorch/extension-cpp",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pyg-team/pytorch_geometric",
-          "source_url": "https://github.com/pyg-team/pytorch_geometric/blob/master/README.md",
-          "excerpt": "https://github.com/pytorch/extension-cpp",
-          "type": "readme_reference",
-          "sha256": "9c66942d7253ce7ab2d84535fa32cbf68fcf2333c905b5c770892dbfd2cad9eb",
-          "context": "l implementations based on the [PyTorch C++/CUDA/hip(ROCm) extension interface](https://github.com/pytorch/extension-cpp). For a basic usage of PyG, these dependencies are **fully optional**. We recom"
-        }
-      },
-      {
-        "source": "https://github.com/pyg-team/pytorch_geometric",
-        "target": "https://github.com/looong01/pyg-rocm-build",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pyg-team/pytorch_geometric",
-          "source_url": "https://github.com/pyg-team/pytorch_geometric/blob/master/README.md",
-          "excerpt": "https://github.com/Looong01/pyg-rocm-build",
-          "type": "readme_reference",
-          "sha256": "9c66942d7253ce7ab2d84535fa32cbf68fcf2333c905b5c770892dbfd2cad9eb",
-          "context": "_geometric.git ``` ### ROCm Wheels The external [`pyg-rocm-build` repository](https://github.com/Looong01/pyg-rocm-build) provides wheels and detailed instructions on how to install PyG for ROCm. If y"
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/qdrant/skills",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/qdrant/skills",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": "### Agent Skills Qdrant provides a collection of ready-to-use [agent skills](https://github.com/qdrant/skills) that bring Qdrant's vector search capabilities directly into your AI coding as"
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/qdrant/go-client",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/qdrant/go-client",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": "help you integrate it into your application stack: - Official: - [Go client](https://github.com/qdrant/go-client) - [Rust client](https://github.com/qdrant/rust-client) - [JavaScript/TypeS"
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/qdrant/rust-client",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/qdrant/rust-client",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": "fficial: - [Go client](https://github.com/qdrant/go-client) - [Rust client](https://github.com/qdrant/rust-client) - [JavaScript/TypeScript client](https://github.com/qdrant/qdrant-js) - [P"
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/qdrant/qdrant-js",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/qdrant/qdrant-js",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": "ient](https://github.com/qdrant/rust-client) - [JavaScript/TypeScript client](https://github.com/qdrant/qdrant-js) - [Python client](https://github.com/qdrant/qdrant-client) - [.NET/C# clie"
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/qdrant/qdrant-client",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/qdrant/qdrant-client",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": "ipt/TypeScript client](https://github.com/qdrant/qdrant-js) - [Python client](https://github.com/qdrant/qdrant-client) - [.NET/C# client](https://github.com/qdrant/qdrant-dotnet) - [Java client"
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/qdrant/qdrant-dotnet",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/qdrant/qdrant-dotnet",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": "- [Python client](https://github.com/qdrant/qdrant-client) - [.NET/C# client](https://github.com/qdrant/qdrant-dotnet) - [Java client](https://github.com/qdrant/java-client) - Community: - [Kot"
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/qdrant/java-client",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/qdrant/java-client",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": "- [.NET/C# client](https://github.com/qdrant/qdrant-dotnet) - [Java client](https://github.com/qdrant/java-client) - Community: - [Kotlin](https://github.com/NaCode-Studios/Kdrant) - [PHP]("
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/nacode-studios/kdrant",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/NaCode-Studios/Kdrant",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": "[Java client](https://github.com/qdrant/java-client) - Community: - [Kotlin](https://github.com/NaCode-Studios/Kdrant) - [PHP](https://github.com/hkulekci/qdrant-php) ### Qdrant Edge [Qdrant Ed"
-        }
-      },
-      {
-        "source": "https://github.com/qdrant/qdrant",
-        "target": "https://github.com/hkulekci/qdrant-php",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/qdrant/qdrant",
-          "source_url": "https://github.com/qdrant/qdrant/blob/master/README.md",
-          "excerpt": "https://github.com/hkulekci/qdrant-php",
-          "type": "readme_reference",
-          "sha256": "f1455d12252bf40235ad0128d8e98b2cd6d42583e441ac832b01f4daf08df2e4",
-          "context": ") - Community: - [Kotlin](https://github.com/NaCode-Studios/Kdrant) - [PHP](https://github.com/hkulekci/qdrant-php) ### Qdrant Edge [Qdrant Edge](https://qdrant.tech/documentation/edge/) is a"
-        }
-      },
-      {
-        "source": "https://github.com/mne-tools/mne-denoise",
+        "source": "https://github.com/aeon-toolkit/aeon",
         "target": "https://github.com/astral-sh/ruff",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/mne-tools/mne-denoise",
-          "source_url": "https://github.com/mne-tools/mne-denoise/blob/main/README.md",
+          "source_entity": "https://github.com/aeon-toolkit/aeon",
+          "source_url": "https://github.com/aeon-toolkit/aeon/blob/main/README.md",
           "excerpt": "https://github.com/astral-sh/ruff",
           "type": "readme_reference",
-          "sha256": "be4913b2b9ac27a3bd63c8e5c5fccc46c21c286a010f5b87d93f260b67cb41f7",
-          "context": "rl=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![Documentation](https://img.shields.io/badge/docs-stable-blue.svg)](https://"
+          "sha256": "b4f14b7e210193ff24d2bf4aaca6cb9f5ae36160b21986a0e12586df8cfaa910",
+          "context": "rl=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![license](https://img.shields.io/badge/license-BSD%203--Clause-green?logo=st"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
+        "source": "https://github.com/aeon-toolkit/aeon",
+        "target": "https://github.com/time-series-machine-learning/tsml-repo",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md",
+          "source_entity": "https://github.com/aeon-toolkit/aeon",
+          "source_url": "https://github.com/aeon-toolkit/aeon/issues/2957#issuecomment-3126724936",
+          "excerpt": "https://github.com/time-series-machine-learning/tsml-repo",
+          "type": "public_issue_comment_reference",
+          "sha256": "ebfde3064de4e2058daff4a4f3f26d96e27ef91088376707471452071c35d3cd",
+          "context": "in idea of the new 30 is they should only be used once as a final sanity check https://github.com/time-series-machine-learning/tsml-repo"
+        }
+      },
+      {
+        "source": "https://github.com/aeon-toolkit/aeon",
+        "target": "https://github.com/time-series-machine-learning/tsml-repo",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/aeon-toolkit/aeon",
+          "source_url": "https://github.com/aeon-toolkit/aeon/issues/2957#issuecomment-3126887467",
+          "excerpt": "https://github.com/time-series-machine-learning/tsml-repo",
+          "type": "public_issue_comment_reference",
+          "sha256": "b00b13bae68cddb19b335928ca6af898346eaba8b5e79c2620a4749fd25078b3",
+          "context": "dea of the new 30 is they should only be used once as a final sanity check > > https://github.com/time-series-machine-learning/tsml-repo > Not sure, because you have run them on HIT, but the function still can't lo"
+        }
+      },
+      {
+        "source": "https://github.com/pythonot/pot",
+        "target": "https://github.com/google/jax",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/pythonot/pot",
+          "source_url": "https://github.com/PythonOT/POT/blob/master/README.md",
+          "excerpt": "https://github.com/google/jax",
           "type": "readme_reference",
-          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
-          "context": "nd [results](results/tatoeba-results-sorted-langpair.md) ([training procedures](https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md)) * [The OPUS-MT leaderboard](https://opus.nlpl.eu/dashboard/) * [The status of"
+          "sha256": "49ad325c54fe5c377823acb0f65b2c2ea115fc88bf8c8389d6f4cf6294e7ae6e",
+          "context": "tiple-backends) for easy use of POT with [Pytorch](https://pytorch.org/)/[jax](https://github.com/google/jax)/[Numpy](https://numpy.org/)/[Cupy](https://cupy.dev/)/[Tensorflow](https://www"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt",
+        "source": "https://github.com/scikit-learn-contrib/mapie",
+        "target": "https://github.com/facebookresearch/ecevecce",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
-          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
+          "source_entity": "https://github.com/scikit-learn-contrib/mapie",
+          "source_url": "https://github.com/scikit-learn-contrib/MAPIE/issues/1059",
+          "excerpt": "https://github.com/facebookresearch/ecevecce/blob/main/codes/dists.py#L386-L388",
+          "type": "issue_reference",
+          "sha256": "ed7e04a6e64ca5529580d3c0a8550f56674d681aba1004e670c444d840c26dce",
+          "context": "eference implementation ([facebookresearch/ecevecce, `codes/dists.py` L386–388](https://github.com/facebookresearch/ecevecce/blob/main/codes/dists.py#L386-L388)): ```python ks = np.abs(c).max() / sigma c = np.insert(c, 0, [0]) ku = (c.max"
+        }
+      },
+      {
+        "source": "https://github.com/hplt-project/opuscleaner",
+        "target": "https://github.com/hplt-project/opustrainer",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/hplt-project/opuscleaner",
+          "source_url": "https://github.com/hplt-project/OpusCleaner/blob/main/README.md",
+          "excerpt": "https://github.com/hplt-project/OpusTrainer",
           "type": "readme_reference",
-          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
-          "context": "d) We publish (reasonable) models to be re-used and deployed through [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) and linked from the [model subdir in this github](models). This includes multi"
+          "sha256": "6b877bb2ca4451a4c813a10843d8e57ea4e2ad5a5045ebe261fd643723cf2931",
+          "context": "eaner and training scheduler. The Training scheduler has moved to [OpusTrainer](https://github.com/hplt-project/OpusTrainer). ## Cleaner The cleaner bit takes care of downloading and cleaning multiple d"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/kyutai-labs/moshi-finetune",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
-          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
-          "type": "issue_reference",
-          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
-          "context": "On this repo, the license attached is CC BY-NC-SA 4.0, however, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tel"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/kyutai-labs/moshi-finetune",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "tory. If you want to fine tune Moshi, head out to [kyutai-labs/moshi-finetune](https://github.com/kyutai-labs/moshi-finetune). ### Other Kyutai models The Moshi codebase is also used to run related mode"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/kyutai-labs/hibiki",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train",
-          "type": "issue_reference",
-          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
-          "context": "ver, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tell me that the models are available under CC BY 4.0 license. Whic"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/kyutai-labs/hibiki",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "shi: - **Hibiki: simultaneous speech translation.** Check out the [Hibiki repo](https://github.com/kyutai-labs/hibiki) for more info. - **Kyutai Text-To-Speech and Speech-To-Text.** Check out the ["
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/kyutai-labs/delayed-streams-modeling",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "he original trained models: 1. The earlier OPUS-MT training models repository: https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models 2. The more recent Tatoeba Challenge models repository: https://github.com/Hels"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/kyutai-labs/delayed-streams-modeling",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "t-To-Speech and Speech-To-Text.** Check out the [Delayed Streams Modeling repo](https://github.com/kyutai-labs/delayed-streams-modeling) for more info. ## Model architecture Moshi models **two streams of audio**:"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/models",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/zhangxinfd/speechtokenizer",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/models",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "In addition, I noticed that the Helsinki-NLP models published on Hugging Face (https://huggingface.co/Helsinki-NLP/models) are converted from these original models (for example, using the model [conver"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/ZhangXInFD/SpeechTokenizer",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "yet performs better than existing, non-streaming, codecs like [SpeechTokenizer](https://github.com/ZhangXInFD/SpeechTokenizer) (50 Hz, 4kbps), or [SemantiCodec](https://github.com/haoheliu/SemantiCodec-inf"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/huggingface/transformers",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/haoheliu/semanticodec-inference",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "d from these original models (for example, using the model [conversion scripts](https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py) provided in the Transformers library). Among the models released on Hugging Fa"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/haoheliu/SemantiCodec-inference",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "ttps://github.com/ZhangXInFD/SpeechTokenizer) (50 Hz, 4kbps), or [SemantiCodec](https://github.com/haoheliu/SemantiCodec-inference) (50 Hz, 1.3kbps). Mimi builds on previous neural audio codecs such as [SoundS"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/facebookresearch/encodec",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "re associated with different license declarations, for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggin"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/facebookresearch/encodec",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "io codecs such as [SoundStream](https://arxiv.org/abs/2107.03312) and [EnCodec](https://github.com/facebookresearch/encodec), adding a Transformer both in the encoder and decoder, and adapting the stride"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggin"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "oint format. - Moshika for PyTorch (bf16, int8): [kyutai/moshika-pytorch-bf16](https://huggingface.co/kyutai/moshika-pytorch-bf16), [kyutai/moshika-pytorch-q8](https://huggingface.co/kyutai/moshika-pytorch-q8)"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-pytorch-q8",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please ki"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-pytorch-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "ttps://huggingface.co/kyutai/moshika-pytorch-bf16), [kyutai/moshika-pytorch-q8](https://huggingface.co/kyutai/moshika-pytorch-q8) (experimental). - Moshiko for PyTorch (bf16, int8): [kyutai/moshiko-pytorch-bf"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please kindly confirm the following understanding is correc"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "xperimental). - Moshiko for PyTorch (bf16, int8): [kyutai/moshiko-pytorch-bf16](https://huggingface.co/kyutai/moshiko-pytorch-bf16), [kyutai/moshiko-pytorch-q8](https://huggingface.co/kyutai/moshiko-pytorch-q8)"
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
-          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
-          "type": "issue_reference",
-          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
-          "context": "Hi, Not all language pairs are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train For example eng-spa is not there. It looks like there are only pairs up to part"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "ttps://huggingface.co/kyutai/moshiko-pytorch-bf16), [kyutai/moshiko-pytorch-q8](https://huggingface.co/kyutai/moshiko-pytorch-q8) (experimental). - Moshika for MLX (int4, int8, bf16): [kyutai/moshika-mlx-q4]("
         }
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-mlx-q4",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
         "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
-          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
-          "type": "issue_reference",
-          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
-          "context": "looks like there are only pairs up to part of letter E. They are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt But this doesn't work with the latest Datasets library since there's custom co"
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-q4",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": ") (experimental). - Moshika for MLX (int4, int8, bf16): [kyutai/moshika-mlx-q4](https://huggingface.co/kyutai/moshika-mlx-q4), [kyutai/moshika-mlx-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyut"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-mlx-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "-mlx-q4](https://huggingface.co/kyutai/moshika-mlx-q4), [kyutai/moshika-mlx-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-mlx-bf16). -"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-mlx-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "x-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-mlx-bf16). - Moshiko for MLX (int4, int8, bf16): [kyutai/moshiko-mlx-q4](https://hugging"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-mlx-q4",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-q4",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "oshika-mlx-bf16). - Moshiko for MLX (int4, int8, bf16): [kyutai/moshiko-mlx-q4](https://huggingface.co/kyutai/moshiko-mlx-q4), [kyutai/moshiko-mlx-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyut"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-mlx-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "-mlx-q4](https://huggingface.co/kyutai/moshiko-mlx-q4), [kyutai/moshiko-mlx-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-mlx-bf16). -"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-mlx-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "x-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-mlx-bf16). - Moshika for Rust/Candle (int8, bf16): [kyutai/moshika-candle-q8](https://hu"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-candle-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-candle-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "o-mlx-bf16). - Moshika for Rust/Candle (int8, bf16): [kyutai/moshika-candle-q8](https://huggingface.co/kyutai/moshika-candle-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-candle-bf16)"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-candle-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-candle-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "8](https://huggingface.co/kyutai/moshika-candle-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-candle-bf16). - Moshiko for Rust/Candle (int8, bf16): [kyutai/moshiko-candle-q8](https://hu"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-candle-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-candle-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "andle-bf16). - Moshiko for Rust/Candle (int8, bf16): [kyutai/moshiko-candle-q8](https://huggingface.co/kyutai/moshiko-candle-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-candle-bf16)"
+        }
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-candle-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-candle-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "8](https://huggingface.co/kyutai/moshiko-candle-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-candle-bf16). All models are released under the CC-BY 4.0 license. ## Requirements You w"
         }
       }
     ],
     "archive_edges": [
+      {
+        "source": "https://github.com/scikit-learn-contrib/mapie",
+        "target": "https://github.com/facebookresearch/ecevecce",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/scikit-learn-contrib/mapie",
+          "source_url": "https://github.com/scikit-learn-contrib/MAPIE/issues/1059",
+          "excerpt": "https://github.com/facebookresearch/ecevecce/blob/main/codes/dists.py#L386-L388",
+          "type": "issue_reference",
+          "sha256": "ed7e04a6e64ca5529580d3c0a8550f56674d681aba1004e670c444d840c26dce",
+          "context": "eference implementation ([facebookresearch/ecevecce, `codes/dists.py` L386–388](https://github.com/facebookresearch/ecevecce/blob/main/codes/dists.py#L386-L388)): ```python ks = np.abs(c).max() / sigma c = np.insert(c, 0, [0]) ku = (c.max"
+        },
+        "first_seen": "2026-12-31T01:11:17.997776+00:00"
+      },
+      {
+        "source": "https://github.com/pythonot/pot",
+        "target": "https://github.com/google/jax",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/pythonot/pot",
+          "source_url": "https://github.com/PythonOT/POT/blob/master/README.md",
+          "excerpt": "https://github.com/google/jax",
+          "type": "readme_reference",
+          "sha256": "49ad325c54fe5c377823acb0f65b2c2ea115fc88bf8c8389d6f4cf6294e7ae6e",
+          "context": "tiple-backends) for easy use of POT with [Pytorch](https://pytorch.org/)/[jax](https://github.com/google/jax)/[Numpy](https://numpy.org/)/[Cupy](https://cupy.dev/)/[Tensorflow](https://www"
+        },
+        "first_seen": "2026-12-31T01:11:17.997776+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "ttps://huggingface.co/kyutai/moshiko-pytorch-bf16), [kyutai/moshiko-pytorch-q8](https://huggingface.co/kyutai/moshiko-pytorch-q8) (experimental). - Moshika for MLX (int4, int8, bf16): [kyutai/moshika-mlx-q4]("
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "xperimental). - Moshiko for PyTorch (bf16, int8): [kyutai/moshiko-pytorch-bf16](https://huggingface.co/kyutai/moshiko-pytorch-bf16), [kyutai/moshiko-pytorch-q8](https://huggingface.co/kyutai/moshiko-pytorch-q8)"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-mlx-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "-mlx-q4](https://huggingface.co/kyutai/moshiko-mlx-q4), [kyutai/moshiko-mlx-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-mlx-bf16). -"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-mlx-q4",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-q4",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "oshika-mlx-bf16). - Moshiko for MLX (int4, int8, bf16): [kyutai/moshiko-mlx-q4](https://huggingface.co/kyutai/moshiko-mlx-q4), [kyutai/moshiko-mlx-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyut"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-mlx-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "x-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-mlx-bf16). - Moshika for Rust/Candle (int8, bf16): [kyutai/moshika-candle-q8](https://hu"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-candle-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-candle-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "andle-bf16). - Moshiko for Rust/Candle (int8, bf16): [kyutai/moshiko-candle-q8](https://huggingface.co/kyutai/moshiko-candle-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-candle-bf16)"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshiko-candle-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshiko-candle-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "8](https://huggingface.co/kyutai/moshiko-candle-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-candle-bf16). All models are released under the CC-BY 4.0 license. ## Requirements You w"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-pytorch-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-pytorch-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "ttps://huggingface.co/kyutai/moshika-pytorch-bf16), [kyutai/moshika-pytorch-q8](https://huggingface.co/kyutai/moshika-pytorch-q8) (experimental). - Moshiko for PyTorch (bf16, int8): [kyutai/moshiko-pytorch-bf"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "oint format. - Moshika for PyTorch (bf16, int8): [kyutai/moshika-pytorch-bf16](https://huggingface.co/kyutai/moshika-pytorch-bf16), [kyutai/moshika-pytorch-q8](https://huggingface.co/kyutai/moshika-pytorch-q8)"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-mlx-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "-mlx-q4](https://huggingface.co/kyutai/moshika-mlx-q4), [kyutai/moshika-mlx-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-mlx-bf16). -"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-mlx-q4",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-q4",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": ") (experimental). - Moshika for MLX (int4, int8, bf16): [kyutai/moshika-mlx-q4](https://huggingface.co/kyutai/moshika-mlx-q4), [kyutai/moshika-mlx-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyut"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-mlx-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "x-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-mlx-bf16). - Moshiko for MLX (int4, int8, bf16): [kyutai/moshiko-mlx-q4](https://hugging"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-candle-q8",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-candle-q8",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "o-mlx-bf16). - Moshika for Rust/Candle (int8, bf16): [kyutai/moshika-candle-q8](https://huggingface.co/kyutai/moshika-candle-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-candle-bf16)"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://huggingface.co/kyutai/moshika-candle-bf16",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://huggingface.co/kyutai/moshika-candle-bf16",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "8](https://huggingface.co/kyutai/moshika-candle-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-candle-bf16). - Moshiko for Rust/Candle (int8, bf16): [kyutai/moshiko-candle-q8](https://hu"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/zhangxinfd/speechtokenizer",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/ZhangXInFD/SpeechTokenizer",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "yet performs better than existing, non-streaming, codecs like [SpeechTokenizer](https://github.com/ZhangXInFD/SpeechTokenizer) (50 Hz, 4kbps), or [SemantiCodec](https://github.com/haoheliu/SemantiCodec-inf"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/kyutai-labs/moshi-finetune",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/kyutai-labs/moshi-finetune",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "tory. If you want to fine tune Moshi, head out to [kyutai-labs/moshi-finetune](https://github.com/kyutai-labs/moshi-finetune). ### Other Kyutai models The Moshi codebase is also used to run related mode"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/kyutai-labs/hibiki",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/kyutai-labs/hibiki",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "shi: - **Hibiki: simultaneous speech translation.** Check out the [Hibiki repo](https://github.com/kyutai-labs/hibiki) for more info. - **Kyutai Text-To-Speech and Speech-To-Text.** Check out the ["
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/kyutai-labs/delayed-streams-modeling",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/kyutai-labs/delayed-streams-modeling",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "t-To-Speech and Speech-To-Text.** Check out the [Delayed Streams Modeling repo](https://github.com/kyutai-labs/delayed-streams-modeling) for more info. ## Model architecture Moshi models **two streams of audio**:"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/haoheliu/semanticodec-inference",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/haoheliu/SemantiCodec-inference",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "ttps://github.com/ZhangXInFD/SpeechTokenizer) (50 Hz, 4kbps), or [SemantiCodec](https://github.com/haoheliu/SemantiCodec-inference) (50 Hz, 1.3kbps). Mimi builds on previous neural audio codecs such as [SoundS"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/kyutai-labs/moshi",
+        "target": "https://github.com/facebookresearch/encodec",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kyutai-labs/moshi",
+          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+          "excerpt": "https://github.com/facebookresearch/encodec",
+          "type": "readme_reference",
+          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
+          "context": "io codecs such as [SoundStream](https://arxiv.org/abs/2107.03312) and [EnCodec](https://github.com/facebookresearch/encodec), adding a Transformer both in the encoder and decoder, and adapting the stride"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/hplt-project/opuscleaner",
+        "target": "https://github.com/hplt-project/opustrainer",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/hplt-project/opuscleaner",
+          "source_url": "https://github.com/hplt-project/OpusCleaner/blob/main/README.md",
+          "excerpt": "https://github.com/hplt-project/OpusTrainer",
+          "type": "readme_reference",
+          "sha256": "6b877bb2ca4451a4c813a10843d8e57ea4e2ad5a5045ebe261fd643723cf2931",
+          "context": "eaner and training scheduler. The Training scheduler has moved to [OpusTrainer](https://github.com/hplt-project/OpusTrainer). ## Cleaner The cleaner bit takes care of downloading and cleaning multiple d"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/aeon-toolkit/aeon",
+        "target": "https://github.com/time-series-machine-learning/tsml-repo",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/aeon-toolkit/aeon",
+          "source_url": "https://github.com/aeon-toolkit/aeon/issues/2957#issuecomment-3126887467",
+          "excerpt": "https://github.com/time-series-machine-learning/tsml-repo",
+          "type": "public_issue_comment_reference",
+          "sha256": "b00b13bae68cddb19b335928ca6af898346eaba8b5e79c2620a4749fd25078b3",
+          "context": "dea of the new 30 is they should only be used once as a final sanity check > > https://github.com/time-series-machine-learning/tsml-repo > Not sure, because you have run them on HIT, but the function still can't lo"
+        },
+        "first_seen": "2026-12-31T01:11:17.997776+00:00"
+      },
+      {
+        "source": "https://github.com/aeon-toolkit/aeon",
+        "target": "https://github.com/time-series-machine-learning/tsml-repo",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/aeon-toolkit/aeon",
+          "source_url": "https://github.com/aeon-toolkit/aeon/issues/2957#issuecomment-3126724936",
+          "excerpt": "https://github.com/time-series-machine-learning/tsml-repo",
+          "type": "public_issue_comment_reference",
+          "sha256": "ebfde3064de4e2058daff4a4f3f26d96e27ef91088376707471452071c35d3cd",
+          "context": "in idea of the new 30 is they should only be used once as a final sanity check https://github.com/time-series-machine-learning/tsml-repo"
+        },
+        "first_seen": "2026-12-31T01:11:17.997776+00:00"
+      },
+      {
+        "source": "https://github.com/aeon-toolkit/aeon",
+        "target": "https://github.com/astral-sh/ruff",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2026-12-31T01:11:17.997776+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/aeon-toolkit/aeon",
+          "source_url": "https://github.com/aeon-toolkit/aeon/blob/main/README.md",
+          "excerpt": "https://github.com/astral-sh/ruff",
+          "type": "readme_reference",
+          "sha256": "b4f14b7e210193ff24d2bf4aaca6cb9f5ae36160b21986a0e12586df8cfaa910",
+          "context": "rl=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![license](https://img.shields.io/badge/license-BSD%203--Clause-green?logo=st"
+        },
+        "first_seen": "2026-12-31T01:11:17.997776+00:00"
+      },
       {
         "source": "https://github.com/qdrant/qdrant",
         "target": "https://github.com/qdrant/skills",
@@ -5150,342 +5066,6 @@
           "context": "asured here. Install `ffmpeg`, a CUDA-compatible PyTorch build, and [llama.cpp](https://github.com/ggml-org/llama.cpp) with `llama-server` for the optional local director. You need substantial free"
         },
         "first_seen": "2026-12-30T11:14:20.486853+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "ttps://huggingface.co/kyutai/moshiko-pytorch-bf16), [kyutai/moshiko-pytorch-q8](https://huggingface.co/kyutai/moshiko-pytorch-q8) (experimental). - Moshika for MLX (int4, int8, bf16): [kyutai/moshika-mlx-q4]("
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "xperimental). - Moshiko for PyTorch (bf16, int8): [kyutai/moshiko-pytorch-bf16](https://huggingface.co/kyutai/moshiko-pytorch-bf16), [kyutai/moshiko-pytorch-q8](https://huggingface.co/kyutai/moshiko-pytorch-q8)"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-mlx-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "-mlx-q4](https://huggingface.co/kyutai/moshiko-mlx-q4), [kyutai/moshiko-mlx-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-mlx-bf16). -"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-mlx-q4",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-q4",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "oshika-mlx-bf16). - Moshiko for MLX (int4, int8, bf16): [kyutai/moshiko-mlx-q4](https://huggingface.co/kyutai/moshiko-mlx-q4), [kyutai/moshiko-mlx-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyut"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-mlx-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-mlx-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "x-q8](https://huggingface.co/kyutai/moshiko-mlx-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-mlx-bf16). - Moshika for Rust/Candle (int8, bf16): [kyutai/moshika-candle-q8](https://hu"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-candle-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-candle-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "andle-bf16). - Moshiko for Rust/Candle (int8, bf16): [kyutai/moshiko-candle-q8](https://huggingface.co/kyutai/moshiko-candle-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-candle-bf16)"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshiko-candle-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshiko-candle-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "8](https://huggingface.co/kyutai/moshiko-candle-q8), [kyutai/moshiko-mlx-bf16](https://huggingface.co/kyutai/moshiko-candle-bf16). All models are released under the CC-BY 4.0 license. ## Requirements You w"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-pytorch-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-pytorch-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "ttps://huggingface.co/kyutai/moshika-pytorch-bf16), [kyutai/moshika-pytorch-q8](https://huggingface.co/kyutai/moshika-pytorch-q8) (experimental). - Moshiko for PyTorch (bf16, int8): [kyutai/moshiko-pytorch-bf"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "oint format. - Moshika for PyTorch (bf16, int8): [kyutai/moshika-pytorch-bf16](https://huggingface.co/kyutai/moshika-pytorch-bf16), [kyutai/moshika-pytorch-q8](https://huggingface.co/kyutai/moshika-pytorch-q8)"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-mlx-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "-mlx-q4](https://huggingface.co/kyutai/moshika-mlx-q4), [kyutai/moshika-mlx-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-mlx-bf16). -"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-mlx-q4",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-q4",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": ") (experimental). - Moshika for MLX (int4, int8, bf16): [kyutai/moshika-mlx-q4](https://huggingface.co/kyutai/moshika-mlx-q4), [kyutai/moshika-mlx-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyut"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-mlx-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-mlx-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "x-q8](https://huggingface.co/kyutai/moshika-mlx-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-mlx-bf16). - Moshiko for MLX (int4, int8, bf16): [kyutai/moshiko-mlx-q4](https://hugging"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-candle-q8",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-candle-q8",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "o-mlx-bf16). - Moshika for Rust/Candle (int8, bf16): [kyutai/moshika-candle-q8](https://huggingface.co/kyutai/moshika-candle-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-candle-bf16)"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://huggingface.co/kyutai/moshika-candle-bf16",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://huggingface.co/kyutai/moshika-candle-bf16",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "8](https://huggingface.co/kyutai/moshika-candle-q8), [kyutai/moshika-mlx-bf16](https://huggingface.co/kyutai/moshika-candle-bf16). - Moshiko for Rust/Candle (int8, bf16): [kyutai/moshiko-candle-q8](https://hu"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/zhangxinfd/speechtokenizer",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/ZhangXInFD/SpeechTokenizer",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "yet performs better than existing, non-streaming, codecs like [SpeechTokenizer](https://github.com/ZhangXInFD/SpeechTokenizer) (50 Hz, 4kbps), or [SemantiCodec](https://github.com/haoheliu/SemantiCodec-inf"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/kyutai-labs/moshi-finetune",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/kyutai-labs/moshi-finetune",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "tory. If you want to fine tune Moshi, head out to [kyutai-labs/moshi-finetune](https://github.com/kyutai-labs/moshi-finetune). ### Other Kyutai models The Moshi codebase is also used to run related mode"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/kyutai-labs/hibiki",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/kyutai-labs/hibiki",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "shi: - **Hibiki: simultaneous speech translation.** Check out the [Hibiki repo](https://github.com/kyutai-labs/hibiki) for more info. - **Kyutai Text-To-Speech and Speech-To-Text.** Check out the ["
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/kyutai-labs/delayed-streams-modeling",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/kyutai-labs/delayed-streams-modeling",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "t-To-Speech and Speech-To-Text.** Check out the [Delayed Streams Modeling repo](https://github.com/kyutai-labs/delayed-streams-modeling) for more info. ## Model architecture Moshi models **two streams of audio**:"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/haoheliu/semanticodec-inference",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/haoheliu/SemantiCodec-inference",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "ttps://github.com/ZhangXInFD/SpeechTokenizer) (50 Hz, 4kbps), or [SemantiCodec](https://github.com/haoheliu/SemantiCodec-inference) (50 Hz, 1.3kbps). Mimi builds on previous neural audio codecs such as [SoundS"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/kyutai-labs/moshi",
-        "target": "https://github.com/facebookresearch/encodec",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/moshi",
-          "source_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
-          "excerpt": "https://github.com/facebookresearch/encodec",
-          "type": "readme_reference",
-          "sha256": "e429032aab30c9db9fd0c59426727df5e0bd1be2e5bc8c93e6911e30a06415f9",
-          "context": "io codecs such as [SoundStream](https://arxiv.org/abs/2107.03312) and [EnCodec](https://github.com/facebookresearch/encodec), adding a Transformer both in the encoder and decoder, and adapting the stride"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/hplt-project/opuscleaner",
-        "target": "https://github.com/hplt-project/opustrainer",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T11:14:20.486853+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/hplt-project/opuscleaner",
-          "source_url": "https://github.com/hplt-project/OpusCleaner/blob/main/README.md",
-          "excerpt": "https://github.com/hplt-project/OpusTrainer",
-          "type": "readme_reference",
-          "sha256": "6b877bb2ca4451a4c813a10843d8e57ea4e2ad5a5045ebe261fd643723cf2931",
-          "context": "eaner and training scheduler. The Training scheduler has moved to [OpusTrainer](https://github.com/hplt-project/OpusTrainer). ## Cleaner The cleaner bit takes care of downloading and cleaning multiple d"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
       },
       {
         "source": "https://github.com/kyutai-labs/moshi-rag",
