@@ -5,8 +5,10 @@ examples, not promises that live task status remains unchanged.
 """
 
 import unittest
+import urllib.error
 
-from opportunity_state import (WORK_CLAIM, classify, confirmed_claim, recheck_targets,
+from opportunity_state import (WORK_CLAIM, classify, closed_pr_outcome, confirmed_claim,
+                               fetch_closed_pr_outcomes, recheck_targets,
                                related_pull_requests)
 
 ACTOR = "tire0011"
@@ -423,6 +425,155 @@ class RecheckTargetsTests(unittest.TestCase):
     def test_partial_comment_listing_raises_not_still_free(self):
         with self.assertRaisesRegex(ValueError, "Incomplete target comment fetch"):
             recheck_targets(["acme/partial#5"], self.fetch)
+
+
+class ClosedPrOutcomeTests(unittest.TestCase):
+    """#1388: merged / rejected / abandoned / unknown for closed cross-referenced PRs."""
+
+    REPO = "acme/project"
+
+    def event(self, number=7, *, merged_at=None, author="dev", comments=0):
+        return {"event": "cross-referenced", "source": {"issue": {
+            "number": number, "state": "closed", "comments": comments,
+            "user": {"login": author},
+            "pull_request": {"url": f"https://api.github.com/repos/{self.REPO}/pulls/{number}",
+                             "merged_at": merged_at}}}}
+
+    def comment(self, body, login="someone", association="NONE", bot=False):
+        user = {"login": login + ("[bot]" if bot else "")}
+        if bot:
+            user["type"] = "Bot"
+        return {"user": user, "author_association": association, "body": body,
+                "html_url": f"https://github.com/{self.REPO}/issues/7#issuecomment-1"}
+
+    def test_outcomes(self):
+        C = self.comment
+        cases = (
+            ({"merged_at": "2026-12-01T00:00:00Z"}, None, "merged", "merged_at_set"),
+            ({"comments": 1}, [C("We won't merge this approach.", "lead", "OWNER")],
+             "rejected", "maintainer_declined"),
+            # a random user cannot reject
+            ({"comments": 1}, [C("We won't merge this.")], "unknown", "no_decisive_comment"),
+            ({"comments": 1, "author": "dev"},
+             [C("I don't have time to finish this, closing the PR.", "dev")],
+             "abandoned", "author_withdrew"),
+            ({"comments": 1}, [C("Closed due to inactivity.", "stale", bot=True)],
+             "abandoned", "inactivity_close"),
+            ({"comments": 1}, [C("Closing due to inactivity.", "lead", "MEMBER")],
+             "abandoned", "inactivity_close"),
+            # a random user discussing the code, not the close
+            ({"comments": 1}, [C("The stale connection is closed after the timeout.")],
+             "unknown", "no_decisive_comment"),
+            # a maintainer closing because the work landed elsewhere
+            ({"comments": 1}, [C("Closing as superseded by #9.", "lead", "OWNER")],
+             "unknown", "no_decisive_comment"),
+            ({"comments": 1}, [C("Any update?")], "unknown", "no_decisive_comment"),
+            ({}, None, "unknown", "comments_unavailable"),
+            ({"comments": 2}, [C("hi")], "unknown", "incomplete_comments"),
+        )
+        for kwargs, comments, outcome, reason in cases:
+            with self.subTest(outcome=outcome, reason=reason):
+                observed = closed_pr_outcome(self.event(**kwargs), comments)
+                self.assertEqual((observed["outcome"], observed["reason"]), (outcome, reason))
+        merged = closed_pr_outcome(self.event(merged_at="2026-12-01T00:00:00Z"), None)
+        url = f"https://github.com/{self.REPO}/pull/7"
+        self.assertEqual((merged["pr"], merged["url"], merged["evidence"]), (7, url, [url]))
+        rejected = closed_pr_outcome(self.event(comments=1), [self.comment(
+            "We won't merge this approach.", login="lead", association="OWNER")])
+        self.assertIn("We won't merge this approach", rejected["quote"])
+        self.assertIn("issuecomment-1", rejected["evidence"][0])
+
+    def test_rejection_beats_abandonment_and_bad_events_are_unknown(self):
+        comments = [self.comment("Closed due to inactivity.", login="stale", bot=True),
+                    self.comment("We won't merge this.", login="lead", association="OWNER")]
+        self.assertEqual(closed_pr_outcome(self.event(comments=2), comments)["outcome"],
+                         "rejected")
+        for event in (None, {"event": "commented"}):
+            with self.subTest(event=event):
+                self.assertEqual(closed_pr_outcome(event, None)["reason"], "invalid_event")
+
+    def test_classify_drops_unless_every_closed_pr_is_abandoned(self):
+        task = issue(self.REPO, 3, creator="reporter")
+        pr_url = f"https://github.com/{self.REPO}/pull/7"
+        pr = {"url": pr_url, "state": "closed", "author": "dev", "merged": False}
+        drop = "closed_cross_referenced_pr_not_proof_of_fix"
+        cases = [(None, drop), ([], drop)]
+        cases += [([{"url": pr_url, "outcome": o}], drop)
+                  for o in ("merged", "rejected", "unknown")]
+        cases.append(([{"url": pr_url, "outcome": "abandoned"}],
+                      "closed_cross_referenced_prs_abandoned"))
+        for outcomes, reason in cases:
+            with self.subTest(outcomes=outcomes):
+                observed = classify(task, [], [pr], actor=ACTOR, closed_pr_outcomes=outcomes)
+                self.assertEqual(observed["reason"], reason)
+        observed = classify(task, [], [pr], actor=ACTOR,
+                            closed_pr_outcomes=[{"url": pr_url, "outcome": "abandoned"}])
+        self.assertEqual((observed["status"], observed["evidence_urls"]), ("new", [pr_url]))
+        # one unknown PR keeps the drop
+        prs = [pr, {"url": f"https://github.com/{self.REPO}/pull/8", "state": "closed",
+                    "author": "dev", "merged": False}]
+        outcomes = [{"url": pr_url, "outcome": "abandoned"},
+                    {"url": prs[1]["url"], "outcome": "unknown"}]
+        self.assertEqual(classify(task, [], prs, actor=ACTOR,
+                                 closed_pr_outcomes=outcomes)["reason"], drop)
+        # the remaining checks still apply after an abandonment
+        claim = {"user": {"login": "contributor"},
+                 "body": "I already have a fix and a test ready.",
+                 "html_url": f"https://github.com/{self.REPO}/issues/3#issuecomment-1"}
+        observed = classify(task, [claim], [pr], actor=ACTOR,
+                            closed_pr_outcomes=[{"url": pr_url, "outcome": "abandoned"}])
+        self.assertEqual(observed["reason"], "work_claim_requires_coordination")
+        with self.assertRaisesRegex(ValueError, "Invalid closed PR outcome"):
+            classify(task, [], [pr], actor=ACTOR, closed_pr_outcomes=[{"url": 5}])
+
+    def test_fetch_budget_failures_and_skips(self):
+        issue_url = f"https://github.com/{self.REPO}/issues/3"
+        prs = [{"url": f"https://github.com/{self.REPO}/pull/{n}", "state": "closed",
+                "author": "dev", "merged": False, "event": self.event(number=n, comments=1)}
+               for n in (7, 8, 9)]
+        prs += [{"url": "https://github.com/other/repo/pull/1", "state": "closed",
+                 "author": "dev", "merged": False, "event": None},   # cross-repo: skipped
+                {"url": f"https://github.com/{self.REPO}/pull/10", "state": "open",
+                 "author": "dev", "merged": False, "event": None}]   # open: skipped
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            if "issues/8/comments" in url:
+                raise urllib.error.URLError("down")
+            if "issues/7/comments" in url:
+                return [self.comment("I don't have time, closing this.", login="dev")]
+            return [self.comment("Any update?")]
+
+        outcomes, spent = fetch_closed_pr_outcomes(fetch, issue_url, prs, limit=2)
+        by_pr = {o["pr"]: o for o in outcomes}
+        self.assertEqual((spent, len(outcomes)), (2, 3))
+        self.assertEqual(by_pr[7]["outcome"], "abandoned")
+        self.assertEqual((by_pr[8]["outcome"], by_pr[8]["reason"]), ("unknown", "fetch_failed"))
+        self.assertEqual((by_pr[9]["outcome"], by_pr[9]["reason"]), ("unknown", "over_limit"))
+        self.assertEqual(sum("comments" in u for u in calls), 2)  # budget respected
+
+    def test_merged_pr_needs_no_request_and_events_can_be_carried(self):
+        issue_url = f"https://github.com/{self.REPO}/issues/3"
+        prs = [{"url": f"https://github.com/{self.REPO}/pull/7", "state": "closed",
+                "author": "dev", "merged": True,
+                "event": self.event(merged_at="2026-12-01T00:00:00Z")}]
+
+        def fail(url):
+            raise AssertionError(f"unexpected fetch: {url}")
+
+        outcomes, spent = fetch_closed_pr_outcomes(fail, issue_url, prs)
+        self.assertEqual((outcomes[0]["outcome"], spent), ("merged", 0))
+
+        def fetch(url):
+            if "/timeline?" in url:
+                return [self.event()]
+            return {"html_url": f"https://github.com/{self.REPO}/pull/7", "state": "closed",
+                    "merged_at": None, "user": {"login": "dev"}}
+
+        self.assertNotIn("event", related_pull_requests(fetch, issue_url)[0])
+        carried = related_pull_requests(fetch, issue_url, with_events=True)
+        self.assertEqual(carried[0]["event"]["event"], "cross-referenced")
 
 
 if __name__ == "__main__":
