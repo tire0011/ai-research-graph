@@ -230,7 +230,19 @@
                             "ai_disclosure_or_human_written_texts": {"required": null, "quote": null, "source_url": "https://github.com/fedbiomed/fedbiomed/blob/HEAD/CONTRIBUTING.md"}}},
     {"repo": "lightly-ai/lightly-train", "area": "All-in-one training for vision models: pretraining, fine-tuning, distillation", "region": "Switzerland (Lightly, lightly.ai)", "source_checked_at": "2026-12-29",
      "repository_url": "https://github.com/lightly-ai/lightly-train", "affiliation_evidence_url": "https://github.com/lightly-ai",
-     "recent_outsider_merge_url": "https://github.com/lightly-ai/lightly-train/pull/1075", "license": "AGPL-3.0"}
+     "recent_outsider_merge_url": "https://github.com/lightly-ai/lightly-train/pull/1075", "license": "AGPL-3.0"},
+    {"repo": "scikit-learn-contrib/MAPIE", "area": "conformal prediction and risk control", "region": "France (Inria, ENS Paris-Saclay)", "source_checked_at": "2026-12-31",
+     "repository_url": "https://github.com/scikit-learn-contrib/MAPIE", "affiliation_evidence_url": "https://github.com/scikit-learn-contrib/MAPIE#readme", "license": "BSD-3-Clause",
+     "contribution_rules": {"maintainer_agreement_before_pr": {"required": null, "quote": null, "source_url": "https://github.com/scikit-learn-contrib/MAPIE/blob/HEAD/CONTRIBUTING.md"},
+                            "ai_disclosure_or_human_written_texts": {"required": true, "quote": "Be transparent by stating in your PR description which LLM you used and for what purpose.", "source_url": "https://github.com/scikit-learn-contrib/MAPIE/blob/HEAD/CONTRIBUTING.md"}}},
+    {"repo": "PythonOT/POT", "area": "optimal transport for machine learning", "region": "France (ANR and CNRS funded)", "source_checked_at": "2026-12-31",
+     "repository_url": "https://github.com/PythonOT/POT", "affiliation_evidence_url": "https://github.com/PythonOT/POT#readme", "license": "MIT",
+     "contribution_rules": {"maintainer_agreement_before_pr": {"required": null, "quote": null, "source_url": "https://github.com/PythonOT/POT/blob/HEAD/.github/CONTRIBUTING.md"},
+                            "ai_disclosure_or_human_written_texts": {"required": null, "quote": null, "source_url": "https://github.com/PythonOT/POT/blob/HEAD/.github/CONTRIBUTING.md"}}},
+    {"repo": "aeon-toolkit/aeon", "area": "time series machine learning", "region": "UK (UKRI/EPSRC funded, with Inria)", "source_checked_at": "2026-12-31",
+     "repository_url": "https://github.com/aeon-toolkit/aeon", "affiliation_evidence_url": "https://github.com/aeon-toolkit/aeon#readme", "license": "BSD-3-Clause",
+     "contribution_rules": {"maintainer_agreement_before_pr": {"required": null, "quote": null, "source_url": "https://github.com/aeon-toolkit/aeon/blob/HEAD/docs/contributing.md"},
+                            "ai_disclosure_or_human_written_texts": {"required": null, "quote": "Pull requests from unknown contributors which do not attempt to resolve the issue being addressed, completely disregard the PR template, or consist of low quality AI generated output may be closed without review.", "source_url": "https://github.com/aeon-toolkit/aeon/blob/HEAD/docs/contributing.md"}}}
   ],
   "candidates_not_added": [
     {"repo": "scikit-learn/scikit-learn", "checked_on": "2026-12-24", "reason": "contribution rules forbid AI-generated pull requests", "quote": "Do not generate PRs using AI or LLM-based tools", "evidence_url": "https://scikit-learn.org/stable/developers/contributing.html"},

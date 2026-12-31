@@ -195,6 +195,28 @@ class PauseTests(unittest.TestCase):
         self.assertEqual(len(s.active_sources(cfg, state)), s.MIN_ACTIVE)
 
 
+class YieldHistoryTests(unittest.TestCase):
+    """#1390: each run stores its per-issue yield; runs outside the window are pruned."""
+
+    def result(self, issues):
+        return {"all_reviewed": [], "dropped_sources": [], "errors": [], "yield_issues": issues}
+
+    def test_runs_are_stored_and_old_ones_pruned(self):
+        cfg, state, day = config(3), s.empty_state(), NOW.date()
+        issues = {"core0/x": {"core0/x#1": "solvable", "core0/x#2": "dropped"}}
+        s.update_usefulness(cfg, state, self.result(issues), today=day)
+        self.assertEqual(state["yield_runs"], {"core0/x": [
+            {"on": day.isoformat(), "issues": dict(issues["core0/x"])}]})
+        later = day + dt.timedelta(days=20)
+        s.update_usefulness(cfg, state, self.result(issues), today=later)
+        self.assertEqual([e["on"] for e in state["yield_runs"]["core0/x"]], [later.isoformat()])
+        # unreadable entries are pruned on the next recording run; same-day runs append
+        state["yield_runs"]["core0/x"].append({"on": "bad"})
+        s.update_usefulness(cfg, state, self.result(issues), today=later)
+        self.assertEqual([e["on"] for e in state["yield_runs"]["core0/x"]],
+                         [later.isoformat(), later.isoformat()])
+
+
 class RunResultTests(unittest.TestCase):
     def test_single_unreadable_issue_or_source_does_not_fail_the_run(self):
         one = [{"stage": "verify"}, {"stage": "list"}, {"stage": "list_labelled"}]
