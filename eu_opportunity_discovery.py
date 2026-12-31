@@ -1252,7 +1252,12 @@ REQUIRES_PYTHON_RE = re.compile(r"requires-python\s*=\s*[\"']([^\"']+)[\"']")
 SPECIFIER_RE = re.compile(r"(===|==|!=|<=|>=|~=|<|>)\s*(\d+(?:\.\d+)*)(\.\*)?")
 
 
-def _specifier_allows(op, version, star, target=(3, 12)):
+# Python 3.<minor> versions the Nexus patch check can run
+# (agent-lab scripts/external_check.py, same list).
+PATCH_CHECK_MINORS = (12, 13, 14, 11, 10)
+
+
+def _specifier_allows(op, version, star, target):
     """Whether target satisfies one requires-python clause; None if unparseable."""
     if star and op not in ("==", "!="):
         return None
@@ -1267,16 +1272,20 @@ def _specifier_allows(op, version, star, target=(3, 12)):
 
 
 def _python_allowed(pyproject_text):
-    """True when the root requires-python allows Python 3.12; unparseable passes."""
+    """True when requires-python allows a Python the patch check can run
+    (PATCH_CHECK_MINORS); unparseable passes."""
     match = REQUIRES_PYTHON_RE.search(pyproject_text if isinstance(pyproject_text, str) else "")
     if not match:
         return True
-    for clause in match.group(1).split(","):
-        found = SPECIFIER_RE.fullmatch(clause.strip())
-        if found and _specifier_allows(found.group(1), tuple(map(int, found.group(2).split("."))),
-                                       bool(found.group(3))) is False:
-            return False
-    return True
+    clauses = [found for clause in match.group(1).split(",")
+               if (found := SPECIFIER_RE.fullmatch(clause.strip()))]
+
+    def allows(found, minor):
+        version = tuple(map(int, found.group(2).split(".")))
+        # x.y stands for its newest patch release, so ">=3.13.2" allows 3.13.
+        return any(_specifier_allows(found.group(1), version, bool(found.group(3)), target) is not False
+                   for target in ((3, minor), (3, minor, 99)))
+    return any(all(allows(found, minor) for found in clauses) for minor in PATCH_CHECK_MINORS)
 
 
 MAX_NESTED_PYPROJECTS = 5  # #1408: nested pyproject.toml reads per project and run
@@ -1305,7 +1314,7 @@ def _folder_verdicts(paths, root_text, nested):
     """requires-python verdict per installable folder with tests (#1408):
     {"folder", "pyproject", "excludes"} — excludes is True only when that
     folder's own pyproject.toml has a readable requires-python excluding
-    Python 3.12; a missing, unreadable or unparseable one never excludes."""
+    every PATCH_CHECK_MINORS version; a missing, unreadable or unparseable one never excludes."""
     paths = {p for p in paths if isinstance(p, str)}
     verdicts = []
     for folder in _test_folders(paths):
@@ -1330,9 +1339,9 @@ def patch_checkable(paths, pyproject_text, nested_pyprojects=None):
     or a ROS dependency / install step in the root pyproject.toml; the path or
     quote is stored; checked first, a bare ROS mention is not enough),
     "no_python_tests" (no test_*.py or *_test.py), "python_version" (#1408:
-    every installable folder with tests has a requires-python excluding 3.12;
+    every installable folder with tests excludes every PATCH_CHECK_MINORS version;
     their pyproject.toml paths are stored), "mixed" (#1408: the folders with
-    tests differ — some exclude 3.12, some do not; the excluding folders'
+    tests differ — some exclude them all, some do not; the excluding folders'
     pyproject.toml paths are stored and issue_patch_status refines per issue),
     "yes" (every test file has a nearest installable folder — pyproject.toml or
     setup.py — above it that also holds package source: a non-test .py file, not
@@ -1397,7 +1406,7 @@ def fetch_patch_check(fetch, repo):
     requires-python of each installable folder with tests is read too — at most
     MAX_NESTED_PYPROJECTS nested pyproject.toml files per project and run, each
     fetched at most once and reused from the run's cache; a failed nested read
-    never excludes (the folder counts as allowing 3.12). A "mixed" result also
+    never excludes (the folder counts as testable). A "mixed" result also
     stores the per-folder verdicts for issue_patch_status.
     """
     try:
@@ -1446,7 +1455,7 @@ def issue_patch_status(check, text):
     """Effective patch-check status for one issue (#1408): when the project's
     folders with tests differ ("mixed"), the verdict of the one nested folder
     whose path the issue text names — "python_version" when that folder's
-    requires-python excludes 3.12, "yes" when it does not; an issue naming no
+    requires-python allows none of PATCH_CHECK_MINORS, "yes" when it does not; an issue naming no
     folder or several keeps "mixed" and ranks after "yes". Any other project
     status applies to every issue unchanged. Returns (status, evidence paths).
     """
@@ -1877,7 +1886,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "No maintainer approval, duplicate-work prevention, time saved, or outreach is claimed.",
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in the issue text or a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
             "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), the issue text naming alternative fixes as open with no later OWNER, MEMBER or COLLABORATOR comment choosing one (approach_undecided), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited), or the issue text or a maintainer comment naming a version, commit or pull request that has the fix while that version is not published yet (fixed_awaiting_release, #1408) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (fixed_awaiting_release, approach_undecided, handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
-            "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when every installable folder with tests has a requires-python excluding 3.12, mixed when those folders differ, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). #1408: requires-python is read per installable folder with tests, not only at the root — at most five nested pyproject.toml files per project and run, each fetched once; a missing, unreadable or unparseable requires-python and a failed request never exclude. In all_reviewed the unclear candidates of yes projects come first, then mixed and unknown, then the rest, keeping the existing order inside each group; for a mixed project an issue whose text names a path in one folder gets that folder's verdict, otherwise it keeps mixed. Issues of needs_system_runtime or python_version projects (or naming an excluding folder of a mixed one) are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check never reads setup.py, so it is a structural heuristic, not a guarantee.",
+            "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when every installable folder with tests has a requires-python excluding every Python the patch check can run (3.10 to 3.14), mixed when those folders differ, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). #1408: requires-python is read per installable folder with tests, not only at the root — at most five nested pyproject.toml files per project and run, each fetched once; a missing, unreadable or unparseable requires-python and a failed request never exclude. In all_reviewed the unclear candidates of yes projects come first, then mixed and unknown, then the rest, keeping the existing order inside each group; for a mixed project an issue whose text names a path in one folder gets that folder's verdict, otherwise it keeps mixed. Issues of needs_system_runtime or python_version projects (or naming an excluding folder of a mixed one) are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check never reads setup.py, so it is a structural heuristic, not a guarantee.",
             "The per-project source yield table and the next-run check allocation (#1364, #1390): the table lists this run's stored records only, while the allocation sums the stored runs of the last 14 days and counts each issue once with the status of its most recent check (per-issue outcomes are kept in the project state from this change on; earlier runs were not stored anywhere, so the sum starts empty and grows run by run). Within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more summed checks and no solvable issue stays at the minimum, a project whose measured supply is 0 also stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report. The supply of free fresh bugs (#1390) is one issue-search request per project reading only total_count — repo:<repo> is:issue is:open no:assignee -linked:pr created:>=<today minus 90 days> — an upper bound, because -linked:pr misses pull requests that only mention an issue; a failed request or incomplete_results gives unknown, never 0, and unknown changes nothing. An issue of a needs_system_runtime or python_version project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380, #1408).",
             "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
             "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop.",
