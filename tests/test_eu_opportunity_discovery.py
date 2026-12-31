@@ -318,7 +318,10 @@ class CrossProjectTests(unittest.TestCase):
     def test_no_writes_or_notifications(self):
         gh = GitHubFixture()
         d.build(registry(), gh)
-        self.assertTrue(all(u.startswith("https://api.github.com/repos/") for u in gh.calls))
+        # Read-only GETs only: repository endpoints and the issue-search count (#1390).
+        self.assertTrue(all(u.startswith(("https://api.github.com/repos/",
+                                          "https://api.github.com/search/issues?"))
+                            for u in gh.calls))
 
 
 class PartialDiscoveryTests(unittest.TestCase):
@@ -2508,6 +2511,92 @@ class SourceYieldTests(unittest.TestCase):
         self.assertEqual(d.allocate_checks(grown, 4), {"e/f": 2, "a/b": 2})
         self.assertEqual(d.allocate_checks(list(reversed(quiet)), 4), first)  # deterministic
         self.assertEqual(d.allocate_checks(quiet, 12), d.allocate_checks(list(reversed(quiet)), 12))
+        # #1390: supply 0 keeps the minimum; a count, "unknown" or a missing key changes nothing
+        supplied = [dict(self.project("a/b", solvable=3, patch_checkable="yes"), supply=0),
+                    dict(self.project("c/d", solvable=1, patch_checkable="yes"), supply=5),
+                    dict(self.project("e/f", patch_checkable="yes"), supply="unknown"),
+                    self.project("g/h", patch_checkable="yes")]
+        allocation = d.allocate_checks(supplied, 16)
+        self.assertEqual((sum(allocation.values()), allocation["a/b"]), (16, 2))
+        for repo in ("c/d", "e/f", "g/h"):
+            self.assertGreater(allocation[repo], 2)
+        self.assertEqual(d.allocate_checks(list(reversed(supplied)), 16), allocation)
+
+    def test_supply_query_and_fetch(self):
+        today = dt.date(2026, 12, 31)
+        self.assertEqual(d.supply_query("a/b", today),
+                         "repo:a/b is:issue is:open no:assignee -linked:pr created:>=2026-10-02")
+        for args in (("a", today), ("a/b", "2026-12-31")):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                d.supply_query(*args)
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            return {"total_count": 7, "incomplete_results": False}
+        self.assertEqual(d.fetch_supply(fetch, "a/b", today=today), 7)
+        self.assertEqual(len(calls), 1)  # one search request per project
+        parsed = urlparse(calls[0])
+        self.assertEqual((parsed.path, parse_qs(parsed.query)),
+                         ("/search/issues", {"q": [d.supply_query("a/b", today)], "per_page": ["1"]}))
+        self.assertEqual(d.fetch_supply(lambda u: {"total_count": 0}, "a/b", today=today), 0)
+        for response in ({"total_count": 3, "incomplete_results": True}, {"items": []}, ["x"]):
+            with self.subTest(response=response):
+                self.assertEqual(d.fetch_supply(lambda u: response, "a/b", today=today), "unknown")
+
+        def failed(u):
+            raise urllib.error.URLError("down")
+        self.assertEqual(d.fetch_supply(failed, "a/b", today=today), "unknown")
+        self.assertEqual(d.fetch_supply(failed, "not-a-repo", today=today), "unknown")
+
+    def test_issue_yield_statuses_and_sum_yield(self):
+        records = [self.card("a/b", 1, solvability={"status": "solvable"}),
+                   self.card("a/b", 2, solvability={"status": "excluded", "reasons": ["hw"]}),
+                   self.card("a/b", 3, state={"status": "needs_review",
+                                              "reason": "source_or_pr_check_failed"}),
+                   self.card("c/d", 4, solvability={"status": "solvable"})]
+        current = d.issue_yield_statuses(records, {"c/d": {"status": "needs_system_runtime"}})
+        self.assertEqual(current, {"a/b": {"a/b#1": "solvable", "a/b#2": "dropped"},
+                                   "c/d": {"c/d#4": "dropped"}})  # failed re-read out, not testable
+        today = dt.date(2026, 12, 31)
+        history = {"a/b": [{"on": "2026-12-20", "issues": {"a/b#1": "dropped", "a/b#9": "solvable"}},
+                           {"on": "2026-12-01", "issues": {"a/b#7": "solvable"}}],  # too old
+                   "e/f": [{"on": "bad", "issues": {"e/f#1": "solvable"}}]}
+        # a/b#1 was re-checked now: the newest status wins; a/b#9 stays; a/b#7 is out.
+        self.assertEqual(d.sum_yield(history, current, today=today),
+                         {"a/b": {"checked": 3, "solvable": 2}, "c/d": {"checked": 1, "solvable": 0}})
+        self.assertEqual(d.sum_yield(None, current, today=today),
+                         {"a/b": {"checked": 2, "solvable": 1}, "c/d": {"checked": 1, "solvable": 0}})
+        # window boundary: 13 days old counts, 14 days old does not
+        edge = {"a/b": [{"on": "2026-12-18", "issues": {"a/b#1": "solvable"}},
+                        {"on": "2026-12-17", "issues": {"a/b#2": "solvable"}}]}
+        self.assertEqual(d.sum_yield(edge, {}, today=today), {"a/b": {"checked": 1, "solvable": 1}})
+
+    def test_build_publishes_supply_and_sums_stored_runs(self):
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 9, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"} for r in ("a/b", "c/d")]}
+
+        def fetch(url):
+            parsed = urlparse(url)
+            if parsed.path == "/search/issues":
+                q = parse_qs(parsed.query)["q"][0]
+                return {"total_count": 0 if q.startswith("repo:a/b ") else 5,
+                        "incomplete_results": False}
+            if parsed.path.endswith("/issues"):
+                return []  # no open issues; git-tree and contents requests fail into unknown
+            raise ValueError(f"Unexpected URL: {url}")
+
+        def build(**kw):
+            with tempfile.TemporaryDirectory() as tmp:
+                return d.build(config, fetch, feedback_path=Path(tmp) / "f", now=self.NOW, **kw)
+        result = build()
+        self.assertEqual(result["source_supply"], {"a/b": 0, "c/d": 5})
+        self.assertEqual(result["check_allocation"], {"a/b": 2, "c/d": 16})  # supply 0: minimum
+        # a stored run from the last 14 days is summed in, each issue once
+        history = {"a/b": [{"on": "2026-12-20", "issues": {"a/b#7": "solvable", "a/b#1": "dropped"}}]}
+        self.assertEqual(build(yield_history=history)["yield_window"],
+                         {"a/b": {"checked": 2, "solvable": 1}})
 
     def test_build_checks_fresh_bugs_first_and_publishes_yield(self):
         repo = "a/b"

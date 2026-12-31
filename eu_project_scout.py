@@ -78,7 +78,8 @@ def is_ai_project(repo):
 
 
 def empty_state():
-    return {"schema": 1, "added": [], "paused": {}, "last_useful": {}, "rejected": {}, "last_search": None}
+    return {"schema": 1, "added": [], "paused": {}, "last_useful": {}, "rejected": {},
+            "last_search": None, "yield_runs": {}}
 
 
 def load_state(path):
@@ -110,6 +111,15 @@ def _days(since, today):
     return (today - dt.date.fromisoformat(since)).days
 
 
+def _within_yield_window(entry, today):
+    """Whether a stored yield run (#1390) falls inside the last YIELD_HISTORY_DAYS days."""
+    try:
+        day = dt.date.fromisoformat(str(entry.get("on")))
+    except (ValueError, AttributeError):
+        return False
+    return 0 <= (today - day).days < d.YIELD_HISTORY_DAYS
+
+
 def update_usefulness(config, state, result, *, today):
     """Remember who had a usable task, pause who had none for four weeks.
 
@@ -137,6 +147,13 @@ def update_usefulness(config, state, result, *, today):
         if free > 0 and _days(since, today) >= RETRY_AFTER_DAYS:
             del state["paused"][repo]
             free -= 1
+    history = state.setdefault("yield_runs", {})
+    for repo, issues in (result.get("yield_issues") or {}).items():
+        if not isinstance(issues, dict) or not issues:
+            continue
+        entries = [e for e in (history.get(repo) or []) if _within_yield_window(e, today)]
+        entries.append({"on": today.isoformat(), "issues": issues})
+        history[repo] = entries
     return state
 
 

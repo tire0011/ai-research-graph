@@ -1027,6 +1027,7 @@ FRESH_ISSUE_DAYS = 90
 BUG_LABEL_RE = re.compile(r"\bbugs?\b", re.I)
 MIN_CHECKS_PER_PROJECT = 2
 YIELD_CHECKS_BEFORE_MINIMUM = 15
+YIELD_HISTORY_DAYS = 14
 CHECK_FAILED_REASONS = {"source_or_pr_check_failed", "linked_pr_review_budget_exceeded"}
 
 
@@ -1087,13 +1088,88 @@ def source_yield(records, patch_checks=None):
     return stats
 
 
+def supply_query(repo, today):
+    """Search query for a project's free fresh bugs (#1390): open, unassigned, not linked
+    to a pull request, created in the last FRESH_ISSUE_DAYS days. An upper bound:
+    -linked:pr misses pull requests that only mention an issue."""
+    if not isinstance(repo, str) or not REPO_RE.fullmatch(repo) or type(today) is not dt.date:
+        raise ValueError("Invalid repository or date")
+    since = (today - dt.timedelta(days=FRESH_ISSUE_DAYS)).isoformat()
+    return f"repo:{repo} is:issue is:open no:assignee -linked:pr created:>={since}"
+
+
+def fetch_supply(fetch, repo, *, today):
+    """One search request reading only total_count (#1390); per_page=1 stays within
+    the search rate limit. A failed request, an invalid response or
+    incomplete_results gives "unknown", never 0, and never fails the run."""
+    try:
+        query = urllib.parse.urlencode({"q": supply_query(repo, today), "per_page": 1})
+        data = fetch(f"{API}/search/issues?{query}")
+        if (not isinstance(data, dict) or type(data.get("total_count")) is not int
+                or data.get("incomplete_results")):
+            raise ValueError(f"Invalid search response for {repo}")
+        return data["total_count"]
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, urllib.error.URLError, TimeoutError):
+        return "unknown"
+
+
+def issue_yield_statuses(records, patch_checks=None):
+    """Per-issue outcome of one run (#1390): {repo: {"<repo>#<n>": "solvable" | "dropped"}},
+    with source_yield's filters (failed checks left out, a needs_system_runtime
+    project's solvable issue counts as dropped)."""
+    statuses = {}
+    for card in records:
+        repo = card.get("repository") if isinstance(card, dict) else None
+        number = card.get("issue_number")
+        if not isinstance(repo, str) or type(number) is not int:
+            continue
+        state = card.get("state") or {}
+        if state.get("reason") in CHECK_FAILED_REASONS:
+            continue
+        solvable = (state.get("status") == "new"
+                    and (card.get("solvability") or {}).get("status") == "solvable"
+                    and not card.get("prefilter_reasons")
+                    and ((patch_checks or {}).get(repo) or {}).get("status") != "needs_system_runtime")
+        statuses.setdefault(repo, {})[f"{repo}#{number}"] = "solvable" if solvable else "dropped"
+    return statuses
+
+
+def sum_yield(history, current, *, today):
+    """Yield per project over the stored runs of the last YIELD_HISTORY_DAYS days plus the
+    current run (#1390), each issue once with its newest status: {repo: {"checked": n,
+    "solvable": m}}; `history` is {repo: [{"on": date, "issues": {key: status}}]}.
+    Projects without a check in the window are absent."""
+    runs = []
+    for repo, entries in (history or {}).items():
+        for entry in entries if isinstance(entries, list) else []:
+            try:
+                day = dt.date.fromisoformat(str(entry.get("on")))
+                issues = entry.get("issues")
+            except (ValueError, AttributeError):
+                continue
+            if isinstance(issues, dict) and 0 <= (today - day).days < YIELD_HISTORY_DAYS:
+                runs.append((day, repo, issues))
+    runs.extend((today, repo, issues) for repo, issues in (current or {}).items()
+                if isinstance(issues, dict))
+    merged = {}
+    for _, repo, issues in sorted(runs, key=lambda run: run[0]):  # newest check wins
+        for key, status in issues.items():
+            if isinstance(key, str) and status in ("solvable", "dropped"):
+                merged.setdefault(repo, {})[key] = status
+    return {repo: {"checked": len(slot),
+                   "solvable": sum(1 for s in slot.values() if s == "solvable")}
+            for repo, slot in merged.items()}
+
+
 def allocate_checks(projects, budget):
     """Split the full-check budget by measured yield (#1364); `projects` holds
-    dicts with "repository", "checked", "solvable", "patch_checkable". Every
+    dicts with "repository", "checked", "solvable", "patch_checkable" and optional
+    "supply" (#1390). Every
     project keeps MIN_CHECKS_PER_PROJECT checks; the rest is shared per round,
     "yes" first, then "unknown", by solvable count then name. A project with
-    YIELD_CHECKS_BEFORE_MINIMUM checks and no solvable issue stays at the
-    minimum. Deterministic, never exceeds `budget`; too small for all minimums:
+    YIELD_CHECKS_BEFORE_MINIMUM checks and no solvable issue, or with supply 0,
+    stays at the minimum; "unknown" or missing supply changes nothing.
+    Deterministic, never exceeds `budget`; too small for all minimums:
     least-checked first, rotating between runs. Returns {repository: checks}."""
     projects = sorted((p for p in projects if isinstance(p, dict)
                        and isinstance(p.get("repository"), str)), key=lambda p: p["repository"])
@@ -1112,7 +1188,8 @@ def allocate_checks(projects, budget):
     rest = budget - MIN_CHECKS_PER_PROJECT * len(projects)
     rounds = [sorted((p for p in projects if p.get("patch_checkable") == tier
                       and not ((p.get("checked") or 0) >= YIELD_CHECKS_BEFORE_MINIMUM
-                               and not (p.get("solvable") or 0))),
+                               and not (p.get("solvable") or 0))
+                      and p.get("supply") != 0),
                      key=lambda p: (-(p.get("solvable") or 0), p["repository"]))
               for tier in ("yes", "unknown")]
     pool = [p for tier in rounds for p in tier]
@@ -1397,7 +1474,7 @@ def drop_ai_restricted_sources(config, fetch=get_json, *, now=None):
     return kept, dropped, errors
 
 
-def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedback_path=DEFAULT_LOG):
+def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedback_path=DEFAULT_LOG, yield_history=None):
     validate(config, allow_single_owner=allow_single_owner)
     feedback = read_feedback(feedback_path)
     handled = []
@@ -1405,9 +1482,11 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     now = now or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
         raise ValueError("Current date must be timezone-aware")
+    today = now.date()
     records, errors, examined, fully_checked = [], [], 0, 0
     unclear_groups = {}
     patch_checks = {}
+    supply = {}
     texts = {}
     pr_outcome_budget = MAX_CLOSED_PR_OUTCOME_CHECKS  # #1388: comment requests per run
     project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
@@ -1415,6 +1494,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     for source in config["repositories"]:
         repo = source["repo"]
         patch_checks[repo] = fetch_patch_check(fetch, repo)
+        supply[repo] = fetch_supply(fetch, repo, today=today)  # #1390: one search request
         # Fail per source rather than erase other verified results.
         try:
             issues = list_recent(fetch, repo, config["max_issues_per_repo"])
@@ -1605,6 +1685,12 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     projects = [{"repository": s["repo"], "checked": 0, "solvable": 0, "dropped": {},
                  "patch_checkable": (patch_checks.get(s["repo"]) or {}).get("status") or "unknown"}
                 | (yield_stats.get(s["repo"]) or {}) for s in config["repositories"]]
+    # #1390: the allocation sums the stored runs of the last 14 days, each issue once.
+    run_issues = issue_yield_statuses(records, patch_checks)
+    window_yield = sum_yield(yield_history, run_issues, today=today)
+    for p in projects:
+        p["supply"] = supply.get(p["repository"], "unknown")
+        p.update(window_yield.get(p["repository"]) or {})
     check_allocation = allocate_checks(projects, config["candidate_checks_per_repo"] * len(projects))
     return {
         "schema": 1, "created_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -1625,6 +1711,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         "all_reviewed": order_unclear_entries(records, unclear_groups, patch_ranks),
         "patch_checks": patch_checks,
         "source_yield": yield_stats,
+        "source_supply": supply,
+        "yield_window": window_yield,
+        "yield_issues": run_issues,
         "check_allocation": check_allocation,
         "unclear_triaged": [
             {"repository": c["repository"], "issue_number": c["issue_number"],
@@ -1646,7 +1735,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "The rule-based hold-up filters (stale label or bot stale comment, assignee or work claim, linked open pull request, last maintainer verdict, fix offered in the issue text or a comment, recent AI-written agent activity, a comment with an explicit automation marker that announces a plan or fix (project_bot_working)) run on every new candidate before ranking and capping, using the issue, comments and linked pull requests already read; dropped candidates are listed under 'Did not hold up' with a pre-filtered count, and unclear survivors are queued best ranked first for the local solvability judge (solvability_judge_queue). Registry contribution rules still apply only in the post-selection hold-up re-read.",
             "Unclear candidates are also triaged by rule (#1315, #1329, #1354): runs on a named quantum backend or device, on a digit-named device in text with quantum-computing vocabulary, or a failure reported on Apple Silicon or mlx (needs_hardware), a title that starts with a digest, changelog or release-notes label followed by a date or version (status_report), the author stating it is not a bug in this project (author_says_no_bug), aggregated scanner findings that name no file and line (scan_report), a complaint about a trained model's output with no traceback and no code block (model_quality), text that calls itself feedback with no code block, traceback or expected result (feedback_only), a question addressed to the team or feedback asked on a design with no traceback and no steps to reproduce (question_or_design_discussion), the issue text naming alternative fixes as open with no later OWNER, MEMBER or COLLABORATOR comment choosing one (approach_undecided), a comment handing the issue to another user (handed_over), or a MEMBER/OWNER/COLLABORATOR comment asking for a new issue, for evidence before a PR, for agreement on the design first, saying the maintainers are handling it themselves (maintainer_redirected), or saying the project can do little about it (maintainer_says_limited) get status not_solvable with the matched quote listed in the report; candidates the hold-up filters dropped get status not_free, as do decision-memory already_tried entries, and the comment-based triage reasons (approach_undecided, handed_over, maintainer_redirected, maintainer_says_limited) apply to candidates first judged solvable too (#1345). Neither status is quoted as solvable or unclear, and the remaining unclear entries in all_reviewed are ordered with the entries that have both a code block and a stated expected result first, one per project in turn. Every remaining unclear candidate also carries a machine-readable missing list (reproduction, error_message, expected_result) naming what the solvable rule's own checks did not find in its text, summarized in the report as 'Unclear because of' with up to five candidates that lack exactly one item listed as nearly solvable.",
             "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when the root requires-python excludes 3.12, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). In all_reviewed the unclear candidates of yes projects come first, then unknown, then the rest, keeping the existing order inside each group; issues of needs_system_runtime projects are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check reads the root pyproject.toml only and never setup.py, so it is a structural heuristic, not a guarantee.",
-            "The per-project source yield and the next-run check allocation (#1364) are computed from this run's stored records only: within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more full checks and no solvable issue stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report; no stored state carries it into the next run's selection yet. An issue of a needs_system_runtime project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380).",
+            "The per-project source yield table and the next-run check allocation (#1364, #1390): the table lists this run's stored records only, while the allocation sums the stored runs of the last 14 days and counts each issue once with the status of its most recent check (per-issue outcomes are kept in the project state from this change on; earlier runs were not stored anywhere, so the sum starts empty and grows run by run). Within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more summed checks and no solvable issue stays at the minimum, a project whose measured supply is 0 also stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report. The supply of free fresh bugs (#1390) is one issue-search request per project reading only total_count — repo:<repo> is:issue is:open no:assignee -linked:pr created:>=<today minus 90 days> — an upper bound, because -linked:pr misses pull requests that only mention an issue; a failed request or incomplete_results gives unknown, never 0, and unknown changes nothing. An issue of a needs_system_runtime project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380).",
             "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
             "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop.",
         ],
@@ -2214,7 +2303,7 @@ def main(argv=None):
                 print("::warning::Partial source discovery; successful observations retained, see SOURCE_DISCOVERY.md")
             if not source_usable:
                 print("Source discovery has no fresh successful retrieval", file=sys.stderr)
-        result = build(config)
+        result = build(config, yield_history=(state or {}).get("yield_runs"))
         result["dropped_sources"] = dropped
         result["errors"].extend(activity_errors)
         result.setdefault("limitations", []).append(
