@@ -2828,6 +2828,170 @@ class SourceYieldTests(unittest.TestCase):
         self.assertIn("| c/d | unknown | unknown | unknown |", text)
 
 
+class OpenPullRequestMentionTests(unittest.TestCase):
+    """#1433: open pull requests are listed before the full checks, so an issue
+    one of them names is skipped with reason open_pr_mentions_issue and the
+    next candidate of the same project takes the freed place. Offline fixtures.
+    """
+
+    NOW = dt.datetime(2026, 12, 31, 12, tzinfo=dt.timezone.utc)
+
+    def pull(self, number, title="", body=None, *, state="open"):
+        return {"number": number, "state": state, "title": title, "body": body,
+                "html_url": f"https://github.com/a/b/pull/{number}"}
+
+    def test_issues_named_by_open_prs(self):
+        pulls = [
+            self.pull(10, "Fix #7 and a/b#8",
+                      "See https://github.com/a/b/issues/9 and A/B#5."),
+            self.pull(11, "Other repositories",
+                      "Refs x/y#7 and https://github.com/x/y/issues/8 and #6."),
+            self.pull(12, "Template noise",
+                      "<!-- #20 -->\n```\n#21\n```\n~~~\n#23\n~~~\nReal #22."),
+            self.pull(13, "Closed pull request", "#7", state="closed"),
+            self.pull(15, "Duplicate mention", "#7"),
+        ]
+        self.assertEqual(d.issues_named_by_open_prs("a/b", pulls),
+                         {5: 10, 6: 11, 7: 10, 8: 10, 9: 10, 22: 12})
+        self.assertEqual(d.issues_named_by_open_prs("a/b", None), {})
+        with self.assertRaises(ValueError):
+            d.issues_named_by_open_prs("ab", [])
+
+    def test_fetch_open_pr_issue_map_pages_and_failures(self):
+        calls = []
+
+        def fetch_for(pages):
+            def fetch(url):
+                calls.append(url)
+                page = int(parse_qs(urlparse(url).query)["page"][0])
+                return pages[page]
+            return fetch
+        full = [self.pull(10, "Fix #7")] + [self.pull(100 + i) for i in range(99)]
+        named, status = d.fetch_open_pr_issue_map(fetch_for({1: [self.pull(10, "Fix #7")]}), "a/b")
+        self.assertEqual((named, status, len(calls)), ({7: 10}, "ok", 1))
+        query = parse_qs(urlparse(calls[0]).query)
+        self.assertEqual((query["state"], query["sort"], query["direction"],
+                          query["per_page"], query["page"]),
+                         (["open"], ["created"], ["desc"], ["100"], ["1"]))
+        calls.clear()
+        named, status = d.fetch_open_pr_issue_map(
+            fetch_for({1: full, 2: [self.pull(11, "Fix #8")]}), "a/b")
+        self.assertEqual((named, status, len(calls)),
+                         ({7: 10, 8: 11}, "ok", 2))
+        calls.clear()
+        named, status = d.fetch_open_pr_issue_map(
+            fetch_for({1: full, 2: [self.pull(11, "Fix #8")] + [self.pull(200 + i) for i in range(99)]}),
+            "a/b")
+        self.assertEqual((named, status, len(calls)),
+                         ({7: 10, 8: 11}, "partial", 2))  # more pages may exist
+        for bad in (lambda u: (_ for _ in ()).throw(urllib.error.URLError("down")),
+                    lambda u: {"not": "a list"},
+                    lambda u: [self.pull(10, "Fix #7") | {"html_url": "https://x/y/pull/10"}],
+                    lambda u: [self.pull(10, "Fix #7") | {"title": None}]):
+            with self.subTest(bad=bad):
+                self.assertEqual(d.fetch_open_pr_issue_map(bad, "a/b"), ({}, "unknown"))
+
+    def test_build_skips_named_issues_before_the_full_check(self):
+        repo = "a/b"
+        issues = [free_issue(repo, n, GOOD_TITLE, GOOD_BODY) for n in (1, 2, 3, 4, 5)]
+        pulls = [self.pull(50, "Fix #1")]
+        timelines = {
+            (repo, 2): [{"event": "cross-referenced", "source": {"issue": {
+                "state": "closed", "pull_request": {
+                    "url": f"https://api.github.com/repos/{repo}/pulls/60",
+                    "merged_at": "2026-12-25T00:00:00Z"}}}}],  # merged: no request spent
+            (repo, 4): [{"event": "cross-referenced", "source": {"issue": {
+                "state": "open", "pull_request": {
+                    "url": f"https://api.github.com/repos/{repo}/pulls/61"}}}}]}
+        pr_rows = {(repo, n): {"html_url": f"https://github.com/{repo}/pull/{n}",
+                               "state": state, "merged_at": merged,
+                               "user": {"login": "someone"},
+                               "created_at": "2026-12-20T00:00:00Z"}
+                   for n, state, merged in ((60, "closed", "2026-12-25T00:00:00Z"),
+                                            (61, "open", None))}
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 3, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"}
+                                   for r in (repo, "c/d")]}
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            prefix = f"https://github.com/{'/'.join(path[2:4])}/"
+            if len(path) == 5 and path[4] == "pulls":
+                if path[2:4] == ["c", "d"]:
+                    raise ValueError("listing failed")
+                return copy.deepcopy(pulls)
+            if len(path) == 5 and path[4] == "issues":
+                return copy.deepcopy([i for i in issues if i["html_url"].startswith(prefix)])
+            if len(path) == 6 and path[4] == "issues":
+                return copy.deepcopy(next(i for i in issues
+                                          if i["html_url"] == f"{prefix}issues/{path[5]}"))
+            if len(path) == 6 and path[4] == "pulls":
+                return copy.deepcopy(pr_rows[("/".join(path[2:4]), int(path[5]))])
+            if len(path) == 7 and path[6] == "timeline":
+                return copy.deepcopy(timelines.get(("/".join(path[2:4]), int(path[5])), []))
+            if len(path) == 7 and path[6] == "comments":
+                return []
+            raise ValueError(f"Unexpected URL: {url}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = d.build(config, fetch, feedback_path=Path(tmp) / "f", now=self.NOW)
+        cards = {c["issue_number"]: c for c in result["all_reviewed"]}
+        # issue 1 is skipped before its check, so the cap of 3 reaches issue 4;
+        # issue 5 stays over the cap even though issue 2 spent no PR request.
+        self.assertEqual(sorted(cards), [1, 2, 3, 4])
+        skipped = cards[1]
+        self.assertEqual(skipped["state"], {
+            "status": "in_progress", "reason": "open_pr_mentions_issue",
+            "evidence_urls": [f"https://github.com/{repo}/pull/50"]})
+        self.assertIsNone(skipped["solvability"])
+        self.assertEqual(cards[2]["state"]["reason"],
+                         "closed_cross_referenced_pr_not_proof_of_fix")
+        self.assertEqual(cards[3]["state"]["status"], "new")
+        self.assertEqual(cards[3]["solvability"]["status"], "solvable")
+        self.assertEqual(cards[4]["state"]["reason"],
+                         "open_cross_referenced_pr_not_proof_of_fix")  # timeline still runs
+        self.assertEqual(result["fully_checked"], 3)  # the skip spent no full check
+        self.assertEqual(result["open_pr_report"], {
+            repo: {"status": "ok", "skipped": 1, "lost": 1},
+            "c/d": {"status": "unknown", "skipped": 0, "lost": 0}})
+        # the skipped issue is not a full check in the yield table or window
+        yield_entry = result["source_yield"][repo]
+        self.assertEqual((yield_entry["checked"], yield_entry["solvable"]), (3, 1))
+        self.assertEqual(yield_entry["dropped"], {
+            "closed_cross_referenced_pr_not_proof_of_fix": 1,
+            "open_cross_referenced_pr_not_proof_of_fix": 1})
+        self.assertNotIn(f"{repo}#1", result["yield_issues"].get(repo, {}))
+        self.assertEqual(result["yield_issues"][repo][f"{repo}#3"], "solvable")
+        text = d.markdown(result)
+        self.assertIn(f"- {repo}: skipped before the check: 1 (open_pr_mentions_issue), "
+                      "full checks still lost to an open pull request: 1.", text)
+        self.assertIn("- c/d: skipped before the check: 0 (open_pr_mentions_issue), "
+                      "full checks still lost to an open pull request: 0 "
+                      "(listing unknown: this filter skipped nothing).", text)
+
+    def test_fix_offer_with_words_or_a_bracket_before_fix(self):
+        issue = {"body": GOOD_BODY, "labels": [], "assignees": []}
+
+        def comment(body):
+            return {"user": {"login": "member"}, "author_association": "MEMBER",
+                    "body": body, "created_at": "2026-12-31T00:00:00Z",
+                    "html_url": "https://github.com/a/b/issues/1#issuecomment-1"}
+        for body in ("I have a small (Claude-aided) fix ready",
+                     "I have a (Claude-aided) fix ready",
+                     "I have a small fix ready"):
+            with self.subTest(body=body):
+                ok, reasons, evidence = d.holdup({}, issue, [comment(body)], [], now=self.NOW)
+                self.assertFalse(ok)
+                self.assertEqual(reasons, ["fix_offered_in_comment"])
+                self.assertEqual(evidence, [comment(body)["html_url"]])
+        for body in ("I have a question about the fix", "Has anyone found a fix?"):
+            with self.subTest(body=body):
+                ok, reasons, _ = d.holdup({}, issue, [comment(body)], [], now=self.NOW)
+                self.assertTrue(ok)
+                self.assertEqual(reasons, [])
+
+
 class TracebackLineCheckTests(unittest.TestCase):
     """#1365: a traceback alone must not make an issue solvable."""
 

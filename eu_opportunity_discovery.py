@@ -610,9 +610,11 @@ BOT_CLOSE_RE = re.compile(
 # hold-up re-read matches the full text, not a cut-off preview. A match in a comment
 # is fix_offered_in_comment with the comment URL, in the issue body
 # fix_offered_in_issue_body (#1380). Case-insensitive; questions that are not
-# offers ("has anyone found a fix?") must not match.
+# offers ("has anyone found a fix?") must not match. #1433: a few words or a
+# bracket may sit between "I have a" and "fix" ("I have a small (Claude-aided)
+# fix ready"), within the same two-group budget so questions stay unmatched.
 FIX_OFFER_RE = re.compile(
-    r"\bI\s+have\s+a\s+(?:\w+\s+){0,2}fix\b"
+    r"\bI\s+have\s+a\s+(?:\w+\s+|\([^()\n]{1,40}\)\s*){0,2}fix\b"
     r"|\bfix\w*\s+(?:and|with)\s+(?:a\s+)?tests?\b"
     r"|\bhappy\s+to\s+(?:open|submit)\s+a\s+(?:PR|pull\s+request)\b"
     r"|\bpatch\s+(?:is\s+)?ready\b"
@@ -1063,6 +1065,9 @@ MIN_CHECKS_PER_PROJECT = 2
 YIELD_CHECKS_BEFORE_MINIMUM = 15
 YIELD_HISTORY_DAYS = 14
 CHECK_FAILED_REASONS = {"source_or_pr_check_failed", "linked_pr_review_budget_exceeded"}
+# #1433: issues skipped before the full check (an open pull request names them)
+# are not full checks either, so the yield table never counts them.
+UNCHECKED_REASONS = CHECK_FAILED_REASONS | {"open_pr_mentions_issue"}
 
 
 def fresh_bug_rank(item, *, now=None):
@@ -1095,7 +1100,7 @@ def source_yield(records, patch_checks=None):
         if not isinstance(repo, str):
             continue
         state = card.get("state") or {}
-        if state.get("reason") in CHECK_FAILED_REASONS:
+        if state.get("reason") in UNCHECKED_REASONS:
             continue
         entry = stats.setdefault(repo, {"checked": 0, "solvable": 0, "dropped": {}})
         entry["checked"] += 1
@@ -1147,6 +1152,82 @@ def fetch_supply(fetch, repo, *, today):
         return "unknown"
 
 
+# #1433: issue references an open pull request title or body can make. HTML
+# comments (pull request templates) and fenced code blocks are removed first.
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+CODE_FENCE_RE = re.compile(r"```.*?```|~~~.*?~~~", re.S)
+ISSUE_URL_REF_RE = re.compile(r"https://github\.com/([\w.-]+)/([\w.-]+)/issues/([1-9]\d*)")
+REPO_ISSUE_REF_RE = re.compile(r"(?<![\w.-])([\w.-]+)/([\w.-]+)#([1-9]\d*)\b")
+BARE_ISSUE_REF_RE = re.compile(r"(?<![\w./#-])#([1-9]\d*)\b")
+OPEN_PR_LISTING_PAGES = 2  # open-PR listing pages per project and run (#1433)
+
+
+def issues_named_by_open_prs(repo, pulls):
+    """Map issue number -> pull request number (#1433): the issues the open
+    pull requests name in their title or body. Accepts `#123`, `owner/repo#123`
+    for the same repository (case-insensitive) and the full issue URL; ignores
+    references to other repositories, numbers inside code blocks and HTML
+    comments. When several pull requests name the same issue, the first row in
+    `pulls` wins (the listing is newest first). Pure function; unusable rows
+    are skipped.
+    """
+    if not isinstance(repo, str) or not REPO_RE.fullmatch(repo):
+        raise ValueError("Invalid repository")
+    target = tuple(part.casefold() for part in repo.split("/"))
+    named = {}
+    for pr in pulls if isinstance(pulls, list) else []:
+        if (not isinstance(pr, dict) or type(pr.get("number")) is not int
+                or pr.get("state") not in (None, "open")):
+            continue
+        text = "\n".join(v for v in (pr.get("title"), pr.get("body"))
+                         if isinstance(v, str))
+        text = CODE_FENCE_RE.sub(" ", HTML_COMMENT_RE.sub(" ", text))
+        found = {int(m.group(3)) for m in ISSUE_URL_REF_RE.finditer(text)
+                 if tuple(p.casefold() for p in m.groups()[:2]) == target}
+        found |= {int(m.group(3)) for m in REPO_ISSUE_REF_RE.finditer(text)
+                  if tuple(p.casefold() for p in m.groups()[:2]) == target}
+        found |= {int(m.group(1)) for m in BARE_ISSUE_REF_RE.finditer(text)}
+        for issue in found:
+            named.setdefault(issue, pr["number"])
+    return named
+
+
+def fetch_open_pr_issue_map(fetch, repo):
+    """Issues named by the project's open pull requests (#1433), listed newest
+    first, 100 per page, at most OPEN_PR_LISTING_PAGES pages per project and
+    run. Returns ({issue number: PR number}, status): "ok", "partial" when the
+    last page read was full (more pages may exist; what was read is used), or
+    "unknown" when a request failed or a row was invalid — the caller then
+    skips no issue for this project. Never raises.
+    """
+    rows, status = [], "ok"
+    try:
+        for page in range(1, OPEN_PR_LISTING_PAGES + 1):
+            query = urllib.parse.urlencode({"state": "open", "sort": "created",
+                                            "direction": "desc", "per_page": 100,
+                                            "page": page})
+            batch = fetch(f"{API}/repos/{repo}/pulls?{query}")
+            if not isinstance(batch, list):
+                raise ValueError(f"Invalid open pull request listing for {repo}")
+            for row in batch:
+                if (not isinstance(row, dict) or type(row.get("number")) is not int
+                        or not isinstance(row.get("title"), str)
+                        or not isinstance(row.get("body"), (str, type(None)))
+                        or row.get("state") != "open"
+                        or row.get("html_url") != (f"https://github.com/{repo}"
+                                                   f"/pull/{row['number']}")):
+                    raise ValueError(f"Bad open pull request row in {repo}")
+            rows.extend(batch)
+            if len(batch) < 100:
+                break
+        else:
+            status = "partial"
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError,
+            urllib.error.URLError, TimeoutError):
+        return {}, "unknown"
+    return issues_named_by_open_prs(repo, rows), status
+
+
 def issue_yield_statuses(records, patch_checks=None):
     """Per-issue outcome of one run (#1390): {repo: {"<repo>#<n>": "solvable" | "dropped"}},
     with source_yield's filters (failed checks left out, a needs_system_runtime
@@ -1158,7 +1239,7 @@ def issue_yield_statuses(records, patch_checks=None):
         if not isinstance(repo, str) or type(number) is not int:
             continue
         state = card.get("state") or {}
-        if state.get("reason") in CHECK_FAILED_REASONS:
+        if state.get("reason") in UNCHECKED_REASONS:
             continue
         solvable = (state.get("status") == "new"
                     and (card.get("solvability") or {}).get("status") == "solvable"
@@ -1634,6 +1715,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
     unclear_groups = {}
     patch_checks = {}
     supply = {}
+    open_pr_report = {}  # #1433: per-project open-PR listing outcome
     texts = {}
     pr_outcome_budget = MAX_CLOSED_PR_OUTCOME_CHECKS  # #1388: comment requests per run
     project_rules = {s["repo"]: s["contribution_rules"] for s in config["repositories"]
@@ -1676,8 +1758,36 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         # #1364: fresh bugs first, then other fresh issues, then older ones.
         pool.sort(key=lambda i: (fresh_bug_rank(i, now=now),
                                  -preliminary_score(i, now=now), i["number"]))
-        for item in pool[:config["candidate_checks_per_repo"]]:
+        # #1433: list the open pull requests first, so full checks are not spent
+        # on issues one of them already names; the next candidate of the same
+        # project takes the freed place. A failed listing skips nothing.
+        named, listing = fetch_open_pr_issue_map(fetch, repo)
+        open_pr_report[repo] = {"status": listing, "skipped": 0, "lost": 0}
+        spent_checks = 0
+        for item in pool:
+            if spent_checks >= config["candidate_checks_per_repo"]:
+                break
             url = item["html_url"]
+            if item["number"] in named:
+                open_pr_report[repo]["skipped"] += 1
+                text = item["title"] + "\n" + (item.get("body") or "")
+                records.append({
+                    "repository": repo, "area": source["area"],
+                    "issue_number": item["number"], "issue_url": url,
+                    "title": item["title"], "updated_at": item["updated_at"],
+                    "comment_count": item.get("comments"),
+                    "evidence_terms": sorted({m.group(0).casefold()
+                                              for m in EVIDENCE_TERMS.finditer(text)}),
+                    "score": preliminary_score(item, now=now),
+                    "score_meaning": "rule_based_triage_not_impact",
+                    "labels": [x.get("name") for x in item.get("labels", [])
+                               if isinstance(x, dict) and isinstance(x.get("name"), str)],
+                    "state": {"status": "in_progress", "reason": "open_pr_mentions_issue",
+                              "evidence_urls": [f"https://github.com/{repo}"
+                                                f"/pull/{named[item['number']]}"]},
+                    "review_only": True, "solvability": None})
+                continue
+            spent_checks += 1
             outcomes = None
             try:
                 # Re-read the original before presenting any recommendation.
@@ -1722,6 +1832,9 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 disposition = {"status": "needs_review", "reason": "source_or_pr_check_failed",
                                "evidence_urls": [url]}
                 related = []
+            if disposition["reason"] == "open_cross_referenced_pr_not_proof_of_fix":
+                # #1433: the full check still lost this one to an open pull request.
+                open_pr_report[repo]["lost"] += 1
             labels = [x.get("name") for x in item.get("labels", [])
                       if isinstance(x, dict) and isinstance(x.get("name"), str)]
             solvability = (assess_solvability(item["title"], item.get("body"), labels)
@@ -1864,6 +1977,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         "patch_checks": patch_checks,
         "source_yield": yield_stats,
         "source_supply": supply,
+        "open_pr_report": open_pr_report,
         "yield_window": window_yield,
         "yield_issues": run_issues,
         "check_allocation": check_allocation,
@@ -1890,6 +2004,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "The per-project source yield table and the next-run check allocation (#1364, #1390): the table lists this run's stored records only, while the allocation sums the stored runs of the last 14 days and counts each issue once with the status of its most recent check (per-issue outcomes are kept in the project state from this change on; earlier runs were not stored anywhere, so the sum starts empty and grows run by run). Within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more summed checks and no solvable issue stays at the minimum, a project whose measured supply is 0 also stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report. The supply of free fresh bugs (#1390) is one issue-search request per project reading only total_count — repo:<repo> is:issue is:open no:assignee -linked:pr created:>=<today minus 90 days> — an upper bound, because -linked:pr misses pull requests that only mention an issue; a failed request or incomplete_results gives unknown, never 0, and unknown changes nothing. An issue of a needs_system_runtime or python_version project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380, #1408).",
             "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
             "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop.",
+            "Open pull requests are listed before the full checks (#1433): each project's open pull requests, newest first, 100 per page, at most two pages per project and run, and an issue named in a title or body (`#123`, `owner/repo#123` for the same repository, or the full issue URL; other repositories, numbers inside code blocks and HTML comments ignored) is skipped before its full check with reason open_pr_mentions_issue and the pull request link, and the next candidate of the same project takes the freed place. Skipped issues are not counted as full checks in the yield table, and one report line per project counts them next to the full checks still lost to an open pull request. A failed listing shows unknown and skips nothing for that project; a full second page marks the result partial and what was read is used. The timeline check still runs for every fully checked candidate, because it also sees mentions in comments and commits, so the two filters complement each other. An offer worded 'I have a small (Claude-aided) fix ready' — a few words or a bracket between 'I have a' and 'fix' — counts as fix_offered_in_comment or fix_offered_in_issue_body like the other offer phrases.",
         ],
     }
 
@@ -2224,6 +2339,19 @@ def markdown(result):
                       f"{top[0][0]} ({top[0][1]})" if top else "none"] if entry
                      else ["unknown"] * 3)
             lines.append(f"| {repo} | " + " | ".join(cells) + f" | {allocation.get(repo, 0)} |")
+        lines.append("")
+    open_pr = result.get("open_pr_report") or {}
+    if open_pr:
+        lines += ["Open pull requests read before the full checks (newest first, at most "
+                  "two pages per project):", ""]
+        for repo in sorted(open_pr):
+            entry = open_pr[repo]
+            note = {"ok": "", "partial": " (listing partial: more pages may exist)",
+                    "unknown": " (listing unknown: this filter skipped nothing)"}.get(
+                entry.get("status"), "")
+            lines.append(f"- {repo}: skipped before the check: {entry.get('skipped', 0)} "
+                         f"(open_pr_mentions_issue), full checks still lost to an open pull "
+                         f"request: {entry.get('lost', 0)}{note}.")
         lines.append("")
     counts = result["solvability_counts"]
     not_testable = result.get("not_testable") or []
