@@ -32,8 +32,8 @@ def research_url(rid, now):
         raise ValueError("invalid ROR identifier")
     since = (now - dt.timedelta(days=90)).date().isoformat()
     return OA_API + "?" + urllib.parse.urlencode({
-        "filter": f"authorships.institutions.ror:{rid},from_publication_date:{since},title_and_abstract.search:large language model",
-        "sort": "publication_date:desc", "page_size": 5,
+        "filter": f"rorId:{rid},fromPublicationDate:{since},default:large language model",
+        "sort": "publicationDate:desc", "page_size": 5,
         "select": "id,pids,mainTitle,type,publicationDate,organizations,codeRepositoryUrl"})
 
 def research_records(payload):

@@ -28,8 +28,8 @@ def query(topic, now):
     if topic not in TOPICS:
         raise ValueError("unsupported topic")
     since=(now-dt.timedelta(days=180)).date().isoformat()
-    return API+"?"+urlencode({"filter":"type:publication,has_arxiv:true,authorships.countries:"+"|".join(sorted(org.EU))+",from_publication_date:"+since+",title_and_abstract.search:"+topic,
-                             "page_size":MAX_PAGE,"sort":"publication_date:desc","select":"id,pids,mainTitle,publicationDate,organizations,authors"})
+    return API+"?"+urlencode({"filter":"type:publication,hasArxiv:true,organizationCountry:"+"|".join(sorted(org.EU))+",fromPublicationDate:"+since+",default:"+topic,
+                             "page_size":MAX_PAGE,"sort":"publicationDate:desc","select":"id,pids,mainTitle,publicationDate,organizations,authors"})
 
 def discover(now, fetch=None):
     candidates={};coverage=[];errors=[]

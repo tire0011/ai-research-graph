@@ -20,7 +20,7 @@ def evidence(p,countries):
 class EUFirstTests(unittest.TestCase):
     def test_eu_query_uses_eu27_not_continent(self):
         f=parse_qs(urlsplit(query("AI agent",dt.datetime(2026,11,25,tzinfo=dt.timezone.utc))).query)["filter"][0]
-        countries=f.split("authorships.countries:")[1].split(",")[0].split("|")
+        countries=f.split("organizationCountry:")[1].split(",")[0].split("|")
         self.assertEqual(len(countries),27)
         self.assertIn("DE",countries)
         self.assertNotIn("GB",countries)

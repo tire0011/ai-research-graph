@@ -39,7 +39,7 @@ class OrganizationExpansionTests(unittest.TestCase):
     def test_referrals_and_query_provenance(self):
         def fetch(url):
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
-            self.assertIn("authorships.institutions.ror:"+RID, q["filter"][0])
+            self.assertIn("rorId:"+RID, q["filter"][0])
             return products()
         result, refs = expand(state(RID), NOW, registry_fetch=lambda _: registry(), research_fetch=fetch)
         self.assertEqual(result["selected"], [RID])
