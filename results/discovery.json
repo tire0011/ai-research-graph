@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "status": "review_only",
-  "seed": "2026-W52",
+  "seed": "2026-W53",
   "repo": "OpenEuroLLM/Taskboard",
-  "generated_at_utc": "2026-12-25T16:59:59.906999+00:00",
+  "generated_at_utc": "2027-01-01T15:08:25.670053+00:00",
   "population_open": 214,
   "excluded_preselected": [
     207,
@@ -20,58 +20,226 @@
   "sampled": 50,
   "verified_issue_reads": 50,
   "selected_issue_numbers": [
-    366,
-    224,
-    325,
-    462,
-    143,
-    397,
-    466,
-    252,
-    399,
-    371,
-    109,
-    287,
-    138,
-    398,
-    438,
-    47,
-    419,
-    144,
-    140,
-    41,
-    173,
-    450,
-    278,
-    112,
-    134,
-    423,
-    169,
-    279,
-    295,
-    360,
-    5,
-    236,
-    253,
-    13,
-    276,
-    230,
-    377,
+    457,
+    238,
+    90,
+    145,
     465,
-    342,
-    404,
-    142,
-    281,
-    184,
-    113,
-    452,
+    455,
+    47,
     152,
     38,
-    52,
+    298,
+    439,
+    336,
+    450,
+    211,
+    169,
+    438,
+    355,
+    199,
+    148,
+    326,
+    453,
+    399,
+    193,
+    401,
+    353,
+    278,
+    188,
+    113,
+    360,
+    194,
+    276,
+    112,
+    170,
+    342,
+    464,
+    172,
+    53,
+    380,
+    143,
+    356,
+    452,
+    461,
+    79,
+    468,
+    102,
+    402,
+    161,
     346,
-    356
+    364,
+    174
   ],
   "candidates": [
+    {
+      "id": "github:OpenEuroLLM/Taskboard#161:performance_mention",
+      "issue_number": 161,
+      "title": "[multilingual scaling laws] data collection",
+      "issue_url": "https://github.com/OpenEuroLLM/Taskboard/issues/161",
+      "issue_updated_at": "2026-11-13T15:46:51Z",
+      "issue_sha256": "142cc2a7bb8a8444564de381cb71f72e5d8a995fac3703c69899a4bb61559f22",
+      "kind": "performance_mention",
+      "claim_scope": "literal source mention; claim not independently verified",
+      "verification_needed": "Reported performance phrase, not an independently reproduced gain; request comparable measurements.",
+      "related_issue_number": null,
+      "evidence": [
+        {
+          "origin": "issue_comment",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/161#issuecomment-4224489265",
+          "sha256": "00ea63b2d5a7647842cece2b0014d3d4aef6d1ebaef80acb368662637a3e9056",
+          "quote": "nLlop\n- [x] Optimize throughput on MN5 (`num_workers`, access to faster storage system `\\apps`, etc) - @JoanLlop\n- [x] Run short experim",
+          "updated_at": "2026-07-20T08:43:03Z",
+          "comment_id": 4224489265
+        }
+      ],
+      "contacts": [
+        "JoanLlop",
+        "swag2198",
+        "dharmsen",
+        "sam-laing",
+        "dianaonutu"
+      ],
+      "contact_basis": "github_assignee",
+      "review_status": "new",
+      "opportunity_state": {
+        "status": "in_progress",
+        "reason": "assigned_stale",
+        "evidence_urls": [
+          "https://github.com/OpenEuroLLM/Taskboard/issues/161#issuecomment-6825671080"
+        ],
+        "last_activity_at": "2026-11-12T14:00:41+00:00",
+        "activity_days": 30
+      },
+      "state_check_error": null,
+      "communication_status": "human_approval_required",
+      "sent": false
+    },
+    {
+      "id": "github:OpenEuroLLM/Taskboard#161:reported_memory_issue",
+      "issue_number": 161,
+      "title": "[multilingual scaling laws] data collection",
+      "issue_url": "https://github.com/OpenEuroLLM/Taskboard/issues/161",
+      "issue_updated_at": "2026-11-13T15:46:51Z",
+      "issue_sha256": "142cc2a7bb8a8444564de381cb71f72e5d8a995fac3703c69899a4bb61559f22",
+      "kind": "reported_memory_issue",
+      "claim_scope": "literal source mention; claim not independently verified",
+      "verification_needed": "Reported memory difficulty; reproduce it and locate the failure phase.",
+      "related_issue_number": null,
+      "evidence": [
+        {
+          "origin": "issue_comment",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/161#issuecomment-5244523011",
+          "sha256": "7917d994fbf44e9f7df562b4e9b0d9966e01e63e20d3c756c2557343e9be9908",
+          "quote": "idation/qwen3_dense_0.1B_ne_lr0.001_gbsz256_branch30BT`\n- `slurm oom`  error:\n  - `/scratch/project_465002530/multilingual_scaling/0.",
+          "updated_at": "2026-08-12T00:43:04Z",
+          "comment_id": 5244523011
+        }
+      ],
+      "contacts": [
+        "JoanLlop",
+        "swag2198",
+        "dharmsen",
+        "sam-laing",
+        "dianaonutu"
+      ],
+      "contact_basis": "github_assignee",
+      "review_status": "new",
+      "opportunity_state": {
+        "status": "in_progress",
+        "reason": "assigned_stale",
+        "evidence_urls": [
+          "https://github.com/OpenEuroLLM/Taskboard/issues/161#issuecomment-6825671080"
+        ],
+        "last_activity_at": "2026-11-12T14:00:41+00:00",
+        "activity_days": 30
+      },
+      "state_check_error": null,
+      "communication_status": "human_approval_required",
+      "sent": false
+    },
+    {
+      "id": "github:OpenEuroLLM/Taskboard#211:performance_mention",
+      "issue_number": 211,
+      "title": "Qwen3 30B-A2B weak and strong scaling",
+      "issue_url": "https://github.com/OpenEuroLLM/Taskboard/issues/211",
+      "issue_updated_at": "2026-10-16T08:32:14Z",
+      "issue_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "performance_mention",
+      "claim_scope": "literal source mention; claim not independently verified",
+      "verification_needed": "Reported performance phrase, not an independently reproduced gain; request comparable measurements.",
+      "related_issue_number": null,
+      "evidence": [
+        {
+          "origin": "issue_comment",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/211#issuecomment-6057044334",
+          "sha256": "09bffacb0b3f66f96448becb71a07e5ac9b6b2cb29b43c3a84b3e522d024d191",
+          "quote": "at 16 / 32 nodes.\n                                    \nBF16 is 3–5% faster than FP8 and uses less memory per GPU (e.g. 0.890 vs 0.915 at 8 ",
+          "updated_at": "2026-10-08T09:38:28Z",
+          "comment_id": 6057044334
+        }
+      ],
+      "contacts": [
+        "Vmjkom",
+        "tvosch",
+        "ibaucells"
+      ],
+      "contact_basis": "github_assignee",
+      "review_status": "new",
+      "opportunity_state": {
+        "status": "in_progress",
+        "reason": "assigned_stale",
+        "evidence_urls": [
+          "https://github.com/OpenEuroLLM/Taskboard/issues/211#issuecomment-6211454878"
+        ],
+        "last_activity_at": "2026-10-16T08:32:14+00:00",
+        "activity_days": 30
+      },
+      "state_check_error": null,
+      "communication_status": "human_approval_required",
+      "sent": false
+    },
+    {
+      "id": "github:OpenEuroLLM/Taskboard#211:reported_memory_issue",
+      "issue_number": 211,
+      "title": "Qwen3 30B-A2B weak and strong scaling",
+      "issue_url": "https://github.com/OpenEuroLLM/Taskboard/issues/211",
+      "issue_updated_at": "2026-10-16T08:32:14Z",
+      "issue_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "reported_memory_issue",
+      "claim_scope": "literal source mention; claim not independently verified",
+      "verification_needed": "Reported memory difficulty; reproduce it and locate the failure phase.",
+      "related_issue_number": null,
+      "evidence": [
+        {
+          "origin": "issue_comment",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/211#issuecomment-6211454878",
+          "sha256": "294b1bf0e973ad0a928090be8ac14c9d20a9870e9a0925d6dae32cecc6cbeae4",
+          "quote": "nces the work across pipeline stages.\n\n**Did not fit in 64 GB** (OOM in the first iteration):\n- TP1, VPP 6, no recompute, MBS 4 and M",
+          "updated_at": "2026-10-16T08:32:14Z",
+          "comment_id": 6211454878
+        }
+      ],
+      "contacts": [
+        "Vmjkom",
+        "tvosch",
+        "ibaucells"
+      ],
+      "contact_basis": "github_assignee",
+      "review_status": "new",
+      "opportunity_state": {
+        "status": "in_progress",
+        "reason": "assigned_stale",
+        "evidence_urls": [
+          "https://github.com/OpenEuroLLM/Taskboard/issues/211#issuecomment-6211454878"
+        ],
+        "last_activity_at": "2026-10-16T08:32:14+00:00",
+        "activity_days": 30
+      },
+      "state_check_error": null,
+      "communication_status": "human_approval_required",
+      "sent": false
+    },
     {
       "id": "github:OpenEuroLLM/Taskboard#438:performance_mention",
       "issue_number": 438,
@@ -216,19 +384,62 @@
       "state_check_error": null,
       "communication_status": "human_approval_required",
       "sent": false
+    },
+    {
+      "id": "github:OpenEuroLLM/Taskboard#464:performance_mention",
+      "issue_number": 464,
+      "title": "OELLM post training eval policy",
+      "issue_url": "https://github.com/OpenEuroLLM/Taskboard/issues/464",
+      "issue_updated_at": "2026-12-21T11:55:29Z",
+      "issue_sha256": "84297093481047d974b2045b514d76ab7a680058b6e43753d5bb501a55cdcc44",
+      "kind": "performance_mention",
+      "claim_scope": "literal source mention; claim not independently verified",
+      "verification_needed": "Reported performance phrase, not an independently reproduced gain; request comparable measurements.",
+      "related_issue_number": null,
+      "evidence": [
+        {
+          "origin": "issue_comment",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/464#issuecomment-7659412574",
+          "sha256": "f2ccca6b14efe072c92c8301c588eb62f1998c5223efde472fc299bf22c4091d",
+          "quote": " *dramatically* more efficient (2–3× fewer thinking tokens, much faster and cheaper to serve, far more usable in practice) at the cost o",
+          "updated_at": "2026-12-12T20:37:07Z",
+          "comment_id": 7659412574
+        }
+      ],
+      "contacts": [
+        "Apsod",
+        "nicher92",
+        "jonabur"
+      ],
+      "contact_basis": "github_assignee",
+      "review_status": "new",
+      "opportunity_state": {
+        "status": "in_progress",
+        "reason": "assigned_active",
+        "evidence_urls": [
+          "https://github.com/OpenEuroLLM/Taskboard/issues/464#issuecomment-7732483016"
+        ],
+        "last_activity_at": "2026-12-15T10:56:07+00:00",
+        "activity_days": 30
+      },
+      "state_check_error": null,
+      "communication_status": "human_approval_required",
+      "sent": false
     }
   ],
   "state_actor": "tire0011",
   "new_top5": [
+    "github:OpenEuroLLM/Taskboard#161:performance_mention",
+    "github:OpenEuroLLM/Taskboard#211:performance_mention",
     "github:OpenEuroLLM/Taskboard#450:performance_mention"
   ],
   "state_counts": {
-    "follow_up": 1,
-    "in_progress": 1
+    "in_progress": 4,
+    "follow_up": 1
   },
   "signal_counts": {
-    "performance_mention": 2,
-    "reported_memory_issue": 1
+    "performance_mention": 5,
+    "reported_memory_issue": 3
   },
   "limitations": "Deterministic, weekly rotating 50-issue sample of currently open tasks; heuristic text triage only, not verified impact or a project-wide ranking. Cross-referenced PRs and assignees indicate possible activity, not a fix. Only a bounded timeline is checked; absence of a PR is not proof none exists. New means unclaimed in observed public evidence, not maintainer-approved. Human review required before communication; no posts sent.",
   "target_recheck": {
@@ -236,11 +447,7 @@
       {
         "target": "deepset-ai/haystack#14451",
         "issue_url": "https://github.com/deepset-ai/haystack/issues/14451",
-        "state": "claimed",
-        "quote": "I prepared a focused fix for this report.",
-        "author": "Boulea7",
-        "date": "2026-12-25T14:16:52Z",
-        "url": "https://github.com/deepset-ai/haystack/issues/14451#issuecomment-8068478342"
+        "state": "closed"
       },
       {
         "target": "DLR-RM/stable-baselines3#2185",
@@ -255,11 +462,11 @@
     "errors": []
   },
   "coverage": {
-    "week": "2026-W52",
+    "week": "2026-W53",
     "open_eligible": 207,
-    "ever_checked": 167,
-    "never_checked": 40,
-    "percent": 80.7,
+    "ever_checked": 175,
+    "never_checked": 32,
+    "percent": 84.5,
     "median_weeks_since_last_check": 2
   }
 }
