@@ -98,9 +98,18 @@ class FeedbackTests(unittest.TestCase):
         old = "github:OpenEuroLLM/Taskboard#7:open_question"
         feedback.record(self.log, old, "reviewed", "alice")
         feedback.record(self.log, self.key, "dismissed", "alice")
-        with self.assertRaisesRegex(ValueError, "Invalid opportunity ID"):
-            feedback.record(self.log, "github:unknown/project#1:contribution", "reviewed", "alice")
-        self.assertEqual(feedback.read_feedback(self.log), {old: "reviewed", self.key: "dismissed"})
+        # #1439: any well-formed owner/repo key is accepted — the run's sources
+        # include project-scout projects no checked-in file enumerates, and a
+        # key that matches no listed issue is inert. Malformed keys stay invalid.
+        feedback.record(self.log, "github:unknown/project#1:contribution", "reviewed", "alice")
+        for bad in ("github:unknown/project#1", "github:unknownproject#1:contribution",
+                    "github:unknown/project#0:contribution"):
+            with self.subTest(bad=bad):
+                with self.assertRaisesRegex(ValueError, "Invalid opportunity ID"):
+                    feedback.record(self.log, bad, "reviewed", "alice")
+        self.assertEqual(feedback.read_feedback(self.log),
+                         {old: "reviewed", self.key: "dismissed",
+                          "github:unknown/project#1:contribution": "reviewed"})
 
     def test_missing_log_and_replayed_decisions_before_check_limit(self):
         self.assertIn(self.reference, [item["issue_url"] for item in self.discover()["new_top5"]])
@@ -2616,9 +2625,126 @@ class FinalStatusAgreementTests(unittest.TestCase):
 
     def test_shipped_decision_memory_records_the_tried_issues(self):
         log = Path(__file__).resolve().parents[1] / "results" / "opportunity_feedback.jsonl"
-        self.assertEqual(feedback.read_feedback(log), {
-            "github:lightly-ai/lightly-train#1040:contribution": "already_tried",
-            "github:OpenEuroLLM/oellm-eval#192:contribution": "already_tried"})
+        entries = feedback.read_feedback_entries(log)
+        state = {key: entry["status"] for key, entry in entries.items()}
+        self.assertEqual(state["github:lightly-ai/lightly-train#1040:contribution"], "already_tried")
+        self.assertEqual(state["github:OpenEuroLLM/oellm-eval#192:contribution"], "already_tried")
+        judged = {key: entry for key, entry in entries.items() if entry["status"] == "dismissed"}
+        expected = [("RobotecAI/rai", 906), ("qdrant/qdrant", 12426), ("qdrant/qdrant", 12424),
+                    ("asreview/asreview", 2407), ("lightly-ai/lightly-train", 1048),
+                    ("aeon-toolkit/aeon", 4268), ("kyutai-labs/pocket-tts", 510),
+                    ("fedbiomed/fedbiomed", 2001), ("lightly-ai/lightly", 1198),
+                    ("pykeen/pykeen", 1802), ("QuTech-Delft/quantuminspire", 497),
+                    ("taranis-ai/taranis-ai", 1476)]
+        self.assertEqual(set(judged), {f"github:{r}#{n}:contribution" for r, n in expected})
+        for entry in judged.values():
+            self.assertEqual(entry["judged_on"], "2027-01-01")
+            self.assertTrue(entry["reason"])
+
+
+class JudgedMemoryTests(unittest.TestCase):
+    """#1439: a dismissed entry with judged_on hides an issue until it changes."""
+
+    NOW = dt.datetime(2027, 1, 3, 12, tzinfo=dt.timezone.utc)
+    REPO = "RobotecAI/rai"  # project-scout source, not in the checked-in registry
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.log = Path(directory.name) / "feedback.jsonl"
+
+    def judge(self, number, **extra):
+        entry = {"opportunity_id": f"github:{self.REPO}#{number}:contribution",
+                 "status": "dismissed", "actor": "tire0011",
+                 "judged_on": "2027-01-01", "reason": "needs ROS 2"} | extra
+        with self.log.open("a", encoding="utf-8") as log:
+            log.write(json.dumps(entry) + "\n")
+
+    def build_with(self, issues):
+        config = {"schema": 1, "actor": "tire0011", "max_issues_per_repo": 10,
+                  "candidate_checks_per_repo": 2, "max_new_suggestions": 5,
+                  "repositories": [{"repo": r, "area": "t", "region": "EU"}
+                                   for r in (self.REPO, "c/d")]}
+
+        def fetch(url):
+            path = urlparse(url).path.split("/")
+            repo = "/".join(path[2:4])
+            if path[4] == "issues" and len(path) == 5:
+                return copy.deepcopy([i for i in issues if f"/{repo}/" in i["html_url"]])
+            if len(path) == 6:
+                number = int(path[5])
+                return copy.deepcopy(next(i for i in issues if i["number"] == number
+                                          and f"/{repo}/" in i["html_url"]))
+            return []  # comments, timeline, pulls; git-tree fails into "unknown"
+
+        return d.build(config, fetch, feedback_path=self.log, now=self.NOW)
+
+    def test_unchanged_issue_is_hidden_and_the_next_candidate_moves_up(self):
+        self.judge(906)
+        result = self.build_with([free_issue(self.REPO, n, GOOD_TITLE, GOOD_BODY)
+                                 for n in (906, 907, 908)])
+        cards = {c["issue_number"]: c for c in result["all_reviewed"]}
+        hidden = cards[906]
+        self.assertEqual(hidden["state"]["reason"], "judged_unusable_until_change")
+        self.assertEqual(hidden["solvability"]["status"], "not_free")
+        self.assertEqual(hidden["judged_reason"], "needs ROS 2")
+        quoted = [c["issue_number"] for c in result["all_reviewed"]
+                  if (c.get("solvability") or {}).get("status") in {"solvable", "unclear"}]
+        offered = quoted + [c["issue_number"] for c in result["solvable"]] \
+            + [c["issue_number"] for c in result["free_and_solvable"]]
+        self.assertNotIn(906, offered)  # absent from both lists and the quoted places
+        self.assertEqual(result["fully_checked"], 2)  # the skip spent no check
+        self.assertEqual([cards[n]["state"]["status"] for n in (907, 908)], ["new", "new"])
+        self.assertEqual(result["judged_memory"], {"skipped": 1, "returned": 0})
+        self.assertNotIn(f"{self.REPO}#906", result["yield_issues"].get(self.REPO, {}))
+        self.assertIn("**1** skipped before the full check, **0** came back", d.markdown(result))
+
+    def test_later_updated_at_brings_the_issue_back(self):
+        self.judge(906)
+        result = self.build_with([
+            free_issue(self.REPO, 906, GOOD_TITLE, GOOD_BODY, updated="2027-01-02T08:00:00Z"),
+            free_issue(self.REPO, 907, GOOD_TITLE, GOOD_BODY)])
+        card = next(c for c in result["all_reviewed"] if c["issue_number"] == 906)
+        self.assertEqual(card["state"]["status"], "new")  # assessed again
+        self.assertEqual(result["judged_memory"], {"skipped": 0, "returned": 1})
+
+    def test_same_date_or_missing_updated_at_keeps_it_hidden(self):
+        entry = {"status": "dismissed", "judged_on": "2027-01-01"}
+        for updated, active in ((None, True), ("not a date", True),
+                                ("2027-01-01T23:59:59Z", True),  # same date
+                                ("2027-01-02T00:00:00Z", False)):  # later date
+            with self.subTest(updated=updated):
+                self.assertEqual(d.judged_entry_active(entry, updated), active)
+        self.assertTrue(d.judged_entry_active({"status": "dismissed"}, "2027-01-02T00:00:00Z"))
+
+    def test_old_entries_without_judged_on_still_work(self):
+        feedback.record(self.log, f"github:{self.REPO}#906:contribution", "dismissed",
+                        "tire0011", f"https://github.com/{self.REPO}/issues/906")
+        result = self.build_with([free_issue(self.REPO, n, GOOD_TITLE, GOOD_BODY)
+                                 for n in (906, 907, 908)])
+        self.assertEqual(sorted(c["issue_number"] for c in result["all_reviewed"]), [907, 908])
+        self.assertEqual({h["issue"] for h in result["already_handled"]}, {f"{self.REPO}#906"})
+        self.assertEqual(result["judged_memory"], {"skipped": 0, "returned": 0})
+
+    def test_invalid_judged_on_date_gives_a_clear_error(self):
+        key = f"github:{self.REPO}#906:contribution"
+        self.judge(906)
+        entry = feedback.read_feedback_entries(self.log)[key]
+        self.assertEqual((entry["judged_on"], entry["reason"]), ("2027-01-01", "needs ROS 2"))
+        self.assertEqual(feedback.read_feedback(self.log), {key: "dismissed"})
+        for index, bad in enumerate(("2027-13-01", "tomorrow", "2027-1-1", 20270101)):
+            with self.subTest(bad=bad):
+                path = self.log.parent / f"bad{index}.jsonl"
+                path.write_text(json.dumps({"opportunity_id": key, "status": "dismissed",
+                                            "actor": "tire0011", "judged_on": bad}) + "\n",
+                                encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Invalid judged_on date on line 1"):
+                    feedback.read_feedback_entries(path)
+        self.log.write_text(json.dumps({"opportunity_id": key, "status": "reviewed",
+                                        "actor": "tire0011", "judged_on": "2027-01-01"}) + "\n",
+                            encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "only fit dismissed entries on line 1"):
+            feedback.read_feedback_entries(self.log)
 
 
 class SourceYieldTests(unittest.TestCase):

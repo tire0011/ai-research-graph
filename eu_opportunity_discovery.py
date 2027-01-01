@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 from http_util import get_json as shared_get_json
-from opportunity_feedback import DEFAULT_LOG, read_feedback
+from opportunity_feedback import DEFAULT_LOG, read_feedback_entries
 from opportunity_state import (MAINTAINER_ASSOCIATIONS, WORK_CLAIM, LinkedPullRequestLimitExceeded,
                                MAX_CLOSED_PR_OUTCOME_CHECKS, classify,
                                fetch_closed_pr_outcomes, related_pull_requests)
@@ -486,6 +486,17 @@ def _parse_timestamp(value):
     except ValueError:
         return None
     return stamp if stamp.tzinfo else None
+
+
+def judged_entry_active(entry, updated_at):
+    """#1439: a dismissed entry with `judged_on` hides its issue until `updated_at`
+    has a later date than `judged_on`; the same date or a missing/unusable
+    `updated_at` keeps it hidden. No `judged_on`: always active."""
+    judged_on = entry.get("judged_on")
+    if not judged_on:
+        return True
+    stamp = _parse_timestamp(updated_at)
+    return stamp is None or stamp.date() <= dt.date.fromisoformat(judged_on)
 
 
 def last_human_activity(issue, comments):
@@ -1065,9 +1076,10 @@ MIN_CHECKS_PER_PROJECT = 2
 YIELD_CHECKS_BEFORE_MINIMUM = 15
 YIELD_HISTORY_DAYS = 14
 CHECK_FAILED_REASONS = {"source_or_pr_check_failed", "linked_pr_review_budget_exceeded"}
-# #1433: issues skipped before the full check (an open pull request names them)
-# are not full checks either, so the yield table never counts them.
-UNCHECKED_REASONS = CHECK_FAILED_REASONS | {"open_pr_mentions_issue"}
+# #1433/#1439: issues skipped before the full check (an open pull request names
+# them, or a judged_unusable_until_change feedback entry still hides them) are
+# not full checks either, so the yield table never counts them.
+UNCHECKED_REASONS = CHECK_FAILED_REASONS | {"open_pr_mentions_issue", "judged_unusable_until_change"}
 
 
 def fresh_bug_rank(item, *, now=None):
@@ -1704,7 +1716,7 @@ def drop_ai_restricted_sources(config, fetch=get_json, *, now=None):
 
 def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedback_path=DEFAULT_LOG, yield_history=None):
     validate(config, allow_single_owner=allow_single_owner)
-    feedback = read_feedback(feedback_path)
+    feedback = read_feedback_entries(feedback_path)
     handled = []
     actor = config["actor"]
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -1712,6 +1724,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         raise ValueError("Current date must be timezone-aware")
     today = now.date()
     records, errors, examined, fully_checked = [], [], 0, 0
+    judged_skipped = judged_returned = 0
     unclear_groups = {}
     patch_checks = {}
     supply = {}
@@ -1746,7 +1759,27 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
         pool = []
         for item in issues:
             number = item["number"]
-            status = feedback.get(f"github:{repo}#{number}:contribution")
+            entry = feedback.get(f"github:{repo}#{number}:contribution")
+            status = entry["status"] if entry else None
+            if status == "dismissed" and entry.get("judged_on"):
+                # #1439: Nexus judged the issue unusable until it changes.
+                if judged_entry_active(entry, item.get("updated_at")):
+                    judged_skipped += 1  # skipped before the full check
+                    records.append({
+                        "repository": repo, "issue_number": number,
+                        "issue_url": item["html_url"], "title": item["title"],
+                        "updated_at": item["updated_at"],
+                        "score": preliminary_score(item, now=now),
+                        "state": {"status": "dismissed", "reason": "judged_unusable_until_change",
+                                  "evidence_urls": [item["html_url"]]},
+                        "review_only": True,
+                        "solvability": {"status": "not_free", "reasons": ["judged_unusable_until_change"]},
+                        "judged_on": entry["judged_on"],
+                        **({"judged_reason": entry["reason"]} if entry.get("reason") else {})})
+                else:
+                    judged_returned += 1  # changed after judged_on: assessed again
+                    pool.append(item)
+                continue
             if status in {"dismissed", "proposal_prepared", "published", "response_received", "resolved"}:
                 handled.append({"issue": f"{repo}#{number}", "issue_url": item["html_url"],
                                 "status": status})
@@ -1870,7 +1903,8 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
                 # memory, the hold-up pre-filter and the triage; both lists are
                 # filled from it. Comment-based triage reasons apply to candidates
                 # first judged solvable too (darts#2489, #1315).
-                if feedback.get(f"github:{repo}#{item['number']}:contribution") == "already_tried":
+                if (feedback.get(f"github:{repo}#{item['number']}:contribution") or {}).get(
+                        "status") == "already_tried":
                     solvability = {**solvability, "status": "not_free"}
                 elif prefilter_reasons and solvability["status"] in {"solvable", "unclear"}:
                     solvability = {**solvability, "status": "not_free"}
@@ -1973,6 +2007,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
              "issue_url": c["issue_url"], "title": c["title"], "score": c["score"]}
             for c in judge_queue],
         "already_handled": handled,
+        "judged_memory": {"skipped": judged_skipped, "returned": judged_returned},
         "all_reviewed": order_unclear_entries(records, unclear_groups, patch_ranks),
         "patch_checks": patch_checks,
         "source_yield": yield_stats,
@@ -2005,6 +2040,7 @@ def build(config, fetch=get_json, *, now=None, allow_single_owner=False, feedbac
             "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
             "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop.",
             "Open pull requests are listed before the full checks (#1433): each project's open pull requests, newest first, 100 per page, at most two pages per project and run, and an issue named in a title or body (`#123`, `owner/repo#123` for the same repository, or the full issue URL; other repositories, numbers inside code blocks and HTML comments ignored) is skipped before its full check with reason open_pr_mentions_issue and the pull request link, and the next candidate of the same project takes the freed place. Skipped issues are not counted as full checks in the yield table, and one report line per project counts them next to the full checks still lost to an open pull request. A failed listing shows unknown and skips nothing for that project; a full second page marks the result partial and what was read is used. The timeline check still runs for every fully checked candidate, because it also sees mentions in comments and commits, so the two filters complement each other. An offer worded 'I have a small (Claude-aided) fix ready' — a few words or a bracket between 'I have a' and 'fix' — counts as fix_offered_in_comment or fix_offered_in_issue_body like the other offer phrases.",
+            "Dismissed feedback entries may carry `judged_on` (a YYYY-MM-DD date) and a `reason` (#1439): while the issue's `updated_at` date is not later than `judged_on` the issue is skipped before the full check — no check budget is spent, so the next candidate of the project takes the place — and appears in all_reviewed with solvability status not_free (never quoted as solvable or unclear, kept out of 'Solvable tasks' and of the yield table); once `updated_at` has a later date the entry no longer counts and the issue is assessed again. Entries without `judged_on` behave as before, and the report line 'Judged unusable until they change' counts the skipped issues and the ones that came back after a change.",
         ],
     }
 
@@ -2353,6 +2389,11 @@ def markdown(result):
                          f"(open_pr_mentions_issue), full checks still lost to an open pull "
                          f"request: {entry.get('lost', 0)}{note}.")
         lines.append("")
+    judged = result.get("judged_memory")
+    if judged is not None:
+        lines += [f"Judged unusable until they change (dismissed feedback with `judged_on`): "
+                  f"**{judged['skipped']}** skipped before the full check, "
+                  f"**{judged['returned']}** came back after a change and were assessed again.", ""]
     counts = result["solvability_counts"]
     not_testable = result.get("not_testable") or []
     lines += ["## Solvable tasks", ""]

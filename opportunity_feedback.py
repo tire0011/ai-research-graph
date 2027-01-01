@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-from functools import cache
 import json
 import re
 import sys
@@ -32,25 +31,22 @@ for _state in ("new", "reviewed", "proposal_prepared", "published", "response_re
 ALLOWED["already_tried"] = {"reviewed"}
 
 
-@cache
-def registered_repositories():
-    path = Path(__file__).with_name("eu_opportunity_sources.json")
-    config = json.loads(path.read_text(encoding="utf-8"))
-    return frozenset(source["repo"] for source in config["repositories"])
-
-
 def valid_id(key):
+    """Well-formed Taskboard signal ID or contribution ID. #1439: the contribution
+    repo is checked syntactically only — the run's sources include project-scout
+    projects no checked-in file enumerates, both weekly workflows read this shared
+    log, and a key matching no listed issue is inert."""
     if not isinstance(key, str):
         return False
-    if ID.fullmatch(key):
-        return True
-    match = CONTRIBUTION.fullmatch(key)
-    return match is not None and match[1] in registered_repositories()
+    return bool(ID.fullmatch(key) or CONTRIBUTION.fullmatch(key))
 
 
-def read_feedback(path: Path) -> dict[str, str]:
-    """Replay all events; preserve decisions across changing weekly samples."""
-    state: dict[str, str] = {}
+def read_feedback_entries(path: Path) -> dict[str, dict]:
+    """Replay all events; return the last entry per opportunity ID (#1439).
+    A dismissed entry may carry `judged_on` (YYYY-MM-DD) and a `reason`: it hides
+    the issue until the issue's `updated_at` date is later than `judged_on`.
+    Entries without `judged_on` hide the issue as before."""
+    state: dict[str, dict] = {}
     if not path.exists():
         return state
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -63,15 +59,34 @@ def read_feedback(path: Path) -> dict[str, str]:
             raise ValueError(f"Invalid feedback event on line {n}: {exc}") from exc
         if not valid_id(key) or new not in STATES:
             raise ValueError(f"Invalid feedback event on line {n}")
-        if new not in ALLOWED.get(state.get(key, "new"), set()):
+        previous = state[key]["status"] if key in state else "new"
+        if new not in ALLOWED.get(previous, set()):
             raise ValueError(f"Invalid feedback transition on line {n}")
         if not isinstance(entry.get("actor"), str) or not LOGIN.fullmatch(entry["actor"]):
             raise ValueError(f"Invalid reviewer on line {n}")
         if new in ("published", "response_received", "resolved") and (
                 not isinstance(entry.get("reference_url"), str) or not URL.fullmatch(entry["reference_url"])):
             raise ValueError(f"A GitHub issue/PR reference is required on line {n}")
-        state[key] = new
+        judged_on, reason = entry.get("judged_on"), entry.get("reason")
+        if judged_on is not None or reason is not None:
+            if new != "dismissed":
+                raise ValueError(f"judged_on and reason only fit dismissed entries on line {n}")
+            try:
+                if judged_on is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(judged_on)):
+                    raise ValueError
+                if judged_on is not None:
+                    dt.date.fromisoformat(judged_on)
+            except (ValueError, TypeError):
+                raise ValueError(f"Invalid judged_on date on line {n}") from None
+            if reason is not None and not isinstance(reason, str):
+                raise ValueError(f"Invalid reason on line {n}")
+        state[key] = entry
     return state
+
+
+def read_feedback(path: Path) -> dict[str, str]:
+    """Replay all events; preserve decisions across changing weekly samples."""
+    return {key: entry["status"] for key, entry in read_feedback_entries(path).items()}
 
 
 def record(path: Path, opportunity_id: str, status: str, actor: str, reference_url="", note=""):
