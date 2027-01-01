@@ -1,13 +1,13 @@
 # Prelude checkpoint evaluation – bounded source inspection
 
-Collected: 2026-12-13T15:18:48.294042+00:00 UTC.
+Collected: 2027-01-01T15:12:01.465297+00:00 UTC.
 
 Dataset: [openeurollm/prelude-base-eval-scores](https://huggingface.co/datasets/openeurollm/prelude-base-eval-scores). Research question: [oellm-eval #163](https://github.com/OpenEuroLLM/oellm-eval/issues/163).
 Filter: prelude_anneal2t / coqa_gen / f1; source method: pinned_source_parquet.
 
 Scope: one model + task + metric; not a cross-benchmark comparison or independent evaluation rerun.
 
-Dataset revision: dede6b1bff062ba58d751a888a1ac2526c2db44f; modified: 2026-12-08T08:50:30.000Z.
+Dataset revision: a82fe60fdbbc6ac819660769f1bbfc16b6347cbd; modified: 2026-12-14T14:03:06.000Z.
 Filtered rows: **107**; valid scored rows: **107**.
 Result: **comparable**.
 Scanned all matching rows within cap: **true**.
@@ -21,7 +21,7 @@ Scanned all matching rows within cap: **true**.
 - Evaluation suites: **1** distinct value(s)
 - Sample-count variants where available: **1**
 
-Source Parquet files inspected: **8**; reader: pyarrow 26.0.1.
+Source Parquet files inspected: **8**; reader: pyarrow 27.0.0.
 Each file's original SHA256, URL, row count and matching row indices are retained in the JSON evidence.
 
 ## Adjacent checkpoint changes
