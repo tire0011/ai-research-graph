@@ -351,7 +351,7 @@ class ResearchGraphTests(unittest.TestCase):
         with patch("research_graph.fetch_json", return_value={"results": []}) as mocked:
             self.assertEqual(openaire_by_arxiv_batch(["2609.24797", "2510.26202"]), [])
         requested = mocked.call_args.args[0]
-        self.assertIn("ids.arxiv%3A2609.24797%7C2510.26202", requested)
+        self.assertIn("pids.value%3A2609.24797%7C2510.26202", requested)
         self.assertIn("page_size=100", requested)
 
     def test_enrichment_includes_hugging_face_citations(self):

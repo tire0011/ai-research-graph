@@ -24,7 +24,7 @@ HF_ORG = "openeurollm"
 UA = "ai-research-graph/0.1 (public metadata research probe)"
 MAX_ARXIV_LOOKUPS = 80
 MAX_ARXIV_BATCH_SIZE = 40  # OpenAIRE permits OR lists (up to 50 values per field).
-MAX_EXTERNAL_HF_LOOKUPS = 40
+MAX_EXTERNAL_HF_LOOKUPS = 200  # 41 references on 2027-01-01; a reached limit fails the run
 MAX_GITHUB_METADATA_FILES = 32  # Bounded pilot, not a full code search.
 MAX_GITHUB_DATASET_CHECKS = 12
 MAX_GITHUB_METADATA_BYTES = 100_000
@@ -318,7 +318,7 @@ def openaire_by_arxiv_batch(arxiv_ids: list[str]) -> list[dict]:
     """Look up multiple exact IDs in one OpenAIRE OR filter request."""
     if not arxiv_ids or len(arxiv_ids) > MAX_ARXIV_BATCH_SIZE:
         raise ValueError("Expected 1–40 arXiv IDs")
-    query = urllib.parse.urlencode({"filter": "ids.arxiv:" + "|".join(arxiv_ids), "page_size": 100})
+    query = urllib.parse.urlencode({"filter": "pids.value:" + "|".join(arxiv_ids), "page_size": 100})
     data = fetch_json(f"https://api.openaire.eu/graph/v4/research-products?{query}", timeout=60)
     return [openaire_node(item) for item in data.get("results", [])]
 

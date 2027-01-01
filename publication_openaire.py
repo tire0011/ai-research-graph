@@ -14,7 +14,7 @@ def source_url(pid):
     if not ID.fullmatch(pid):
         raise ValueError("unsupported arXiv identifier")
     return API + "?" + urllib.parse.urlencode({
-        "filter": "ids.arxiv:" + pid, "page_size": 5,
+        "filter": "pids.value:" + pid, "page_size": 5,
         "select": "id,pids,mainTitle,type,organizations,projects,collectedFrom"})
 
 def parse_result(pid, payload):
