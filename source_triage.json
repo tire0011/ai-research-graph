@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-  "snapshot_retrieved_at": "2026-12-31T16:23:44.513554+00:00",
-  "pool_size": 774,
+  "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+  "snapshot_retrieved_at": "2027-01-01T05:51:15.976958+00:00",
+  "pool_size": 775,
   "selected": [
-    "https://github.com/helsinki-nlp/opustools",
-    "https://github.com/kornia/bubbaloop-nodes-official",
-    "https://github.com/kyutai-labs/structure-agnostic-distillation",
-    "https://github.com/laion-ai/laion-3d",
-    "https://github.com/limes-labs/model-card-template",
-    "https://github.com/mne-tools/mne-features",
-    "https://github.com/openaire/open-innovation2020",
-    "https://github.com/openeurollm/europa-alignment",
-    "https://github.com/pleias/megatron-engram",
-    "https://github.com/qutech-delft/compute-api-client",
-    "https://github.com/ra225/loopprune",
-    "https://github.com/raimondasl/bottomless-tab"
+    "https://github.com/helsinki-nlp/opustools-perl",
+    "https://github.com/kornia/bubbaloop_old",
+    "https://github.com/kyutai-labs/tts_longeval",
+    "https://github.com/laion-ai/laion-datasets",
+    "https://github.com/limes-labs/open-weight-tracker",
+    "https://github.com/longmemos/uamp-spec",
+    "https://github.com/mne-tools/mne-gui-addons",
+    "https://github.com/openaire/openaire-api-contract-tests",
+    "https://github.com/openeurollm/eval-framework",
+    "https://github.com/pleias/ocroscope",
+    "https://github.com/qutech-delft/compute-runtime-schema",
+    "https://github.com/raojay7/awesome-llms-data-ai"
   ],
   "last_attempt": {
     "https://github.com/helsinki-nlp/building-nlp-apps-notebooks": "2026-11-24T14:47:12.523613+00:00",
@@ -437,22 +437,34 @@
     "https://github.com/pleias/megatron-engram": "2026-12-31T16:32:28.296963+00:00",
     "https://github.com/qutech-delft/compute-api-client": "2026-12-31T16:32:28.296963+00:00",
     "https://github.com/ra225/loopprune": "2026-12-31T16:32:28.296963+00:00",
-    "https://github.com/raimondasl/bottomless-tab": "2026-12-31T16:32:28.296963+00:00"
+    "https://github.com/raimondasl/bottomless-tab": "2026-12-31T16:32:28.296963+00:00",
+    "https://github.com/helsinki-nlp/opustools-perl": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/kornia/bubbaloop_old": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/kyutai-labs/tts_longeval": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/laion-ai/laion-datasets": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/limes-labs/open-weight-tracker": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/longmemos/uamp-spec": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/mne-tools/mne-gui-addons": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/openaire/openaire-api-contract-tests": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/openeurollm/eval-framework": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/pleias/ocroscope": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/qutech-delft/compute-runtime-schema": "2027-01-01T05:58:45.419833+00:00",
+    "https://github.com/raojay7/awesome-llms-data-ai": "2027-01-01T05:58:45.419833+00:00"
   },
   "metadata": [
     {
-      "url": "https://github.com/helsinki-nlp/opustools",
-      "repo": "Helsinki-NLP/OpusTools",
+      "url": "https://github.com/helsinki-nlp/opustools-perl",
+      "repo": "Helsinki-NLP/OpusTools-perl",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/helsinki-nlp/opustools",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
+      "source_url": "https://api.github.com/repos/helsinki-nlp/opustools-perl",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
       "description": "",
       "topics": [],
-      "metadata_sha256": "b12b5fbd206fd00c4466bc9749a4264ca67aa2ec2f91ce49bfe7f136c877efe3",
+      "metadata_sha256": "a1b2eb903c9472de919399c6980d15c071ed7e8531c5300b20b52545710999f7",
       "technical_signals": {},
       "recent_push": true,
-      "license_spdx": null,
-      "license_hint": false,
+      "license_spdx": "MIT",
+      "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
       "affiliation_context": [
@@ -467,26 +479,32 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/Helsinki-NLP/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/helsinki-nlp/opustools",
+          "source_url": "https://api.github.com/orgs/Helsinki-NLP/repos?type=public&sort=updated&per_page=30&page=2",
+          "source_entity": "https://github.com/helsinki-nlp/opustools-perl",
           "retrieved_at": "2026-12-31T00:39:07.851356+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/kornia/bubbaloop-nodes-official",
-      "repo": "kornia/bubbaloop-nodes-official",
+      "url": "https://github.com/kornia/bubbaloop_old",
+      "repo": "kornia/bubbaloop_old",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/kornia/bubbaloop-nodes-official",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "Official collection of standalone bubbaloop nodes for distributed Physical AI orchestration",
-      "topics": [],
-      "metadata_sha256": "789119dfc86e69990531308e204d25f202d69d3379c4df1ef0e1f393a437b94d",
+      "source_url": "https://api.github.com/repos/kornia/bubbaloop_old",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "🦄 Serving Platform for Spatial AI and Robotics.",
+      "topics": [
+        "iot",
+        "llm",
+        "robotics",
+        "rust",
+        "vlm"
+      ],
+      "metadata_sha256": "08a9f796f6386d4d6fbd0b71a6eaf5ebeddf3ba7621e038e1447b5dabebc9182",
       "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": null,
-      "license_hint": false,
+      "recent_push": false,
+      "license_spdx": "Apache-2.0",
+      "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
       "affiliation_context": [
@@ -498,29 +516,25 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/kornia/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/kornia/bubbaloop-nodes-official",
-          "retrieved_at": "2026-12-31T16:23:44.513554+00:00",
+          "source_entity": "https://github.com/kornia/bubbaloop_old",
+          "retrieved_at": "2027-01-01T05:51:15.976958+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-      "repo": "kyutai-labs/structure-agnostic-distillation",
+      "url": "https://github.com/kyutai-labs/tts_longeval",
+      "repo": "kyutai-labs/tts_longeval",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/kyutai-labs/structure-agnostic-distillation",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "Code for \"Diffusable Latents from Structure-Agnostic Distillation\" (NeurIPS 2026 Workshop on Principles of Generative Modeling)",
+      "source_url": "https://api.github.com/repos/kyutai-labs/tts_longeval",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "",
       "topics": [],
-      "metadata_sha256": "24f9eb8507a02c15435cd691689c9f3393f9f27f86fcc3516783f4fa7aba4351",
-      "technical_signals": {
-        "model-training": [
-          "distillation"
-        ]
-      },
+      "metadata_sha256": "d0785cdf2783bd5aeae830bcf2c183b02424d0491a6aefe7da94e99add2e4297",
+      "technical_signals": {},
       "recent_push": true,
-      "license_spdx": "NOASSERTION",
-      "license_hint": false,
+      "license_spdx": "MIT",
+      "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
       "affiliation_context": [
@@ -539,36 +553,26 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/kyutai-labs/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "retrieved_at": "2026-12-08T18:26:50.426135+00:00",
-          "type": "owner_listing"
-        },
-        {
           "source_url": "https://api.github.com/orgs/kyutai-labs/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "retrieved_at": "2026-12-31T16:23:44.513554+00:00",
+          "source_entity": "https://github.com/kyutai-labs/tts_longeval",
+          "retrieved_at": "2027-01-01T05:51:15.976958+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/laion-ai/laion-3d",
-      "repo": "LAION-AI/laion-3d",
+      "url": "https://github.com/laion-ai/laion-datasets",
+      "repo": "LAION-AI/laion-datasets",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/laion-ai/laion-3d",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "Collect large 3d dataset and build models",
+      "source_url": "https://api.github.com/repos/laion-ai/laion-datasets",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "Description and pointers of laion datasets",
       "topics": [],
-      "metadata_sha256": "152ee154118d5fcfb7499fc7fca0fd1fc7e2beee69f271ec1cd815399c706b91",
-      "technical_signals": {
-        "data-processing": [
-          "dataset"
-        ]
-      },
+      "metadata_sha256": "ef074ce9b3c6762f20d87a04be44e95f6166bc97a5bc915fc4b686ec90ef1eab",
+      "technical_signals": {},
       "recent_push": false,
-      "license_spdx": null,
-      "license_hint": false,
+      "license_spdx": "MIT",
+      "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
       "affiliation_context": [
@@ -583,22 +587,46 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/LAION-AI/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/laion-ai/laion-3d",
-          "retrieved_at": "2026-12-31T16:23:44.513554+00:00",
+          "source_url": "https://projects.laion.ai/laion-datasets/",
+          "source_entity": "https://projects.laion.ai/laion-datasets/",
+          "retrieved_at": "2026-11-27T20:43:56.776982+00:00",
+          "type": "public_html_reference",
+          "excerpt": "https://github.com/LAION-AI/laion-datasets/edit/main/README.md",
+          "resolved_url": "https://github.com/LAION-AI/laion-datasets/edit/main/README.md",
+          "body_sha256": "b661a604e00c659e7996b2249e26e458d053aa5902b3ef365c3d7b5f0cec6d45"
+        },
+        {
+          "source_url": "https://api.github.com/repos/laion-ai/laion-datasets",
+          "source_entity": "https://github.com/laion-ai/laion-datasets",
+          "retrieved_at": "2026-12-04T20:55:35.910514+00:00",
+          "type": "detail_lookup"
+        },
+        {
+          "source_url": "https://projects.laion.ai/laion-datasets/laion-aesthetic.html",
+          "source_entity": "https://projects.laion.ai/laion-datasets/laion-aesthetic.html",
+          "retrieved_at": "2026-12-23T18:18:42.667371+00:00",
+          "type": "public_html_reference",
+          "excerpt": "https://github.com/LAION-AI/laion-datasets/edit/main/laion-aesthetic.md",
+          "resolved_url": "https://github.com/LAION-AI/laion-datasets/edit/main/laion-aesthetic.md",
+          "body_sha256": "1dced8dd31e4cb5eb37719f0416f40ca43fe03dbe7d4fa518aab1a2aa15934b8"
+        },
+        {
+          "source_url": "https://api.github.com/orgs/LAION-AI/repos?type=public&sort=updated&per_page=30&page=2",
+          "source_entity": "https://github.com/laion-ai/laion-datasets",
+          "retrieved_at": "2027-01-01T05:51:15.976958+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/limes-labs/model-card-template",
-      "repo": "Limes-Labs/model-card-template",
+      "url": "https://github.com/limes-labs/open-weight-tracker",
+      "repo": "Limes-Labs/open-weight-tracker",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/limes-labs/model-card-template",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "Clear model card templates for open European AI models",
+      "source_url": "https://api.github.com/repos/limes-labs/open-weight-tracker",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "Tracker of open weight models and performance on European languages",
       "topics": [],
-      "metadata_sha256": "1e6f67df28a413e50d1b8c8d9891768e05785517d64c759fe79bffec0f3c0d1d",
+      "metadata_sha256": "24962105bb66da444c287f85015d7373f6352e4903cff72b3cafc8ffcbb95282",
       "technical_signals": {},
       "recent_push": true,
       "license_spdx": null,
@@ -609,21 +637,70 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/Limes-Labs/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/limes-labs/model-card-template",
+          "source_entity": "https://github.com/limes-labs/open-weight-tracker",
           "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/mne-tools/mne-features",
-      "repo": "mne-tools/mne-features",
+      "url": "https://github.com/longmemos/uamp-spec",
+      "repo": "LongmemOS/uamp-spec",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/mne-tools/mne-features",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "MNE-Features software for extracting features from multivariate time series",
+      "source_url": "https://api.github.com/repos/longmemos/uamp-spec",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "Universal Auditable Memory Protocol (UAMP) v0.2.0 — Open, model-agnostic HTTP/JSON spec for deterministic, SHA-256 verifiable long-term AI agent memory.",
+      "topics": [
+        "agent-memory-protocol",
+        "ai-agents",
+        "long-term-memory",
+        "openapi",
+        "provenance",
+        "sha256",
+        "uamp"
+      ],
+      "metadata_sha256": "794f44dbab3a163eabece8c16bdf62ba7c88cd903ca28d9896bb6536fb25f817",
+      "technical_signals": {
+        "research-metadata": [
+          "provenance"
+        ]
+      },
+      "recent_push": true,
+      "license_spdx": "NOASSERTION",
+      "license_hint": false,
+      "has_issues": true,
+      "affiliation_status": "unknown",
+      "affiliation_context": [],
+      "discovery_evidence": [
+        {
+          "source_url": "https://longmemos.com/",
+          "source_entity": "https://longmemos.com/",
+          "retrieved_at": "2027-01-01T05:51:15.976958+00:00",
+          "type": "public_html_reference",
+          "excerpt": "https://github.com/LongmemOS/uamp-spec",
+          "resolved_url": "https://github.com/LongmemOS/uamp-spec",
+          "body_sha256": "3ce0346af36b9e5b1a2ecf1afad83879231828ad0807aed86f704a3b23ab772c"
+        },
+        {
+          "source_url": "https://longmemos.com/",
+          "source_entity": "https://longmemos.com/",
+          "retrieved_at": "2027-01-01T05:51:15.976958+00:00",
+          "type": "public_html_reference",
+          "excerpt": "https://github.com/LongmemOS/uamp-spec/tree/v1.0.0",
+          "resolved_url": "https://github.com/LongmemOS/uamp-spec/tree/v1.0.0",
+          "body_sha256": "3ce0346af36b9e5b1a2ecf1afad83879231828ad0807aed86f704a3b23ab772c"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/mne-tools/mne-gui-addons",
+      "repo": "mne-tools/mne-gui-addons",
+      "status": "review_only",
+      "source_url": "https://api.github.com/repos/mne-tools/mne-gui-addons",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "MNE-Python GUI addons",
       "topics": [],
-      "metadata_sha256": "314841d3d52e6a2cacb15640fb235c772e8851dba1e876d8fe5728fa2c8a4ff7",
+      "metadata_sha256": "a7d34d724a0d2fc76dd5c1ab919891606427d13088aee04588c70a6f048a9d81",
       "technical_signals": {},
       "recent_push": true,
       "license_spdx": "BSD-3-Clause",
@@ -639,23 +716,23 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/mne-tools/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/mne-tools/mne-features",
+          "source_entity": "https://github.com/mne-tools/mne-gui-addons",
           "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/openaire/open-innovation2020",
-      "repo": "openaire/open-innovation2020",
+      "url": "https://github.com/openaire/openaire-api-contract-tests",
+      "repo": "openaire/openaire-api-contract-tests",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/openaire/open-innovation2020",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "OpenAIRE-Advance Open Innovation call",
+      "source_url": "https://api.github.com/repos/openaire/openaire-api-contract-tests",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "OpenAIRE XML API Contract Tests",
       "topics": [],
-      "metadata_sha256": "ed9895c7121318763079bfdb988eed50d4ef26679bfdf020c57c427faaaa5748",
+      "metadata_sha256": "a4872d4578c6239ce0c45b09c3c05480af9854a13553098cfb2be6a84812908d",
       "technical_signals": {},
-      "recent_push": false,
+      "recent_push": true,
       "license_spdx": null,
       "license_hint": false,
       "has_issues": true,
@@ -672,30 +749,26 @@
       ],
       "discovery_evidence": [
         {
-          "source_url": "https://api.github.com/orgs/openaire/repos?type=public&sort=updated&per_page=30&page=2",
-          "source_entity": "https://github.com/openaire/open-innovation2020",
+          "source_url": "https://api.github.com/orgs/openaire/repos?type=public&sort=updated&per_page=30&page=1",
+          "source_entity": "https://github.com/openaire/openaire-api-contract-tests",
           "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/openeurollm/europa-alignment",
-      "repo": "OpenEuroLLM/europa-alignment",
+      "url": "https://github.com/openeurollm/eval-framework",
+      "repo": "OpenEuroLLM/eval-framework",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/openeurollm/europa-alignment",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "Open, inspectable AI-safety evaluation across 36 OpenEuroLLM languages with local/API runners, critical gates and named LLM judging.",
+      "source_url": "https://api.github.com/repos/openeurollm/eval-framework",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "Mirror of https://github.com/Aleph-Alpha-Research/eval-framework/",
       "topics": [],
-      "metadata_sha256": "6a2fd28ff9e362eff69c0b52321eeab3aea41a757f007a378dd8e9e407153097",
-      "technical_signals": {
-        "evaluation": [
-          "evaluation"
-        ]
-      },
+      "metadata_sha256": "8ba98dc4801264ed6ce51497e7253b418a1cac09e4d7a97d370f68809ab1f751",
+      "technical_signals": {},
       "recent_push": true,
-      "license_spdx": "NOASSERTION",
-      "license_hint": false,
+      "license_spdx": "Apache-2.0",
+      "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
       "affiliation_context": [
@@ -723,24 +796,24 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/OpenEuroLLM/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/openeurollm/europa-alignment",
+          "source_entity": "https://github.com/openeurollm/eval-framework",
           "retrieved_at": "2026-12-28T14:24:01.229343+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/pleias/megatron-engram",
-      "repo": "Pleias/megatron-engram",
+      "url": "https://github.com/pleias/ocroscope",
+      "repo": "Pleias/OCRoscope",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/pleias/megatron-engram",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "",
+      "source_url": "https://api.github.com/repos/pleias/ocroscope",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "Small python package to measure OCR quality and other related metrics.",
       "topics": [],
-      "metadata_sha256": "8435babc7337d4d9b9e5cb633fd9c2a0f46ebd5fea21ee5d8f0a236d2a5a1f09",
+      "metadata_sha256": "0dac767b1785152ac23ef0ead5d024c7c8caf3b7cdb9330bff6e20bdc61dec03",
       "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "Apache-2.0",
+      "recent_push": false,
+      "license_spdx": "MIT",
       "license_hint": true,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
@@ -753,25 +826,25 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/Pleias/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/pleias/megatron-engram",
+          "source_entity": "https://github.com/pleias/ocroscope",
           "retrieved_at": "2026-12-18T10:22:40.744914+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/qutech-delft/compute-api-client",
-      "repo": "QuTech-Delft/compute-api-client",
+      "url": "https://github.com/qutech-delft/compute-runtime-schema",
+      "repo": "QuTech-Delft/compute-runtime-schema",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/qutech-delft/compute-api-client",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "Auto generated api client for the compute job manager",
+      "source_url": "https://api.github.com/repos/qutech-delft/compute-runtime-schema",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "JSON schema to connect to the quantum compute runtimes.",
       "topics": [],
-      "metadata_sha256": "f31cde9fbdbe169c8756cb446a9f339998425ea31ffee2210c09a08de2647db9",
+      "metadata_sha256": "ad7ccfc622c7fdfdb65e942574c9be3f9639ac19ad64d0852ec16437eb328664",
       "technical_signals": {},
       "recent_push": true,
-      "license_spdx": "Apache-2.0",
-      "license_hint": true,
+      "license_spdx": "NOASSERTION",
+      "license_hint": false,
       "has_issues": true,
       "affiliation_status": "curated_owner_context_only",
       "affiliation_context": [
@@ -783,21 +856,21 @@
       "discovery_evidence": [
         {
           "source_url": "https://api.github.com/orgs/QuTech-Delft/repos?type=public&sort=updated&per_page=30&page=1",
-          "source_entity": "https://github.com/qutech-delft/compute-api-client",
+          "source_entity": "https://github.com/qutech-delft/compute-runtime-schema",
           "retrieved_at": "2026-12-18T10:22:40.744914+00:00",
           "type": "owner_listing"
         }
       ]
     },
     {
-      "url": "https://github.com/ra225/loopprune",
-      "repo": "ra225/LoopPrune",
+      "url": "https://github.com/raojay7/awesome-llms-data-ai",
+      "repo": "raojay7/Awesome-LLMs-Data-AI",
       "status": "review_only",
-      "source_url": "https://api.github.com/repos/ra225/loopprune",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "",
+      "source_url": "https://api.github.com/repos/raojay7/awesome-llms-data-ai",
+      "retrieved_at": "2027-01-01T05:58:45.419833+00:00",
+      "description": "A curated and automatically updated collection of LLM data research, covering data substrates, data creation & selection, and data ingestion strategies across the full LLM lifecycle.",
       "topics": [],
-      "metadata_sha256": "c93774b312db4fd7918c057e1b6f506123ee175d999adce8bebddbbc2d933255",
+      "metadata_sha256": "438de121b8c51326b9b9beb6c594441f64d68f0de4865d2d9f083bb58e1d5faf",
       "technical_signals": {},
       "recent_push": true,
       "license_spdx": null,
@@ -807,48 +880,16 @@
       "affiliation_context": [],
       "discovery_evidence": [
         {
-          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612011400+TO+202612221400%5D&sortBy=submittedDate&sortOrder=descending&start=50&max_results=50",
-          "source_entity": "https://arxiv.org/abs/2612.32834v1",
+          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202612011400+TO+202612221400%5D&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50",
+          "source_entity": "https://arxiv.org/abs/2612.34128v1",
           "retrieved_at": "2026-12-22T14:00:29.464924+00:00",
           "type": "explicit_metadata_reference",
-          "excerpt": "https://github.com/ra225/LoopPrune"
+          "excerpt": "https://github.com/raojay7/Awesome-LLMs-Data-AI"
         },
         {
-          "source_url": "https://api.github.com/repos/ra225/loopprune",
-          "source_entity": "https://github.com/ra225/loopprune",
+          "source_url": "https://api.github.com/repos/raojay7/awesome-llms-data-ai",
+          "source_entity": "https://github.com/raojay7/awesome-llms-data-ai",
           "retrieved_at": "2026-12-28T11:29:14.487780+00:00",
-          "type": "detail_lookup"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/raimondasl/bottomless-tab",
-      "repo": "raimondasl/bottomless-tab",
-      "status": "review_only",
-      "source_url": "https://api.github.com/repos/raimondasl/bottomless-tab",
-      "retrieved_at": "2026-12-31T16:32:28.296963+00:00",
-      "description": "",
-      "topics": [],
-      "metadata_sha256": "d8512f617625b4a1de37f86022e294bfd5f7e5b58c377fab8689b551d3b1d232",
-      "technical_signals": {},
-      "recent_push": true,
-      "license_spdx": "MIT",
-      "license_hint": true,
-      "has_issues": true,
-      "affiliation_status": "unknown",
-      "affiliation_context": [],
-      "discovery_evidence": [
-        {
-          "source_url": "https://export.arxiv.org/api/query?search_query=%28%28cat%3Acs.AI+OR+cat%3Acs.LG+OR+cat%3Acs.CL%29+AND+%28ti%3A%22large+language+model%22+OR+ti%3ALLM+OR+ti%3A%22model+compression%22%29%29+AND+submittedDate%3A%5B202611250220+TO+202612160220%5D&sortBy=submittedDate&sortOrder=descending&start=50&max_results=50",
-          "source_entity": "https://arxiv.org/abs/2612.20287v1",
-          "retrieved_at": "2026-12-16T02:20:12.873453+00:00",
-          "type": "explicit_metadata_reference",
-          "excerpt": "https://github.com/raimondasl/bottomless-tab"
-        },
-        {
-          "source_url": "https://api.github.com/repos/raimondasl/bottomless-tab",
-          "source_entity": "https://github.com/raimondasl/bottomless-tab",
-          "retrieved_at": "2026-12-23T18:18:42.667371+00:00",
           "type": "detail_lookup"
         }
       ]
@@ -856,20 +897,19 @@
   ],
   "filter_counts": {
     "metadata_review_only": 12,
-    "technical_signals": 3,
-    "active_with_issues": 2,
-    "selected_for_issue_review": 2,
-    "unknown_license_among_topical": 3
+    "technical_signals": 1,
+    "active_with_issues": 1,
+    "selected_for_issue_review": 1,
+    "unknown_license_among_topical": 1
   },
   "issue_repositories": [
-    "kyutai-labs/structure-agnostic-distillation",
-    "OpenEuroLLM/europa-alignment"
+    "LongmemOS/uamp-spec"
   ],
   "issue_review": {
     "schema": 1,
-    "created_at_utc": "2026-12-31T16:32:35.266977+00:00",
+    "created_at_utc": "2027-01-01T05:58:50.479813+00:00",
     "actor": "tire0011",
-    "sources": 2,
+    "sources": 1,
     "sampled_issues": 0,
     "fully_checked": 0,
     "candidate_count": 0,
@@ -898,35 +938,29 @@
     "already_handled": [],
     "all_reviewed": [],
     "patch_checks": {
-      "kyutai-labs/structure-agnostic-distillation": {
-        "status": "no_python_tests",
-        "paths": []
-      },
-      "OpenEuroLLM/europa-alignment": {
+      "LongmemOS/uamp-spec": {
         "status": "yes",
         "paths": [
-          "tests/test_backends.py",
-          "tests/test_data.py",
-          "tests/test_judging.py",
-          "tests/test_merge.py",
-          "tests/test_reporting.py",
-          "tests/test_rescore.py",
-          "tests/test_runner.py",
-          "tests/test_scoring.py",
-          "tests/test_site.py"
+          "sdks/python/tests/test_client.py",
+          "sdks/python/tests/test_reference.py"
         ]
       }
     },
     "source_yield": {},
     "source_supply": {
-      "kyutai-labs/structure-agnostic-distillation": 0,
-      "OpenEuroLLM/europa-alignment": 0
+      "LongmemOS/uamp-spec": 0
+    },
+    "open_pr_report": {
+      "LongmemOS/uamp-spec": {
+        "status": "ok",
+        "skipped": 0,
+        "lost": 0
+      }
     },
     "yield_window": {},
     "yield_issues": {},
     "check_allocation": {
-      "OpenEuroLLM/europa-alignment": 2,
-      "kyutai-labs/structure-agnostic-distillation": 2
+      "LongmemOS/uamp-spec": 2
     },
     "unclear_triaged": [],
     "errors": [],
@@ -944,7 +978,8 @@
       "Each project also gets one git-tree request per run for the Nexus patch check (patch_checks, #1331): patch_checkable judges the file list — yes when every Python test file (test_*.py or *_test.py) sits under a nearest installable folder (pyproject.toml or setup.py) that also holds package source, no_python_tests when there is none, python_version when every installable folder with tests has a requires-python excluding every Python the patch check can run (3.10 to 3.14), mixed when those folders differ, tests_outside_package when a test file's nearest installable folder is missing or holds no package source, unknown when the request failed or the tree was truncated, needs_system_runtime when the file list holds a ROS package.xml manifest or the root pyproject.toml names a ROS dependency or a documented ROS 2 install step (#1353; the manifest path or matched quote is stored, a bare ROS mention is not enough). #1408: requires-python is read per installable folder with tests, not only at the root — at most five nested pyproject.toml files per project and run, each fetched once; a missing, unreadable or unparseable requires-python and a failed request never exclude. In all_reviewed the unclear candidates of yes projects come first, then mixed and unknown, then the rest, keeping the existing order inside each group; for a mixed project an issue whose text names a path in one folder gets that folder's verdict, otherwise it keeps mixed. Issues of needs_system_runtime or python_version projects (or naming an excluding folder of a mixed one) are left out of 'Solvable tasks' without using up a place and are listed one per line as clear but not testable by the patch check; no solvability status changes. The check never reads setup.py, so it is a structural heuristic, not a guarantee.",
       "The per-project source yield table and the next-run check allocation (#1364, #1390): the table lists this run's stored records only, while the allocation sums the stored runs of the last 14 days and counts each issue once with the status of its most recent check (per-issue outcomes are kept in the project state from this change on; earlier runs were not stored anywhere, so the sum starts empty and grows run by run). Within a project, issues opened in the last 90 days with a bug label or a traceback or code block are checked first, then other issues from the last 90 days, then older ones (old issues move back, not out); every project keeps at least two checks in the published allocation, projects whose patch check says yes share the rest first, then unknown, a project with 15 or more summed checks and no solvable issue stays at the minimum, a project whose measured supply is 0 also stays at the minimum, and when the budget is too small for all minimums the least-checked projects are served first so the order rotates between runs. A project with no fully checked record shows unknown yield (missing data is never counted as zero), and the allocation is published in the report. The supply of free fresh bugs (#1390) is one issue-search request per project reading only total_count — repo:<repo> is:issue is:open no:assignee -linked:pr created:>=<today minus 90 days> — an upper bound, because -linked:pr misses pull requests that only mention an issue; a failed request or incomplete_results gives unknown, never 0, and unknown changes nothing. An issue of a needs_system_runtime or python_version project is counted as dropped (not_testable), never as solvable, so the yield table agrees with 'Solvable tasks' (#1380, #1408).",
       "A traceback alone does not make an issue solvable (#1365): for the candidates selected into 'Solvable tasks' — at most one file request per candidate, five per run — the deepest traceback frame inside the project's own package is read on the default branch and its source line compared with whitespace normalised. line_present means the code is still there, not that the bug still occurs; line_gone (the file or line is missing or changed) moves the candidate to unclear because the code may have moved; unknown (no usable frame, or a failed request) changes nothing. The package name is derived from the repository name (hyphens as underscores), so an import package named differently than the repository yields no frame, and tracebacks whose line breaks were lost are parsed heuristically; an entry that takes a freed place later in the run is listed without a check result.",
-      "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop."
+      "Closed cross-referenced pull requests are told apart (#1388): merged (merged_at set in the timeline event already fetched), rejected (an OWNER, MEMBER or COLLABORATOR conversation comment on the pull request declining the change, quoted literally), abandoned (the pull request author announcing withdrawal, a bot comment naming inactivity, or a maintainer comment naming inactivity next to the closure) or unknown (a missing field, a failed or incomplete comment read, no decisive comment, or over the run budget). A comment naming the work as done elsewhere (superseded, duplicate, already fixed) is never abandonment, and only authors, bots and maintainers can evidence a close. Comment requests are spent only on issues whose sole observed blocker is closed cross-referenced PRs, only on their unmerged same-repository PRs, at most ten per run; merged PRs need no request. Only when every closed pull request of an issue is abandoned does closed_cross_referenced_pr_not_proof_of_fix stop dropping it — the issue then faces the remaining checks and can surface as new with reason closed_cross_referenced_prs_abandoned, with the per-PR outcomes and quotes stored on the record (closed_pr_outcomes) so the size of the abandoned group is measurable in the yield table. Review comments on the diff and who clicked close are not read, so an author who closed silently stays unknown, and a rejection worded outside the narrow decline pattern also stays unknown, which keeps the drop.",
+      "Open pull requests are listed before the full checks (#1433): each project's open pull requests, newest first, 100 per page, at most two pages per project and run, and an issue named in a title or body (`#123`, `owner/repo#123` for the same repository, or the full issue URL; other repositories, numbers inside code blocks and HTML comments ignored) is skipped before its full check with reason open_pr_mentions_issue and the pull request link, and the next candidate of the same project takes the freed place. Skipped issues are not counted as full checks in the yield table, and one report line per project counts them next to the full checks still lost to an open pull request. A failed listing shows unknown and skips nothing for that project; a full second page marks the result partial and what was read is used. The timeline check still runs for every fully checked candidate, because it also sees mentions in comments and commits, so the two filters complement each other. An offer worded 'I have a small (Claude-aided) fix ready' — a few words or a bracket between 'I have a' and 'fix' — counts as fix_offered_in_comment or fix_offered_in_issue_body like the other offer phrases."
     ]
   },
   "tasks": [],
@@ -953,22 +988,16 @@
   "collaboration_review": {
     "schema": 1,
     "repositories": [
-      "kyutai-labs/structure-agnostic-distillation",
-      "OpenEuroLLM/europa-alignment"
+      "LongmemOS/uamp-spec"
     ],
     "inventories": {
-      "kyutai-labs/structure-agnostic-distillation": {
-        "source_url": "https://api.github.com/repos/kyutai-labs/structure-agnostic-distillation/issues?state=all&per_page=30&sort=updated&direction=desc",
-        "count": 0,
-        "possibly_truncated": false
-      },
-      "OpenEuroLLM/europa-alignment": {
-        "source_url": "https://api.github.com/repos/OpenEuroLLM/europa-alignment/issues?state=all&per_page=30&sort=updated&direction=desc",
-        "count": 0,
+      "LongmemOS/uamp-spec": {
+        "source_url": "https://api.github.com/repos/LongmemOS/uamp-spec/issues?state=all&per_page=30&sort=updated&direction=desc",
+        "count": 1,
         "possibly_truncated": false
       }
     },
-    "items_indexed": 0,
+    "items_indexed": 1,
     "candidate_count": 0,
     "packets": [],
     "suppressed_contact_candidates": [],
@@ -1028,7 +1057,7 @@
             "owner": "sktime",
             "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
             "excerpt": "https://github.com/psf/black",
-            "last_seen": "2026-12-30T19:22:50.413616+00:00",
+            "last_seen": "2027-01-01T05:58:45.419833+00:00",
             "first_seen": "2026-12-11T11:19:42.844680+00:00",
             "evidence_type": "readme_reference",
             "context": "n.org/) [![!black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black) | | **Downloads** | ![PyPI - Downloads](https://img.shields.io/pypi/dw/sktime",
@@ -1270,14 +1299,14 @@
   },
   "leverage_collection": {
     "selected": [
-      "LAION-AI/CLIP_benchmark",
-      "OpenEuroLLM/post-training",
-      "OpenLLM-France/Luciole-Training",
-      "Pleias/Pleias-RAG-Library",
-      "DLR-RM/stable-baselines3",
-      "fedbiomed/fedbiomed",
-      "kyutai-labs/structure-agnostic-distillation",
-      "flwrlabs/flower"
+      "kornia/kornia",
+      "mne-tools/mne-python",
+      "OpenEuroLLM/Taskboard",
+      "sktime/sktime",
+      "CodeGraphContext/CodeGraphContext",
+      "gc-os-ai/mentoring-projects",
+      "LongmemOS/uamp-spec",
+      "Helsinki-NLP/Tatoeba-Challenge"
     ],
     "last_attempt": {
       "helsinki-nlp/opusfilter": "2026-12-31T12:54:33.600044+00:00",
@@ -1288,7 +1317,7 @@
       "openeurollm/judgearena": "2026-12-31T00:47:28.457408+00:00",
       "alpha7en/qcml_emerging_market": "2026-11-27T20:46:01.777665+00:00",
       "checkpaper/audits": "2026-11-27T20:46:01.777665+00:00",
-      "helsinki-nlp/tatoeba-challenge": "2026-12-31T00:47:28.457408+00:00",
+      "helsinki-nlp/tatoeba-challenge": "2027-01-01T05:58:45.419833+00:00",
       "hplt-project/opuscleaner": "2026-12-31T01:11:17.997776+00:00",
       "kyutai-labs/moshi": "2026-12-31T01:11:17.997776+00:00",
       "laion-ai/clip_benchmark": "2026-12-31T16:32:28.296963+00:00",
@@ -1305,14 +1334,14 @@
       "openeurollm/post-training": "2026-12-31T16:32:28.296963+00:00",
       "hamed-razavi/risk-aware-llm-agents": "2026-12-04T20:58:19.706608+00:00",
       "heartyhaven/bench-doremi": "2026-12-04T20:58:19.706608+00:00",
-      "openeurollm/taskboard": "2026-12-30T19:22:50.413616+00:00",
+      "openeurollm/taskboard": "2027-01-01T05:58:45.419833+00:00",
       "agrimanager-framework/agrimanager": "2026-12-08T18:29:28.507218+00:00",
-      "codegraphcontext/codegraphcontext": "2026-12-31T00:47:28.457408+00:00",
-      "gc-os-ai/mentoring-projects": "2026-12-31T00:47:28.457408+00:00",
+      "codegraphcontext/codegraphcontext": "2027-01-01T05:58:45.419833+00:00",
+      "gc-os-ai/mentoring-projects": "2027-01-01T05:58:45.419833+00:00",
       "pgmpy/pgmpy": "2026-12-22T14:06:46.097163+00:00",
       "qutech-delft/quantuminspire": "2026-12-31T12:54:33.600044+00:00",
       "shap/shap": "2026-12-31T12:54:33.600044+00:00",
-      "sktime/sktime": "2026-12-30T19:22:50.413616+00:00",
+      "sktime/sktime": "2027-01-01T05:58:45.419833+00:00",
       "eldridzakis/signal-guard": "2026-12-11T11:19:42.844680+00:00",
       "ggnhbd/atfree": "2026-12-11T11:19:42.844680+00:00",
       "guylaban/rage": "2026-12-16T02:23:26.762810+00:00",
@@ -1324,8 +1353,8 @@
       "dlr-rm/stable-baselines3": "2026-12-31T16:32:28.296963+00:00",
       "fedbiomed/fedbiomed": "2026-12-31T16:32:28.296963+00:00",
       "flwrlabs/flower": "2026-12-31T16:32:28.296963+00:00",
-      "kornia/kornia": "2026-12-30T19:22:50.413616+00:00",
-      "mne-tools/mne-python": "2026-12-30T19:22:50.413616+00:00",
+      "kornia/kornia": "2027-01-01T05:58:45.419833+00:00",
+      "mne-tools/mne-python": "2027-01-01T05:58:45.419833+00:00",
       "frieslab-stanford/blindspot": "2026-12-28T09:01:05.790714+00:00",
       "kyutai-labs/hibiki-zero": "2026-12-28T09:01:05.790714+00:00",
       "pyg-team/pytorch_geometric": "2026-12-31T00:47:28.457408+00:00",
@@ -1357,11 +1386,12 @@
       "chi2liu/gguflash": "2026-12-31T08:44:16.097407+00:00",
       "greek-guardian/kadllm": "2026-12-31T08:44:16.097407+00:00",
       "lorendw7/not-all-relations-are-equally-reliable": "2026-12-31T12:54:33.600044+00:00",
-      "kyutai-labs/structure-agnostic-distillation": "2026-12-31T16:32:28.296963+00:00"
+      "kyutai-labs/structure-agnostic-distillation": "2026-12-31T16:32:28.296963+00:00",
+      "longmemos/uamp-spec": "2027-01-01T05:58:45.419833+00:00"
     },
     "coverage": [
       {
-        "repo": "LAION-AI/CLIP_benchmark",
+        "repo": "kornia/kornia",
         "readme": 1,
         "issues": 0,
         "comments": 0,
@@ -1371,7 +1401,28 @@
         ]
       },
       {
-        "repo": "OpenEuroLLM/post-training",
+        "repo": "mne-tools/mne-python",
+        "readme": 1,
+        "issues": 1,
+        "comments": 1,
+        "manifests": 1,
+        "truncated": [
+          "issues"
+        ]
+      },
+      {
+        "repo": "OpenEuroLLM/Taskboard",
+        "readme": 1,
+        "issues": 3,
+        "comments": 23,
+        "manifests": 0,
+        "truncated": [
+          "issues",
+          "comments:380"
+        ]
+      },
+      {
+        "repo": "sktime/sktime",
         "readme": 1,
         "issues": 0,
         "comments": 0,
@@ -1381,7 +1432,17 @@
         ]
       },
       {
-        "repo": "OpenLLM-France/Luciole-Training",
+        "repo": "CodeGraphContext/CodeGraphContext",
+        "readme": 1,
+        "issues": 0,
+        "comments": 0,
+        "manifests": 1,
+        "truncated": [
+          "issues"
+        ]
+      },
+      {
+        "repo": "gc-os-ai/mentoring-projects",
         "readme": 1,
         "issues": 0,
         "comments": 0,
@@ -1391,49 +1452,19 @@
         ]
       },
       {
-        "repo": "Pleias/Pleias-RAG-Library",
-        "readme": 1,
-        "issues": 1,
-        "comments": 0,
-        "manifests": 1,
-        "truncated": [
-          "issues"
-        ]
-      },
-      {
-        "repo": "DLR-RM/stable-baselines3",
+        "repo": "LongmemOS/uamp-spec",
         "readme": 1,
         "issues": 0,
         "comments": 0,
-        "manifests": 1,
-        "truncated": [
-          "issues"
-        ]
-      },
-      {
-        "repo": "fedbiomed/fedbiomed",
-        "readme": 1,
-        "issues": 1,
-        "comments": 0,
-        "manifests": 2,
-        "truncated": [
-          "issues"
-        ]
-      },
-      {
-        "repo": "kyutai-labs/structure-agnostic-distillation",
-        "readme": 1,
-        "issues": 0,
-        "comments": 0,
-        "manifests": 1,
+        "manifests": 0,
         "truncated": []
       },
       {
-        "repo": "flwrlabs/flower",
+        "repo": "Helsinki-NLP/Tatoeba-Challenge",
         "readme": 1,
-        "issues": 0,
-        "comments": 0,
-        "manifests": 0,
+        "issues": 3,
+        "comments": 7,
+        "manifests": 1,
         "truncated": [
           "issues"
         ]
@@ -1441,667 +1472,1061 @@
     ],
     "edges": [
       {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/mlfoundations/open_clip",
+        "source": "https://github.com/kornia/kornia",
+        "target": "https://github.com/kornia/data",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/mlfoundations/open_clip/blob/main/docs/openclip_results.csv",
+          "source_entity": "https://github.com/kornia/kornia",
+          "source_url": "https://github.com/kornia/kornia/blob/main/README.md",
+          "excerpt": "https://github.com/kornia/data/raw/main/kornia_banner_pixie.png",
           "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "and captioning. - Results of OpenCLIP models on 38 datasets can be seen here: <https://github.com/mlfoundations/open_clip/blob/main/docs/openclip_results.csv>. - Results from \"Reproducible scaling laws for contrastive language-image lear"
+          "sha256": "3b9222ed1fd0b4c191c3db4d55dbc5f944f3706336557e6728e47c0d85c612a7",
+          "context": "<div align=\"center\"> <p align=\"center\"> <img width=\"55%\" src=\"https://github.com/kornia/data/raw/main/kornia_banner_pixie.png\" /> </p> --- English | [简体中文](README_zh-CN.md) <p align=\"center\"> <a href="
         }
       },
       {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/laion-ai/scaling-laws-openclip",
+        "source": "https://github.com/kornia/kornia",
+        "target": "https://github.com/kornia/kornia-examples",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/LAION-AI/scaling-laws-openclip",
+          "source_entity": "https://github.com/kornia/kornia",
+          "source_url": "https://github.com/kornia/kornia/blob/main/README.md",
+          "excerpt": "https://github.com/kornia/kornia-examples",
           "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "-image learning\" [[arXiv]](https://arxiv.org/abs/2212.07143) can be seen here: <https://github.com/LAION-AI/scaling-laws-openclip> - Results from \"Scaling Laws for Robust Comparison of Open Foundation Language"
+          "sha256": "3b9222ed1fd0b4c191c3db4d55dbc5f944f3706336557e6728e47c0d85c612a7",
+          "context": "Now</a> • <a href=\"https://www.kornia.org/tutorials/\">Tutorials</a> • <a href=\"https://github.com/kornia/kornia-examples\">Examples</a> • <a href=\"https://www.kornia.org/kornia-blog/\">Blog</a> • <a hre"
         }
       },
       {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/laion-ai/scaling-laws-for-comparison",
+        "source": "https://github.com/mne-tools/mne-python",
+        "target": "https://github.com/micheles/decorator",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/LAION-AI/scaling-laws-for-comparison",
+          "source_entity": "https://github.com/mne-tools/mne-python",
+          "source_url": "https://github.com/mne-tools/mne-python/blob/main/README.rst",
+          "excerpt": "https://github.com/micheles/decorator",
           "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "ls and Datasets\" [[arXiv]](https://arxiv.org/abs/2506.04598) can be seen here: <https://github.com/LAION-AI/scaling-laws-for-comparison> ## Features * Support for zero-shot classification and zero-shot retrieval,"
+          "sha256": "6b60385d5d362336199419fd01331c126b758528248c1612e1baf5325c1b8337",
+          "context": "ED BY MNE-TOOLS ↓↓↓ - `Python <https://www.python.org>`__ ≥ 3.11 - `decorator <https://github.com/micheles/decorator>`__ ≥ 5.1 - `Jinja2 <https://jinja.palletsprojects.com/>`__ ≥ 3.1 - `lazy-loade"
         }
       },
       {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/rinnakk/japanese-clip",
+        "source": "https://github.com/mne-tools/mne-python",
+        "target": "https://github.com/pycqa/bandit",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/rinnakk/japanese-clip",
+          "source_entity": "https://github.com/mne-tools/mne-python",
+          "source_url": "https://github.com/mne-tools/mne-python/blob/main/README.rst",
+          "excerpt": "https://github.com/PyCQA/bandit",
           "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "https://github.com/mlfoundations/open_clip) pre-trained models, [Japanese CLIP](https://github.com/rinnakk/japanese-clip), and [NLLB CLIP](https://arxiv.org/abs/2309.01859) for general multilingual ab"
+          "sha256": "6b60385d5d362336199419fd01331c126b758528248c1612e1baf5325c1b8337",
+          "context": "it| image:: https://img.shields.io/badge/Security-Bandit-yellow.svg :target: https://github.com/PyCQA/bandit .. |OpenSSF| image:: https://www.bestpractices.dev/projects/7783/badge :tar"
         }
       },
       {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/google-research/task_adaptation",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/google-research/task_adaptation",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "s.html), [tensorflow datasets](https://www.tensorflow.org/datasets), and [VTAB](https://github.com/google-research/task_adaptation). * Support for various multilingual datasets for classification and retrieval"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/google-research/mseb",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/google-research/mseb.git",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "aluation)): ```bash uv tool install \"clip-benchmark[audio]\" --with \"mseb @ git+https://github.com/google-research/mseb.git@42595cf4fb55a96adfc77ace544fb19d27490a3b\" ``` For development, clone the repos"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://huggingface.co/datasets/clip-benchmark/wds_",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://huggingface.co/datasets/clip-benchmark/wds_",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "rained_model models.txt \\ --dataset \"webdatasets.txt\" \\ --dataset_root \"https://huggingface.co/datasets/clip-benchmark/wds_{dataset_cleaned}/tree/main\" \\ --output \"benchmark_{dataset}_{pretrained}_{m"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/openai/clip",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/openai/CLIP",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "` Remarks: - The new tokenizer/model must enable to do the following things as https://github.com/openai/CLIP#usage - `tokenizer(texts).to(device)` ... `texts` is a list of string - `m"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/gregor-ge/babel-imagenet",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/gregor-ge/Babel-ImageNet",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "glish), `ar` (arabic). - We also support Babel ImageNet classnames and prompts (https://github.com/gregor-ge/Babel-ImageNet), which can be used as the following: `clip_benchmark eval --model xlm-roberta-"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://huggingface.co/facebook/nllb-200-3.3B",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://huggingface.co/facebook/nllb-200-3.3B",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "ions from Flickr30k dataset translated to 200 languages using [NLLB-3.3B model](https://huggingface.co/facebook/nllb-200-3.3B) (zero-shot retrieval) - `clip_benchmark eval --model xlm-roberta-base-ViT-B-3"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/adobe-research/cross-lingual-test-dataset-xtd10",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/adobe-research/Cross-lingual-Test-Dataset-XTD10",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "ets/flickr30k_200.py#L15). For XTD200 dataset, which has captions from [XTD10](https://github.com/adobe-research/Cross-lingual-Test-Dataset-XTD10) dataset translated to 200 languages using [NLLB-3.3B model](https://huggingfac"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/raivnlab/sugar-crepe",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/RAIVNLab/sugar-crepe",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "/datasets/xtd200.py#L15). ### Compositionality evaluation For [Sugar Crepe](https://github.com/RAIVNLab/sugar-crepe): `clip_benchmark eval --model ViT-B-32 --pretrained laion400m_e32 --dataset="
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://huggingface.co/datasets/facebook/winoground",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://huggingface.co/datasets/facebook/winoground/",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "ned laion400m_e32 --dataset=sugar_crepe --output=result.json` For [winoground](https://huggingface.co/datasets/facebook/winoground/): `clip_benchmark eval --model ViT-B-32 --pretrained laion400m_e32 --dataset=w"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/webdataset/webdataset",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/webdataset/webdataset",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": ". ### Webdataset example Here is an example on how to run it on [webdatasets](https://github.com/webdataset/webdataset). First, you need to install `webdataset`. `pip install webdataset` #### Crea"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/embeddings-benchmark/mteb",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/embeddings-benchmark/mteb",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "_prompts.json` ### Audio evaluation Audio-text models are evaluated on [MAEB](https://github.com/embeddings-benchmark/mteb), [MSEB](https://github.com/google-research/mseb) and [HEAR](https://hearbenchm"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://huggingface.co/datasets/laion/clap-benchmark",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://huggingface.co/datasets/laion/clap-benchmark",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "l three benchmarks comes from one WebDataset repository, [laion/clap-benchmark](https://huggingface.co/datasets/laion/clap-benchmark) (subsets `maeb`, `mseb` and `hear`, one split per source dataset). The split o"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://huggingface.co/datasets/google/svq",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://huggingface.co/datasets/google/svq",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "57 English sound and text embedding tasks, on FSD50K, the English part of [SVQ](https://huggingface.co/datasets/google/svq) and the ten [BirdSet](https://huggingface.co/datasets/DBD-research-group/BirdS"
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://huggingface.co/datasets/DBD-research-group/BirdSet",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://huggingface.co/datasets/DBD-research-group/BirdSet",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "part of [SVQ](https://huggingface.co/datasets/google/svq) and the ten [BirdSet](https://huggingface.co/datasets/DBD-research-group/BirdSet) test sets. **HEAR** uses the 48 kHz tasks of the HEAR 2021 release ([Zenodo]("
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/facebookresearch/slip",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/facebookresearch/SLIP",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": "d pre-trained models are used in the command line interface. - Thanks to [SLIP](https://github.com/facebookresearch/SLIP) authors, some zero-shot templates and classnames are from there. - Thanks to ["
-        }
-      },
-      {
-        "source": "https://github.com/laion-ai/clip_benchmark",
-        "target": "https://github.com/mlfoundations/wise-ft",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/laion-ai/clip_benchmark",
-          "source_url": "https://github.com/LAION-AI/CLIP_benchmark/blob/main/README.md",
-          "excerpt": "https://github.com/mlfoundations/wise-ft",
-          "type": "readme_reference",
-          "sha256": "1162e13a9a84426f16309a60d1f261cfefb7ed37ff99bb3d44bd535037e3ae1b",
-          "context": ", some zero-shot templates and classnames are from there. - Thanks to [Wise-ft](https://github.com/mlfoundations/wise-ft) authors, Imagenet robustness datasets code is adapted from there - Thanks to ["
-        }
-      },
-      {
-        "source": "https://github.com/openeurollm/post-training",
+        "source": "https://github.com/openeurollm/taskboard",
         "target": "https://github.com/openeurollm/oellm-autoexp",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/openeurollm/post-training",
-          "source_url": "https://github.com/OpenEuroLLM/post-training/blob/main/README.md",
-          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp",
-          "type": "readme_reference",
-          "sha256": "ace057f5dde866948c9390c61364f0662607b408824edff6560e69f0b64b498d",
-          "context": "nal orchestrator owns An external orchestrator (for example an [oellm-autoexp](https://github.com/OpenEuroLLM/oellm-autoexp) pool) can own the SLURM allocation and the restarts. In that case, do not subm"
-        }
-      },
-      {
-        "source": "https://github.com/openeurollm/post-training",
-        "target": "https://github.com/hiyouga/llamafactory",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/post-training",
-          "source_url": "https://github.com/OpenEuroLLM/post-training/blob/main/README.md",
-          "excerpt": "https://github.com/hiyouga/LlamaFactory",
-          "type": "readme_reference",
-          "sha256": "ace057f5dde866948c9390c61364f0662607b408824edff6560e69f0b64b498d",
-          "context": "aling ``` ## LlamaFactory Backend An alternative backend using [LlamaFactory](https://github.com/hiyouga/LlamaFactory) for training, running inside a Singularity container. ### Setup 1. Build the"
-        }
-      },
-      {
-        "source": "https://github.com/openllm-france/luciole-training",
-        "target": "https://github.com/linagora-labs/datatrove",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/luciole-training",
-          "source_url": "https://github.com/OpenLLM-France/Luciole-Training/blob/main/README.md",
-          "excerpt": "https://github.com/linagora-labs/datatrove",
-          "type": "readme_reference",
-          "sha256": "fed8d6f5a381af16770869906d972e07a2607ceec09c0ac3b1197814bbff83e4",
-          "context": "cessing**: `data/README.md` — conda `datatrove-env` (Python 3.10) + [datatrove](https://github.com/linagora-labs/datatrove) fork - **Pretraining**: `pretrain/README.md` — NeMo module on Jean-Zay + `zarr"
-        }
-      },
-      {
-        "source": "https://github.com/openllm-france/luciole-training",
-        "target": "https://github.com/openllm-france/lighteval",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openllm-france/luciole-training",
-          "source_url": "https://github.com/OpenLLM-France/Luciole-Training/blob/main/README.md",
-          "excerpt": "https://github.com/OpenLLM-France/lighteval",
-          "type": "readme_reference",
-          "sha256": "fed8d6f5a381af16770869906d972e07a2607ceec09c0ac3b1197814bbff83e4",
-          "context": "`uv` - **Evaluation**: `evaluation/README.md` — conda `eval-env` + [lighteval](https://github.com/OpenLLM-France/lighteval) fork ## Key Environment Variables | Variable | Description | |----------|---"
-        }
-      },
-      {
-        "source": "https://github.com/pleias/pleias-rag-library",
-        "target": "https://huggingface.co/PleIAs/Pleias-RAG-350M",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pleias/pleias-rag-library",
-          "source_url": "https://github.com/Pleias/Pleias-RAG-Library/blob/main/README.md",
-          "excerpt": "https://huggingface.co/PleIAs/Pleias-RAG-350M",
-          "type": "readme_reference",
-          "sha256": "5dd01d2c6420a93981d5d4a0aad02c1257853e1c45de5fbfd2b5e908484134de",
-          "context": "by literal quotations. Currently this includes two models: * [Pleias-RAG-350M](https://huggingface.co/PleIAs/Pleias-RAG-350M), a phone-sized SLM with 350 million parameters. * [Pleias-RAG-1B](https://hugg"
-        }
-      },
-      {
-        "source": "https://github.com/pleias/pleias-rag-library",
-        "target": "https://huggingface.co/PleIAs/Pleias-RAG-1B",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pleias/pleias-rag-library",
-          "source_url": "https://github.com/Pleias/Pleias-RAG-Library/blob/main/README.md",
-          "excerpt": "https://huggingface.co/PleIAs/Pleias-RAG-1B",
-          "type": "readme_reference",
-          "sha256": "5dd01d2c6420a93981d5d4a0aad02c1257853e1c45de5fbfd2b5e908484134de",
-          "context": "ias-RAG-350M), a phone-sized SLM with 350 million parameters. * [Pleias-RAG-1B](https://huggingface.co/PleIAs/Pleias-RAG-1B), a 1.2B parameters SLM. Pleias-RAG-Library was developed by Mattia Nee. This"
-        }
-      },
-      {
-        "source": "https://github.com/pleias/pleias-rag-library",
-        "target": "https://github.com/goun7/dumen",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/pleias/pleias-rag-library",
-          "source_url": "https://github.com/Pleias/Pleias-RAG-Library/issues/18",
-          "excerpt": "https://github.com/goun7/Dumen",
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/470",
+          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp.git",
           "type": "issue_reference",
-          "sha256": "c786327fab87abf3c2c09472dfbb9aee67628edf63a58dc4731fb6eabd6877b1",
-          "context": "w EU labs where a non-English audit surface is genuinely relevant. Repository: https://github.com/goun7/Dumen — close this issue freely if off-topic; a pointer to the right channel is a use"
+          "sha256": "a13e45e27adfbb7cce8d80cd196d1d24a8c3b41b2d0b7409281553470af2de34",
+          "context": "1516` and `project_462002530` (data is here) 2. Clone oellm-autoexp: `git clone https://github.com/OpenEuroLLM/oellm-autoexp.git --recurse-submodules` 3. Checkout to **pretraining branch**: `git checkout prod"
         }
       },
       {
-        "source": "https://github.com/dlr-rm/stable-baselines3",
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/oellm-monitoring",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/470",
+          "excerpt": "https://github.com/OpenEuroLLM/oellm-monitoring",
+          "type": "issue_reference",
+          "sha256": "a13e45e27adfbb7cce8d80cd196d1d24a8c3b41b2d0b7409281553470af2de34",
+          "context": "ic W&B sync can be done with `oellm-monitoring` tag @tvosch - Monitoring tool: https://github.com/OpenEuroLLM/oellm-monitoring - Please keep track of a LOGBOOK.md, can be in the same repo (Prelude-base temp"
+        }
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/annealing-experiments",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/380#issuecomment-6452214003",
+          "excerpt": "https://github.com/OpenEuroLLM/annealing-experiments/blob/main/prelude/datamix_mn5_multilingual4_dominant0.txt",
+          "type": "public_issue_comment_reference",
+          "sha256": "d81d3e3736017ccf098e99bab1c899b5e420e446ed7313f767ec7d1f3bec26fb",
+          "context": "i believe we have a suitable data mix file for the first experiment: https://github.com/OpenEuroLLM/annealing-experiments/blob/main/prelude/datamix_mn5_multilingual4_dominant0.txt ``` ./create_mixture_lumi.py --base /gpfs/projects/ehpc533/training-data-colle"
+        }
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/oellm-autoexp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241",
+          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp/tree/exp_irene",
+          "type": "public_issue_comment_reference",
+          "sha256": "6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f",
+          "context": "### Environment - Cluster: MareNostrum 5 - Code: [OpenEuroLLM/oellm-autoexp](https://github.com/OpenEuroLLM/oellm-autoexp/tree/exp_irene), branch `exp_irene` - model: [`config/backend/megatron/qwen3_5_moe_35BA3B_v0"
+        }
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/nvidia-megatron-lm",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241",
+          "excerpt": "https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19",
+          "type": "public_issue_comment_reference",
+          "sha256": "6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f",
+          "context": "-35B-A3B-scaling-mn5) - Megatron LM submodule: [OpenEuroLLM/NVIDIA-Megatron-LM](https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19), branch `oellm/v0.19` at `7f9b593` (0.19.1)."
+        }
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/oellm-autoexp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981",
+          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp/tree/feat/hybrid-v0.19",
+          "type": "public_issue_comment_reference",
+          "sha256": "97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc",
+          "context": "ronment - Cluster: MareNostrum 5 (ehpc533) - Code: [OpenEuroLLM/oellm-autoexp](https://github.com/OpenEuroLLM/oellm-autoexp/tree/feat/hybrid-v0.19), branch `feat/hybrid-v0.19` (`fe52c78`) - suites: `config/experiments/korbi/"
+        }
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/nvidia-megatron-lm",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981",
+          "excerpt": "https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19-hybrid",
+          "type": "public_issue_comment_reference",
+          "sha256": "97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc",
+          "context": "sorBoard logs on MN5) - Megatron LM submodule: [OpenEuroLLM/NVIDIA-Megatron-LM](https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19-hybrid), branch `oellm/v0.19-hybrid` at `56f2d4681`"
+        }
+      },
+      {
+        "source": "https://github.com/sktime/sktime",
         "target": "https://github.com/psf/black",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/dlr-rm/stable-baselines3",
-          "source_url": "https://github.com/DLR-RM/stable-baselines3/blob/master/README.md",
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
           "excerpt": "https://github.com/psf/black",
           "type": "readme_reference",
-          "sha256": "841c92cebfd6b3b98b59f4cf10b76e028a6f92e5d94141a1b0fde09af1249aef",
-          "context": "yml) [![codestyle](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black) # Stable Baselines3 <img src=\"docs/\\_static/img/logo.png\" align=\"right\" wid"
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "n.org/) [![!black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black) | | **Downloads** | ![PyPI - Downloads](https://img.shields.io/pypi/dw/sktime"
         }
       },
       {
-        "source": "https://github.com/dlr-rm/stable-baselines3",
-        "target": "https://github.com/hill-a/stable-baselines",
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/sktime/sktime-tutorial-pydata-global-2021",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/dlr-rm/stable-baselines3",
-          "source_url": "https://github.com/DLR-RM/stable-baselines3/blob/master/README.md",
-          "excerpt": "https://github.com/hill-a/stable-baselines",
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/sktime/sktime-tutorial-pydata-global-2021",
           "type": "readme_reference",
-          "sha256": "841c92cebfd6b3b98b59f4cf10b76e028a6f92e5d94141a1b0fde09af1249aef",
-          "context": "rning algorithms in PyTorch. It is the next major version of [Stable Baselines](https://github.com/hill-a/stable-baselines). You can read a detailed presentation of Stable Baselines3 in the [v1.0 blog"
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "es [examples]: https://www.sktime.net/en/latest/examples.html [video tutorial]: https://github.com/sktime/sktime-tutorial-pydata-global-2021 [api reference]: https://www.sktime.net/en/latest/api_reference.html [changelog"
         }
       },
       {
-        "source": "https://github.com/dlr-rm/stable-baselines3",
-        "target": "https://github.com/stable-baselines-team/stable-baselines3-contrib",
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/conda-forge/sktime-feedstock",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/dlr-rm/stable-baselines3",
-          "source_url": "https://github.com/DLR-RM/stable-baselines3/blob/master/README.md",
-          "excerpt": "https://github.com/Stable-Baselines-Team/stable-baselines3-contrib",
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/conda-forge/sktime-feedstock",
           "type": "readme_reference",
-          "sha256": "841c92cebfd6b3b98b59f4cf10b76e028a6f92e5d94141a1b0fde09af1249aef",
-          "context": "iated repositories: - newer algorithms are regularly added to the [SB3 Contrib](https://github.com/Stable-Baselines-Team/stable-baselines3-contrib) repository - faster variants are developed in the [SBX (SB3 + Jax)](https://gi"
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "e build recipe and configuration is maintained in [this conda-forge repository](https://github.com/conda-forge/sktime-feedstock). ```bash conda install -c conda-forge sktime ``` or, with maximum dependenci"
         }
       },
       {
-        "source": "https://github.com/dlr-rm/stable-baselines3",
-        "target": "https://github.com/araffin/sbx",
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/all-contributors/all-contributors",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/dlr-rm/stable-baselines3",
-          "source_url": "https://github.com/DLR-RM/stable-baselines3/blob/master/README.md",
-          "excerpt": "https://github.com/araffin/sbx",
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/all-contributors/all-contributors",
           "type": "readme_reference",
-          "sha256": "841c92cebfd6b3b98b59f4cf10b76e028a6f92e5d94141a1b0fde09af1249aef",
-          "context": "s3-contrib) repository - faster variants are developed in the [SBX (SB3 + Jax)](https://github.com/araffin/sbx) repository - the training framework for SB3, the RL Zoo, has an active [roadma"
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "re are many ways to join the sktime community. We follow the [all-contributors](https://github.com/all-contributors/all-contributors) specification: all kinds of contributions are welcome - not just code. | Docu"
         }
       },
       {
-        "source": "https://github.com/dlr-rm/stable-baselines3",
-        "target": "https://github.com/dlr-rm/rl-baselines3-zoo",
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/sktime/mentoring",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/dlr-rm/stable-baselines3",
-          "source_url": "https://github.com/DLR-RM/stable-baselines3/blob/master/README.md",
-          "excerpt": "https://github.com/DLR-RM/rl-baselines3-zoo/issues/299",
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/sktime/mentoring",
           "type": "readme_reference",
-          "sha256": "841c92cebfd6b3b98b59f4cf10b76e028a6f92e5d94141a1b0fde09af1249aef",
-          "context": "epository - the training framework for SB3, the RL Zoo, has an active [roadmap](https://github.com/DLR-RM/rl-baselines3-zoo/issues/299) ## Migration guide: from Stable-Baselines (SB2) to Stable-Baselines3 (SB3) A"
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "ce]: https://www.sktime.net/en/latest/get_involved/governance.html [mentoring]: https://github.com/sktime/mentoring [meetings]: https://calendar.google.com/calendar/u/0/embed?src=sktime.toolbox@g"
         }
       },
       {
-        "source": "https://github.com/dlr-rm/stable-baselines3",
-        "target": "https://github.com/araffin/rl-tutorial-jnrr19",
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/sktime/enhancement-proposals",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/dlr-rm/stable-baselines3",
-          "source_url": "https://github.com/DLR-RM/stable-baselines3/blob/master/README.md",
-          "excerpt": "https://github.com/araffin/rl-tutorial-jnrr19",
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/sktime/enhancement-proposals",
           "type": "readme_reference",
-          "sha256": "841c92cebfd6b3b98b59f4cf10b76e028a6f92e5d94141a1b0fde09af1249aef",
-          "context": "xamples can be executed online using Google Colab notebooks: - [Full Tutorial](https://github.com/araffin/rl-tutorial-jnrr19) - [All Notebooks](https://github.com/Stable-Baselines-Team/rl-colab-notebooks/"
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "alendar/u/0/embed?src=sktime.toolbox@gmail.com&ctz=UTC [enhancement proposals]: https://github.com/sktime/enhancement-proposals [roles]: https://www.sktime.net/en/latest/about/team.html ## :trophy: Hall of"
         }
       },
       {
-        "source": "https://github.com/dlr-rm/stable-baselines3",
-        "target": "https://github.com/stable-baselines-team/rl-colab-notebooks",
+        "source": "https://github.com/codegraphcontext/codegraphcontext",
+        "target": "https://github.com/rizsotto/bear",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/dlr-rm/stable-baselines3",
-          "source_url": "https://github.com/DLR-RM/stable-baselines3/blob/master/README.md",
-          "excerpt": "https://github.com/Stable-Baselines-Team/rl-colab-notebooks/tree/sb3",
+          "source_entity": "https://github.com/codegraphcontext/codegraphcontext",
+          "source_url": "https://github.com/CodeGraphContext/CodeGraphContext/blob/main/README.md",
+          "excerpt": "https://github.com/rizsotto/Bear",
           "type": "readme_reference",
-          "sha256": "841c92cebfd6b3b98b59f4cf10b76e028a6f92e5d94141a1b0fde09af1249aef",
-          "context": "Full Tutorial](https://github.com/araffin/rl-tutorial-jnrr19) - [All Notebooks](https://github.com/Stable-Baselines-Team/rl-colab-notebooks/tree/sb3) - [Getting Started](https://colab.research.google.com/github/Stable-Baselines-"
+          "sha256": "ea271b0c1d18c7886738376dee14f1d746b6a2a83f017e9cc4d01f18f1c7c284",
+          "context": "example, generated by CMake with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` or [Bear](https://github.com/rizsotto/Bear)). CGC also searches `build/` and `cmake-build-*/`. If it is missing, CGC warns"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://github.com/adrienrr/structure-agnostic-distillation",
+        "source": "https://github.com/gc-os-ai/mentoring-projects",
+        "target": "https://github.com/european-summer-of-code/esoc2026",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://github.com/AdrienRR/structure-agnostic-distillation.git",
+          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
+          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
+          "excerpt": "https://github.com/european-summer-of-code/esoc2026/",
           "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "h | sh ``` **2. Clone this repository and sync dependencies:** ```sh git clone https://github.com/AdrienRR/structure-agnostic-distillation.git cd structure-agnostic-distillation uv sync ``` This installs Python 3.10 and th"
+          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
+          "context": "s projects under the GC.OS umbrella for 2026, for: * [European Summer of Code](https://github.com/european-summer-of-code/esoc2026/) * [Google Summer of Code](https://summerofcode.withgoogle.com/) * project spec"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://huggingface.co/datasets/arijitghosh/T2I-ImageNet-Normal",
+        "source": "https://github.com/gc-os-ai/mentoring-projects",
+        "target": "https://github.com/pgmpy/pgmpy",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://huggingface.co/datasets/arijitghosh/T2I-ImageNet-Normal",
+          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
+          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
+          "excerpt": "https://github.com/pgmpy/pgmpy/wiki/GSoC-2026-Project-Ideas",
           "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "502.21318), hosted on the Hugging Face Hub at [arijitghosh/T2I-ImageNet-Normal](https://huggingface.co/datasets/arijitghosh/T2I-ImageNet-Normal). Its webdataset shards hold one caption per ImageNet training image, along wit"
+          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
+          "context": "f affiliated projects: https://gcos.ai/projects * [`pgmpy` project ideas 2026](https://github.com/pgmpy/pgmpy/wiki/GSoC-2026-Project-Ideas) * [`pyGAM` project ideas 2026](https://github.com/gc-os-ai/mentoring-projects/"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://github.com/openai/guided-diffusion",
+        "source": "https://github.com/gc-os-ai/mentoring-projects",
+        "target": "https://github.com/sktime/mentoring",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://github.com/openai/guided-diffusion/tree/main/evaluations",
+          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
+          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
+          "excerpt": "https://github.com/sktime/mentoring/blob/main/internships/projects_2026.md#pytorch-forecasting-and-dsipts",
           "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "BGE_LARGE ``` **FID evaluator.** FID is computed with OpenAI's [ADM evaluator](https://github.com/openai/guided-diffusion/tree/main/evaluations) against its ImageNet 256×256 reference batch. The evaluator needs TensorFlow,"
+          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
+          "context": "-projects/blob/main/2026/pyGAM.md) * [`pytorch-forecasting` project ideas 2026](https://github.com/sktime/mentoring/blob/main/internships/projects_2026.md#pytorch-forecasting-and-dsipts) * [`skpro` project ideas 2026](https://github.com/sktime/mentoring/blob/main/i"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://github.com/hustvl/lightningdit",
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt-train",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://github.com/hustvl/LightningDiT",
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
+          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md",
           "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "🤝 Acknowledgments and Citation This code builds on: * [VA-VAE / LightningDiT](https://github.com/hustvl/LightningDiT) * [latent-diffusion](https://github.com/CompVis/latent-diffusion) and [taming-"
+          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
+          "context": "nd [results](results/tatoeba-results-sorted-langpair.md) ([training procedures](https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md)) * [The OPUS-MT leaderboard](https://opus.nlpl.eu/dashboard/) * [The status of"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://github.com/compvis/latent-diffusion",
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://github.com/CompVis/latent-diffusion",
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
+          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
           "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "AE / LightningDiT](https://github.com/hustvl/LightningDiT) * [latent-diffusion](https://github.com/CompVis/latent-diffusion) and [taming-transformers](https://github.com/CompVis/taming-transformers) * [S"
+          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
+          "context": "d) We publish (reasonable) models to be re-used and deployed through [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) and linked from the [model subdir in this github](models). This includes multi"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://github.com/compvis/taming-transformers",
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://github.com/CompVis/taming-transformers",
-          "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "ffusion](https://github.com/CompVis/latent-diffusion) and [taming-transformers](https://github.com/CompVis/taming-transformers) * [SiT](https://github.com/willisma/SiT) * [DINOv2](https://github.com/faceboo"
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
+          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
+          "type": "issue_reference",
+          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
+          "context": "On this repo, the license attached is CC BY-NC-SA 4.0, however, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tel"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://github.com/willisma/sit",
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt-train",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://github.com/willisma/SiT",
-          "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "d [taming-transformers](https://github.com/CompVis/taming-transformers) * [SiT](https://github.com/willisma/SiT) * [DINOv2](https://github.com/facebookresearch/dinov2) and [BGE](https://huggi"
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
+          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train",
+          "type": "issue_reference",
+          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
+          "context": "ver, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tell me that the models are available under CC BY 4.0 license. Whic"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://github.com/facebookresearch/dinov2",
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt-train",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://github.com/facebookresearch/dinov2",
-          "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "ompVis/taming-transformers) * [SiT](https://github.com/willisma/SiT) * [DINOv2](https://github.com/facebookresearch/dinov2) and [BGE](https://huggingface.co/BAAI/bge-large-en-v1.5) * The captioned Image"
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "he original trained models: 1. The earlier OPUS-MT training models repository: https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models 2. The more recent Tatoeba Challenge models repository: https://github.com/Hels"
         }
       },
       {
-        "source": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-        "target": "https://huggingface.co/BAAI/bge-large-en-v1.5",
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/models",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/kyutai-labs/structure-agnostic-distillation",
-          "source_url": "https://github.com/kyutai-labs/structure-agnostic-distillation/blob/main/README.md",
-          "excerpt": "https://huggingface.co/BAAI/bge-large-en-v1.5",
-          "type": "readme_reference",
-          "sha256": "cad3bbdc1c0b26ceaa85eb8a5ffa1a7ef764b354664b21e147df8b2c3a18970f",
-          "context": "/willisma/SiT) * [DINOv2](https://github.com/facebookresearch/dinov2) and [BGE](https://huggingface.co/BAAI/bge-large-en-v1.5) * The captioned ImageNet of [Degeorge et al. (2025)](https://arxiv.org/abs/250"
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/models",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "In addition, I noticed that the Helsinki-NLP models published on Hugging Face (https://huggingface.co/Helsinki-NLP/models) are converted from these original models (for example, using the model [conver"
         }
       },
       {
-        "source": "https://github.com/flwrlabs/flower",
-        "target": "https://github.com/huggingface/lerobot",
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/huggingface/transformers",
         "relationship": "references",
         "verification_status": "verified",
-        "last_seen": "2026-12-31T16:32:28.296963+00:00",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
         "evidence": {
-          "source_entity": "https://github.com/flwrlabs/flower",
-          "source_url": "https://github.com/flwrlabs/flower/blob/main/README.md",
-          "excerpt": "https://github.com/huggingface/lerobot",
-          "type": "readme_reference",
-          "sha256": "78c14755acc61560963ae2bdac00467ef4f523d5808a9d0712155baa32b77fae",
-          "context": "xgboost.readthedocs.io/en/stable/), [CatBoost](https://catboost.ai/), [LeRobot](https://github.com/huggingface/lerobot) for federated robots, [Pandas](https://pandas.pydata.org/) for federated analy"
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "d from these original models (for example, using the model [conversion scripts](https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py) provided in the Transformers library). Among the models released on Hugging Fa"
+        }
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "re associated with different license declarations, for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggin"
+        }
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggin"
+        }
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please ki"
+        }
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please kindly confirm the following understanding is correc"
+        }
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
+          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
+          "type": "issue_reference",
+          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
+          "context": "Hi, Not all language pairs are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train For example eng-spa is not there. It looks like there are only pairs up to part"
+        }
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
+          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
+          "type": "issue_reference",
+          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
+          "context": "looks like there are only pairs up to part of letter E. They are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt But this doesn't work with the latest Datasets library since there's custom co"
         }
       }
     ],
     "archive_edges": [
+      {
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/sktime/sktime-tutorial-pydata-global-2021",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/sktime/sktime-tutorial-pydata-global-2021",
+          "type": "readme_reference",
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "es [examples]: https://www.sktime.net/en/latest/examples.html [video tutorial]: https://github.com/sktime/sktime-tutorial-pydata-global-2021 [api reference]: https://www.sktime.net/en/latest/api_reference.html [changelog"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/sktime/mentoring",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/sktime/mentoring",
+          "type": "readme_reference",
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "ce]: https://www.sktime.net/en/latest/get_involved/governance.html [mentoring]: https://github.com/sktime/mentoring [meetings]: https://calendar.google.com/calendar/u/0/embed?src=sktime.toolbox@g"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/sktime/enhancement-proposals",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/sktime/enhancement-proposals",
+          "type": "readme_reference",
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "alendar/u/0/embed?src=sktime.toolbox@gmail.com&ctz=UTC [enhancement proposals]: https://github.com/sktime/enhancement-proposals [roles]: https://www.sktime.net/en/latest/about/team.html ## :trophy: Hall of"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/psf/black",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/psf/black",
+          "type": "readme_reference",
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "n.org/) [![!black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black) | | **Downloads** | ![PyPI - Downloads](https://img.shields.io/pypi/dw/sktime"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/conda-forge/sktime-feedstock",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/conda-forge/sktime-feedstock",
+          "type": "readme_reference",
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "e build recipe and configuration is maintained in [this conda-forge repository](https://github.com/conda-forge/sktime-feedstock). ```bash conda install -c conda-forge sktime ``` or, with maximum dependenci"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/sktime/sktime",
+        "target": "https://github.com/all-contributors/all-contributors",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/sktime/sktime",
+          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
+          "excerpt": "https://github.com/all-contributors/all-contributors",
+          "type": "readme_reference",
+          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
+          "context": "re are many ways to join the sktime community. We follow the [all-contributors](https://github.com/all-contributors/all-contributors) specification: all kinds of contributions are welcome - not just code. | Docu"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/oellm-monitoring",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/470",
+          "excerpt": "https://github.com/OpenEuroLLM/oellm-monitoring",
+          "type": "issue_reference",
+          "sha256": "a13e45e27adfbb7cce8d80cd196d1d24a8c3b41b2d0b7409281553470af2de34",
+          "context": "ic W&B sync can be done with `oellm-monitoring` tag @tvosch - Monitoring tool: https://github.com/OpenEuroLLM/oellm-monitoring - Please keep track of a LOGBOOK.md, can be in the same repo (Prelude-base temp"
+        },
+        "first_seen": "2026-12-30T19:22:50.413616+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/oellm-autoexp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/470",
+          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp.git",
+          "type": "issue_reference",
+          "sha256": "a13e45e27adfbb7cce8d80cd196d1d24a8c3b41b2d0b7409281553470af2de34",
+          "context": "1516` and `project_462002530` (data is here) 2. Clone oellm-autoexp: `git clone https://github.com/OpenEuroLLM/oellm-autoexp.git --recurse-submodules` 3. Checkout to **pretraining branch**: `git checkout prod"
+        },
+        "first_seen": "2026-12-30T19:22:50.413616+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/oellm-autoexp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981",
+          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp/tree/feat/hybrid-v0.19",
+          "type": "public_issue_comment_reference",
+          "sha256": "97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc",
+          "context": "ronment - Cluster: MareNostrum 5 (ehpc533) - Code: [OpenEuroLLM/oellm-autoexp](https://github.com/OpenEuroLLM/oellm-autoexp/tree/feat/hybrid-v0.19), branch `feat/hybrid-v0.19` (`fe52c78`) - suites: `config/experiments/korbi/"
+        },
+        "first_seen": "2026-12-23T18:21:29.109604+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/oellm-autoexp",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241",
+          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp/tree/exp_irene",
+          "type": "public_issue_comment_reference",
+          "sha256": "6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f",
+          "context": "### Environment - Cluster: MareNostrum 5 - Code: [OpenEuroLLM/oellm-autoexp](https://github.com/OpenEuroLLM/oellm-autoexp/tree/exp_irene), branch `exp_irene` - model: [`config/backend/megatron/qwen3_5_moe_35BA3B_v0"
+        },
+        "first_seen": "2026-12-23T18:21:29.109604+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/nvidia-megatron-lm",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981",
+          "excerpt": "https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19-hybrid",
+          "type": "public_issue_comment_reference",
+          "sha256": "97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc",
+          "context": "sorBoard logs on MN5) - Megatron LM submodule: [OpenEuroLLM/NVIDIA-Megatron-LM](https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19-hybrid), branch `oellm/v0.19-hybrid` at `56f2d4681`"
+        },
+        "first_seen": "2026-12-23T18:21:29.109604+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/nvidia-megatron-lm",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241",
+          "excerpt": "https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19",
+          "type": "public_issue_comment_reference",
+          "sha256": "6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f",
+          "context": "-35B-A3B-scaling-mn5) - Megatron LM submodule: [OpenEuroLLM/NVIDIA-Megatron-LM](https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19), branch `oellm/v0.19` at `7f9b593` (0.19.1)."
+        },
+        "first_seen": "2026-12-23T18:21:29.109604+00:00"
+      },
+      {
+        "source": "https://github.com/openeurollm/taskboard",
+        "target": "https://github.com/openeurollm/annealing-experiments",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/openeurollm/taskboard",
+          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/380#issuecomment-6452214003",
+          "excerpt": "https://github.com/OpenEuroLLM/annealing-experiments/blob/main/prelude/datamix_mn5_multilingual4_dominant0.txt",
+          "type": "public_issue_comment_reference",
+          "sha256": "d81d3e3736017ccf098e99bab1c899b5e420e446ed7313f767ec7d1f3bec26fb",
+          "context": "i believe we have a suitable data mix file for the first experiment: https://github.com/OpenEuroLLM/annealing-experiments/blob/main/prelude/datamix_mn5_multilingual4_dominant0.txt ``` ./create_mixture_lumi.py --base /gpfs/projects/ehpc533/training-data-colle"
+        },
+        "first_seen": "2026-12-08T18:29:28.507218+00:00"
+      },
+      {
+        "source": "https://github.com/mne-tools/mne-python",
+        "target": "https://github.com/pycqa/bandit",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/mne-tools/mne-python",
+          "source_url": "https://github.com/mne-tools/mne-python/blob/main/README.rst",
+          "excerpt": "https://github.com/PyCQA/bandit",
+          "type": "readme_reference",
+          "sha256": "6b60385d5d362336199419fd01331c126b758528248c1612e1baf5325c1b8337",
+          "context": "it| image:: https://img.shields.io/badge/Security-Bandit-yellow.svg :target: https://github.com/PyCQA/bandit .. |OpenSSF| image:: https://www.bestpractices.dev/projects/7783/badge :tar"
+        },
+        "first_seen": "2026-12-28T09:01:05.790714+00:00"
+      },
+      {
+        "source": "https://github.com/mne-tools/mne-python",
+        "target": "https://github.com/micheles/decorator",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/mne-tools/mne-python",
+          "source_url": "https://github.com/mne-tools/mne-python/blob/main/README.rst",
+          "excerpt": "https://github.com/micheles/decorator",
+          "type": "readme_reference",
+          "sha256": "6b60385d5d362336199419fd01331c126b758528248c1612e1baf5325c1b8337",
+          "context": "ED BY MNE-TOOLS ↓↓↓ - `Python <https://www.python.org>`__ ≥ 3.11 - `decorator <https://github.com/micheles/decorator>`__ ≥ 5.1 - `Jinja2 <https://jinja.palletsprojects.com/>`__ ≥ 3.1 - `lazy-loade"
+        },
+        "first_seen": "2026-12-28T09:01:05.790714+00:00"
+      },
+      {
+        "source": "https://github.com/kornia/kornia",
+        "target": "https://github.com/kornia/kornia-examples",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kornia/kornia",
+          "source_url": "https://github.com/kornia/kornia/blob/main/README.md",
+          "excerpt": "https://github.com/kornia/kornia-examples",
+          "type": "readme_reference",
+          "sha256": "3b9222ed1fd0b4c191c3db4d55dbc5f944f3706336557e6728e47c0d85c612a7",
+          "context": "Now</a> • <a href=\"https://www.kornia.org/tutorials/\">Tutorials</a> • <a href=\"https://github.com/kornia/kornia-examples\">Examples</a> • <a href=\"https://www.kornia.org/kornia-blog/\">Blog</a> • <a hre"
+        },
+        "first_seen": "2026-12-28T09:01:05.790714+00:00"
+      },
+      {
+        "source": "https://github.com/kornia/kornia",
+        "target": "https://github.com/kornia/data",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/kornia/kornia",
+          "source_url": "https://github.com/kornia/kornia/blob/main/README.md",
+          "excerpt": "https://github.com/kornia/data/raw/main/kornia_banner_pixie.png",
+          "type": "readme_reference",
+          "sha256": "3b9222ed1fd0b4c191c3db4d55dbc5f944f3706336557e6728e47c0d85c612a7",
+          "context": "<div align=\"center\"> <p align=\"center\"> <img width=\"55%\" src=\"https://github.com/kornia/data/raw/main/kornia_banner_pixie.png\" /> </p> --- English | [简体中文](README_zh-CN.md) <p align=\"center\"> <a href="
+        },
+        "first_seen": "2026-12-28T09:01:05.790714+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
+          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
+          "type": "issue_reference",
+          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
+          "context": "Hi, Not all language pairs are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train For example eng-spa is not there. It looks like there are only pairs up to part"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
+          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
+          "type": "issue_reference",
+          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
+          "context": "looks like there are only pairs up to part of letter E. They are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt But this doesn't work with the latest Datasets library since there's custom co"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please ki"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggin"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "re associated with different license declarations, for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggin"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please kindly confirm the following understanding is correc"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://huggingface.co/Helsinki-NLP/models",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://huggingface.co/Helsinki-NLP/models",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "In addition, I noticed that the Helsinki-NLP models published on Hugging Face (https://huggingface.co/Helsinki-NLP/models) are converted from these original models (for example, using the model [conver"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/huggingface/transformers",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "d from these original models (for example, using the model [conversion scripts](https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py) provided in the Transformers library). Among the models released on Hugging Fa"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt-train",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
+          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models",
+          "type": "public_issue_comment_reference",
+          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
+          "context": "he original trained models: 1. The earlier OPUS-MT training models repository: https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models 2. The more recent Tatoeba Challenge models repository: https://github.com/Hels"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt-train",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
+          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train",
+          "type": "issue_reference",
+          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
+          "context": "ver, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tell me that the models are available under CC BY 4.0 license. Whic"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt-train",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
+          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md",
+          "type": "readme_reference",
+          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
+          "context": "nd [results](results/tatoeba-results-sorted-langpair.md) ([training procedures](https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md)) * [The OPUS-MT leaderboard](https://opus.nlpl.eu/dashboard/) * [The status of"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
+          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
+          "type": "issue_reference",
+          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
+          "context": "On this repo, the license attached is CC BY-NC-SA 4.0, however, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tel"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
+        "target": "https://github.com/helsinki-nlp/opus-mt",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
+          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
+          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
+          "type": "readme_reference",
+          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
+          "context": "d) We publish (reasonable) models to be re-used and deployed through [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) and linked from the [model subdir in this github](models). This includes multi"
+        },
+        "first_seen": "2026-11-27T20:49:44.759151+00:00"
+      },
+      {
+        "source": "https://github.com/gc-os-ai/mentoring-projects",
+        "target": "https://github.com/sktime/mentoring",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
+          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
+          "excerpt": "https://github.com/sktime/mentoring/blob/main/internships/projects_2026.md#pytorch-forecasting-and-dsipts",
+          "type": "readme_reference",
+          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
+          "context": "-projects/blob/main/2026/pyGAM.md) * [`pytorch-forecasting` project ideas 2026](https://github.com/sktime/mentoring/blob/main/internships/projects_2026.md#pytorch-forecasting-and-dsipts) * [`skpro` project ideas 2026](https://github.com/sktime/mentoring/blob/main/i"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/gc-os-ai/mentoring-projects",
+        "target": "https://github.com/pgmpy/pgmpy",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
+          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
+          "excerpt": "https://github.com/pgmpy/pgmpy/wiki/GSoC-2026-Project-Ideas",
+          "type": "readme_reference",
+          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
+          "context": "f affiliated projects: https://gcos.ai/projects * [`pgmpy` project ideas 2026](https://github.com/pgmpy/pgmpy/wiki/GSoC-2026-Project-Ideas) * [`pyGAM` project ideas 2026](https://github.com/gc-os-ai/mentoring-projects/"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/gc-os-ai/mentoring-projects",
+        "target": "https://github.com/european-summer-of-code/esoc2026",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
+          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
+          "excerpt": "https://github.com/european-summer-of-code/esoc2026/",
+          "type": "readme_reference",
+          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
+          "context": "s projects under the GC.OS umbrella for 2026, for: * [European Summer of Code](https://github.com/european-summer-of-code/esoc2026/) * [Google Summer of Code](https://summerofcode.withgoogle.com/) * project spec"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
+      {
+        "source": "https://github.com/codegraphcontext/codegraphcontext",
+        "target": "https://github.com/rizsotto/bear",
+        "relationship": "references",
+        "verification_status": "verified",
+        "last_seen": "2027-01-01T05:58:45.419833+00:00",
+        "evidence": {
+          "source_entity": "https://github.com/codegraphcontext/codegraphcontext",
+          "source_url": "https://github.com/CodeGraphContext/CodeGraphContext/blob/main/README.md",
+          "excerpt": "https://github.com/rizsotto/Bear",
+          "type": "readme_reference",
+          "sha256": "ea271b0c1d18c7886738376dee14f1d746b6a2a83f017e9cc4d01f18f1c7c284",
+          "context": "example, generated by CMake with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` or [Bear](https://github.com/rizsotto/Bear)). CGC also searches `build/` and `cmake-build-*/`. If it is missing, CGC warns"
+        },
+        "first_seen": "2026-12-11T11:19:42.844680+00:00"
+      },
       {
         "source": "https://github.com/pleias/pleias-rag-library",
         "target": "https://huggingface.co/PleIAs/Pleias-RAG-350M",
@@ -4967,374 +5392,6 @@
         "first_seen": "2026-12-31T00:47:28.457408+00:00"
       },
       {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
-          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train",
-          "type": "issue_reference",
-          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
-          "context": "Hi, Not all language pairs are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt_train For example eng-spa is not there. It looks like there are only pairs up to part"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/42",
-          "excerpt": "https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt",
-          "type": "issue_reference",
-          "sha256": "01b8d27d00f44561552ee7f36db8a2816560e621e94f7cbd285bc8717e0c1e6f",
-          "context": "looks like there are only pairs up to part of letter E. They are available at: https://huggingface.co/datasets/Helsinki-NLP/tatoeba_mt But this doesn't work with the latest Datasets library since there's custom co"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-zh-en",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please ki"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-it",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggin"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-es",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "re associated with different license declarations, for example: 1. Apache-2.0: https://huggingface.co/Helsinki-NLP/opus-mt-en-es https://huggingface.co/Helsinki-NLP/opus-mt-en-it 2. CC-BY-4.0: https://huggin"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "/opus-mt-en-it 2. CC-BY-4.0: https://huggingface.co/Helsinki-NLP/opus-mt-zh-en https://huggingface.co/Helsinki-NLP/opus-mt-en-de Therefore, can you please kindly confirm the following understanding is correc"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://huggingface.co/Helsinki-NLP/models",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://huggingface.co/Helsinki-NLP/models",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "In addition, I noticed that the Helsinki-NLP models published on Hugging Face (https://huggingface.co/Helsinki-NLP/models) are converted from these original models (for example, using the model [conver"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/huggingface/transformers",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "d from these original models (for example, using the model [conversion scripts](https://github.com/huggingface/transformers/blob/main/src/transformers/models/marian/convert_marian_to_pytorch.py) provided in the Transformers library). Among the models released on Hugging Fa"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29#issuecomment-3804186358",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models",
-          "type": "public_issue_comment_reference",
-          "sha256": "947504a1866773cb9d44c4760b5ded177bb80ed0bf0fd97d26a9f9b593fd0036",
-          "context": "he original trained models: 1. The earlier OPUS-MT training models repository: https://github.com/Helsinki-NLP/OPUS-MT-train/tree/master/models 2. The more recent Tatoeba Challenge models repository: https://github.com/Hels"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train",
-          "type": "issue_reference",
-          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
-          "context": "ver, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tell me that the models are available under CC BY 4.0 license. Whic"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt-train",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
-          "excerpt": "https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md",
-          "type": "readme_reference",
-          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
-          "context": "nd [results](results/tatoeba-results-sorted-langpair.md) ([training procedures](https://github.com/Helsinki-NLP/OPUS-MT-train/blob/master/doc/TatoebaChallenge.md)) * [The OPUS-MT leaderboard](https://opus.nlpl.eu/dashboard/) * [The status of"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/issues/29",
-          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
-          "type": "issue_reference",
-          "sha256": "dc3e8bf202e7b541409f5b8b42890125da234155cee948303377225448582cfd",
-          "context": "On this repo, the license attached is CC BY-NC-SA 4.0, however, the [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) and [Opus-MT-train](https://github.com/Helsinki-NLP/OPUS-MT-train) READMEs tel"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/helsinki-nlp/tatoeba-challenge",
-        "target": "https://github.com/helsinki-nlp/opus-mt",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/helsinki-nlp/tatoeba-challenge",
-          "source_url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/README.md",
-          "excerpt": "https://github.com/Helsinki-NLP/Opus-MT",
-          "type": "readme_reference",
-          "sha256": "c622895321c3e741d159153bd87c64f193080096cb070254591629add085aaff",
-          "context": "d) We publish (reasonable) models to be re-used and deployed through [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) and linked from the [model subdir in this github](models). This includes multi"
-        },
-        "first_seen": "2026-11-27T20:49:44.759151+00:00"
-      },
-      {
-        "source": "https://github.com/gc-os-ai/mentoring-projects",
-        "target": "https://github.com/sktime/mentoring",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
-          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
-          "excerpt": "https://github.com/sktime/mentoring/blob/main/internships/projects_2026.md#pytorch-forecasting-and-dsipts",
-          "type": "readme_reference",
-          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
-          "context": "-projects/blob/main/2026/pyGAM.md) * [`pytorch-forecasting` project ideas 2026](https://github.com/sktime/mentoring/blob/main/internships/projects_2026.md#pytorch-forecasting-and-dsipts) * [`skpro` project ideas 2026](https://github.com/sktime/mentoring/blob/main/i"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/gc-os-ai/mentoring-projects",
-        "target": "https://github.com/pgmpy/pgmpy",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
-          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
-          "excerpt": "https://github.com/pgmpy/pgmpy/wiki/GSoC-2026-Project-Ideas",
-          "type": "readme_reference",
-          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
-          "context": "f affiliated projects: https://gcos.ai/projects * [`pgmpy` project ideas 2026](https://github.com/pgmpy/pgmpy/wiki/GSoC-2026-Project-Ideas) * [`pyGAM` project ideas 2026](https://github.com/gc-os-ai/mentoring-projects/"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/gc-os-ai/mentoring-projects",
-        "target": "https://github.com/european-summer-of-code/esoc2026",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/gc-os-ai/mentoring-projects",
-          "source_url": "https://github.com/gc-os-ai/mentoring-projects/blob/main/README.md",
-          "excerpt": "https://github.com/european-summer-of-code/esoc2026/",
-          "type": "readme_reference",
-          "sha256": "2546674f962294db50176e7b3c871ffe29cd0ce4179dbd382fdff21496b68e6c",
-          "context": "s projects under the GC.OS umbrella for 2026, for: * [European Summer of Code](https://github.com/european-summer-of-code/esoc2026/) * [Google Summer of Code](https://summerofcode.withgoogle.com/) * project spec"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/codegraphcontext/codegraphcontext",
-        "target": "https://github.com/rizsotto/bear",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-31T00:47:28.457408+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/codegraphcontext/codegraphcontext",
-          "source_url": "https://github.com/CodeGraphContext/CodeGraphContext/blob/main/README.md",
-          "excerpt": "https://github.com/rizsotto/Bear",
-          "type": "readme_reference",
-          "sha256": "ea271b0c1d18c7886738376dee14f1d746b6a2a83f017e9cc4d01f18f1c7c284",
-          "context": "example, generated by CMake with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` or [Bear](https://github.com/rizsotto/Bear)). CGC also searches `build/` and `cmake-build-*/`. If it is missing, CGC warns"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/sktime/sktime",
-        "target": "https://github.com/sktime/sktime-tutorial-pydata-global-2021",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/sktime/sktime",
-          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
-          "excerpt": "https://github.com/sktime/sktime-tutorial-pydata-global-2021",
-          "type": "readme_reference",
-          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
-          "context": "es [examples]: https://www.sktime.net/en/latest/examples.html [video tutorial]: https://github.com/sktime/sktime-tutorial-pydata-global-2021 [api reference]: https://www.sktime.net/en/latest/api_reference.html [changelog"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/sktime/sktime",
-        "target": "https://github.com/sktime/mentoring",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/sktime/sktime",
-          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
-          "excerpt": "https://github.com/sktime/mentoring",
-          "type": "readme_reference",
-          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
-          "context": "ce]: https://www.sktime.net/en/latest/get_involved/governance.html [mentoring]: https://github.com/sktime/mentoring [meetings]: https://calendar.google.com/calendar/u/0/embed?src=sktime.toolbox@g"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/sktime/sktime",
-        "target": "https://github.com/sktime/enhancement-proposals",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/sktime/sktime",
-          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
-          "excerpt": "https://github.com/sktime/enhancement-proposals",
-          "type": "readme_reference",
-          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
-          "context": "alendar/u/0/embed?src=sktime.toolbox@gmail.com&ctz=UTC [enhancement proposals]: https://github.com/sktime/enhancement-proposals [roles]: https://www.sktime.net/en/latest/about/team.html ## :trophy: Hall of"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/sktime/sktime",
-        "target": "https://github.com/psf/black",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/sktime/sktime",
-          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
-          "excerpt": "https://github.com/psf/black",
-          "type": "readme_reference",
-          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
-          "context": "n.org/) [![!black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black) | | **Downloads** | ![PyPI - Downloads](https://img.shields.io/pypi/dw/sktime"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/sktime/sktime",
-        "target": "https://github.com/conda-forge/sktime-feedstock",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/sktime/sktime",
-          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
-          "excerpt": "https://github.com/conda-forge/sktime-feedstock",
-          "type": "readme_reference",
-          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
-          "context": "e build recipe and configuration is maintained in [this conda-forge repository](https://github.com/conda-forge/sktime-feedstock). ```bash conda install -c conda-forge sktime ``` or, with maximum dependenci"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
-        "source": "https://github.com/sktime/sktime",
-        "target": "https://github.com/all-contributors/all-contributors",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/sktime/sktime",
-          "source_url": "https://github.com/sktime/sktime/blob/main/README.md",
-          "excerpt": "https://github.com/all-contributors/all-contributors",
-          "type": "readme_reference",
-          "sha256": "356bc3bbc995d941f109d479be53bb01079bd0e33477a5dfff3aa7528b0f1109",
-          "context": "re are many ways to join the sktime community. We follow the [all-contributors](https://github.com/all-contributors/all-contributors) specification: all kinds of contributions are welcome - not just code. | Docu"
-        },
-        "first_seen": "2026-12-11T11:19:42.844680+00:00"
-      },
-      {
         "source": "https://github.com/pgmpy/pgmpy-benchmarks",
         "target": "https://github.com/pgmpy/pgmpy",
         "relationship": "references",
@@ -5349,182 +5406,6 @@
           "context": "mpy-benchmarks This repository contains the performance benchmarks for [pgmpy](https://github.com/pgmpy/pgmpy). The benchmarks use [asv](https://asv.readthedocs.io/). Each night, a GitHub w"
         },
         "first_seen": "2026-12-30T19:22:50.413616+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/taskboard",
-        "target": "https://github.com/openeurollm/oellm-monitoring",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/taskboard",
-          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/470",
-          "excerpt": "https://github.com/OpenEuroLLM/oellm-monitoring",
-          "type": "issue_reference",
-          "sha256": "a13e45e27adfbb7cce8d80cd196d1d24a8c3b41b2d0b7409281553470af2de34",
-          "context": "ic W&B sync can be done with `oellm-monitoring` tag @tvosch - Monitoring tool: https://github.com/OpenEuroLLM/oellm-monitoring - Please keep track of a LOGBOOK.md, can be in the same repo (Prelude-base temp"
-        },
-        "first_seen": "2026-12-30T19:22:50.413616+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/taskboard",
-        "target": "https://github.com/openeurollm/oellm-autoexp",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/taskboard",
-          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/470",
-          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp.git",
-          "type": "issue_reference",
-          "sha256": "a13e45e27adfbb7cce8d80cd196d1d24a8c3b41b2d0b7409281553470af2de34",
-          "context": "1516` and `project_462002530` (data is here) 2. Clone oellm-autoexp: `git clone https://github.com/OpenEuroLLM/oellm-autoexp.git --recurse-submodules` 3. Checkout to **pretraining branch**: `git checkout prod"
-        },
-        "first_seen": "2026-12-30T19:22:50.413616+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/taskboard",
-        "target": "https://github.com/openeurollm/oellm-autoexp",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/taskboard",
-          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981",
-          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp/tree/feat/hybrid-v0.19",
-          "type": "public_issue_comment_reference",
-          "sha256": "97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc",
-          "context": "ronment - Cluster: MareNostrum 5 (ehpc533) - Code: [OpenEuroLLM/oellm-autoexp](https://github.com/OpenEuroLLM/oellm-autoexp/tree/feat/hybrid-v0.19), branch `feat/hybrid-v0.19` (`fe52c78`) - suites: `config/experiments/korbi/"
-        },
-        "first_seen": "2026-12-23T18:21:29.109604+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/taskboard",
-        "target": "https://github.com/openeurollm/oellm-autoexp",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/taskboard",
-          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241",
-          "excerpt": "https://github.com/OpenEuroLLM/oellm-autoexp/tree/exp_irene",
-          "type": "public_issue_comment_reference",
-          "sha256": "6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f",
-          "context": "### Environment - Cluster: MareNostrum 5 - Code: [OpenEuroLLM/oellm-autoexp](https://github.com/OpenEuroLLM/oellm-autoexp/tree/exp_irene), branch `exp_irene` - model: [`config/backend/megatron/qwen3_5_moe_35BA3B_v0"
-        },
-        "first_seen": "2026-12-23T18:21:29.109604+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/taskboard",
-        "target": "https://github.com/openeurollm/nvidia-megatron-lm",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/taskboard",
-          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6266459981",
-          "excerpt": "https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19-hybrid",
-          "type": "public_issue_comment_reference",
-          "sha256": "97eb6e20d42a894314520dc2275cabd831964445715c0327fb386f7e2e1ae7cc",
-          "context": "sorBoard logs on MN5) - Megatron LM submodule: [OpenEuroLLM/NVIDIA-Megatron-LM](https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19-hybrid), branch `oellm/v0.19-hybrid` at `56f2d4681`"
-        },
-        "first_seen": "2026-12-23T18:21:29.109604+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/taskboard",
-        "target": "https://github.com/openeurollm/nvidia-megatron-lm",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/taskboard",
-          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/438#issuecomment-6262337241",
-          "excerpt": "https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19",
-          "type": "public_issue_comment_reference",
-          "sha256": "6cc1db6ce05e2f44f26956523311c73ead768d2da7b71a6464b13e299a1e371f",
-          "context": "-35B-A3B-scaling-mn5) - Megatron LM submodule: [OpenEuroLLM/NVIDIA-Megatron-LM](https://github.com/OpenEuroLLM/NVIDIA-Megatron-LM/tree/oellm/v0.19), branch `oellm/v0.19` at `7f9b593` (0.19.1)."
-        },
-        "first_seen": "2026-12-23T18:21:29.109604+00:00"
-      },
-      {
-        "source": "https://github.com/openeurollm/taskboard",
-        "target": "https://github.com/openeurollm/annealing-experiments",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/openeurollm/taskboard",
-          "source_url": "https://github.com/OpenEuroLLM/Taskboard/issues/380#issuecomment-6452214003",
-          "excerpt": "https://github.com/OpenEuroLLM/annealing-experiments/blob/main/prelude/datamix_mn5_multilingual4_dominant0.txt",
-          "type": "public_issue_comment_reference",
-          "sha256": "d81d3e3736017ccf098e99bab1c899b5e420e446ed7313f767ec7d1f3bec26fb",
-          "context": "i believe we have a suitable data mix file for the first experiment: https://github.com/OpenEuroLLM/annealing-experiments/blob/main/prelude/datamix_mn5_multilingual4_dominant0.txt ``` ./create_mixture_lumi.py --base /gpfs/projects/ehpc533/training-data-colle"
-        },
-        "first_seen": "2026-12-08T18:29:28.507218+00:00"
-      },
-      {
-        "source": "https://github.com/mne-tools/mne-python",
-        "target": "https://github.com/pycqa/bandit",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/mne-tools/mne-python",
-          "source_url": "https://github.com/mne-tools/mne-python/blob/main/README.rst",
-          "excerpt": "https://github.com/PyCQA/bandit",
-          "type": "readme_reference",
-          "sha256": "6b60385d5d362336199419fd01331c126b758528248c1612e1baf5325c1b8337",
-          "context": "it| image:: https://img.shields.io/badge/Security-Bandit-yellow.svg :target: https://github.com/PyCQA/bandit .. |OpenSSF| image:: https://www.bestpractices.dev/projects/7783/badge :tar"
-        },
-        "first_seen": "2026-12-28T09:01:05.790714+00:00"
-      },
-      {
-        "source": "https://github.com/mne-tools/mne-python",
-        "target": "https://github.com/micheles/decorator",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/mne-tools/mne-python",
-          "source_url": "https://github.com/mne-tools/mne-python/blob/main/README.rst",
-          "excerpt": "https://github.com/micheles/decorator",
-          "type": "readme_reference",
-          "sha256": "6b60385d5d362336199419fd01331c126b758528248c1612e1baf5325c1b8337",
-          "context": "ED BY MNE-TOOLS ↓↓↓ - `Python <https://www.python.org>`__ ≥ 3.11 - `decorator <https://github.com/micheles/decorator>`__ ≥ 5.1 - `Jinja2 <https://jinja.palletsprojects.com/>`__ ≥ 3.1 - `lazy-loade"
-        },
-        "first_seen": "2026-12-28T09:01:05.790714+00:00"
-      },
-      {
-        "source": "https://github.com/kornia/kornia",
-        "target": "https://github.com/kornia/kornia-examples",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kornia/kornia",
-          "source_url": "https://github.com/kornia/kornia/blob/main/README.md",
-          "excerpt": "https://github.com/kornia/kornia-examples",
-          "type": "readme_reference",
-          "sha256": "3b9222ed1fd0b4c191c3db4d55dbc5f944f3706336557e6728e47c0d85c612a7",
-          "context": "Now</a> • <a href=\"https://www.kornia.org/tutorials/\">Tutorials</a> • <a href=\"https://github.com/kornia/kornia-examples\">Examples</a> • <a href=\"https://www.kornia.org/kornia-blog/\">Blog</a> • <a hre"
-        },
-        "first_seen": "2026-12-28T09:01:05.790714+00:00"
-      },
-      {
-        "source": "https://github.com/kornia/kornia",
-        "target": "https://github.com/kornia/data",
-        "relationship": "references",
-        "verification_status": "verified",
-        "last_seen": "2026-12-30T19:22:50.413616+00:00",
-        "evidence": {
-          "source_entity": "https://github.com/kornia/kornia",
-          "source_url": "https://github.com/kornia/kornia/blob/main/README.md",
-          "excerpt": "https://github.com/kornia/data/raw/main/kornia_banner_pixie.png",
-          "type": "readme_reference",
-          "sha256": "3b9222ed1fd0b4c191c3db4d55dbc5f944f3706336557e6728e47c0d85c612a7",
-          "context": "<div align=\"center\"> <p align=\"center\"> <img width=\"55%\" src=\"https://github.com/kornia/data/raw/main/kornia_banner_pixie.png\" /> </p> --- English | [简体中文](README_zh-CN.md) <p align=\"center\"> <a href="
-        },
-        "first_seen": "2026-12-28T09:01:05.790714+00:00"
       },
       {
         "source": "https://github.com/helsinki-nlp/opus-mt-train",
