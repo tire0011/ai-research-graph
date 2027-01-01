@@ -1,9 +1,9 @@
 {
-  "snapshot_utc": "2026-12-13T15:16:04.026494+00:00",
-  "evaluated_utc": "2026-12-13T15:18:26.931683+00:00",
-  "nodes": 1075,
-  "edges": 452,
-  "index_build_ms": 0.2058,
+  "snapshot_utc": "2027-01-01T15:07:36.698623+00:00",
+  "evaluated_utc": "2027-01-01T15:11:42.752804+00:00",
+  "nodes": 1106,
+  "edges": 481,
+  "index_build_ms": 0.3278,
   "repetitions": 31,
   "top_k": 10,
   "targets": 6,
@@ -35,11 +35,11 @@
         "hf:dataset:HuggingFaceFW/finewiki",
         "hf:dataset:openeurollm/Nemotron-Post-Training-Dataset-v2-decontaminated",
         "hf:dataset:openeurollm/prelude-base-eval-scores",
-        "hf:dataset:nvidia/Nemotron-Post-Training-Dataset-v2",
-        "hf:dataset:openeurollm/Prelude-SFT-ratio-study-mixes"
+        "hf:dataset:openeurollm/prelude-v0.1-phase-1",
+        "hf:dataset:openeurollm/prelude-v0.1-phase-2-S2-2s-safe"
       ],
-      "graph_median_ms": 0.0046,
-      "text_median_ms": 1.3841
+      "graph_median_ms": 0.0089,
+      "text_median_ms": 2.0688
     },
     {
       "id": "tokenizer_v2",
@@ -70,8 +70,8 @@
         "hf:model:openeurollm/prelude-reward-models",
         "hf:model:openeurollm/oellm-9b-yarn-multilingual-v2-32k"
       ],
-      "graph_median_ms": 0.0046,
-      "text_median_ms": 0.3105
+      "graph_median_ms": 0.0084,
+      "text_median_ms": 0.6273
     },
     {
       "id": "openthoughts_shared_paper",
@@ -101,8 +101,8 @@
         "hf:dataset:nvidia/Nemotron-Terminal-Corpus",
         "hf:dataset:open-web-math/open-web-math"
       ],
-      "graph_median_ms": 0.0045,
-      "text_median_ms": 1.3635
+      "graph_median_ms": 0.0085,
+      "text_median_ms": 2.0698
     },
     {
       "id": "finemath_shared_paper",
@@ -132,8 +132,8 @@
         "hf:dataset:HPLT/HPLT3.0",
         "hf:dataset:HuggingFaceFW/finepdfs"
       ],
-      "graph_median_ms": 0.0064,
-      "text_median_ms": 1.3247
+      "graph_median_ms": 0.0122,
+      "text_median_ms": 2.0192
     },
     {
       "id": "olmo3_shared_paper",
@@ -166,8 +166,8 @@
         "hf:model:openeurollm/datamix-9b-Dolci-Translated-A-75EN",
         "hf:model:openeurollm/oellm-9b-256k-sft"
       ],
-      "graph_median_ms": 0.0085,
-      "text_median_ms": 0.3749
+      "graph_median_ms": 0.0161,
+      "text_median_ms": 0.8422
     },
     {
       "id": "hplt_unverified",
