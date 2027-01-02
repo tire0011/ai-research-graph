@@ -1,6 +1,6 @@
 # Cross-platform research retrieval: controlled comparison
 
-Snapshot: `2027-01-02T06:09:02.502012+00:00` UTC, **1106 nodes**, **481 edges**.
+Snapshot: `2027-01-02T07:10:04.212287+00:00` UTC, **1106 nodes**, **481 edges**.
 Scored 6 curated target artifacts in a top-10 shortlist.
 
 | Method | Found curated artifacts |
@@ -12,15 +12,15 @@ Both methods use the **same captured source records** and receive the question a
 
 **Important:** This is a small, intentionally curated *retrieval* check, not a held-out scientific benchmark, live GitHub/HF search, end-to-end human timing, proof of model training, or evidence that an MCP service is beneficial.
 
-Graph index construction: 0.2598 ms. Each query timing is the median of 31 in-memory runs (no network).
+Graph index construction: 0.3486 ms. Each query timing is the median of 31 in-memory runs (no network).
 
 | Question | Graph targets | Text targets | Graph ms | Text ms |
 | --- | ---: | ---: | ---: | ---: |
-| prelude_eval_dataset | 1/1 | 1/1 | 0.0057 | 1.6875 |
-| tokenizer_v2 | 2/2 | 2/2 | 0.0060 | 0.4570 |
-| openthoughts_shared_paper | 1/1 | 1/1 | 0.0057 | 1.6618 |
-| finemath_shared_paper | 1/1 | 1/1 | 0.0078 | 1.6307 |
-| olmo3_shared_paper | 1/1 | 1/1 | 0.0108 | 0.6125 |
+| prelude_eval_dataset | 1/1 | 1/1 | 0.0089 | 2.0780 |
+| tokenizer_v2 | 2/2 | 2/2 | 0.0086 | 0.6313 |
+| openthoughts_shared_paper | 1/1 | 1/1 | 0.0086 | 2.0838 |
+| finemath_shared_paper | 1/1 | 1/1 | 0.0121 | 2.0235 |
+| olmo3_shared_paper | 1/1 | 1/1 | 0.0160 | 0.8347 |
 
 - **hplt_unverified**: abstained (inaccessible); no positive retrieval score.
 
