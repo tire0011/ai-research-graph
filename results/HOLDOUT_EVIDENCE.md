@@ -1,6 +1,6 @@
 # Ten new OpenEuroLLM research questions: source-grounded holdout
 
-Snapshot: `2027-01-02T06:09:02.502012+00:00` UTC. Live original issues fetched: **10/10**.
+Snapshot: `2027-01-02T07:10:04.212287+00:00` UTC. Live original issues fetched: **10/10**.
 Issue bodies identical to the snapshot, at the **same update timestamp**: **10/10**.
 Questions supported by the graph's retained source phrases: **10/10**.
 Issues with any cross-platform evidence edge: **0/10**; issues with internal `#issue` references in text: **2/10**.
